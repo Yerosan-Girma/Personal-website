@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { SectionHeader } from "./SectionHeader";
 import { SectionGlow } from "./SectionGlow";
@@ -10,32 +10,40 @@ const pillars = [
     title: "Frontend Engineering",
     desc: "React, TypeScript, and modern CSS — building responsive, accessible UIs that feel fast and work at every screen size.",
     badgeBg: "bg-cyan-600 dark:bg-cyan-500",
-    accentBar: "from-cyan-500 to-sky-500",
-    hoverBorder: "hover:border-cyan-500/60 dark:hover:border-cyan-400/55",
+    accentBar: "from-cyan-400 via-sky-400 to-cyan-500",
+    activeRing: "border-cyan-500/80 dark:border-cyan-400/80 shadow-lg shadow-cyan-500/15",
+    spotlightRgba: "rgba(34, 211, 238, 0.16)",
+    connectorDot: "bg-cyan-400",
   },
   {
     icon: Server,
     title: "Backend & APIs",
     desc: "Node.js and Express — designing RESTful APIs, handling authentication, real-time WebSocket events, and middleware pipelines.",
     badgeBg: "bg-emerald-600 dark:bg-emerald-500",
-    accentBar: "from-emerald-500 to-teal-500",
-    hoverBorder: "hover:border-emerald-500/60 dark:hover:border-emerald-400/55",
+    accentBar: "from-emerald-400 via-teal-400 to-emerald-500",
+    activeRing: "border-emerald-500/80 dark:border-emerald-400/80 shadow-lg shadow-emerald-500/15",
+    spotlightRgba: "rgba(52, 211, 153, 0.16)",
+    connectorDot: "bg-emerald-400",
   },
   {
     icon: Database,
     title: "Database Modeling",
     desc: "PostgreSQL and MongoDB — writing schemas, migrations, and queries that keep data consistent and applications reliable.",
     badgeBg: "bg-indigo-600 dark:bg-indigo-500",
-    accentBar: "from-indigo-500 to-violet-500",
-    hoverBorder: "hover:border-indigo-500/60 dark:hover:border-indigo-400/55",
+    accentBar: "from-indigo-400 via-violet-400 to-indigo-500",
+    activeRing: "border-indigo-500/80 dark:border-indigo-400/80 shadow-lg shadow-indigo-500/15",
+    spotlightRgba: "rgba(129, 140, 248, 0.18)",
+    connectorDot: "bg-indigo-400",
   },
   {
     icon: Lightbulb,
     title: "Product Thinking",
     desc: "Building software that addresses real problems — from an Ethiopian rental marketplace to a digitized rotating savings platform.",
     badgeBg: "bg-amber-600 dark:bg-amber-500",
-    accentBar: "from-amber-500 to-orange-500",
-    hoverBorder: "hover:border-amber-500/60 dark:hover:border-amber-400/55",
+    accentBar: "from-amber-400 via-orange-400 to-amber-500",
+    activeRing: "border-amber-500/80 dark:border-amber-400/80 shadow-lg shadow-amber-500/15",
+    spotlightRgba: "rgba(251, 191, 36, 0.16)",
+    connectorDot: "bg-amber-400",
   },
 ];
 
@@ -43,6 +51,19 @@ export function About() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const reducedMotion = useReducedMotion();
+
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [pointer, setPointer] = useState<{ idx: number; x: number; y: number } | null>(null);
+
+  // Smoothly cycle spotlight between cards when idle and in view
+  useEffect(() => {
+    if (!inView || paused || reducedMotion) return;
+    const id = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % pillars.length);
+    }, 3000);
+    return () => window.clearInterval(id);
+  }, [inView, paused, reducedMotion]);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -110,84 +131,182 @@ export function About() {
           </button>
         </motion.div>
 
-        {/* What I focus on — animated existing 4 cards across full width */}
-        <div className="w-full">
+        {/* What I focus on — Interactive & Animated Between Cards */}
+        <div
+          className="w-full"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => {
+            setPaused(false);
+            setPointer(null);
+          }}
+        >
           <motion.p
             initial={reducedMotion ? false : { opacity: 0, x: -10 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.4, delay: 0.25 }}
-            className="font-mono text-xs font-bold tracking-[0.18em] uppercase text-cyan-700 dark:text-cyan-400 mb-4 sm:mb-5"
+            className="font-mono text-xs font-bold tracking-[0.18em] uppercase text-cyan-700 dark:text-cyan-400 mb-5 sm:mb-6"
           >
             What I focus on
           </motion.p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {pillars.map((p, i) => {
-              const Icon = p.icon;
-              return (
+          <div className="relative">
+            {/* Desktop horizontal signal beam connecting the 4 cards */}
+            <div
+              aria-hidden="true"
+              className="hidden lg:block pointer-events-none absolute left-[12%] right-[12%] top-11 h-0.5 bg-slate-200 dark:bg-slate-800 z-0 overflow-hidden rounded-full"
+            >
+              {!reducedMotion && (
                 <motion.div
-                  key={p.title}
-                  initial={reducedMotion ? false : { opacity: 0, y: 24, scale: 0.96 }}
-                  animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
-                  transition={{
-                    type: "spring",
-                    stiffness: 240,
-                    damping: 22,
-                    delay: 0.28 + i * 0.09,
+                  animate={{
+                    left: `${(activeIdx / (pillars.length - 1)) * 75}%`,
                   }}
-                  whileHover={reducedMotion ? undefined : { y: -6, scale: 1.015 }}
-                  className={`group relative rounded-2xl border border-border bg-surface p-5 sm:p-6 shadow-sm ${p.hoverBorder} transition-colors duration-300 overflow-hidden`}
-                >
-                  {/* Animated top gradient bar on hover / reveal */}
+                  transition={{ type: "spring", stiffness: 220, damping: 26 }}
+                  className="absolute top-0 bottom-0 w-1/4 bg-gradient-to-r from-cyan-400 via-indigo-400 to-emerald-400"
+                />
+              )}
+            </div>
+
+            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {pillars.map((p, i) => {
+                const Icon = p.icon;
+                const isActive = activeIdx === i;
+                const hasPointer = pointer?.idx === i;
+
+                return (
                   <motion.div
-                    initial={reducedMotion ? false : { scaleX: 0 }}
-                    animate={inView ? { scaleX: 1 } : {}}
-                    transition={{ duration: 0.55, delay: 0.35 + i * 0.09, ease: [0.22, 1, 0.36, 1] }}
-                    className={`absolute top-0 left-0 right-0 h-1 origin-left bg-gradient-to-r ${p.accentBar} opacity-75 group-hover:opacity-100 transition-opacity`}
-                    aria-hidden="true"
-                  />
-
-                  {/* Subtle hover glow */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-12 -right-12 w-28 h-28 rounded-full bg-cyan-500/0 group-hover:bg-cyan-500/12 dark:group-hover:bg-cyan-400/15 blur-2xl transition-colors duration-300"
-                  />
-
-                  <div className="relative z-10">
-                    {/* Animated icon badge */}
-                    <div className="mb-4 inline-flex relative">
-                      {!reducedMotion && (
-                        <motion.span
-                          animate={{ scale: [1, 1.25, 1], opacity: [0.35, 0, 0.35] }}
-                          transition={{
-                            duration: 3,
-                            repeat: Infinity,
-                            delay: i * 0.45,
-                            ease: "easeInOut",
-                          }}
-                          className={`absolute inset-0 rounded-2xl ${p.badgeBg}`}
-                          aria-hidden="true"
-                        />
-                      )}
+                    key={p.title}
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={isActive}
+                    onMouseEnter={() => setActiveIdx(i)}
+                    onFocus={() => {
+                      setPaused(true);
+                      setActiveIdx(i);
+                    }}
+                    onBlur={() => setPaused(false)}
+                    onClick={() => setActiveIdx(i)}
+                    onKeyDown={(e) => {
+                      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+                        e.preventDefault();
+                        setActiveIdx((i + 1) % pillars.length);
+                      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                        e.preventDefault();
+                        setActiveIdx((i - 1 + pillars.length) % pillars.length);
+                      }
+                    }}
+                    onMouseMove={(e) => {
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      setPointer({
+                        idx: i,
+                        x: e.clientX - rect.left,
+                        y: e.clientY - rect.top,
+                      });
+                    }}
+                    initial={reducedMotion ? false : { opacity: 0, y: 24, scale: 0.96 }}
+                    animate={
+                      inView
+                        ? reducedMotion
+                          ? { opacity: 1, y: 0, scale: 1 }
+                          : {
+                              opacity: isActive ? 1 : 0.78,
+                              y: isActive ? -4 : 0,
+                              scale: isActive ? 1.02 : 0.99,
+                            }
+                        : {}
+                    }
+                    transition={{
+                      type: "spring",
+                      stiffness: 260,
+                      damping: 22,
+                      delay: inView && !paused ? 0 : 0.1 + i * 0.06,
+                    }}
+                    whileTap={reducedMotion ? undefined : { scale: 0.98 }}
+                    className={`group relative rounded-2xl border bg-surface p-5 sm:p-6 transition-colors duration-300 cursor-pointer overflow-hidden outline-none ${
+                      isActive ? `z-20 ${p.activeRing}` : "z-10 border-border shadow-sm"
+                    }`}
+                  >
+                    {/* Shared-layout animated highlight frame gliding between cards */}
+                    {isActive && (
                       <motion.div
-                        whileHover={reducedMotion ? undefined : { rotate: -6, scale: 1.1 }}
-                        transition={{ type: "spring", stiffness: 320, damping: 18 }}
-                        className={`relative w-11 h-11 rounded-2xl ${p.badgeBg} text-white shadow-md flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105`}
-                      >
-                        <Icon size={20} strokeWidth={2.2} />
-                      </motion.div>
-                    </div>
+                        layoutId="focus-card-glider"
+                        transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                        className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-b from-white/[0.04] to-transparent dark:from-white/[0.04] dark:to-transparent"
+                        aria-hidden="true"
+                      />
+                    )}
 
-                    <h3 className="text-base sm:text-lg font-extrabold font-display text-slate-950 dark:text-white leading-snug mb-2">
-                      {p.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
-                      {p.desc}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
+                    {/* Pointer-following radial spotlight */}
+                    {hasPointer && !reducedMotion && (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 transition-opacity duration-200"
+                        style={{
+                          background: `radial-gradient(220px circle at ${pointer.x}px ${pointer.y}px, ${p.spotlightRgba}, transparent 75%)`,
+                        }}
+                      />
+                    )}
+
+                    {/* Animated top gradient bar */}
+                    <motion.div
+                      initial={false}
+                      animate={{
+                        scaleX: isActive ? 1 : 0.25,
+                        opacity: isActive ? 1 : 0.35,
+                      }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      className={`absolute top-0 left-0 right-0 h-1 origin-left bg-gradient-to-r ${p.accentBar}`}
+                      aria-hidden="true"
+                    />
+
+                    <div className="relative z-10">
+                      <div className="flex items-center justify-between mb-4">
+                        {/* Animated icon badge */}
+                        <div className="relative inline-flex">
+                          {isActive && !reducedMotion && (
+                            <motion.span
+                              animate={{ scale: [1, 1.35, 1], opacity: [0.5, 0, 0.5] }}
+                              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                              className={`absolute inset-0 rounded-2xl ${p.badgeBg}`}
+                              aria-hidden="true"
+                            />
+                          )}
+                          <motion.div
+                            animate={
+                              isActive && !reducedMotion
+                                ? { scale: 1.1, rotate: -5 }
+                                : { scale: 1, rotate: 0 }
+                            }
+                            transition={{ type: "spring", stiffness: 340, damping: 18 }}
+                            className={`relative w-11 h-11 rounded-2xl ${p.badgeBg} text-white shadow-md flex items-center justify-center shrink-0`}
+                          >
+                            <Icon size={20} strokeWidth={2.2} />
+                          </motion.div>
+                        </div>
+
+                        {/* Shared-layout traveling active dot */}
+                        <div className="relative w-3 h-3 flex items-center justify-center">
+                          <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700" />
+                          {isActive && (
+                            <motion.span
+                              layoutId="focus-active-dot"
+                              transition={{ type: "spring", stiffness: 360, damping: 24 }}
+                              className={`absolute w-2.5 h-2.5 rounded-full ${p.connectorDot} shadow-sm`}
+                            />
+                          )}
+                        </div>
+                      </div>
+
+                      <h3 className="text-base sm:text-lg font-extrabold font-display text-slate-950 dark:text-white leading-snug mb-2">
+                        {p.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
+                        {p.desc}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
