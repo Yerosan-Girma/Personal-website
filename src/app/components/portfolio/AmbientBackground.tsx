@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import heroBackdrop from "../image/hero-backdrop.svg";
 
 /**
  * AmbientBackground — premium animated background system.
@@ -145,6 +146,16 @@ export function AmbientBackground() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 -z-10 bg-background transition-colors duration-300"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      >
+        <img
+          src={heroBackdrop}
+          alt=""
+          className="bg-image-drift w-full h-full object-cover object-center opacity-[0.06] dark:opacity-[0.22] select-none"
+        />
+      </div>
       {enabled && (
         <canvas
           ref={canvasRef}

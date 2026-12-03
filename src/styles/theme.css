@@ -361,6 +361,33 @@
   }
 }
 
+/* Slow ambient background image drift (non-intrusive, fixed behind page) */
+.bg-image-drift {
+  will-change: transform;
+  transform: scale(1.08);
+  animation: bg-image-drift-pan 28s ease-in-out infinite alternate;
+}
+
+@keyframes bg-image-drift-pan {
+  0% {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.11) translate3d(-1.5%, -1.5%, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(1.5%, 1%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-image-drift {
+    animation: none;
+    transform: scale(1.04);
+    will-change: auto;
+  }
+}
+
 /* Card shadows */
 .card-shadow {
   box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.04);
