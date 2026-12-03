@@ -1,4 +1,5 @@
 ﻿import { useState, useEffect, useRef } from "react";
+import { useLocation, useNavigate } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
 import { Menu, X, FileText } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
@@ -8,11 +9,11 @@ interface NavbarProps {
 }
 
 const navLinks = [
-  { label: "About", id: "about", num: "01" },
-  { label: "Skills", id: "skills", num: "02" },
-  { label: "Projects", id: "projects", num: "03" },
-  { label: "Experience", id: "experience", num: "04" },
-  { label: "Contact", id: "contact", num: "05" },
+  { label: "About", id: "about" },
+  { label: "Skills", id: "skills" },
+  { label: "Projects", id: "projects" },
+  { label: "Experience", id: "experience" },
+  { label: "Contact", id: "contact" },
 ];
 
 export function Navbar({ onOpenResume }: NavbarProps) {
@@ -20,6 +21,13 @@ export function Navbar({ onOpenResume }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("home");
   const sheetRef = useRef<HTMLDivElement>(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const isHomePage =
+    location.pathname === "/" ||
+    location.pathname === "/portfolio" ||
+    location.pathname === "/home";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -30,6 +38,11 @@ export function Navbar({ onOpenResume }: NavbarProps) {
 
   // Scroll-spy
   useEffect(() => {
+    if (!isHomePage) {
+      setActive(location.pathname.startsWith("/projects") ? "projects" : "home");
+      return;
+    }
+
     const observers: IntersectionObserver[] = [];
     const allIds = ["home", ...navLinks.map((l) => l.id)];
     allIds.forEach((id) => {
@@ -45,7 +58,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
       observers.push(obs);
     });
     return () => observers.forEach((o) => o.disconnect());
-  }, []);
+  }, [isHomePage, location.pathname]);
 
   // Escape + focus handling
   useEffect(() => {
@@ -84,9 +97,16 @@ export function Navbar({ onOpenResume }: NavbarProps) {
 
   const scrollTo = (id: string) => {
     setMenuOpen(false);
+    if (!isHomePage) {
+      navigate(id === "home" ? "/" : `/#${id}`);
+      return;
+    }
     const target = document.getElementById(id);
-    if (!target) return;
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (id === "home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   return (
@@ -128,7 +148,6 @@ export function Navbar({ onOpenResume }: NavbarProps) {
                   }`}
                   aria-current={isCurrent ? "true" : undefined}
                 >
-                  <span className="mr-1.5 text-[10px] font-bold text-cyan-700/80 dark:text-cyan-400/80">{link.num}</span>
                   {link.label}
                   {isCurrent && (
                     <motion.span
@@ -193,9 +212,8 @@ export function Navbar({ onOpenResume }: NavbarProps) {
                   }`}
                 >
                   <span>Home</span>
-                  <span className="font-mono text-xs text-muted-foreground">00</span>
                 </button>
-                {navLinks.map((link, i) => (
+                {navLinks.map((link) => (
                   <button
                     key={link.id}
                     onClick={() => scrollTo(link.id)}
@@ -206,7 +224,6 @@ export function Navbar({ onOpenResume }: NavbarProps) {
                     }`}
                   >
                     <span>{link.label}</span>
-                    <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
                   </button>
                 ))}
               </div>

@@ -1,3 +1,4 @@
+import { Link, useLocation, useNavigate } from "react-router";
 import { Github, Linkedin, Mail, ArrowUp } from "lucide-react";
 
 const socials = [
@@ -15,7 +16,19 @@ const footerLinks = [
 ];
 
 export function Footer() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const isHomePage =
+    location.pathname === "/" ||
+    location.pathname === "/portfolio" ||
+    location.pathname === "/home";
+
   const scrollTo = (id: string) => {
+    if (!isHomePage) {
+      navigate(`/#${id}`);
+      return;
+    }
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
@@ -62,6 +75,12 @@ export function Footer() {
                   {label}
                 </button>
               ))}
+              <Link
+                to="/projects"
+                className="text-left text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors"
+              >
+                More Projects
+              </Link>
             </div>
           </div>
 

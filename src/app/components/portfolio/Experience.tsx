@@ -324,7 +324,6 @@ export function Experience({ onOpenResume }: ExperienceProps) {
       <SectionGlow variant="emerald-tr" />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeader
-          number="04"
           eyebrow="Background"
           title="Education,"
           titleAccent="training & certificates"

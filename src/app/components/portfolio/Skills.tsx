@@ -219,7 +219,6 @@ export function Skills() {
       <SectionGlow variant="violet-tr" />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeader
-          number="02"
           eyebrow="Technical Skills"
           title="Technologies &"
           titleAccent="tools I use"

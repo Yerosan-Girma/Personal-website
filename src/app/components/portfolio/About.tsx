@@ -8,7 +8,7 @@ const pillars = [
   {
     icon: Code2,
     title: "Frontend Engineering",
-    desc: "React, TypeScript, and modern CSS — building responsive, accessible UIs that feel fast and work at every screen size.",
+    desc: "React, TypeScript, and modern CSS for building responsive, accessible UIs that feel fast at every screen size.",
     badgeBg: "bg-cyan-600 dark:bg-cyan-500",
     accentBar: "from-cyan-400 via-sky-400 to-cyan-500",
     activeRing: "border-cyan-500/80 dark:border-cyan-400/80 shadow-lg shadow-cyan-500/15",
@@ -18,7 +18,7 @@ const pillars = [
   {
     icon: Server,
     title: "Backend & APIs",
-    desc: "Node.js and Express — designing RESTful APIs, handling authentication, real-time WebSocket events, and middleware pipelines.",
+    desc: "Node.js and Express for designing RESTful APIs, authentication flows, real-time WebSocket events, and middleware pipelines.",
     badgeBg: "bg-emerald-600 dark:bg-emerald-500",
     accentBar: "from-emerald-400 via-teal-400 to-emerald-500",
     activeRing: "border-emerald-500/80 dark:border-emerald-400/80 shadow-lg shadow-emerald-500/15",
@@ -28,7 +28,7 @@ const pillars = [
   {
     icon: Database,
     title: "Database Modeling",
-    desc: "PostgreSQL and MongoDB — writing schemas, migrations, and queries that keep data consistent and applications reliable.",
+    desc: "PostgreSQL and MongoDB for writing schemas, migrations, and queries that keep data consistent and reliable.",
     badgeBg: "bg-indigo-600 dark:bg-indigo-500",
     accentBar: "from-indigo-400 via-violet-400 to-indigo-500",
     activeRing: "border-indigo-500/80 dark:border-indigo-400/80 shadow-lg shadow-indigo-500/15",
@@ -38,7 +38,7 @@ const pillars = [
   {
     icon: Lightbulb,
     title: "Product Thinking",
-    desc: "Building software that addresses real problems — from an Ethiopian rental marketplace to a digitized rotating savings platform.",
+    desc: "Building software that solves real problems, from an Ethiopian rental marketplace to a digital rotating savings platform.",
     badgeBg: "bg-amber-600 dark:bg-amber-500",
     accentBar: "from-amber-400 via-orange-400 to-amber-500",
     activeRing: "border-amber-500/80 dark:border-amber-400/80 shadow-lg shadow-amber-500/15",
@@ -74,39 +74,41 @@ export function About() {
       <SectionGlow variant="cyan-tl" />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeader
-          number="01"
           eyebrow="About Me"
           title="Who I am &"
           titleAccent="how I work"
           align="left"
         />
 
-        {/* Biography */}
+        {/* Biography — cardless editorial layout */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 16 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="space-y-4 mb-6 sm:mb-8"
+          className="mb-8 sm:mb-10 text-left"
         >
-          <p className="text-sm sm:text-[15px] lg:text-base font-medium text-slate-700 dark:text-slate-300 leading-relaxed max-w-[68ch]">
+          {/* Lead statement in display font with left accent */}
+          <p className="font-display text-lg sm:text-xl lg:text-[22px] font-semibold text-slate-900 dark:text-slate-100 leading-[1.55] max-w-4xl pl-4 sm:pl-5 border-l-[3px] border-cyan-600 dark:border-cyan-400">
             I'm a full-stack developer completing my{" "}
-            <strong className="text-slate-950 dark:text-white font-bold">B.Sc. in Software Engineering at Haramaya University</strong>,
-            Ethiopia. My path into software engineering started from genuine curiosity — wanting
-            to understand how the digital products people use every day are actually built.
+            <strong className="font-bold text-slate-950 dark:text-white">
+              B.Sc. in Software Engineering
+            </strong>{" "}
+            at{" "}
+            <strong className="font-bold text-cyan-700 dark:text-cyan-400 sm:whitespace-nowrap">
+              Haramaya University
+            </strong>
+            , Ethiopia. My path into software engineering started from genuine curiosity, wanting to understand how the digital products people use every day are actually built.
           </p>
-          <p className="text-sm sm:text-[15px] lg:text-base font-medium text-slate-700 dark:text-slate-300 leading-relaxed max-w-[68ch]">
-            Over the past few years I've grown from learning HTML and JavaScript into building
-            complete, production-deployed applications. I work across the entire stack: React
-            and TypeScript interfaces, Node.js APIs, PostgreSQL and MongoDB databases. I'm
-            particularly drawn to projects that solve practical problems — the kind of tools
-            people genuinely need.
-          </p>
-          <p className="text-sm sm:text-[15px] lg:text-base font-medium text-slate-700 dark:text-slate-300 leading-relaxed max-w-[68ch]">
-            When I'm not building, I'm reading about software architecture, contributing to
-            personal experiments, or thinking through how to make existing systems cleaner and
-            more maintainable. I'm currently open to full-stack engineering roles and
-            collaborative projects.
-          </p>
+
+          {/* Two-column editorial prose with comfortable spacing */}
+          <div className="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 max-w-5xl font-primary text-[15px] sm:text-base text-slate-700 dark:text-slate-300 leading-[1.8]">
+            <p>
+              Over the past few years, I have grown from learning HTML and JavaScript into building complete, production-deployed applications. I work across the entire stack, including React and TypeScript interfaces, Node.js APIs, and PostgreSQL and MongoDB databases. I'm particularly drawn to projects that solve practical problems and create tools people genuinely need.
+            </p>
+            <p>
+              When I'm not building, I spend time reading about software architecture, experimenting with personal projects, and thinking through how to make existing systems cleaner and more maintainable. I'm currently open to full-stack engineering roles and collaborative projects.
+            </p>
+          </div>
         </motion.div>
 
         {/* CTA */}
@@ -114,7 +116,7 @@ export function About() {
           initial={reducedMotion ? false : { opacity: 0, y: 10 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.4, delay: 0.2 }}
-          className="flex flex-wrap gap-3 mb-10 sm:mb-14"
+          className="flex flex-wrap gap-3 mb-12 sm:mb-16"
         >
           <button
             onClick={() => scrollTo("projects")}

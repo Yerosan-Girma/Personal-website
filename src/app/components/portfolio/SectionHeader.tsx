@@ -2,7 +2,6 @@ import { motion } from "motion/react";
 import { useOptimizedScrollAnimation } from "../../hooks/useOptimizedScrollAnimation";
 
 interface SectionHeaderProps {
-  number?: string;
   eyebrow?: string;
   title: string;
   titleAccent?: string; /** Word rendered with gradient accent (appended after title) */
@@ -11,7 +10,6 @@ interface SectionHeaderProps {
 }
 
 export function SectionHeader({
-  number,
   eyebrow,
   title,
   titleAccent,
@@ -29,22 +27,12 @@ export function SectionHeader({
       transition={shouldAnimate ? { duration: animationDuration / 1000, ease: [0.22, 1, 0.36, 1] } : { duration: 0 }}
       className={`mb-10 sm:mb-14 ${centered ? "text-center" : "text-left"}`}
     >
-      {/* Mono numbered eyebrow */}
-      {(number || eyebrow) && (
+      {/* Eyebrow */}
+      {eyebrow && (
         <div className={`flex items-center gap-3 mb-3 ${centered ? "justify-center" : ""}`}>
-          {number && (
-            <span className="font-mono text-xs font-bold text-cyan-700 dark:text-cyan-400 tracking-[0.2em]">
-              {number}
-            </span>
-          )}
-          {number && eyebrow && (
-            <span className="w-6 h-[2px] rounded-full bg-cyan-600/40 dark:bg-cyan-400/40" aria-hidden="true" />
-          )}
-          {eyebrow && (
-            <span className="font-mono text-xs font-bold tracking-[0.18em] uppercase text-cyan-700 dark:text-cyan-400">
-              {eyebrow}
-            </span>
-          )}
+          <span className="font-mono text-xs font-bold tracking-[0.18em] uppercase text-cyan-700 dark:text-cyan-400">
+            {eyebrow}
+          </span>
         </div>
       )}
 

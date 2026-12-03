@@ -175,7 +175,6 @@ export function Contact() {
       <SectionGlow variant="violet-br" />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeader
-          number="05"
           eyebrow="Get In Touch"
           title="Let's build something"
           titleAccent="together"

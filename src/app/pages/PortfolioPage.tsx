@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useLocation } from "react-router";
 import { motion, AnimatePresence, useScroll, useSpring } from "motion/react";
 import { ArrowUp } from "lucide-react";
 
@@ -24,9 +25,22 @@ function SectionDivider() {
 export function PortfolioPage() {
   const [showTop, setShowTop] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const { hash } = useLocation();
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+    const id = hash.replace(/^#/, "");
+    const timer = window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [hash]);
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 500);
