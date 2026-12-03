@@ -39,13 +39,13 @@ export function Hero({ onOpenResume }: HeroProps) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.05 }}
-              className="inline-flex items-center gap-2 mb-4"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 mb-4"
             >
-              <span className="relative flex h-1.5 w-1.5 shrink-0">
+              <span className="relative flex h-2 w-2 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground">
+              <span className="font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-emerald-700 dark:text-emerald-300">
                 Open to opportunities
               </span>
             </motion.div>
@@ -57,10 +57,10 @@ export function Hero({ onOpenResume }: HeroProps) {
               transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.3, 1] }}
               className="mb-3"
             >
-              <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-muted-foreground mb-2">
+              <p className="font-mono text-xs font-bold tracking-[0.14em] uppercase text-cyan-700 dark:text-cyan-400 mb-2">
                 Hello, I am
               </p>
-              <h1 className="type-display font-display text-foreground leading-[1.04] break-words">
+              <h1 className="type-display font-extrabold font-display text-slate-950 dark:text-white leading-[1.04] break-words">
                 Yerosan{" "}
                 <span className="gradient-accent">Girma</span>
               </h1>
@@ -71,10 +71,10 @@ export function Hero({ onOpenResume }: HeroProps) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="text-base sm:text-xl font-display font-medium text-foreground/70 tracking-tight leading-snug mb-4"
+              className="text-lg sm:text-xl font-display font-bold text-slate-800 dark:text-slate-100 tracking-tight leading-snug mb-4"
             >
               Building full-stack web applications —{" "}
-              <span className="text-cyan-500 dark:text-cyan-400">from UI to API</span>
+              <span className="text-cyan-700 dark:text-cyan-400">from UI to API</span>
             </motion.p>
 
             {/* Bio */}
@@ -82,15 +82,15 @@ export function Hero({ onOpenResume }: HeroProps) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.27 }}
-              className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed mb-5 max-w-[50ch]"
+              className="text-sm sm:text-base font-medium text-slate-700 dark:text-slate-300 leading-relaxed mb-6 max-w-[52ch]"
             >
               I'm a Software Engineering student at{" "}
-              <strong className="text-foreground/90 font-medium">Haramaya University</strong>,
+              <strong className="text-slate-950 dark:text-white font-bold">Haramaya University</strong>,
               Addis Ababa. I build full-stack products with React, TypeScript, Node.js and
               PostgreSQL — including{" "}
-              <strong className="text-foreground/90 font-medium">TeamFlow</strong>,{" "}
-              <strong className="text-foreground/90 font-medium">Kiray Bet</strong>, and{" "}
-              <strong className="text-foreground/90 font-medium">Digital Equb</strong>.
+              <strong className="text-slate-950 dark:text-white font-bold">TeamFlow</strong>,{" "}
+              <strong className="text-slate-950 dark:text-white font-bold">Kiray Bet</strong>, and{" "}
+              <strong className="text-slate-950 dark:text-white font-bold">Digital Equb</strong>.
             </motion.p>
 
             {/* CTAs — compact buttons, NOT pills */}
@@ -98,20 +98,20 @@ export function Hero({ onOpenResume }: HeroProps) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.33 }}
-              className="flex flex-wrap items-center gap-2.5 mb-5"
+              className="flex flex-wrap items-center gap-3 mb-6"
             >
               <button
                 onClick={() => scrollTo("projects")}
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-md bg-cyan-500 hover:bg-cyan-400 text-[#06070B] font-semibold text-sm transition-colors cursor-pointer active:scale-[0.98] group shrink-0"
+                className="inline-flex items-center gap-2 h-10 px-5 rounded-lg bg-cyan-600 hover:bg-cyan-700 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-[#06070B] font-bold text-sm shadow-md shadow-cyan-600/20 transition-colors cursor-pointer active:scale-[0.98] group shrink-0"
               >
                 <span>View Projects</span>
-                <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
               </button>
               <button
                 onClick={onOpenResume}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md border border-border text-sm font-medium text-foreground hover:border-cyan-400/50 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors cursor-pointer active:scale-[0.98] shrink-0"
+                className="inline-flex items-center gap-2 h-10 px-4 rounded-lg border border-slate-300 dark:border-slate-700 bg-surface text-sm font-semibold text-slate-900 dark:text-white hover:border-cyan-500/60 dark:hover:border-cyan-400/50 hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors cursor-pointer active:scale-[0.98] shrink-0"
               >
-                <FileText size={13} />
+                <FileText size={14} />
                 <span>View CV</span>
               </button>
             </motion.div>
@@ -129,52 +129,52 @@ export function Hero({ onOpenResume }: HeroProps) {
                   href={s.href}
                   target={s.href.startsWith("mailto:") ? undefined : "_blank"}
                   rel={s.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                  className="w-8 h-8 rounded-md border border-border flex items-center justify-center text-muted-foreground hover:text-cyan-500 dark:hover:text-cyan-400 hover:border-cyan-400/50 transition-colors cursor-pointer shrink-0"
+                  className="w-9 h-9 rounded-lg border border-slate-300 dark:border-slate-700 bg-surface flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-cyan-700 dark:hover:text-cyan-400 hover:border-cyan-500/60 dark:hover:border-cyan-400/50 transition-colors cursor-pointer shrink-0"
                   aria-label={s.label}
                 >
-                  <s.icon size={14} />
+                  <s.icon size={15} />
                 </a>
               ))}
-              <span className="flex items-center gap-1 font-mono text-[11px] text-muted-foreground/60">
-                <MapPin size={11} />
+              <span className="flex items-center gap-1.5 font-mono text-xs font-medium text-slate-700 dark:text-slate-300 ml-1">
+                <MapPin size={12} className="text-cyan-700 dark:text-cyan-400" />
                 <span>Addis Ababa, Ethiopia</span>
               </span>
             </motion.div>
           </div>
 
-          {/* ── Portrait ── hidden below lg ── */}
+          {/* ── Portrait ── visible on all viewports ── */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.3, 1] }}
-            className="hidden lg:flex shrink-0 flex-col items-center"
+            className="flex shrink-0 flex-col items-center mt-4 lg:mt-0"
           >
-            <div className="relative w-[250px] xl:w-[275px]">
+            <div className="relative w-[220px] sm:w-[250px] xl:w-[285px]">
               <div
-                className="absolute -inset-5 rounded-[36px] bg-gradient-to-tr from-cyan-500/12 via-violet-500/8 to-transparent blur-2xl -z-10"
+                className="absolute -inset-5 rounded-[36px] bg-gradient-to-tr from-cyan-500/15 via-indigo-500/12 to-transparent blur-2xl -z-10"
                 aria-hidden="true"
               />
-              <div className="relative rounded-[18px] overflow-hidden border border-white/[0.09]">
+              <div className="relative rounded-2xl overflow-hidden border-2 border-slate-200 dark:border-slate-700/80 shadow-xl bg-surface">
                 <div className="relative aspect-[4/5] w-full overflow-hidden">
                   <img
                     src={heroImg}
                     alt="Yerosan Girma — Full-Stack Developer"
                     className="w-full h-full object-cover object-[center_18%]"
                     loading="eager"
-                    width={275}
-                    height={344}
+                    width={285}
+                    height={356}
                   />
                   <div
-                    className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"
                     aria-hidden="true"
                   />
-                  <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm border border-white/15">
+                  <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-sm border border-white/20">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="font-mono text-[11px] text-white/85">Full-Stack Dev</span>
+                    <span className="font-mono text-[11px] font-semibold text-white">Full-Stack Dev</span>
                   </div>
-                  <div className="absolute bottom-3 left-3 right-3 rounded-xl bg-black/65 backdrop-blur-sm border border-white/10 px-3 py-2.5">
-                    <p className="text-white text-sm font-semibold font-display">Yerosan Girma</p>
-                    <p className="font-mono text-[11px] text-cyan-400 mt-0.5">B.Sc. Software Engineering</p>
+                  <div className="absolute bottom-3 left-3 right-3 rounded-xl bg-slate-950/80 backdrop-blur-sm border border-white/15 px-3 py-2.5">
+                    <p className="text-white text-sm font-bold font-display">Yerosan Girma</p>
+                    <p className="font-mono text-[11px] font-semibold text-cyan-300 mt-0.5">B.Sc. Software Engineering</p>
                   </div>
                 </div>
               </div>

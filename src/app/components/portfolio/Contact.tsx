@@ -62,13 +62,13 @@ const contactChannels = [
 ];
 
 const inputBase =
-  "w-full px-3.5 py-2.5 rounded-lg bg-input-background border text-foreground text-sm outline-none transition-colors duration-200 placeholder:text-muted-foreground/60";
+  "w-full px-3.5 py-2.5 rounded-lg bg-input-background border text-slate-950 dark:text-white font-medium text-sm outline-none transition-colors duration-200 placeholder:text-slate-500 dark:placeholder:text-slate-400";
 
-const inputNormal = `${inputBase} border-border focus:border-cyan-500/60 dark:focus:border-cyan-400/60 focus:ring-1 focus:ring-cyan-500/20 dark:focus:ring-cyan-400/20`;
-const inputError = `${inputBase} border-rose-500/70 focus:border-rose-500 focus:ring-1 focus:ring-rose-500/20`;
+const inputNormal = `${inputBase} border-border focus:border-cyan-600 dark:focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20`;
+const inputError = `${inputBase} border-rose-500/80 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20`;
 
 const labelClass =
-  "block font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground mb-1.5";
+  "block font-mono text-xs font-bold uppercase tracking-[0.12em] text-slate-800 dark:text-slate-200 mb-1.5";
 
 export function Contact() {
   const ref = useRef<HTMLDivElement>(null);
@@ -191,17 +191,17 @@ export function Contact() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-left"
           >
-            <div className="border border-border rounded-xl overflow-hidden">
+            <div className="border border-border rounded-2xl overflow-hidden bg-surface shadow-sm">
               {contactChannels.map((item, idx) => {
                 const Icon = item.icon;
                 const isEmail = item.name === "Email";
                 return (
                   <div
                     key={item.name}
-                    className={`flex items-center justify-between gap-2 px-4 py-3.5 group ${
+                    className={`flex items-center justify-between gap-2 px-4 py-4 group ${
                       idx % 2 === 0
-                        ? "bg-surface dark:bg-white/[0.02]"
-                        : "bg-surface-raised/60 dark:bg-transparent"
+                        ? "bg-surface"
+                        : "bg-surface-raised/60 dark:bg-surface-raised/50"
                     } ${idx !== 0 ? "border-t border-border-subtle" : ""}`}
                   >
                     <a
@@ -210,12 +210,14 @@ export function Contact() {
                       rel={item.isExternal ? "noopener noreferrer" : undefined}
                       className="flex items-center gap-3 min-w-0 flex-1 cursor-pointer py-0.5"
                     >
-                      <Icon size={16} className="text-cyan-600 dark:text-cyan-400 shrink-0" />
+                      <span className="w-9 h-9 rounded-xl bg-cyan-600/10 dark:bg-cyan-400/15 border border-cyan-600/20 dark:border-cyan-400/25 flex items-center justify-center shrink-0">
+                        <Icon size={17} className="text-cyan-700 dark:text-cyan-400" strokeWidth={2.2} />
+                      </span>
                       <div className="min-w-0">
-                        <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground/80">
+                        <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
                           {item.name}
                         </p>
-                        <p className="text-sm font-medium text-foreground group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors truncate">
+                        <p className="text-sm font-bold text-slate-950 dark:text-white group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors truncate">
                           {item.value}
                         </p>
                       </div>
@@ -226,10 +228,10 @@ export function Contact() {
                         <button
                           onClick={handleCopyEmail}
                           title="Copy email address"
-                          className="w-9 h-9 min-h-[44px] sm:min-h-0 rounded-md flex items-center justify-center text-muted-foreground hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors cursor-pointer"
+                          className="w-9 h-9 min-h-[44px] sm:min-h-0 rounded-md flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors cursor-pointer"
                           aria-label="Copy email address"
                         >
-                          {copiedEmail ? <Check size={13} className="text-emerald-500" /> : <Copy size={13} />}
+                          {copiedEmail ? <Check size={15} className="text-emerald-600 dark:text-emerald-400" /> : <Copy size={15} />}
                         </button>
                       )}
                       {item.isExternal && (
@@ -237,10 +239,10 @@ export function Contact() {
                           href={item.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-9 h-9 min-h-[44px] sm:min-h-0 rounded-md flex items-center justify-center text-muted-foreground group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors"
+                          className="w-9 h-9 min-h-[44px] sm:min-h-0 rounded-md flex items-center justify-center text-slate-700 dark:text-slate-300 group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors"
                           aria-label={`Open ${item.name}`}
                         >
-                          <ArrowUpRight size={14} />
+                          <ArrowUpRight size={16} />
                         </a>
                       )}
                     </div>
@@ -249,7 +251,7 @@ export function Contact() {
               })}
             </div>
 
-            <p className="mt-4 text-xs text-muted-foreground leading-relaxed font-mono">
+            <p className="mt-4 text-xs font-semibold text-slate-700 dark:text-slate-300 leading-relaxed font-mono">
               GMT+3 · Email is the fastest way to reach me.
             </p>
           </motion.div>
@@ -259,7 +261,7 @@ export function Contact() {
             initial={{ opacity: 0, y: 16 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.18 }}
-            className="p-5 sm:p-7 rounded-2xl bg-surface dark:bg-white/[0.02] border border-border text-left"
+            className="p-5 sm:p-7 rounded-2xl bg-surface border border-border shadow-sm text-left"
           >
             <form onSubmit={handleSubmit} className="space-y-4" aria-busy={status === "loading"}>
               <div className="grid sm:grid-cols-2 gap-4">
@@ -375,7 +377,7 @@ export function Contact() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="inline-flex items-center justify-center gap-2 h-[38px] min-h-[44px] sm:min-h-0 px-5 rounded-lg bg-cyan-500 hover:bg-cyan-400 disabled:opacity-60 text-[#06070B] font-semibold text-sm transition-colors cursor-pointer active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 h-10 min-h-[44px] sm:min-h-0 px-5 rounded-lg bg-cyan-600 hover:bg-cyan-700 dark:bg-cyan-500 dark:hover:bg-cyan-400 disabled:opacity-60 text-white dark:text-[#06070B] font-bold text-sm shadow-md shadow-cyan-600/20 transition-colors cursor-pointer active:scale-[0.98]"
               >
                 {status === "loading" ? (
                   <>

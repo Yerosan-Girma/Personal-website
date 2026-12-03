@@ -23,7 +23,7 @@ const categories: Category[] = [
   {
     id: "frontend",
     label: "Frontend",
-    color: "text-cyan-500 dark:text-cyan-400 border-cyan-500/20 bg-cyan-500/5",
+    color: "text-cyan-700 dark:text-cyan-400 border-cyan-600/25 dark:border-cyan-500/25 bg-cyan-600/10 dark:bg-cyan-500/10",
     techs: [
       { name: "React.js", logo: `${DEVICON}/react/react-original.svg` },
       { name: "TypeScript", logo: `${DEVICON}/typescript/typescript-original.svg` },
@@ -37,7 +37,7 @@ const categories: Category[] = [
   {
     id: "backend",
     label: "Backend",
-    color: "text-emerald-500 dark:text-emerald-400 border-emerald-500/20 bg-emerald-500/5",
+    color: "text-emerald-700 dark:text-emerald-400 border-emerald-600/25 dark:border-emerald-500/25 bg-emerald-600/10 dark:bg-emerald-500/10",
     techs: [
       { name: "Node.js", logo: `${DEVICON}/nodejs/nodejs-original.svg` },
       { name: "Express.js", logo: `${DEVICON}/express/express-original.svg`, invertDark: true },
@@ -51,7 +51,7 @@ const categories: Category[] = [
   {
     id: "database",
     label: "Databases",
-    color: "text-violet-500 dark:text-violet-400 border-violet-500/20 bg-violet-500/5",
+    color: "text-indigo-700 dark:text-indigo-400 border-indigo-600/25 dark:border-indigo-500/25 bg-indigo-600/10 dark:bg-indigo-500/10",
     techs: [
       { name: "PostgreSQL", logo: `${DEVICON}/postgresql/postgresql-original.svg` },
       { name: "MongoDB", logo: `${DEVICON}/mongodb/mongodb-original.svg` },
@@ -63,7 +63,7 @@ const categories: Category[] = [
   {
     id: "tools",
     label: "Tools & DevOps",
-    color: "text-amber-500 dark:text-amber-400 border-amber-500/20 bg-amber-500/5",
+    color: "text-amber-700 dark:text-amber-400 border-amber-600/25 dark:border-amber-500/25 bg-amber-600/10 dark:bg-amber-500/10",
     techs: [
       { name: "Git", logo: `${DEVICON}/git/git-original.svg` },
       { name: "GitHub", logo: `${DEVICON}/github/github-original.svg`, invertDark: true },
@@ -82,26 +82,26 @@ function TechChip({ tech, inView, index }: { tech: Tech; inView: boolean; index:
       initial={{ opacity: 0, y: 8 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.3, delay: 0.05 + index * 0.03 }}
-      className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg bg-surface dark:bg-white/[0.03] border border-border hover:border-cyan-400/35 dark:hover:border-cyan-400/25 transition-colors group cursor-default"
+      className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-surface-raised/80 dark:bg-surface-raised border border-border hover:border-cyan-500/50 dark:hover:border-cyan-400/40 transition-colors group cursor-default"
     >
       {tech.logo ? (
         <img
           src={tech.logo}
           alt={tech.name}
           loading="lazy"
-          className={`w-4 sm:w-[18px] h-4 sm:h-[18px] object-contain shrink-0 ${tech.invertDark ? "dark:invert dark:contrast-50" : ""}`}
+          className={`w-4 sm:w-[18px] h-4 sm:h-[18px] object-contain shrink-0 ${tech.invertDark ? "dark:invert dark:brightness-200" : ""}`}
         />
       ) : (
         <span className="w-4 sm:w-[18px] h-4 sm:h-[18px] flex items-center justify-center shrink-0">
-          <span className="w-1 sm:w-1.5 h-1 sm:h-1.5 rounded-full bg-muted-foreground/40 group-hover:bg-cyan-500/70 transition-colors" />
+          <span className="w-1.5 h-1.5 rounded-full bg-cyan-600 dark:bg-cyan-400 transition-colors" />
         </span>
       )}
       <div className="min-w-0">
-        <p className="font-mono text-xs sm:text-sm text-foreground/80 group-hover:text-foreground transition-colors truncate">
+        <p className="font-mono text-xs sm:text-sm font-semibold text-slate-900 dark:text-white transition-colors truncate">
           {tech.name}
         </p>
         {tech.note && (
-          <p className="font-mono text-[9px] sm:text-[10px] text-muted-foreground/60 truncate">{tech.note}</p>
+          <p className="font-mono text-[10px] font-medium text-slate-600 dark:text-slate-300 truncate">{tech.note}</p>
         )}
       </div>
     </motion.div>
@@ -132,20 +132,20 @@ export function Skills() {
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.45, delay: 0.1 + ci * 0.08 }}
-              className="rounded-xl sm:rounded-2xl border border-border overflow-hidden"
+              className="rounded-2xl border border-border bg-surface shadow-sm overflow-hidden"
             >
               {/* Category header */}
-              <div className={`flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-2 sm:py-3 border-b border-border ${cat.color} bg-opacity-50`}>
-                <span className={`font-mono text-xs font-semibold tracking-wider uppercase ${cat.color.split(" ")[0]}`}>
+              <div className={`flex items-center gap-2 sm:gap-2.5 px-4 py-3 border-b border-border ${cat.color}`}>
+                <span className="font-mono text-xs font-bold tracking-wider uppercase">
                   {cat.label}
                 </span>
-                <span className="font-mono text-[10px] sm:text-[11px] text-muted-foreground ml-auto">
+                <span className="font-mono text-xs font-bold text-slate-700 dark:text-slate-200 ml-auto">
                   {cat.techs.length}
                 </span>
               </div>
 
               {/* Tech chips grid */}
-              <div className="p-3 sm:p-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div className="p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {cat.techs.map((tech, ti) => (
                   <TechChip
                     key={tech.name}
@@ -164,7 +164,7 @@ export function Skills() {
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
           transition={{ duration: 0.5, delay: 0.6 }}
-          className="mt-8 text-center font-mono text-xs text-muted-foreground/60"
+          className="mt-8 text-center font-mono text-xs font-semibold text-slate-700 dark:text-slate-300"
         >
           Actively learning: Prisma, Redis, CI/CD pipelines, cloud infrastructure
         </motion.p>

@@ -2,37 +2,37 @@
   --font-size: 16px;
   
   /* =============================================
-     Light theme — dark is primary, light is tuned
+     Light theme — high-contrast, crisp layering
      ============================================= */
-  --background: #FAFAFB;
-  --foreground: #111118;
+  --background: #F8FAFC;
+  --foreground: #090D16;
   --surface: #FFFFFF;
-  --surface-raised: #F3F4F7;
+  --surface-raised: #EFF2F7;
   --card: #FFFFFF;
-  --card-foreground: #111118;
+  --card-foreground: #090D16;
   --popover: #FFFFFF;
-  --popover-foreground: #111118;
+  --popover-foreground: #090D16;
   
-  /* Accent: cyan #22d3ee primary, violet #8b5cf6 secondary */
-  --primary: #0ea5e9;
+  /* Accent: cyan #0891b2 / #22d3ee primary, indigo/violet secondary */
+  --primary: #0891b2;
   --primary-foreground: #FFFFFF;
-  --primary-hover: #0284c7;
-  --accent-cyan: #22d3ee;
-  --accent-violet: #8b5cf6;
+  --primary-hover: #0e7490;
+  --accent-cyan: #0891b2;
+  --accent-violet: #6366f1;
   
-  --secondary: rgba(14, 165, 233, 0.1);
-  --secondary-foreground: #111118;
-  --muted: #F1F3F6;
-  --muted-foreground: #64748b;
-  --accent: #0ea5e9;
+  --secondary: rgba(8, 145, 178, 0.12);
+  --secondary-foreground: #090D16;
+  --muted: #E2E8F0;
+  --muted-foreground: #334155;
+  --accent: #0891b2;
   --accent-foreground: #FFFFFF;
-  --destructive: #ef4444;
+  --destructive: #dc2626;
   --destructive-foreground: #FFFFFF;
-  --border: rgba(0,0,0,0.08);
-  --border-subtle: rgba(0,0,0,0.05);
-  --input: rgba(0,0,0,0.08);
-  --input-background: #FFFFFF;
-  --ring: #22d3ee;
+  --border: #CBD5E1;
+  --border-subtle: #E2E8F0;
+  --input: #CBD5E1;
+  --input-background: #F8FAFC;
+  --ring: #0891b2;
   
   --success: #10B981;
   --warning: #F59E0B;
@@ -110,33 +110,33 @@
 .dark {
   /* =====================================================
      DARK THEME — primary identity
-     Near-black canvas (#0A0A0F family) + cyan/violet accents
+     Deep slate-obsidian canvas (#060913) + elevated cards (#0D1322)
      ===================================================== */
-  --background: #0A0A0F;
-  --foreground: #EDEDF2;
-  --surface: #0E0E16;
-  --surface-raised: #13131E;
-  --card: #0E0E16;
-  --card-foreground: #EDEDF2;
-  --popover: #0E0E16;
-  --popover-foreground: #EDEDF2;
+  --background: #060913;
+  --foreground: #FFFFFF;
+  --surface: #0D1322;
+  --surface-raised: #141C2F;
+  --card: #0D1322;
+  --card-foreground: #FFFFFF;
+  --popover: #0D1322;
+  --popover-foreground: #FFFFFF;
   --primary: #22d3ee;
   --primary-foreground: #06070B;
   --primary-hover: #67e8f9;
   --accent-cyan: #22d3ee;
-  --accent-violet: #8b5cf6;
-  --secondary: rgba(34, 211, 238, 0.08);
-  --secondary-foreground: #EDEDF2;
-  --muted: #13131E;
-  --muted-foreground: #8a8a99;
+  --accent-violet: #818cf8;
+  --secondary: rgba(34, 211, 238, 0.12);
+  --secondary-foreground: #FFFFFF;
+  --muted: #141C2F;
+  --muted-foreground: #CBD5E1;
   --accent: #22d3ee;
   --accent-foreground: #06070B;
   --destructive: #f87171;
   --destructive-foreground: #FFFFFF;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --input: rgba(255, 255, 255, 0.1);
-  --input-background: rgba(255, 255, 255, 0.04);
+  --border: rgba(148, 163, 184, 0.22);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --input: rgba(148, 163, 184, 0.25);
+  --input-background: #111829;
   --ring: #22d3ee;
 
   --background-hover: #060609;

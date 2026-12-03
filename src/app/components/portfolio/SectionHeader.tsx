@@ -33,15 +33,15 @@ export function SectionHeader({
       {(number || eyebrow) && (
         <div className={`flex items-center gap-3 mb-3 ${centered ? "justify-center" : ""}`}>
           {number && (
-            <span className="font-mono text-xs text-muted-foreground tracking-[0.2em]">
+            <span className="font-mono text-xs font-bold text-cyan-700 dark:text-cyan-400 tracking-[0.2em]">
               {number}
             </span>
           )}
           {number && eyebrow && (
-            <span className="w-5 h-px bg-border" aria-hidden="true" />
+            <span className="w-6 h-[2px] rounded-full bg-cyan-600/40 dark:bg-cyan-400/40" aria-hidden="true" />
           )}
           {eyebrow && (
-            <span className="font-mono text-xs tracking-[0.18em] uppercase text-muted-foreground">
+            <span className="font-mono text-xs font-bold tracking-[0.18em] uppercase text-cyan-700 dark:text-cyan-400">
               {eyebrow}
             </span>
           )}
@@ -49,7 +49,7 @@ export function SectionHeader({
       )}
 
       {/* Section headline */}
-      <h2 className={`type-section text-foreground ${centered ? "" : ""}`}>
+      <h2 className="type-section font-extrabold text-slate-950 dark:text-white">
         {title}
         {titleAccent && (
           <>
@@ -62,7 +62,7 @@ export function SectionHeader({
       {/* One-line lead */}
       {lead && (
         <p
-          className={`mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed font-normal max-w-xl ${
+          className={`mt-3 text-sm sm:text-base font-medium text-slate-700 dark:text-slate-300 leading-relaxed max-w-xl ${
             centered ? "mx-auto" : ""
           }`}
         >

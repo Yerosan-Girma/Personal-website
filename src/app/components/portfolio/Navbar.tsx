@@ -94,7 +94,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled || menuOpen
-            ? "bg-background/80 dark:bg-[#0A0A0F]/80 backdrop-blur-xl border-b border-border-subtle"
+            ? "bg-background/90 dark:bg-[#060913]/90 backdrop-blur-xl border-b border-border shadow-sm"
             : "bg-transparent border-b border-transparent"
         }`}
       >
@@ -105,10 +105,10 @@ export function Navbar({ onOpenResume }: NavbarProps) {
             className="flex items-center gap-2.5 group cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400 rounded-lg"
             aria-label="Yerosan Girma — back to top"
           >
-            <span className="font-mono text-sm font-semibold text-foreground tracking-tight">
-              YG<span className="text-cyan-500 dark:text-cyan-400">·</span>
+            <span className="font-mono text-base font-extrabold text-slate-950 dark:text-white tracking-tight">
+              YG<span className="text-cyan-600 dark:text-cyan-400">·</span>
             </span>
-            <span className="hidden sm:block text-xs text-muted-foreground font-mono tracking-wide">
+            <span className="hidden sm:block text-xs font-semibold text-slate-700 dark:text-slate-300 font-mono tracking-wide">
               Full-Stack Developer
             </span>
           </button>
@@ -121,19 +121,19 @@ export function Navbar({ onOpenResume }: NavbarProps) {
                 <button
                   key={link.id}
                   onClick={() => scrollTo(link.id)}
-                  className={`relative px-3.5 h-9 rounded-lg font-mono text-[13px] tracking-wide transition-colors duration-200 cursor-pointer ${
+                  className={`relative px-3.5 h-9 rounded-lg font-mono text-[13px] font-semibold tracking-wide transition-colors duration-200 cursor-pointer ${
                     isCurrent
-                      ? "text-cyan-600 dark:text-cyan-400"
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "text-cyan-700 dark:text-cyan-400 font-bold"
+                      : "text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white"
                   }`}
                   aria-current={isCurrent ? "true" : undefined}
                 >
-                  <span className="mr-1.5 text-[10px] text-muted-foreground/70">{link.num}</span>
+                  <span className="mr-1.5 text-[10px] font-bold text-cyan-700/80 dark:text-cyan-400/80">{link.num}</span>
                   {link.label}
                   {isCurrent && (
                     <motion.span
                       layoutId="nav-active-dot"
-                      className="absolute -bottom-px left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-cyan-500 dark:bg-cyan-400"
+                      className="absolute -bottom-px left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-cyan-600 dark:bg-cyan-400"
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
@@ -147,7 +147,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
             <ThemeToggle />
             <button
               onClick={onOpenResume}
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-border text-foreground text-xs font-mono tracking-wide hover:border-cyan-400/60 dark:hover:border-cyan-400/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-border bg-surface text-slate-900 dark:text-white text-xs font-mono font-bold tracking-wide hover:border-cyan-500/60 dark:hover:border-cyan-400/50 hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors cursor-pointer"
             >
               <FileText size={13} />
               <span>CV</span>

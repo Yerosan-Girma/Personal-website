@@ -27,10 +27,10 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-8 sm:gap-12 items-start mb-8">
           {/* Brand */}
           <div>
-            <p className="font-display font-semibold text-foreground tracking-tight text-lg mb-1">
+            <p className="font-display font-bold text-slate-950 dark:text-white tracking-tight text-lg mb-1">
               Yerosan Girma
             </p>
-            <p className="font-mono text-xs text-muted-foreground mb-4">
+            <p className="font-mono text-xs font-medium text-slate-700 dark:text-slate-300 mb-4">
               Full-Stack Developer · Addis Ababa, Ethiopia
             </p>
             <div className="flex items-center gap-2">
@@ -40,10 +40,10 @@ export function Footer() {
                   href={s.href}
                   target={s.href.startsWith("mailto:") ? undefined : "_blank"}
                   rel={s.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                  className="w-9 h-9 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:text-cyan-500 dark:hover:text-cyan-400 hover:border-cyan-400/50 transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-lg border border-border bg-surface flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-cyan-700 dark:hover:text-cyan-400 hover:border-cyan-500/60 dark:hover:border-cyan-400/50 transition-colors cursor-pointer"
                   aria-label={s.label}
                 >
-                  <s.icon size={14} />
+                  <s.icon size={15} />
                 </a>
               ))}
             </div>
@@ -51,13 +51,13 @@ export function Footer() {
 
           {/* Nav links */}
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground/70 mb-3">Navigate</p>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-700 dark:text-cyan-400 mb-3">Navigate</p>
             <div className="flex flex-col gap-1.5">
               {footerLinks.map(({ label, id }) => (
                 <button
                   key={id}
                   onClick={() => scrollTo(id)}
-                  className="text-left text-sm text-muted-foreground hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors cursor-pointer"
+                  className="text-left text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors cursor-pointer"
                 >
                   {label}
                 </button>
@@ -69,16 +69,16 @@ export function Footer() {
           <div>
             <button
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-slate-800 dark:text-slate-200 hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors cursor-pointer"
               aria-label="Back to top"
             >
               <span>Back to top</span>
-              <ArrowUp size={12} />
+              <ArrowUp size={13} />
             </button>
           </div>
         </div>
 
-        <div className="pt-5 border-t border-border-subtle flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono text-muted-foreground/60">
+        <div className="pt-5 border-t border-border-subtle flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono font-medium text-slate-600 dark:text-slate-400">
           <p>© {new Date().getFullYear()} Yerosan Girma. All rights reserved.</p>
           <p>Built with React · TypeScript · Tailwind CSS · Vite</p>
         </div>

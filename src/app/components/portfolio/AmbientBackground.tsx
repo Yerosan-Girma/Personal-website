@@ -143,7 +143,7 @@ export function AmbientBackground() {
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 bg-[#FAFAFB] dark:bg-[#0A0A0F] transition-colors duration-300"
+        className="pointer-events-none fixed inset-0 -z-10 bg-background transition-colors duration-300"
       />
       {enabled && (
         <canvas

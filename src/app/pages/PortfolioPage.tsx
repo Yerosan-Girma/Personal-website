@@ -36,7 +36,7 @@ export function PortfolioPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background dark:bg-[#0A0A0F] text-foreground max-w-full overflow-x-hidden selection:bg-cyan-400/20 dark:selection:bg-cyan-400/25 relative">
+    <div className="min-h-screen bg-background text-foreground max-w-full overflow-x-hidden selection:bg-cyan-400/20 dark:selection:bg-cyan-400/25 relative">
       <AmbientBackground />
 
       {/* Scroll progress bar */}

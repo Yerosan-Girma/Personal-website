@@ -218,12 +218,12 @@ const compactProjects = projects.slice(3);
 
 function techColor(tech: string) {
   const t = tech.toLowerCase();
-  if (t.includes("react")) return "text-cyan-500 dark:text-cyan-400 border-cyan-500/20";
-  if (t.includes("typescript")) return "text-blue-500 dark:text-blue-400 border-blue-500/20";
-  if (t.includes("node") || t.includes("express")) return "text-emerald-500 dark:text-emerald-400 border-emerald-500/20";
-  if (t.includes("mongo") || t.includes("postgres") || t.includes("prisma") || t.includes("sql")) return "text-violet-500 dark:text-violet-400 border-violet-500/20";
-  if (t.includes("socket") || t.includes("stripe")) return "text-amber-500 dark:text-amber-400 border-amber-500/20";
-  return "text-muted-foreground border-border";
+  if (t.includes("react")) return "text-cyan-700 dark:text-cyan-300 border-cyan-600/30 dark:border-cyan-500/30 bg-cyan-500/10";
+  if (t.includes("typescript")) return "text-blue-700 dark:text-blue-300 border-blue-600/30 dark:border-blue-500/30 bg-blue-500/10";
+  if (t.includes("node") || t.includes("express")) return "text-emerald-700 dark:text-emerald-300 border-emerald-600/30 dark:border-emerald-500/30 bg-emerald-500/10";
+  if (t.includes("mongo") || t.includes("postgres") || t.includes("prisma") || t.includes("sql")) return "text-indigo-700 dark:text-indigo-300 border-indigo-600/30 dark:border-indigo-500/30 bg-indigo-500/10";
+  if (t.includes("socket") || t.includes("stripe")) return "text-amber-700 dark:text-amber-300 border-amber-600/30 dark:border-amber-500/30 bg-amber-500/10";
+  return "text-slate-700 dark:text-slate-200 border-border bg-surface-raised";
 }
 
 /* ============================================================
@@ -375,7 +375,7 @@ function LargeCard({ project, index, onOpen }: { project: Project; index: number
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-      className="group rounded-2xl bg-surface dark:bg-white/[0.02] border border-border hover:border-cyan-400/35 dark:hover:border-cyan-400/25 overflow-hidden transition-colors duration-300 text-left"
+      className="group rounded-2xl bg-surface border border-border shadow-sm hover:border-cyan-500/50 dark:hover:border-cyan-400/40 overflow-hidden transition-colors duration-300 text-left"
     >
       {/* Image */}
       <button type="button" onClick={onOpen}
@@ -416,37 +416,37 @@ function LargeCard({ project, index, onOpen }: { project: Project; index: number
       )}
 
       {/* Text content */}
-      <div className="p-3 sm:p-4 lg:p-5">
-        <div className="flex items-baseline justify-between gap-2 sm:gap-3 mb-1">
-          <h3 className="text-sm sm:text-base lg:text-lg font-semibold font-display text-foreground group-hover:text-cyan-500 dark:group-hover:text-cyan-400 transition-colors">
+      <div className="p-4 sm:p-5">
+        <div className="flex items-baseline justify-between gap-2 sm:gap-3 mb-1.5">
+          <h3 className="text-base sm:text-lg font-bold font-display text-slate-950 dark:text-white group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">
             {project.title}
           </h3>
-          <span className="font-mono text-[9px] sm:text-[11px] text-muted-foreground shrink-0">{project.year}</span>
+          <span className="font-mono text-[11px] font-bold text-slate-600 dark:text-slate-300 shrink-0">{project.year}</span>
         </div>
-        <p className="text-xs text-muted-foreground leading-relaxed mb-2 sm:mb-3 line-clamp-2">
+        <p className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed mb-3 line-clamp-2">
           {project.description}
         </p>
-        <div className="flex flex-wrap gap-1 mb-3 sm:mb-4">
+        <div className="flex flex-wrap gap-1.5 mb-4">
           {project.tech.slice(0, 5).map(t => (
-            <span key={t} className={`px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-mono border ${techColor(t)}`}>{t}</span>
+            <span key={t} className={`px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-mono font-semibold border ${techColor(t)}`}>{t}</span>
           ))}
           {project.tech.length > 5 && (
-            <span className="px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-mono text-muted-foreground border border-border">+{project.tech.length - 5}</span>
+            <span className="px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-mono font-semibold text-slate-700 dark:text-slate-300 border border-border">+{project.tech.length - 5}</span>
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {project.demo && (
             <a href={project.demo} target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 h-7 sm:h-8 px-2.5 sm:px-3 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-[#06070B] font-semibold text-xs transition-colors cursor-pointer">
-              Live <ExternalLink size={10} className="sm:w-[11px]" />
+              className="inline-flex items-center gap-1 h-8 px-3 rounded-lg bg-cyan-600 hover:bg-cyan-700 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-[#06070B] font-bold text-xs transition-colors cursor-pointer">
+              Live <ExternalLink size={11} />
             </a>
           )}
           <a href={project.github} target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 h-7 sm:h-8 px-2.5 sm:px-3 rounded-lg border border-border text-foreground text-xs font-medium hover:border-cyan-400/50 transition-colors cursor-pointer">
-            <Github size={10} className="sm:w-3" /> Code
+            className="inline-flex items-center gap-1 h-8 px-3 rounded-lg border border-border bg-surface-raised/60 text-slate-900 dark:text-white text-xs font-semibold hover:border-cyan-500/60 dark:hover:border-cyan-400/50 transition-colors cursor-pointer">
+            <Github size={12} /> Code
           </a>
           <button onClick={onOpen} type="button"
-            className="ml-auto text-xs text-cyan-500 dark:text-cyan-400 hover:text-cyan-400 dark:hover:text-cyan-300 transition-colors cursor-pointer font-medium">
+            className="ml-auto text-xs text-cyan-700 dark:text-cyan-400 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors cursor-pointer font-bold">
             More →
           </button>
         </div>
@@ -467,28 +467,28 @@ function CompactCard({ project, index, onOpen }: { project: Project; index: numb
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-30px" }}
       transition={{ duration: 0.4, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="group w-full flex items-center gap-2 sm:gap-3.5 p-2.5 sm:p-3.5 rounded-lg sm:rounded-xl bg-surface dark:bg-white/[0.015] border border-border hover:border-cyan-400/35 dark:hover:border-cyan-400/25 text-left transition-colors duration-200 cursor-pointer"
+      className="group w-full flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl bg-surface border border-border shadow-sm hover:border-cyan-500/50 dark:hover:border-cyan-400/40 text-left transition-colors duration-200 cursor-pointer"
       aria-label={`View details for ${project.title}`}
     >
-      <div className="w-16 sm:w-24 shrink-0 aspect-[4/3] rounded-lg overflow-hidden bg-black/40 border border-white/[0.06]">
+      <div className="w-16 sm:w-24 shrink-0 aspect-[4/3] rounded-lg overflow-hidden bg-black/40 border border-border">
         <img src={project.image} alt="" loading="lazy" decoding="async"
           className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
       </div>
       <div className="min-w-0 flex-1">
-        <div className="flex items-baseline gap-1.5 sm:gap-2 mb-0.5">
-          <h3 className="text-xs sm:text-sm font-semibold font-display text-foreground group-hover:text-cyan-500 dark:group-hover:text-cyan-400 transition-colors truncate">
+        <div className="flex items-baseline gap-2 mb-0.5">
+          <h3 className="text-sm sm:text-base font-bold font-display text-slate-950 dark:text-white group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors truncate">
             {project.title}
           </h3>
-          <span className="font-mono text-[9px] sm:text-[10px] text-muted-foreground shrink-0">{project.year}</span>
+          <span className="font-mono text-[10px] sm:text-[11px] font-bold text-slate-600 dark:text-slate-300 shrink-0">{project.year}</span>
         </div>
-        <p className="text-xs text-muted-foreground leading-snug line-clamp-1 mb-1">{project.subtitle}</p>
-        <div className="flex gap-1.5 font-mono text-[9px] sm:text-[10px] text-muted-foreground/70">
+        <p className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-snug line-clamp-1 mb-1">{project.subtitle}</p>
+        <div className="flex gap-1.5 font-mono text-[10px] sm:text-[11px] font-semibold text-cyan-700 dark:text-cyan-400">
           {project.tech.slice(0, 3).map((t, i) => (
             <span key={t}>{i > 0 ? "· " : ""}{t}</span>
           ))}
         </div>
       </div>
-      <ArrowUpRight size={14} className="sm:w-[15px] text-muted-foreground/40 group-hover:text-cyan-500 dark:group-hover:text-cyan-400 transition-colors shrink-0 md:opacity-0 md:group-hover:opacity-100" />
+      <ArrowUpRight size={15} className="text-slate-500 dark:text-slate-400 group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors shrink-0 md:opacity-0 md:group-hover:opacity-100" />
     </motion.button>
   );
 }

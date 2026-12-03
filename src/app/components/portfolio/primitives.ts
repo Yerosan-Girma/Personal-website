@@ -5,23 +5,23 @@
  */
 
 const btnBase =
-  "inline-flex items-center justify-center gap-2 h-[38px] px-4 min-h-11 sm:min-h-0 rounded-lg font-medium text-sm transition-colors duration-200 cursor-pointer active:scale-[0.98] whitespace-nowrap";
+  "inline-flex items-center justify-center gap-2 h-[40px] px-4 min-h-11 sm:min-h-0 rounded-lg font-semibold text-sm transition-colors duration-200 cursor-pointer active:scale-[0.98] whitespace-nowrap";
 
 export const btn = {
   /** Accent-filled primary action */
-  primary: `${btnBase} bg-cyan-500 text-[#06070B] hover:bg-cyan-400 font-semibold`,
+  primary: `${btnBase} bg-cyan-600 hover:bg-cyan-700 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-[#06070B] font-bold shadow-md shadow-cyan-600/20`,
   /** Subtle border ghost */
-  ghost: `${btnBase} border border-border text-foreground hover:bg-surface-raised dark:hover:bg-white/[0.06]`,
+  ghost: `${btnBase} border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800`,
   /** Quiet tertiary */
-  quiet: `${btnBase} text-muted-foreground hover:text-foreground hover:bg-surface-raised dark:hover:bg-white/[0.05]`,
+  quiet: `${btnBase} text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60`,
   /** Text-only link style button */
-  text: "inline-flex items-center gap-1.5 text-sm font-medium text-cyan-600 dark:text-cyan-400 hover:text-cyan-500 dark:hover:text-cyan-300 transition-colors cursor-pointer",
+  text: "inline-flex items-center gap-1.5 text-sm font-bold text-cyan-700 dark:text-cyan-400 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors cursor-pointer",
 };
 
 /** Small icon button (36px, 44px touch) */
 export const iconBtn =
-  "inline-flex items-center justify-center w-9 h-9 min-h-11 sm:min-h-0 sm:w-9 sm:h-9 rounded-lg border border-border text-muted-foreground hover:text-foreground hover:border-cyan-400/60 dark:hover:border-cyan-400/50 transition-colors cursor-pointer";
+  "inline-flex items-center justify-center w-9 h-9 min-h-11 sm:min-h-0 sm:w-9 sm:h-9 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/60 text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white hover:border-cyan-500/60 dark:hover:border-cyan-400/60 transition-colors cursor-pointer";
 
 /** Mono eyebrow label */
 export const eyebrowClass =
-  "font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground";
+  "font-mono text-xs font-bold tracking-[0.18em] uppercase text-cyan-700 dark:text-cyan-400";

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, AnimatePresence, useInView } from "motion/react";
-import { GraduationCap, Briefcase, Award, ChevronDown, FileText } from "lucide-react";
+import { GraduationCap, Briefcase, Award, ChevronDown, FileText, CheckCircle2 } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 import { SectionGlow } from "./SectionGlow";
 
@@ -88,44 +88,47 @@ function TimelineEntry({ item, index, trigger }: { item: TimelineItem; index: nu
       initial={{ opacity: 0, y: 16 }}
       animate={trigger ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.45, delay: 0.1 + index * 0.08 }}
-      className="relative pl-7 sm:pl-9 text-left"
+      className="relative flex items-start gap-3.5 sm:gap-7 text-left"
     >
-      {/* Node */}
-      <div className="absolute left-[-5px] sm:left-[-6px] top-0.5 w-5 sm:w-6 h-5 sm:h-6 rounded-full border border-border bg-surface text-cyan-600 dark:text-cyan-400 flex items-center justify-center z-10">
-        <Icon size={10} className="sm:w-[11px]" strokeWidth={2.2} />
+      {/* Bold Rounded-Square Node */}
+      <div className="relative z-10 w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-indigo-600 text-white border-4 border-background shadow-md shadow-indigo-600/25 flex items-center justify-center shrink-0">
+        <Icon size={20} className="sm:w-6 sm:h-6" strokeWidth={2.2} />
       </div>
 
-      <div className="pb-6 sm:pb-8 border-b border-border-subtle last:border-b-0 last:pb-0">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-3 sm:gap-x-4 gap-y-1 mb-1">
-          <span className="font-mono text-[9px] sm:text-[11px] tracking-[0.14em] uppercase text-muted-foreground">
+      {/* Elevated High-Contrast Card */}
+      <div className="flex-1 min-w-0 rounded-2xl sm:rounded-3xl p-4 sm:p-7 bg-surface border border-border shadow-sm hover:border-cyan-500/45 dark:hover:border-indigo-400/45 transition-colors">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span className="font-mono text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase text-indigo-600 dark:text-indigo-400">
             {kindMeta[item.kind].label}
           </span>
-          <span className="font-mono text-[9px] sm:text-[11px] text-muted-foreground/80">{item.period}</span>
+          <span className="px-2.5 py-0.5 rounded-full bg-surface-raised border border-border font-mono text-[11px] font-bold text-slate-800 dark:text-slate-200">
+            {item.period}
+          </span>
         </div>
 
-        <h3 className="text-base sm:text-lg lg:text-xl font-bold font-display text-foreground leading-snug">
+        <h3 className="text-lg sm:text-xl lg:text-2xl font-extrabold font-display text-slate-950 dark:text-white leading-snug">
           {item.title}
         </h3>
-        <p className="text-xs sm:text-[13px] text-muted-foreground mt-0.5">
-          <span className="text-cyan-600 dark:text-cyan-400">{item.org}</span>
-          <span className="mx-1 text-muted-foreground/40">·</span>
-          {item.location}
+        <p className="text-sm font-semibold text-slate-700 dark:text-slate-200 mt-1">
+          <span className="text-cyan-700 dark:text-cyan-400 font-bold">{item.org}</span>
+          <span className="mx-1.5 text-slate-400 dark:text-slate-500">·</span>
+          <span>{item.location}</span>
         </p>
 
-        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-2 max-w-[62ch]">
+        <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed mt-3 max-w-[64ch]">
           {item.desc}
         </p>
 
         {/* Highlights toggle */}
-        <div className="mt-2">
+        <div className="mt-4 pt-3.5 border-t border-border-subtle">
           <button
             onClick={() => setExpanded(!expanded)}
-            className="flex items-center gap-1 font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.12em] text-muted-foreground hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors cursor-pointer py-1 min-h-[32px]"
+            className="flex items-center gap-1.5 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] text-slate-900 dark:text-slate-100 hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors cursor-pointer py-1 min-h-[36px]"
             aria-expanded={expanded}
           >
             <span>Highlights</span>
             <motion.span animate={{ rotate: expanded ? 180 : 0 }} className="inline-flex">
-              <ChevronDown size={12} className="sm:w-[13px]" />
+              <ChevronDown size={14} strokeWidth={2.4} />
             </motion.span>
           </button>
 
@@ -138,10 +141,10 @@ function TimelineEntry({ item, index, trigger }: { item: TimelineItem; index: nu
                 transition={{ duration: 0.22 }}
                 className="overflow-hidden"
               >
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-2 pb-1">
+                <ul className="space-y-2.5 pt-2.5 pb-1">
                   {item.highlights.map((h, i) => (
-                    <li key={i} className="flex items-start gap-2 text-xs text-muted-foreground">
-                      <span className="w-1 h-1 rounded-full bg-cyan-500/60 shrink-0 mt-1.5" />
+                    <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">
+                      <CheckCircle2 size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.2} />
                       <span className="leading-snug">{h}</span>
                     </li>
                   ))}
@@ -177,10 +180,10 @@ export function Experience({ onOpenResume }: ExperienceProps) {
         />
 
         <div className="relative">
-          {/* Vertical line */}
-          <div className="absolute left-[9px] sm:left-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-cyan-500/40 via-border to-transparent" />
+          {/* Vertical spine */}
+          <div className="absolute left-[21px] sm:left-[27px] top-3 bottom-3 w-0.5 bg-slate-200 dark:bg-slate-800" />
 
-          <div className="space-y-5 sm:space-y-6">
+          <div className="space-y-6 sm:space-y-8">
             {timeline.map((item, idx) => (
               <TimelineEntry key={idx} item={item} index={idx} trigger={inView} />
             ))}
@@ -190,15 +193,15 @@ export function Experience({ onOpenResume }: ExperienceProps) {
         {/* Resume CTA */}
         {onOpenResume && (
           <div className="mt-8 sm:mt-10 pt-5 sm:pt-6 border-t border-border-subtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
-            <p className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground">
-              <FileText size={14} className="text-cyan-600 dark:text-cyan-400" />
+            <p className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
+              <FileText size={15} className="text-cyan-700 dark:text-cyan-400" />
               Need a printable copy?
             </p>
             <button
               onClick={onOpenResume}
-              className="inline-flex items-center gap-2 h-8 sm:h-9 min-h-[44px] sm:min-h-0 px-3 sm:px-4 rounded-lg border border-border text-foreground text-xs sm:text-sm font-medium hover:border-cyan-400/60 dark:hover:border-cyan-400/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors cursor-pointer active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 h-10 min-h-[44px] sm:min-h-0 px-4 rounded-lg border border-border bg-surface text-slate-900 dark:text-white text-sm font-semibold hover:border-cyan-500/60 dark:hover:border-cyan-400/50 hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors cursor-pointer active:scale-[0.98]"
             >
-              <FileText size={13} className="sm:w-[14px]" />
+              <FileText size={14} />
               <span>View & Print CV</span>
             </button>
           </div>

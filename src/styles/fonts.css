@@ -54,26 +54,26 @@ pre {
 
 .type-display {
   font-family: "Space Grotesk", "Inter", sans-serif;
-  font-weight: 700;
-  font-size: clamp(2.75rem, 4.6vw + 1rem, 5.25rem); /* 44 → 84 */
+  font-weight: 800;
+  font-size: clamp(2.5rem, 4.6vw + 1rem, 5.25rem); /* 40 → 84 */
   line-height: 1.04;
   letter-spacing: -0.035em;
 }
 
 .type-section {
   font-family: "Space Grotesk", "Inter", sans-serif;
-  font-weight: 700;
+  font-weight: 800;
   font-size: clamp(1.9rem, 2.6vw + 0.8rem, 2.75rem); /* 30 → 44 */
   line-height: 1.12;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
 }
 
 .type-sub {
   font-family: "Space Grotesk", "Inter", sans-serif;
-  font-weight: 500;
+  font-weight: 700;
   font-size: clamp(1.25rem, 1.4vw + 0.7rem, 1.75rem); /* 20 → 28 */
   line-height: 1.25;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .type-body {
@@ -83,20 +83,29 @@ pre {
 
 .type-micro {
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.6875rem; /* 11px */
-  letter-spacing: 0.18em;
+  font-size: 0.75rem; /* 12px */
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .type-label {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.75rem; /* 12px */
+  font-weight: 600;
   letter-spacing: 0.06em;
 }
 
-/* Gradient text — cyan → violet duotone accent */
+/* Gradient text — high-contrast cyan → indigo/violet duotone accent */
 .gradient-accent {
-  background: linear-gradient(120deg, #22d3ee 10%, #8b5cf6 90%);
+  background: linear-gradient(120deg, #0284c7 0%, #4f46e5 55%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dark .gradient-accent {
+  background: linear-gradient(120deg, #22d3ee 10%, #818cf8 60%, #a855f7 95%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
