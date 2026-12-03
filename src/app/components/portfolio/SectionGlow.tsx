@@ -5,14 +5,20 @@ interface SectionGlowProps {
 
 /**
  * SectionGlow — subtle per-section ambient gradient wash.
- * Pure CSS radial gradients with a slow drift animation.
- * The animation is disabled on viewports < 480px and under
- * prefers-reduced-motion (see theme.css), so it costs nothing
- * on constrained devices and stays a static gradient otherwise.
+ * Uses a vertical fade mask so glows never clip into hard horizontal seams at section boundaries.
  */
 export function SectionGlow({ variant = "cyan-tl" }: SectionGlowProps) {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+      style={{
+        WebkitMaskImage:
+          "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
+        maskImage:
+          "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
+      }}
+    >
       <div className={`section-glow section-glow--${variant}`} />
     </div>
   );

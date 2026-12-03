@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="studioBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814" />
+      <stop offset="45%" stop-color="#0A1228" />
+      <stop offset="100%" stop-color="#060913" />
+    </linearGradient>
+
+    <radialGradient id="auraCyan" cx="72%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.34" />
+      <stop offset="42%" stop-color="#0ea5e9" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#060913" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="auraIndigo" cx="30%" cy="62%" r="52%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.28" />
+      <stop offset="50%" stop-color="#4f46e5" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#060913" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="auraEmerald" cx="78%" cy="76%" r="36%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22" />
+      <stop offset="60%" stop-color="#059669" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#060913" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="ribbonOne" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.35" />
+      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="ribbonTwo" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#22d3ee" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#060913" stop-opacity="0" />
+    </linearGradient>
+
+    <pattern id="fineGrid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="#38bdf8" stroke-width="0.75" stroke-opacity="0.09" />
+      <circle cx="56" cy="56" r="1.2" fill="#22d3ee" fill-opacity="0.25" />
+    </pattern>
+
+    <pattern id="microDots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="0.8" fill="#818cf8" fill-opacity="0.18" />
+    </pattern>
+  </defs>
+
+  <!-- Deep Base & Layered Studio Glows -->
+  <rect width="1920" height="1080" fill="url(#studioBase)" />
+  <rect width="1920" height="1080" fill="url(#auraIndigo)" />
+  <rect width="1920" height="1080" fill="url(#auraCyan)" />
+  <rect width="1920" height="1080" fill="url(#auraEmerald)" />
+
+  <!-- Technical Grid Texture -->
+  <rect width="1920" height="1080" fill="url(#fineGrid)" />
+  <rect width="1920" height="1080" fill="url(#microDots)" opacity="0.65" />
+
+  <!-- Flowing Abstract Glass Waves -->
+  <path d="M -80 760 C 320 560, 680 860, 1140 520 C 1460 280, 1740 360, 2020 180 L 2020 1080 L -80 1080 Z" fill="url(#ribbonOne)" opacity="0.32" />
+  <path d="M -80 340 C 360 120, 760 440, 1220 220 C 1540 70, 1780 180, 2020 80 L 2020 540 C 1680 620, 1340 420, 920 620 C 560 790, 220 580, -80 700 Z" fill="url(#ribbonTwo)" opacity="0.24" />
+
+  <!-- Subtle Geometric Rings Behind Portrait Focus Area -->
+  <g fill="none" stroke-linecap="round">
+    <circle cx="1380" cy="490" r="340" stroke="#22d3ee" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="10 14" />
+    <circle cx="1380" cy="490" r="270" stroke="#818cf8" stroke-opacity="0.18" stroke-width="1.2" />
+    <circle cx="1380" cy="490" r="420" stroke="#34d399" stroke-opacity="0.1" stroke-width="1" stroke-dasharray="4 16" />
+  </g>
+
+  <!-- Subtle Circuit Light Traces -->
+  <g fill="none" stroke-width="1.2">
+    <path d="M 0 180 L 340 180 L 420 260 L 760 260" stroke="#22d3ee" stroke-opacity="0.2" />
+    <circle cx="760" cy="260" r="3.5" fill="#22d3ee" fill-opacity="0.55" />
+
+    <path d="M 1920 220 L 1660 220 L 1580 300 L 1360 300" stroke="#818cf8" stroke-opacity="0.22" />
+    <circle cx="1360" cy="300" r="3.5" fill="#818cf8" fill-opacity="0.6" />
+
+    <path d="M 1920 820 L 1540 820 L 1460 740 L 1160 740" stroke="#34d399" stroke-opacity="0.2" />
+    <circle cx="1160" cy="740" r="3.5" fill="#34d399" fill-opacity="0.55" />
+
+    <path d="M 140 1080 L 140 880 L 240 780 L 560 780" stroke="#22d3ee" stroke-opacity="0.16" />
+    <circle cx="560" cy="780" r="3" fill="#22d3ee" fill-opacity="0.45" />
+  </g>
+</svg>

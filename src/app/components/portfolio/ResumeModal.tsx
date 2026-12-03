@@ -182,30 +182,6 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               </div>
             </div>
 
-            {/* Experience */}
-            <div>
-              <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-3">
-                // Experience
-              </h2>
-              <div className="space-y-4">
-                <div className="border-l-2 border-blue-500 pl-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between text-sm">
-                    <h3 className="font-bold text-slate-900 dark:text-white">
-                      Freelance Full-Stack Developer
-                    </h3>
-                    <span className="font-mono text-xs text-slate-500">2023 – Present</span>
-                  </div>
-                  <p className="text-xs text-blue-600 dark:text-cyan-400 font-medium">Self-Employed • Remote</p>
-                  <ul className="list-disc list-inside text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 space-y-1">
-                    <li>Built full-stack web applications for freelance and personal projects using MERN and TypeScript.</li>
-                    <li>Developed REST API routes with JWT authentication and role-based access control.</li>
-                    <li>Used WebSockets for real-time features in seminar and collaboration projects.</li>
-                    <li>Modeled application data and added indexes for common query patterns.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
             {/* Featured Projects */}
             <div>
               <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-3">
@@ -284,11 +260,21 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
                 <div>
                   <div className="flex items-center justify-between font-semibold text-slate-900 dark:text-white">
-                    <span>Full Stack Web Development Bootcamp — WabSkills</span>
-                    <span className="font-mono text-xs text-slate-500">2024</span>
+                    <span>Udacity certificate.pdf — Programming Fundamentals (Udacity)</span>
+                    <span className="font-mono text-xs text-slate-500">August 11, 2025</span>
                   </div>
                   <p className="text-slate-600 dark:text-slate-400 text-xs">
-                    Intensive MERN stack engineering, agile team collaboration, cloud deployment workflows.
+                    Verified Certificate Of Nanodegree Program Completion.
+                  </p>
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between font-semibold text-slate-900 dark:text-white">
+                    <span>wabiskills.pdf — Full-Stack Development (Wabiskills)</span>
+                    <span className="font-mono text-xs text-slate-500">May, 2026</span>
+                  </div>
+                  <p className="text-slate-600 dark:text-slate-400 text-xs">
+                    Certificate of Achievement — 6-month training program in Full-Stack Development (Yomtech Global's Educational Platform).
                   </p>
                 </div>
 

@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { Github, Linkedin, Mail, ArrowRight, FileText, MapPin } from "lucide-react";
 import heroImg from "../image/yeroimage1.jpg";
+import heroBackdrop from "../image/hero-backdrop.svg";
 import { SectionGlow } from "./SectionGlow";
 
 interface HeroProps {
@@ -21,15 +22,32 @@ export function Hero({ onOpenResume }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative flex items-center justify-center pt-16 pb-8 sm:pt-20 sm:pb-12 min-h-screen sm:min-h-[85vh] overflow-hidden"
+      className="relative flex items-center justify-center pt-20 pb-12 sm:pt-24 sm:pb-16 min-h-screen sm:min-h-[88vh] overflow-hidden"
     >
+      {/* Full-page atmospheric backdrop image smoothly feathered at top and bottom */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,1) 18%, rgba(0,0,0,1) 72%, rgba(0,0,0,0) 100%)",
+          maskImage:
+            "linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,1) 18%, rgba(0,0,0,1) 72%, rgba(0,0,0,0) 100%)",
+        }}
+      >
+        <img
+          src={heroBackdrop}
+          alt=""
+          className="w-full h-full object-cover object-center opacity-10 dark:opacity-90 transition-opacity duration-300"
+        />
+        {/* Readability scrim on the text side in dark mode */}
+        <div className="hidden dark:block absolute inset-0 bg-gradient-to-r from-[#060913]/85 via-[#060913]/35 to-transparent" />
+      </div>
+
       <SectionGlow variant="violet-tr" />
+
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/*
-          Two-column on lg+: text left, portrait right
-          Single column on mobile: text then portrait below
-        */}
-        <div className="flex flex-col lg:grid lg:grid-cols-[1fr_auto] lg:gap-10 lg:items-center gap-6">
+        <div className="flex flex-col lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 xl:gap-12 lg:items-center gap-6">
 
           {/* ── Text column ── */}
           <div className="flex flex-col items-start text-left">
@@ -93,7 +111,7 @@ export function Hero({ onOpenResume }: HeroProps) {
               <strong className="text-slate-950 dark:text-white font-bold">Digital Equb</strong>.
             </motion.p>
 
-            {/* CTAs — compact buttons, NOT pills */}
+            {/* CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -142,42 +160,60 @@ export function Hero({ onOpenResume }: HeroProps) {
             </motion.div>
           </div>
 
-          {/* ── Portrait ── visible on all viewports ── */}
+          {/* ── Pure Image Portrait — Zero Text, Zero Rectangular Edges ── */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.3, 1] }}
-            className="flex shrink-0 flex-col items-center mt-4 lg:mt-0"
+            transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.3, 1] }}
+            className="relative w-full flex items-center justify-center py-4 sm:py-6"
           >
-            <div className="relative w-[220px] sm:w-[250px] xl:w-[285px]">
-              <div
-                className="absolute -inset-5 rounded-[36px] bg-gradient-to-tr from-cyan-500/15 via-indigo-500/12 to-transparent blur-2xl -z-10"
-                aria-hidden="true"
+            {/* Soft radial studio aura (never clipped by a box) */}
+            <motion.div
+              animate={{ scale: [1, 1.07, 1], opacity: [0.45, 0.75, 0.45] }}
+              transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+              className="pointer-events-none absolute w-[290px] h-[290px] sm:w-[390px] sm:h-[390px] rounded-full bg-gradient-to-tr from-cyan-500/30 via-indigo-500/25 to-emerald-400/20 blur-3xl"
+              aria-hidden="true"
+            />
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
+              className="pointer-events-none absolute w-[290px] h-[290px] sm:w-[380px] sm:h-[380px] rounded-full border border-dashed border-cyan-500/30 dark:border-cyan-400/30"
+              aria-hidden="true"
+            />
+            <motion.div
+              animate={{ rotate: -360 }}
+              transition={{ duration: 64, repeat: Infinity, ease: "linear" }}
+              className="pointer-events-none absolute w-[330px] h-[330px] sm:w-[430px] sm:h-[430px] rounded-full border border-indigo-500/25 dark:border-indigo-400/20"
+              aria-hidden="true"
+            />
+
+            {/* Portrait feathered using closest-side so alpha reaches 0 BEFORE touching box perimeter */}
+            <div
+              className="relative z-10 w-[280px] sm:w-[340px] lg:w-[380px] xl:w-[410px] aspect-[4/5]"
+              style={{
+                WebkitMaskImage:
+                  "radial-gradient(ellipse 46% 48% at 50% 50%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.75) 68%, rgba(0,0,0,0) 99%)",
+                maskImage:
+                  "radial-gradient(ellipse 46% 48% at 50% 50%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.75) 68%, rgba(0,0,0,0) 99%)",
+              }}
+            >
+              <img
+                src={heroImg}
+                alt="Yerosan Girma"
+                className="w-full h-full object-cover object-[center_14%] select-none brightness-[0.96] contrast-[1.05]"
+                loading="eager"
+                width={410}
+                height={512}
               />
-              <div className="relative rounded-2xl overflow-hidden border-2 border-slate-200 dark:border-slate-700/80 shadow-xl bg-surface">
-                <div className="relative aspect-[4/5] w-full overflow-hidden">
-                  <img
-                    src={heroImg}
-                    alt="Yerosan Girma — Full-Stack Developer"
-                    className="w-full h-full object-cover object-[center_18%]"
-                    loading="eager"
-                    width={285}
-                    height={356}
-                  />
-                  <div
-                    className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"
-                    aria-hidden="true"
-                  />
-                  <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-sm border border-white/20">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="font-mono text-[11px] font-semibold text-white">Full-Stack Dev</span>
-                  </div>
-                  <div className="absolute bottom-3 left-3 right-3 rounded-xl bg-slate-950/80 backdrop-blur-sm border border-white/15 px-3 py-2.5">
-                    <p className="text-white text-sm font-bold font-display">Yerosan Girma</p>
-                    <p className="font-mono text-[11px] font-semibold text-cyan-300 mt-0.5">B.Sc. Software Engineering</p>
-                  </div>
-                </div>
-              </div>
+              {/* Subtle atmospheric edge tint in dark mode to soften sky edges */}
+              <div
+                aria-hidden="true"
+                className="hidden dark:block pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 46% 48% at 50% 48%, transparent 50%, rgba(10, 18, 40, 0.35) 78%, rgba(6, 9, 19, 0.85) 100%)",
+                }}
+              />
             </div>
           </motion.div>
 
@@ -189,7 +225,7 @@ export function Hero({ onOpenResume }: HeroProps) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.4, duration: 0.5 }}
-        className="hidden sm:flex absolute bottom-5 left-1/2 -translate-x-1/2 flex-col items-center gap-1 text-muted-foreground/35 pointer-events-none"
+        className="hidden sm:flex absolute bottom-5 left-1/2 -translate-x-1/2 flex-col items-center gap-1 text-muted-foreground/45 pointer-events-none"
         aria-hidden="true"
       >
         <span className="font-mono text-[10px] tracking-[0.2em] uppercase">scroll</span>
