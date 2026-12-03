@@ -80,35 +80,59 @@ export function About() {
           align="left"
         />
 
-        {/* Biography — cardless editorial layout */}
+        {/* Biography — three equal, uniformly styled editorial paragraphs */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 16 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="mb-8 sm:mb-10 text-left"
+          className="space-y-5 sm:space-y-6 max-w-5xl mb-8 sm:mb-10 text-left"
         >
-          {/* Lead statement in display font with left accent */}
-          <p className="font-display text-lg sm:text-xl lg:text-[22px] font-semibold text-slate-900 dark:text-slate-100 leading-[1.55] max-w-4xl pl-4 sm:pl-5 border-l-[3px] border-cyan-600 dark:border-cyan-400">
-            I'm a full-stack developer completing my{" "}
-            <strong className="font-bold text-slate-950 dark:text-white">
-              B.Sc. in Software Engineering
-            </strong>{" "}
-            at{" "}
-            <strong className="font-bold text-cyan-700 dark:text-cyan-400 sm:whitespace-nowrap">
-              Haramaya University
-            </strong>
-            , Ethiopia. My path into software engineering started from genuine curiosity, wanting to understand how the digital products people use every day are actually built.
-          </p>
-
-          {/* Two-column editorial prose with comfortable spacing */}
-          <div className="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 max-w-5xl font-primary text-[15px] sm:text-base text-slate-700 dark:text-slate-300 leading-[1.8]">
-            <p>
-              Over the past few years, I have grown from learning HTML and JavaScript into building complete, production-deployed applications. I work across the entire stack, including React and TypeScript interfaces, Node.js APIs, and PostgreSQL and MongoDB databases. I'm particularly drawn to projects that solve practical problems and create tools people genuinely need.
+          {[
+            <>
+              I'm a full-stack developer completing my{" "}
+              <strong className="font-bold text-slate-950 dark:text-white">
+                B.Sc. in Software Engineering
+              </strong>{" "}
+              at{" "}
+              <strong className="font-bold text-cyan-700 dark:text-cyan-400 sm:whitespace-nowrap">
+                Haramaya University
+              </strong>
+              , Ethiopia. My path into software engineering started from genuine curiosity, wanting to understand how the digital products people use every day are actually built.
+            </>,
+            <>
+              Over the past few years, I grew from learning HTML and JavaScript into building complete, deployed web applications. I work across{" "}
+              <strong className="font-bold text-slate-950 dark:text-white">
+                React and TypeScript
+              </strong>{" "}
+              interfaces,{" "}
+              <strong className="font-bold text-cyan-700 dark:text-cyan-400">
+                Node.js APIs
+              </strong>
+              , and{" "}
+              <strong className="font-bold text-slate-950 dark:text-white">
+                PostgreSQL and MongoDB
+              </strong>{" "}
+              databases to build tools people genuinely need.
+            </>,
+            <>
+              When I'm not building, I spend time studying{" "}
+              <strong className="font-bold text-slate-950 dark:text-white">
+                software architecture
+              </strong>
+              , exploring new project ideas, and making existing systems cleaner and easier to maintain. I am currently open to new{" "}
+              <strong className="font-bold text-cyan-700 dark:text-cyan-400">
+                full-stack engineering roles
+              </strong>{" "}
+              and collaborative software projects.
+            </>,
+          ].map((paragraph, idx) => (
+            <p
+              key={idx}
+              className="font-display text-lg sm:text-xl lg:text-[21px] font-semibold text-slate-900 dark:text-slate-100 leading-[1.58] pl-4 sm:pl-5 border-l-[3px] border-cyan-600 dark:border-cyan-400"
+            >
+              {paragraph}
             </p>
-            <p>
-              When I'm not building, I spend time reading about software architecture, experimenting with personal projects, and thinking through how to make existing systems cleaner and more maintainable. I'm currently open to full-stack engineering roles and collaborative projects.
-            </p>
-          </div>
+          ))}
         </motion.div>
 
         {/* CTA */}
