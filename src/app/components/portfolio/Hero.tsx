@@ -1,302 +1,204 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import confetti from "canvas-confetti";
-import {
-  Github,
-  Linkedin,
-  Mail,
-  ArrowRight,
-  Code2,
-  Check,
-  Copy,
-  FileText,
-  MapPin,
-  Sparkles,
-  Layers,
-  GraduationCap,
-} from "lucide-react";
+import { motion } from "motion/react";
+import { Github, Linkedin, Mail, ArrowRight, FileText, MapPin } from "lucide-react";
 import heroImg from "../image/yeroimage1.jpg";
+import { SectionGlow } from "./SectionGlow";
 
 interface HeroProps {
   onOpenResume: () => void;
 }
 
-const ROLES = [
-  "Full-Stack Software Engineer",
-  "React & TypeScript Specialist",
-  "Node.js & Express API Architect",
-  "PostgreSQL & MongoDB Designer",
+const socials = [
+  { icon: Github, href: "https://github.com/Yerosan-Girma", label: "GitHub" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/yerosan-girma-30005b37a", label: "LinkedIn" },
+  { icon: Mail, href: "mailto:yerosang463@gmail.com", label: "Email" },
 ];
 
 export function Hero({ onOpenResume }: HeroProps) {
-  const [copied, setCopied] = useState(false);
-  const [roleIndex, setRoleIndex] = useState(0);
-
-  // Cycle role text every 3.2s
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % ROLES.length);
-    }, 3200);
-    return () => clearInterval(timer);
-  }, []);
-
-  const handleCopyEmail = (e: React.MouseEvent) => {
-    navigator.clipboard?.writeText("yerosang463@gmail.com");
-    setCopied(true);
-
-    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
-    const x = (rect.left + rect.width / 2) / window.innerWidth;
-    const y = (rect.top + rect.height / 2) / window.innerHeight;
-
-    confetti({
-      particleCount: 36,
-      spread: 50,
-      origin: { x, y },
-      colors: ["#2563EB", "#38BDF8", "#10B981", "#6366F1"],
-      ticks: 140,
-      disableForReducedMotion: true,
-    });
-
-    setTimeout(() => setCopied(false), 2400);
-  };
-
   const scrollTo = (id: string) => {
-    const target = document.getElementById(id);
-    if (!target) return;
-    const lenis = (window as any).lenis;
-    if (lenis) {
-      lenis.scrollTo(target, { offset: -70 });
-    } else {
-      const yOffset = -70;
-      const scrollYPos = target.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: scrollYPos, behavior: "smooth" });
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
     <section
       id="home"
-      className="relative min-h-[92vh] sm:min-h-screen flex items-center justify-center overflow-hidden pt-20 sm:pt-24 md:pt-28 lg:pt-32 pb-16 sm:pb-20 lg:pb-24"
+      className="relative flex items-center justify-center pt-16 pb-8 sm:pt-20 sm:pb-12 min-h-screen sm:min-h-[85vh] overflow-hidden"
     >
-      {/* Subtle Atmospheric Ambient Glow — No image background */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[750px] h-[300px] sm:h-[450px] bg-gradient-to-tr from-blue-600/15 via-cyan-400/10 to-indigo-600/10 rounded-full blur-[120px] pointer-events-none -z-10" />
+      <SectionGlow variant="violet-tr" />
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/*
+          Two-column on lg+: text left, portrait right
+          Single column on mobile: text then portrait below
+        */}
+        <div className="flex flex-col lg:grid lg:grid-cols-[1fr_auto] lg:gap-10 lg:items-center gap-6">
 
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-10 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
-          {/* Left Column: Command & Bio */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left">
-            {/* Availability Pill */}
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 dark:bg-emerald-400/10 border border-emerald-500/25 dark:border-emerald-400/30 mb-5 backdrop-blur-md cursor-default"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span className="text-emerald-700 dark:text-emerald-300 text-[11px] sm:text-xs font-semibold tracking-wide font-mono leading-tight">
-                Available for Engineering Roles & Internships
-              </span>
-            </motion.div>
+          {/* ── Text column ── */}
+          <div className="flex flex-col items-start text-left">
 
-            {/* Main Editorial Headline */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-4"
-            >
-              <span className="text-xs sm:text-sm font-mono font-medium text-slate-500 dark:text-slate-400 uppercase tracking-widest block mb-2">
-                Hello, I am
-              </span>
-              <h1 className="text-3xl sm:text-5xl md:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08] break-words">
-                Yerosan{" "}
-                <span className="bg-gradient-to-r from-blue-600 via-cyan-400 to-indigo-500 bg-clip-text text-transparent">
-                  Girma
-                </span>
-              </h1>
-              <p className="mt-3 text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-slate-700 dark:text-slate-200">
-                Architecting Scalable,{" "}
-                <span className="italic font-serif font-normal text-blue-600 dark:text-cyan-400">
-                  Production-Ready
-                </span>{" "}
-                Web Systems
-              </p>
-            </motion.div>
-
-            {/* Dynamic Role Badge */}
-            <div className="mb-5 h-10 flex items-center">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={roleIndex}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.25 }}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-blue-500/10 dark:bg-white/[0.05] border border-blue-500/20 dark:border-white/10"
-                >
-                  <Code2 size={15} className="text-blue-600 dark:text-cyan-400 shrink-0" />
-                  <span className="text-xs sm:text-sm font-bold text-blue-700 dark:text-cyan-300 font-mono">
-                    {ROLES[roleIndex]}
-                  </span>
-                  <span className="w-1.5 h-3.5 bg-blue-600 dark:bg-cyan-400 rounded-full animate-pulse ml-0.5" />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            {/* Meaningful Scannable Summary */}
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.25 }}
-              className="text-slate-600 dark:text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed mb-6 max-w-2xl font-normal"
-            >
-              Software Engineering student at <strong className="text-slate-900 dark:text-white font-semibold">Haramaya University</strong> with verified production experience engineering platforms like Ethiopia's <strong className="text-slate-900 dark:text-white font-semibold">Kiray Bet</strong> rental marketplace, <strong className="text-slate-900 dark:text-white font-semibold">WabiSeminar Live</strong>, and <strong className="text-slate-900 dark:text-white font-semibold">Digital Equb</strong> fintech system.
-            </motion.p>
-
-            {/* Quick-Fact Credibility Badges (Minimal, not heavy cards) */}
+            {/* Availability */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-7 text-xs font-mono text-slate-600 dark:text-slate-300"
+              transition={{ duration: 0.5, delay: 0.05 }}
+              className="inline-flex items-center gap-2 mb-4"
             >
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10">
-                <Layers size={13} className="text-blue-600 dark:text-cyan-400" />
-                <span className="font-semibold text-slate-800 dark:text-slate-200">6+ Production Apps</span>
-              </div>
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10">
-                <GraduationCap size={14} className="text-blue-600 dark:text-cyan-400" />
-                <span>Haramaya Univ. SE</span>
-              </div>
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10">
-                <MapPin size={13} className="text-blue-600 dark:text-cyan-400" />
-                <span>Addis Ababa, Ethiopia</span>
-              </div>
+              <span className="relative flex h-1.5 w-1.5 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+              </span>
+              <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-muted-foreground">
+                Open to opportunities
+              </span>
             </motion.div>
 
-            {/* Prominent Responsive CTAs */}
+            {/* Name */}
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.35 }}
-              className="flex flex-col sm:flex-row flex-wrap gap-3 items-stretch sm:items-center w-full mb-7"
+              transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.3, 1] }}
+              className="mb-3"
+            >
+              <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-muted-foreground mb-2">
+                Hello, I am
+              </p>
+              <h1 className="type-display font-display text-foreground leading-[1.04] break-words">
+                Yerosan{" "}
+                <span className="gradient-accent">Girma</span>
+              </h1>
+            </motion.div>
+
+            {/* Tagline */}
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="text-base sm:text-xl font-display font-medium text-foreground/70 tracking-tight leading-snug mb-4"
+            >
+              Building full-stack web applications —{" "}
+              <span className="text-cyan-500 dark:text-cyan-400">from UI to API</span>
+            </motion.p>
+
+            {/* Bio */}
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.27 }}
+              className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed mb-5 max-w-[50ch]"
+            >
+              I'm a Software Engineering student at{" "}
+              <strong className="text-foreground/90 font-medium">Haramaya University</strong>,
+              Addis Ababa. I build full-stack products with React, TypeScript, Node.js and
+              PostgreSQL — including{" "}
+              <strong className="text-foreground/90 font-medium">TeamFlow</strong>,{" "}
+              <strong className="text-foreground/90 font-medium">Kiray Bet</strong>, and{" "}
+              <strong className="text-foreground/90 font-medium">Digital Equb</strong>.
+            </motion.p>
+
+            {/* CTAs — compact buttons, NOT pills */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.33 }}
+              className="flex flex-wrap items-center gap-2.5 mb-5"
             >
               <button
                 onClick={() => scrollTo("projects")}
-                className="h-12 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-600/30 hover:shadow-blue-600/40 transition-all flex items-center justify-center gap-2 cursor-pointer group shrink-0 active:scale-[0.98]"
+                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-md bg-cyan-500 hover:bg-cyan-400 text-[#06070B] font-semibold text-sm transition-colors cursor-pointer active:scale-[0.98] group shrink-0"
               >
-                <span>View Featured Projects</span>
-                <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                <span>View Projects</span>
+                <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
               </button>
-
               <button
                 onClick={onOpenResume}
-                className="h-12 px-5 rounded-xl bg-white dark:bg-white/[0.06] hover:bg-slate-100 dark:hover:bg-white/[0.12] text-slate-900 dark:text-white border border-slate-300/80 dark:border-white/15 font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs active:scale-[0.98]"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md border border-border text-sm font-medium text-foreground hover:border-cyan-400/50 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors cursor-pointer active:scale-[0.98] shrink-0"
               >
-                <FileText size={16} className="text-blue-600 dark:text-cyan-400" />
-                <span>View Resume</span>
-              </button>
-
-              <button
-                onClick={() => scrollTo("contact")}
-                className="h-12 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-800 dark:text-white border border-slate-200/90 dark:border-white/10 font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
-              >
-                <span>Contact Me</span>
-              </button>
-
-              <button
-                onClick={handleCopyEmail}
-                title="Copy Email Address"
-                className="h-12 px-4 rounded-xl bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0 active:scale-[0.98]"
-              >
-                {copied ? <Check size={15} className="text-emerald-500" /> : <Copy size={15} />}
-                <span>{copied ? "Email Copied!" : "Copy Email"}</span>
+                <FileText size={13} />
+                <span>View CV</span>
               </button>
             </motion.div>
 
-            {/* Social Connect Strip */}
+            {/* Socials + location */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.45 }}
-              className="flex items-center gap-3 pt-4 border-t border-slate-200/80 dark:border-white/10 w-full"
+              transition={{ duration: 0.5, delay: 0.4 }}
+              className="flex flex-wrap items-center gap-2.5"
             >
-              <span className="text-slate-400 dark:text-slate-500 text-xs font-mono uppercase tracking-wider">
-                Connect:
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target={s.href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={s.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                  className="w-8 h-8 rounded-md border border-border flex items-center justify-center text-muted-foreground hover:text-cyan-500 dark:hover:text-cyan-400 hover:border-cyan-400/50 transition-colors cursor-pointer shrink-0"
+                  aria-label={s.label}
+                >
+                  <s.icon size={14} />
+                </a>
+              ))}
+              <span className="flex items-center gap-1 font-mono text-[11px] text-muted-foreground/60">
+                <MapPin size={11} />
+                <span>Addis Ababa, Ethiopia</span>
               </span>
-              <div className="flex gap-2">
-                {[
-                  { icon: Github, href: "https://github.com/Yerosan-Girma", label: "GitHub" },
-                  { icon: Linkedin, href: "https://www.linkedin.com/in/yerosan-girma-30005b37a", label: "LinkedIn" },
-                  { icon: Mail, href: "mailto:yerosang463@gmail.com", label: "Email" },
-                ].map((soc) => (
-                  <a
-                    key={soc.label}
-                    href={soc.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-lg bg-white dark:bg-white/5 border border-slate-200/90 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 hover:border-blue-400 dark:hover:border-cyan-400 transition-all cursor-pointer"
-                    aria-label={soc.label}
-                  >
-                    <soc.icon size={16} />
-                  </a>
-                ))}
-              </div>
             </motion.div>
           </div>
 
-          {/* Right Column: Premium Framed Visual */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="relative w-full max-w-[280px] sm:max-w-[320px] md:max-w-[360px]"
-            >
-              {/* Outer Atmospheric Glow */}
-              <div className="absolute -inset-3 bg-gradient-to-tr from-blue-600/25 via-cyan-400/20 to-indigo-600/20 rounded-[32px] blur-2xl -z-10" />
-
-              {/* Photo Frame Container */}
-              <div className="relative rounded-[28px] overflow-hidden bg-slate-900 border-2 border-slate-200/90 dark:border-white/15 shadow-2xl">
+          {/* ── Portrait ── hidden below lg ── */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.3, 1] }}
+            className="hidden lg:flex shrink-0 flex-col items-center"
+          >
+            <div className="relative w-[250px] xl:w-[275px]">
+              <div
+                className="absolute -inset-5 rounded-[36px] bg-gradient-to-tr from-cyan-500/12 via-violet-500/8 to-transparent blur-2xl -z-10"
+                aria-hidden="true"
+              />
+              <div className="relative rounded-[18px] overflow-hidden border border-white/[0.09]">
                 <div className="relative aspect-[4/5] w-full overflow-hidden">
                   <img
                     src={heroImg}
-                    alt="Yerosan Girma — Full Stack Software Engineer"
-                    className="w-full h-full object-cover object-[center_18%] transition-transform duration-700 hover:scale-103"
+                    alt="Yerosan Girma — Full-Stack Developer"
+                    className="w-full h-full object-cover object-[center_18%]"
                     loading="eager"
+                    width={275}
+                    height={344}
                   />
-                  {/* Subtle Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none" />
-
-                  {/* Top Status Tag */}
-                  <div className="absolute top-4 left-4">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-white/20 text-white text-[11px] font-mono">
-                      <Sparkles size={11} className="text-cyan-400" />
-                      <span>Software Engineer</span>
-                    </span>
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent"
+                    aria-hidden="true"
+                  />
+                  <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm border border-white/15">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="font-mono text-[11px] text-white/85">Full-Stack Dev</span>
                   </div>
-
-                  {/* Corner Badge */}
-                  <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-white/15 text-left">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-white text-sm font-bold leading-tight">Yerosan Girma</p>
-                        <p className="text-cyan-400 text-xs font-mono mt-0.5">
-                          B.Sc. Software Engineering Student
-                        </p>
-                      </div>
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block animate-pulse shadow-sm shadow-emerald-400/50" />
-                    </div>
+                  <div className="absolute bottom-3 left-3 right-3 rounded-xl bg-black/65 backdrop-blur-sm border border-white/10 px-3 py-2.5">
+                    <p className="text-white text-sm font-semibold font-display">Yerosan Girma</p>
+                    <p className="font-mono text-[11px] text-cyan-400 mt-0.5">B.Sc. Software Engineering</p>
                   </div>
                 </div>
               </div>
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
+
         </div>
       </div>
+
+      {/* Scroll hint */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.4, duration: 0.5 }}
+        className="hidden sm:flex absolute bottom-5 left-1/2 -translate-x-1/2 flex-col items-center gap-1 text-muted-foreground/35 pointer-events-none"
+        aria-hidden="true"
+      >
+        <span className="font-mono text-[10px] tracking-[0.2em] uppercase">scroll</span>
+        <motion.div
+          animate={{ y: [0, 4, 0] }}
+          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+          className="w-px h-4 bg-gradient-to-b from-muted-foreground/30 to-transparent"
+        />
+      </motion.div>
     </section>
   );
 }

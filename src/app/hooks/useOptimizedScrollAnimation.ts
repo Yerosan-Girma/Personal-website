@@ -9,7 +9,7 @@
  * - Respecting prefers-reduced-motion
  */
 
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   isMobileDevice,
   getAnimationDuration,
@@ -44,19 +44,18 @@ export function useOptimizedScrollAnimation(
   const animationDuration = getAnimationDuration(baseDuration);
   const staggerDelay = getStaggerDelay(baseStaggerDelay);
 
-  const handleIntersection = useCallback(([entry]: IntersectionObserverEntry[]) => {
-    if (entry.isIntersecting) {
-      setIsInView(true);
-      // Use AbortController to safely unobserve
-      observer.unobserve(entry.target);
-    }
-  }, []);
-
   useEffect(() => {
     if (!ref.current) return;
 
     const observerOptions = getIntersectionObserverOptions();
-    const observer = new IntersectionObserver(handleIntersection, observerOptions);
+    let observer: IntersectionObserver;
+    const handleIntersection: IntersectionObserverCallback = ([entry]) => {
+      if (entry.isIntersecting) {
+        setIsInView(true);
+        observer.unobserve(entry.target);
+      }
+    };
+    observer = new IntersectionObserver(handleIntersection, observerOptions);
 
     // Use requestAnimationFrame to ensure observer is set up on next frame
     const frameId = requestAnimationFrame(() => {
@@ -69,7 +68,7 @@ export function useOptimizedScrollAnimation(
       cancelAnimationFrame(frameId);
       observer.disconnect();
     };
-  }, [handleIntersection]);
+  }, []);
 
   return {
     ref,

@@ -1,66 +1,72 @@
 import { motion } from "motion/react";
-import { cn } from "../ui/utils";
 import { useOptimizedScrollAnimation } from "../../hooks/useOptimizedScrollAnimation";
 
 interface SectionHeaderProps {
   number?: string;
-  label?: string;
+  eyebrow?: string;
   title: string;
-  italicTitle?: string;
-  subtitle?: string;
-  description?: string;
+  titleAccent?: string; /** Word rendered with gradient accent (appended after title) */
+  lead?: string;
   align?: "left" | "center";
 }
 
 export function SectionHeader({
   number,
-  label,
+  eyebrow,
   title,
-  italicTitle,
-  subtitle,
-  description,
+  titleAccent,
+  lead,
   align = "center",
 }: SectionHeaderProps) {
-  // Use optimized scroll animation for 60fps on mobile
-  const { ref, isInView, animationDuration, shouldAnimate } = useOptimizedScrollAnimation(600, 0);
+  const { ref, isInView, animationDuration, shouldAnimate } = useOptimizedScrollAnimation(500, 0);
+  const centered = align === "center";
 
   return (
     <motion.div
-      ref={ref}
-      initial={shouldAnimate ? { opacity: 0, y: 30 } : { opacity: 1, y: 0 }}
-      animate={isInView ? { opacity: 1, y: 0 } : (shouldAnimate ? { opacity: 0, y: 30 } : {})}
-      transition={shouldAnimate ? { duration: animationDuration / 1000 } : { duration: 0 }}
-      className={cn("mb-12 sm:mb-16", align === "center" ? "text-center" : "text-left")}
+      ref={ref as React.RefObject<HTMLDivElement>}
+      initial={shouldAnimate ? { opacity: 0, y: 24 } : { opacity: 1, y: 0 }}
+      animate={isInView ? { opacity: 1, y: 0 } : shouldAnimate ? { opacity: 0, y: 24 } : {}}
+      transition={shouldAnimate ? { duration: animationDuration / 1000, ease: [0.22, 1, 0.36, 1] } : { duration: 0 }}
+      className={`mb-10 sm:mb-14 ${centered ? "text-center" : "text-left"}`}
     >
-      <div className={cn("flex items-center gap-3 sm:gap-4 mb-3 sm:mb-4", align === "center" ? "justify-center" : "justify-start")}>
-        {number && (
-          <span className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-blue-600 dark:text-cyan-400 font-mono tracking-tight">
-            {number}
-          </span>
-        )}
-        {label && (
-          <span className="text-blue-600 dark:text-cyan-400 text-xs sm:text-sm font-semibold uppercase tracking-wider font-mono">
-            {label}
-          </span>
-        )}
-      </div>
-      <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold mb-3 sm:mb-4 tracking-tight text-slate-900 dark:text-white break-words">
-        {title} {italicTitle && <span className="italic font-serif font-normal text-blue-600 dark:text-cyan-400">{italicTitle}</span>}
-      </h2>
-      {subtitle && (
-        <p className={cn(
-          "text-slate-600 dark:text-slate-300 text-sm sm:text-base md:text-lg font-normal leading-relaxed mb-2 max-w-2xl",
-          align === "center" ? "mx-auto" : ""
-        )}>
-          {subtitle}
-        </p>
+      {/* Mono numbered eyebrow */}
+      {(number || eyebrow) && (
+        <div className={`flex items-center gap-3 mb-3 ${centered ? "justify-center" : ""}`}>
+          {number && (
+            <span className="font-mono text-xs text-muted-foreground tracking-[0.2em]">
+              {number}
+            </span>
+          )}
+          {number && eyebrow && (
+            <span className="w-5 h-px bg-border" aria-hidden="true" />
+          )}
+          {eyebrow && (
+            <span className="font-mono text-xs tracking-[0.18em] uppercase text-muted-foreground">
+              {eyebrow}
+            </span>
+          )}
+        </div>
       )}
-      {description && (
-        <p className={cn(
-          "text-slate-500 dark:text-slate-400 text-sm sm:text-base max-w-2xl font-normal leading-relaxed",
-          align === "center" ? "mx-auto" : ""
-        )}>
-          {description}
+
+      {/* Section headline */}
+      <h2 className={`type-section text-foreground ${centered ? "" : ""}`}>
+        {title}
+        {titleAccent && (
+          <>
+            {" "}
+            <span className="gradient-accent">{titleAccent}</span>
+          </>
+        )}
+      </h2>
+
+      {/* One-line lead */}
+      {lead && (
+        <p
+          className={`mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed font-normal max-w-xl ${
+            centered ? "mx-auto" : ""
+          }`}
+        >
+          {lead}
         </p>
       )}
     </motion.div>

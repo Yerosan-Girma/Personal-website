@@ -6,26 +6,26 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     
-    <title>Yerosan Girma — Full-Stack Software Engineer</title>
-    <meta name="description" content="Portfolio of Yerosan Girma, a Full-Stack Software Engineer based in Addis Ababa, Ethiopia. Specialized in React, TypeScript, Node.js, Express, PostgreSQL, and scalable web platforms." />
-    <meta name="keywords" content="Yerosan Girma, Software Engineer, Full Stack Developer, React, TypeScript, Node.js, Express, MongoDB, PostgreSQL, Ethiopia, Web Development, Portfolio" />
+    <title>Yerosan Girma — Full-Stack Developer</title>
+    <meta name="description" content="Portfolio of Yerosan Girma, a Software Engineering student at Haramaya University building full-stack web projects with React, TypeScript, Node.js, and databases." />
     <meta name="author" content="Yerosan Girma" />
-    <meta name="theme-color" content="#090D16" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
+    <link rel="canonical" href="https://yerosan-girma-3599.vercel.app/" />
+    <meta name="theme-color" content="#0A0A0F" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FAFAFB" media="(prefers-color-scheme: light)" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://yerosan-girma.vercel.app/" />
-    <meta property="og:title" content="Yerosan Girma — Full-Stack Software Engineer" />
-    <meta property="og:description" content="Explore production-grade full-stack web platforms, engineering case studies, technical skills, and software architecture by Yerosan Girma." />
+    <meta property="og:url" content="https://yerosan-girma-3599.vercel.app/" />
+    <meta property="og:title" content="Yerosan Girma — Full-Stack Developer" />
+    <meta property="og:description" content="Software Engineering student at Haramaya University building full-stack web projects with React, TypeScript, Node.js, and databases." />
     <meta property="og:site_name" content="Yerosan Girma Portfolio" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Yerosan Girma — Full-Stack Software Engineer" />
-    <meta name="twitter:description" content="Explore production-grade full-stack web platforms, engineering case studies, technical skills, and software architecture by Yerosan Girma." />
+    <meta name="twitter:title" content="Yerosan Girma — Full-Stack Developer" />
+    <meta name="twitter:description" content="Software Engineering student at Haramaya University building full-stack web projects with React, TypeScript, Node.js, and databases." />
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -33,12 +33,12 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Yerosan Girma",
-        "jobTitle": "Full-Stack Software Engineer",
-        "alumniOf": {
+        "jobTitle": "Full-Stack Developer",
+        "affiliation": {
           "@type": "CollegeOrUniversity",
           "name": "Haramaya University"
         },
-        "url": "https://yerosan-girma.vercel.app/",
+        "url": "https://yerosan-girma-3599.vercel.app/",
         "sameAs": [
           "https://github.com/Yerosan-Girma",
           "https://www.linkedin.com/in/yerosan-girma-30005b37a"
@@ -61,14 +61,17 @@
     <script>
       (function() {
         try {
-          const stored = localStorage.getItem('theme');
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (stored === 'dark' || (!stored && prefersDark)) {
-            document.documentElement.classList.add('dark');
-          } else {
+          var stored = localStorage.getItem('theme');
+          if (stored === 'light') {
             document.documentElement.classList.remove('dark');
+          } else {
+            // Dark-first: always default to dark, only skip if user explicitly chose light
+            document.documentElement.classList.add('dark');
+            if (!stored) { try { localStorage.setItem('theme', 'dark'); } catch(e){} }
           }
-        } catch (e) {}
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
       })();
     </script>
     <style>
@@ -77,11 +80,11 @@
         margin: 0;
       }
       ::selection {
-        background-color: rgba(37, 99, 235, 0.2);
+        background-color: rgba(34, 211, 238, 0.22);
         color: inherit;
       }
       .dark ::selection {
-        background-color: rgba(56, 189, 248, 0.25);
+        background-color: rgba(34, 211, 238, 0.28);
         color: #ffffff;
       }
     </style>

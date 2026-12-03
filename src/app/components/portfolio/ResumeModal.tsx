@@ -46,32 +46,34 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ type: "spring", stiffness: 300, damping: 28 }}
-          className="relative w-full max-w-4xl bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-white/10 rounded-3xl shadow-2xl overflow-hidden z-10 max-h-[92vh] flex flex-col"
+          className="relative w-full max-w-4xl bg-background dark:bg-[#0D0D17] border border-border rounded-2xl shadow-2xl overflow-hidden z-10 max-h-[92vh] flex flex-col"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="resume-modal-title"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header Action Bar (Sticky, No-Print) */}
-          <div className="no-print flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 bg-slate-50 dark:bg-slate-900/80 border-b border-slate-200 dark:border-white/10">
+          <div className="no-print flex items-center justify-between px-4 sm:px-6 py-3 bg-surface-raised dark:bg-white/[0.03] border-b border-border">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                <span className="hidden sm:inline">Curriculum Vitae // Verified Profile</span>
-                <span className="sm:hidden">CV // Profile</span>
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                Curriculum Vitae
               </span>
             </div>
 
             <div className="flex items-center gap-2">
               <button
                 onClick={handlePrint}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-[34px] min-h-[44px] sm:min-h-0 px-3.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-[#06070B] text-xs font-semibold transition-colors cursor-pointer"
                 title="Print or Save as PDF"
               >
-                <Printer size={14} />
+                <Printer size={13} />
                 <span>Print / Save PDF</span>
               </button>
 
               <button
                 onClick={onClose}
-                className="w-8 h-8 rounded-xl bg-slate-200/80 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 text-slate-700 dark:text-slate-300 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg bg-surface-raised dark:bg-white/[0.06] hover:bg-surface-hover text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
                 <X size={16} />
@@ -84,11 +86,11 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             {/* Top Identity Block */}
             <div className="border-b border-slate-200 dark:border-white/10 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                <h1 id="resume-modal-title" className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                   Yerosan Girma
                 </h1>
                 <p className="text-base sm:text-lg font-medium text-blue-600 dark:text-cyan-400 mt-1">
-                  Full-Stack Software Engineer
+                  Software Engineering Student · Full-Stack Developer
                 </p>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
                   <span className="flex items-center gap-1">
@@ -128,7 +130,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 // Professional Summary
               </h2>
               <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-                Dedicated Full-Stack Software Engineer pursuing a B.Sc. in Software Engineering at Haramaya University. Hands-on experience architecting production-ready web platforms with high-performance React and TypeScript frontends, secure Node.js/Express RESTful APIs, and optimized databases (PostgreSQL, MongoDB, MySQL). Passionate about scalable architecture, clean code standards, responsive ergonomics, and solving real-world challenges through elegant technology.
+                Software Engineering student at Haramaya University focused on full-stack web development. Builds responsive interfaces with React and TypeScript, APIs with Node.js and Express, and data-backed applications with PostgreSQL, MongoDB, and MySQL. Current projects explore authentication, real-time features, and practical product workflows.
               </p>
             </div>
 
@@ -151,7 +153,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/5">
                   <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5 mb-1">
                     <Code2 size={14} className="text-emerald-600 dark:text-emerald-400" />
-                    Backend & System Architecture
+                    Backend Development
                   </div>
                   <p className="text-slate-600 dark:text-slate-400">
                     Node.js, Express.js, RESTful APIs, WebSockets, JWT Authentication, MVC Architecture
@@ -195,10 +197,10 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   </div>
                   <p className="text-xs text-blue-600 dark:text-cyan-400 font-medium">Self-Employed • Remote</p>
                   <ul className="list-disc list-inside text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 space-y-1">
-                    <li>Architected and delivered custom full-stack web applications for clients utilizing MERN and TypeScript.</li>
-                    <li>Designed modular REST APIs with JWT authentication, role-based access control, and rate limiting.</li>
-                    <li>Integrated real-time bidirectional communication channels using WebSockets for collaborative platforms.</li>
-                    <li>Optimized database schemas and index strategies to reduce query response times.</li>
+                    <li>Built full-stack web applications for freelance and personal projects using MERN and TypeScript.</li>
+                    <li>Developed REST API routes with JWT authentication and role-based access control.</li>
+                    <li>Used WebSockets for real-time features in seminar and collaboration projects.</li>
+                    <li>Modeled application data and added indexes for common query patterns.</li>
                   </ul>
                 </div>
               </div>
@@ -207,7 +209,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             {/* Featured Projects */}
             <div>
               <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-3">
-                // Selected Engineering Projects
+                // Selected Projects
               </h2>
               <div className="space-y-4 text-xs sm:text-sm">
                 <div>
@@ -219,7 +221,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   </div>
                   <p className="text-xs text-slate-500 font-mono">React, TypeScript, Node.js, Express, MongoDB, WebSockets, Tailwind CSS</p>
                   <p className="text-slate-600 dark:text-slate-300 mt-1">
-                    Ethiopia's premier rental platform connecting tenants, owners, and verified brokers with map exploration, role-based dashboards, and live chat.
+                    A home rental marketplace connecting tenants, property owners, and brokers with map search, role-based dashboards, and chat.
                   </p>
                 </div>
 
@@ -245,20 +247,20 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   </div>
                   <p className="text-xs text-slate-500 font-mono">React, Node.js, Express, MongoDB, Stripe</p>
                   <p className="text-slate-600 dark:text-slate-300 mt-1">
-                    Multi-storefront marketplace with custom vendor dashboard panels, product catalog filters, and secure payment processing.
+                    Multi-storefront marketplace with vendor dashboards, product catalog filters, and Stripe checkout integration.
                   </p>
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between">
                     <h3 className="font-bold text-slate-900 dark:text-white">
-                      WabiSeminar Live — Real-Time Meeting & Webcast
+                      TeamFlow — Team Collaboration Platform
                     </h3>
-                    <span className="font-mono text-xs text-slate-500">2024</span>
+                    <span className="font-mono text-xs text-slate-500">2026</span>
                   </div>
-                  <p className="text-xs text-slate-500 font-mono">React, Node.js, WebSockets, MongoDB, Express</p>
+                  <p className="text-xs text-slate-500 font-mono">React, TypeScript, Node.js, Express, PostgreSQL, Prisma, Socket.IO</p>
                   <p className="text-slate-600 dark:text-slate-300 mt-1">
-                    Real-time seminar room creation, live video and chat signaling, attendee presence, and interactive feedback.
+                    Team workspaces with Kanban boards, role-based permissions, and real-time updates.
                   </p>
                 </div>
               </div>

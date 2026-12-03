@@ -1,11 +1,11 @@
 # Yerosan Girma — Personal Developer Portfolio
 
-[![Live Production Portfolio](https://img.shields.io/badge/Portfolio-Live_Site-blue?style=for-the-badge&logo=vercel)](https://yerosan-girma.vercel.app/)
+[![Live Portfolio](https://img.shields.io/badge/Portfolio-Live_Site-blue?style=for-the-badge&logo=vercel)](https://yerosan-girma-3599.vercel.app/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 
-A modern, high-performance personal portfolio website for **Yerosan Girma**, Full-Stack Software Engineer based in Addis Ababa, Ethiopia. Designed to showcase engineering projects, verified technical competencies, education at Haramaya University, and direct client/recruiter contact channels.
+A personal portfolio for **Yerosan Girma**, a Software Engineering student at Haramaya University in Addis Ababa, Ethiopia. It presents selected full-stack projects, technical skills, education, and contact links.
 
 ---
 
@@ -14,17 +14,18 @@ A modern, high-performance personal portfolio website for **Yerosan Girma**, Ful
 - **Aesthetic Direction:** Minimalist, editorial engineering aesthetic with high contrast, responsive typography, and subtle ambient lighting.
 - **Dark & Light Modes:** Seamless theme switching with OS preference auto-detection and persistent storage.
 - **Interactive Resume Modal:** Integrated, printable/downloadable Curriculum Vitae viewer (`window.print()` formatted for A4/Letter).
-- **Featured Projects Showcase:** Deep dives into 6 verified production applications with problem/solution breakdowns, technical specifications, and live demo links:
+- **Selected Projects:** Project summaries, implementation notes, technologies, source links, and live sites where available:
   1. **Kiray Bet (ኪራይ ቤት)** — Ethiopian Home Rental Marketplace (Featured Flagship)
   2. **E-Learning Platform** — Course Management & Automated Certification System
   3. **MarketHub** — Multi-Vendor E-Commerce Platform with Stripe
   4. **WabiSeminar Live** — Low-Latency Seminar & WebSocket Communication
   5. **Digital Equb (ዲጂታል እቁብ)** — Rotational Savings Fintech Platform
-  6. **Haven Cafe & Bistro** — Artisan Hospitality Showcase & Table Reservation
+  6. **Future Cafe** — Restaurant Menu & Table Reservation
+  7. **TeamFlow** — Project Management & Team Collaboration
 - **Recruiter-Friendly Technical Skills:** Scannable, filterable skill directory across Frontend, Backend, Databases, and DevOps with real-time search.
-- **Verified GitHub Activity:** Real contribution calendar heat map, live repository statistics, and open-source project cards.
-- **Validated Contact Form:** Multi-field validation, loading state, success celebration, and fallback to native email client.
-- **Smooth Navigation:** Lenis inertial smooth scrolling and active-section spy indicators.
+- **GitHub:** A direct profile link and source links beside the relevant projects.
+- **Contact Form:** Field validation, delivery state, and an email-client fallback when automated delivery is unavailable.
+- **Navigation:** Native smooth scrolling, responsive menu, and active-section indicators.
 
 ---
 
@@ -35,7 +36,7 @@ A modern, high-performance personal portfolio website for **Yerosan Girma**, Ful
 | **Frontend Framework** | React 18, React Router 7 |
 | **Language & Tooling** | TypeScript, Vite 6 |
 | **Styling & UI** | Tailwind CSS v4, Motion (Framer Motion), Lucide React |
-| **Smooth Scrolling** | Lenis by Studio Freight |
+| **Motion** | Motion for React with reduced-motion support |
 | **Forms & Communication** | Web3Forms API, Direct Email Client Gateway |
 | **Hosting & CI/CD** | Vercel, Render |
 
@@ -51,15 +52,15 @@ A modern, high-performance personal portfolio website for **Yerosan Girma**, Ful
 ├── src/
 │   ├── app/
 │   │   ├── components/
-│   │   │   ├── image/       # Verified project screenshot assets
+│   │   │   ├── image/       # Project screenshots and profile images
 │   │   │   └── portfolio/
 │   │   │       ├── About.tsx                 # Engineering background & principles
 │   │   │       ├── Contact.tsx               # Direct channels & validated form
 │   │   │       ├── CustomCursor.tsx          # Lag-follow cursor (fine pointers only)
 │   │   │       ├── Experience.tsx            # Education, freelance & bootcamps
 │   │   │       ├── Footer.tsx                # Navigation links & copyright
-│   │   │       ├── githubData.ts             # Verified GitHub commit & repo data
-│   │   │       ├── GithubSection.tsx         # Activity calendar & public repos
+│   │   │       ├── githubData.ts             # Legacy GitHub data, not shown on the page
+│   │   │       ├── GithubSection.tsx         # Direct GitHub profile link
 │   │   │       ├── Hero.tsx                  # Introduction, roles & CTAs
 │   │   │       ├── InteractiveBackground.tsx # Lightweight ambient particle mesh
 │   │   │       ├── Navbar.tsx                # Glassmorphic header & mobile drawer
@@ -147,7 +148,7 @@ The optimized static assets will be compiled into the `dist/` directory.
 
 ## 🚀 Deployment (Vercel)
 
-The repository includes a production-ready `vercel.json` with SPA rewrite rules:
+The `vercel.json` file includes an SPA rewrite rule for Vercel:
 
 ```json
 {
@@ -171,7 +172,7 @@ The repository includes a production-ready `vercel.json` with SPA rewrite rules:
 
 ## 📬 Contact & Connect
 
-- **Engineer:** Yerosan Girma
+- **Portfolio owner:** Yerosan Girma
 - **Email:** [yerosang463@gmail.com](mailto:yerosang463@gmail.com)
 - **LinkedIn:** [linkedin.com/in/yerosan-girma-30005b37a](https://www.linkedin.com/in/yerosan-girma-30005b37a)
 - **GitHub:** [github.com/Yerosan-Girma](https://github.com/Yerosan-Girma)

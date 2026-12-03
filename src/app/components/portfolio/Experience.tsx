@@ -1,185 +1,132 @@
 import { useRef, useState } from "react";
 import { motion, AnimatePresence, useInView } from "motion/react";
-import {
-  GraduationCap,
-  Briefcase,
-  Award,
-  CheckCircle,
-  ChevronDown,
-  FileText,
-  Building2,
-  Calendar,
-} from "lucide-react";
+import { GraduationCap, Briefcase, Award, ChevronDown, FileText } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
+import { SectionGlow } from "./SectionGlow";
 
 interface TimelineItem {
-  category: "education" | "experience" | "bootcamp" | "certification";
-  categoryBadge: string;
-  icon: typeof GraduationCap;
+  kind: "education" | "work" | "training";
   period: string;
   title: string;
   org: string;
   location: string;
   desc: string;
   highlights: string[];
-  techStack: string[];
 }
 
 const timeline: TimelineItem[] = [
   {
-    category: "education",
-    categoryBadge: "Formal Degree Program",
-    icon: GraduationCap,
+    kind: "education",
     period: "2021 – Present",
     title: "B.Sc. in Software Engineering",
     org: "Haramaya University",
-    location: "Dire Dawa / Harar, Ethiopia",
-    desc: "Rigorous academic curriculum covering computer science fundamentals, data structures and algorithm analysis, software engineering methodologies, database design, and distributed systems architecture.",
+    location: "Ethiopia",
+    desc: "Coursework in computer science fundamentals, data structures and algorithms, software engineering methods, database design, and distributed systems.",
     highlights: [
       "Data Structures & Algorithm Optimization (Big-O analysis, trees, graphs, sorting)",
       "Object-Oriented Design & Software Architecture Patterns (MVC, Singleton, Factory)",
       "Relational & Document Database Management Systems (3NF, ACID, Indexing)",
       "Computer Networks, Operating Systems & Distributed Computing",
     ],
-    techStack: ["Software Architecture", "Data Structures", "Algorithms", "Database Systems"],
   },
   {
-    category: "experience",
-    categoryBadge: "Independent Client Delivery",
-    icon: Briefcase,
+    kind: "work",
     period: "2023 – Present",
     title: "Freelance Full-Stack Developer",
     org: "Self-Employed",
-    location: "Addis Ababa, Ethiopia (Remote)",
-    desc: "Architecting and delivering custom, production-ready web platforms for clients. Specializing in the MERN stack with emphasis on modular component design, JWT security, and responsive UI.",
+    location: "Addis Ababa · Remote",
+    desc: "Building full-stack web applications for freelance and personal projects with React, TypeScript, Node.js, and MongoDB. Focused on responsive interfaces, reusable components, and clear API design.",
     highlights: [
-      "End-to-end web platform architecture from database schema to responsive frontend",
-      "RESTful API design with JWT authentication, role-based access control, and rate limiting",
-      "Real-time bidirectional communication channels utilizing WebSockets",
-      "Responsive UI implementation and cross-device testing across modern viewports",
+      "Developed application features across data models, API routes, and responsive interfaces",
+      "Built REST APIs with JWT authentication and role-based access control",
+      "Used WebSockets for real-time features in seminar and collaboration projects",
+      "Checked responsive layouts at desktop, tablet, and mobile widths",
     ],
-    techStack: ["React", "TypeScript", "Node.js", "Express.js", "MongoDB", "PostgreSQL", "Tailwind CSS"],
   },
   {
-    category: "bootcamp",
-    categoryBadge: "Technical Bootcamp",
-    icon: Award,
+    kind: "training",
     period: "2024",
     title: "Full Stack Development Bootcamp",
     org: "WabSkills",
     location: "Intensive Program",
     desc: "Hands-on, immersive bootcamp covering modern web technologies, production deployment workflows, agile collaboration, and building full-stack applications with the MERN stack.",
     highlights: [
-      "Production-ready React workflows with modern state management",
+      "React application structure and state management",
       "Express.js middleware pipelines, controllers, and error-handling architecture",
       "MongoDB document modeling, schema validation, and indexing",
       "Cloud deployment on Vercel and Render with continuous delivery",
     ],
-    techStack: ["React", "Node.js", "Express", "MongoDB", "Cloud Deployment"],
   },
   {
-    category: "certification",
-    categoryBadge: "Technical Training & Certification",
-    icon: Award,
+    kind: "training",
     period: "2023",
     title: "The Complete Web Developer Bootcamp",
     org: "Udemy",
     location: "Online Certification",
-    desc: "Comprehensive engineering curriculum mastering modern JavaScript ES6+, asynchronous programming, component lifecycles, and backend service integration.",
+    desc: "Coursework covering modern JavaScript, asynchronous programming, component fundamentals, and backend service integration.",
     highlights: [
       "Modern JavaScript ES6+ foundations, asynchronous promises & event loops",
       "Component-based architecture, unidirectional data flow, and props/state",
       "RESTful service creation with Node.js and Express",
       "Client-server request lifecycle management and basic security practices",
     ],
-    techStack: ["JavaScript", "HTML5", "CSS3", "Node.js", "Express.js", "REST"],
   },
 ];
 
-interface ExperienceProps {
-  onOpenResume?: () => void;
-}
+const kindMeta = {
+  education: { icon: GraduationCap, label: "Education" },
+  work: { icon: Briefcase, label: "Experience" },
+  training: { icon: Award, label: "Training" },
+} as const;
 
-function TimelineEntry({
-  item,
-  index,
-  trigger,
-}: {
-  item: TimelineItem;
-  index: number;
-  trigger: boolean;
-}) {
+function TimelineEntry({ item, index, trigger }: { item: TimelineItem; index: number; trigger: boolean }) {
   const [expanded, setExpanded] = useState(index < 2);
-  const Icon = item.icon;
-
-  const getBadgeStyle = (cat: TimelineItem["category"]) => {
-    switch (cat) {
-      case "education":
-        return "bg-blue-500/10 text-blue-600 dark:text-cyan-400 border-blue-500/20";
-      case "experience":
-        return "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20";
-      case "bootcamp":
-        return "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20";
-      case "certification":
-        return "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20";
-    }
-  };
+  const Icon = kindMeta[item.kind].icon;
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       animate={trigger ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.45, delay: 0.15 + index * 0.1 }}
-      className="relative pl-8 sm:pl-12 text-left"
+      transition={{ duration: 0.45, delay: 0.1 + index * 0.08 }}
+      className="relative pl-7 sm:pl-9 text-left"
     >
-      {/* Node bullet on vertical line */}
-      <div className="absolute left-0 top-1.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-sm ring-4 ring-[#F8FAFC] dark:ring-[#070B16] z-10">
-        <Icon size={13} strokeWidth={2.2} />
+      {/* Node */}
+      <div className="absolute left-[-5px] sm:left-[-6px] top-0.5 w-5 sm:w-6 h-5 sm:h-6 rounded-full border border-border bg-surface text-cyan-600 dark:text-cyan-400 flex items-center justify-center z-10">
+        <Icon size={10} className="sm:w-[11px]" strokeWidth={2.2} />
       </div>
 
-      {/* Content — Open typographic layout, NOT an enclosing heavy card */}
-      <div className="pb-10 border-b border-slate-200/70 dark:border-white/10 last:border-b-0 last:pb-2">
-        {/* Category & Date Row */}
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span
-            className={`px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold border ${getBadgeStyle(
-              item.category
-            )}`}
-          >
-            {item.categoryBadge}
+      <div className="pb-6 sm:pb-8 border-b border-border-subtle last:border-b-0 last:pb-0">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 sm:gap-x-4 gap-y-1 mb-1">
+          <span className="font-mono text-[9px] sm:text-[11px] tracking-[0.14em] uppercase text-muted-foreground">
+            {kindMeta[item.kind].label}
           </span>
-          <span className="flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400">
-            <Calendar size={13} />
-            <span>{item.period}</span>
-          </span>
+          <span className="font-mono text-[9px] sm:text-[11px] text-muted-foreground/80">{item.period}</span>
         </div>
 
-        {/* Title & Organization */}
-        <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-tight">
+        <h3 className="text-base sm:text-lg lg:text-xl font-bold font-display text-foreground leading-snug">
           {item.title}
         </h3>
-        <p className="text-sm text-blue-600 dark:text-cyan-400 font-semibold mt-1 flex flex-wrap items-center gap-1.5">
-          <Building2 size={14} />
-          <span>{item.org}</span>
-          <span className="text-slate-400">•</span>
-          <span className="text-slate-500 dark:text-slate-400 font-normal">{item.location}</span>
+        <p className="text-xs sm:text-[13px] text-muted-foreground mt-0.5">
+          <span className="text-cyan-600 dark:text-cyan-400">{item.org}</span>
+          <span className="mx-1 text-muted-foreground/40">·</span>
+          {item.location}
         </p>
 
-        {/* Description */}
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mt-3 font-normal max-w-3xl">
+        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-2 max-w-[62ch]">
           {item.desc}
         </p>
 
-        {/* Highlights Accordion / Toggle */}
-        <div className="mt-4">
+        {/* Highlights toggle */}
+        <div className="mt-2">
           <button
             onClick={() => setExpanded(!expanded)}
-            className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors cursor-pointer py-1"
+            className="flex items-center gap-1 font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.12em] text-muted-foreground hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors cursor-pointer py-1 min-h-[32px]"
+            aria-expanded={expanded}
           >
-            <span>Verified Highlights & Focus Areas</span>
-            <motion.div animate={{ rotate: expanded ? 180 : 0 }} className="transition-transform duration-200">
-              <ChevronDown size={14} />
-            </motion.div>
+            <span>Highlights</span>
+            <motion.span animate={{ rotate: expanded ? 180 : 0 }} className="inline-flex">
+              <ChevronDown size={12} className="sm:w-[13px]" />
+            </motion.span>
           </button>
 
           <AnimatePresence initial={false}>
@@ -188,18 +135,14 @@ function TimelineEntry({
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.25 }}
+                transition={{ duration: 0.22 }}
                 className="overflow-hidden"
               >
-                {/* Clean bulleted list — NOT nested mini-cards */}
-                <ul className="grid sm:grid-cols-2 gap-2 pt-3 pb-1">
-                  {item.highlights.map((highlight, hIdx) => (
-                    <li
-                      key={hIdx}
-                      className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 py-1"
-                    >
-                      <CheckCircle size={14} className="text-blue-600 dark:text-cyan-400 shrink-0 mt-0.5" />
-                      <span className="leading-snug">{highlight}</span>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-2 pb-1">
+                  {item.highlights.map((h, i) => (
+                    <li key={i} className="flex items-start gap-2 text-xs text-muted-foreground">
+                      <span className="w-1 h-1 rounded-full bg-cyan-500/60 shrink-0 mt-1.5" />
+                      <span className="leading-snug">{h}</span>
                     </li>
                   ))}
                 </ul>
@@ -207,21 +150,13 @@ function TimelineEntry({
             )}
           </AnimatePresence>
         </div>
-
-        {/* Tech tags */}
-        <div className="flex flex-wrap gap-1.5 mt-3.5">
-          {item.techStack.map((tech) => (
-            <span
-              key={tech}
-              className="text-[11px] px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-400 font-mono"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
       </div>
     </motion.div>
   );
+}
+
+interface ExperienceProps {
+  onOpenResume?: () => void;
 }
 
 export function Experience({ onOpenResume }: ExperienceProps) {
@@ -229,47 +164,41 @@ export function Experience({ onOpenResume }: ExperienceProps) {
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
-    <section id="experience" ref={ref} className="py-16 sm:py-20 lg:py-28 relative overflow-hidden">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-8 relative z-10">
-        {/* Section Header */}
+    <section id="experience" ref={ref} className="py-12 sm:py-16 lg:py-24 relative overflow-hidden">
+      <SectionGlow variant="emerald-tr" />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeader
-          number="05"
-          label="Education & Background"
-          title="Education, Experience &"
-          italicTitle="Certifications"
-          subtitle="Formal software engineering education at Haramaya University combined with freelance client deliveries and intensive technical bootcamps."
+          number="04"
+          eyebrow="Background"
+          title="Education &"
+          titleAccent="experience"
+          align="left"
+          lead="Degree coursework, freelance full-stack work, and technical training."
         />
 
-        {/* Authentic Vertical Timeline (No Chunky Box Cards) */}
         <div className="relative">
-          {/* Vertical line through bullets */}
-          <div className="absolute left-[11px] sm:left-[13px] top-3 bottom-3 w-0.5 bg-gradient-to-b from-blue-500/60 via-blue-500/20 to-transparent dark:from-cyan-400/50 dark:via-cyan-400/15 dark:to-transparent" />
+          {/* Vertical line */}
+          <div className="absolute left-[9px] sm:left-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-cyan-500/40 via-border to-transparent" />
 
-          <div className="space-y-8">
+          <div className="space-y-5 sm:space-y-6">
             {timeline.map((item, idx) => (
               <TimelineEntry key={idx} item={item} index={idx} trigger={inView} />
             ))}
           </div>
         </div>
 
-        {/* Bottom Resume Action Strip */}
+        {/* Resume CTA */}
         {onOpenResume && (
-          <div className="mt-12 pt-6 border-t border-slate-200/80 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
-            <div>
-              <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <FileText size={16} className="text-blue-600 dark:text-cyan-400" />
-                <span>Need a printable or verifiable Curriculum Vitae?</span>
-              </h4>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-                View the verified, complete resume in browser or save as PDF.
-              </p>
-            </div>
-
+          <div className="mt-8 sm:mt-10 pt-5 sm:pt-6 border-t border-border-subtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+            <p className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground">
+              <FileText size={14} className="text-cyan-600 dark:text-cyan-400" />
+              Need a printable copy?
+            </p>
             <button
               onClick={onOpenResume}
-              className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors shrink-0 flex items-center gap-2 cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-2 h-8 sm:h-9 min-h-[44px] sm:min-h-0 px-3 sm:px-4 rounded-lg border border-border text-foreground text-xs sm:text-sm font-medium hover:border-cyan-400/60 dark:hover:border-cyan-400/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors cursor-pointer active:scale-[0.98]"
             >
-              <FileText size={14} />
+              <FileText size={13} className="sm:w-[14px]" />
               <span>View & Print CV</span>
             </button>
           </div>

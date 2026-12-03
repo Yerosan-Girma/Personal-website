@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yerosan-girma.vercel.app/sitemap.xml
+Sitemap: https://yerosan-girma-3599.vercel.app/sitemap.xml

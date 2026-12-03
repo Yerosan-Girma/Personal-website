@@ -14,9 +14,15 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
     if (typeof window === "undefined") return "dark";
-    const stored = localStorage.getItem("theme") as Theme | null;
-    if (stored === "light" || stored === "dark") return stored;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    let stored: string | null = null;
+    try {
+      stored = window.localStorage.getItem("theme");
+    } catch {
+      return "dark";
+    }
+    if (stored === "light") return "light";
+    // Dark-first: dark is the default unless user explicitly chose light
+    return "dark";
   });
 
   useEffect(() => {
@@ -28,14 +34,23 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       root.classList.remove("dark");
       root.setAttribute("data-theme", "light");
     }
-    localStorage.setItem("theme", theme);
+    try {
+      window.localStorage.setItem("theme", theme);
+    } catch {
+      // Theme changes still work for the current page when storage is unavailable.
+    }
   }, [theme]);
 
   // Listen to OS theme changes if user hasn't explicitly set a preference
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const handleChange = (e: MediaQueryListEvent) => {
-      const stored = localStorage.getItem("theme");
+      let stored: string | null = null;
+      try {
+        stored = window.localStorage.getItem("theme");
+      } catch {
+        return;
+      }
       if (!stored) {
         setThemeState(e.matches ? "dark" : "light");
       }

@@ -1,146 +1,86 @@
-import { Github, Linkedin, Mail, ArrowUp, Code2 } from "lucide-react";
+import { Github, Linkedin, Mail, ArrowUp } from "lucide-react";
+
+const socials = [
+  { icon: Github, href: "https://github.com/Yerosan-Girma", label: "GitHub" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/yerosan-girma-30005b37a", label: "LinkedIn" },
+  { icon: Mail, href: "mailto:yerosang463@gmail.com", label: "Email" },
+];
+
+const footerLinks = [
+  { label: "About", id: "about" },
+  { label: "Skills", id: "skills" },
+  { label: "Projects", id: "projects" },
+  { label: "Experience", id: "experience" },
+  { label: "Contact", id: "contact" },
+];
 
 export function Footer() {
   const scrollTo = (id: string) => {
-    const target = document.getElementById(id);
-    if (!target) return;
-
-    const lenis = (window as any).lenis;
-    if (lenis) {
-      lenis.scrollTo(target, { offset: -70 });
-    } else {
-      const yOffset = -70;
-      const y = target.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
-
-  const scrollToTop = () => {
-    const lenis = (window as any).lenis;
-    if (lenis) {
-      lenis.scrollTo(0);
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
-    <footer className="border-t border-slate-200/90 dark:border-white/[0.07] bg-white/80 dark:bg-[#070A12] py-8 md:py-14 sm:py-18 relative overflow-hidden transition-colors duration-300">
-      {/* Subtle footer glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[200px] bg-gradient-to-b from-blue-500/[0.04] dark:from-blue-500/[0.06] to-transparent pointer-events-none" />
+    <footer className="border-t border-border-subtle py-10 sm:py-12 relative overflow-hidden">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
 
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 md:px-10 lg:px-12 relative z-10">
-        <div className="flex flex-col md:grid md:grid-cols-12 gap-8 md:gap-10 md:gap-y-0 sm:gap-12 mb-8 md:mb-12 md:items-start text-left">
-          {/* Brand Panel */}
-          <div className="md:col-span-5">
-            <div
-              className="flex items-center gap-3 mb-4 group cursor-pointer"
-              onClick={scrollToTop}
-            >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-blue-500 to-cyan-400 p-[1.5px] shadow-sm group-hover:shadow-blue-500/30 transition-shadow duration-200">
-                <div className="w-full h-full bg-slate-900 rounded-[9px] flex items-center justify-center">
-                  <span className="text-white text-xs font-mono font-bold tracking-wider">YG</span>
-                </div>
-              </div>
-              <div>
-                <span className="text-slate-900 dark:text-white font-bold tracking-tight text-xl sm:text-2xl block leading-tight">
-                  Yerosan Girma
-                </span>
-                <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                  Full-Stack Engineer
-                </span>
-              </div>
-            </div>
-            <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed max-w-sm font-normal">
-              Building scalable, user-centric web applications with clean modular code, normalized databases, and modern
-              reactive user interfaces.
+        <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-8 sm:gap-12 items-start mb-8">
+          {/* Brand */}
+          <div>
+            <p className="font-display font-semibold text-foreground tracking-tight text-lg mb-1">
+              Yerosan Girma
             </p>
-            <div className="mt-4 flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Addis Ababa, Ethiopia • Open to Opportunities</span>
-            </div>
-
-            {/* Social Icons */}
-            <div className="flex gap-3 mt-5">
-              {[
-                { icon: Github, href: "https://github.com/Yerosan-Girma", label: "GitHub" },
-                { icon: Linkedin, href: "https://www.linkedin.com/in/yerosan-girma-30005b37a", label: "LinkedIn" },
-                { icon: Mail, href: "mailto:yerosang463@gmail.com", label: "Email" },
-              ].map((soc) => (
+            <p className="font-mono text-xs text-muted-foreground mb-4">
+              Full-Stack Developer · Addis Ababa, Ethiopia
+            </p>
+            <div className="flex items-center gap-2">
+              {socials.map((s) => (
                 <a
-                  key={soc.label}
-                  href={soc.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={soc.label}
-                  className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 hover:border-blue-400/60 dark:hover:border-cyan-400/40 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer shadow-sm"
-                  aria-label={soc.label}
+                  key={s.label}
+                  href={s.href}
+                  target={s.href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={s.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                  className="w-9 h-9 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:text-cyan-500 dark:hover:text-cyan-400 hover:border-cyan-400/50 transition-colors cursor-pointer"
+                  aria-label={s.label}
                 >
-                  <soc.icon size={16} />
+                  <s.icon size={14} />
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Quick Links Panel */}
-          <div className="md:col-span-4">
-            <h4 className="text-slate-900 dark:text-white text-xs font-mono font-bold tracking-wider uppercase mb-4 flex items-center gap-2">
-              <Code2 size={12} className="text-blue-600 dark:text-cyan-400" />
-              Navigation
-            </h4>
-            <div className="flex flex-col gap-2">
-              {[
-                { label: "Home", id: "home" },
-                { label: "About", id: "about" },
-                { label: "Skills", id: "skills" },
-                { label: "Projects", id: "projects" },
-                { label: "Services", id: "services" },
-                { label: "Experience", id: "experience" },
-                { label: "Activity", id: "github-section" },
-                { label: "Contact", id: "contact" },
-              ].map((link) => (
+          {/* Nav links */}
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground/70 mb-3">Navigate</p>
+            <div className="flex flex-col gap-1.5">
+              {footerLinks.map(({ label, id }) => (
                 <button
-                  key={link.id}
-                  onClick={() => scrollTo(link.id)}
-                  className="py-2 px-4 text-left text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-cyan-400 text-sm transition-colors duration-200 font-medium cursor-pointer flex items-center"
+                  key={id}
+                  onClick={() => scrollTo(id)}
+                  className="text-left text-sm text-muted-foreground hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors cursor-pointer"
                 >
-                  {link.label}
+                  {label}
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Back to Top */}
-          <div className="md:col-span-3 flex flex-col items-start gap-4">
-            <h4 className="text-slate-900 dark:text-white text-xs font-mono font-bold tracking-wider uppercase flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-              Quick Actions
-            </h4>
-
+          {/* Back to top */}
+          <div>
             <button
               onClick={scrollToTop}
-              className="py-2.5 px-5 inline-flex w-full sm:w-auto justify-center sm:justify-start items-center gap-2 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.12] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 text-sm font-semibold transition-all duration-200 cursor-pointer shadow-sm active:scale-95"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors cursor-pointer"
+              aria-label="Back to top"
             >
-              <ArrowUp size={14} />
-              <span>Back to Top</span>
-            </button>
-
-            <button
-              onClick={() => scrollTo("contact")}
-              className="py-2.5 px-5 inline-flex w-full sm:w-auto justify-center sm:justify-start items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-all duration-200 cursor-pointer shadow-md shadow-blue-600/30 hover:shadow-blue-500/40 active:scale-95"
-            >
-              <Mail size={14} />
-              <span>Hire Me</span>
+              <span>Back to top</span>
+              <ArrowUp size={12} />
             </button>
           </div>
         </div>
 
-        {/* Bottom copyright line */}
-        <div className="pt-5 md:pt-7 border-t border-slate-200/80 dark:border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 font-mono">
+        <div className="pt-5 border-t border-border-subtle flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono text-muted-foreground/60">
           <p>© {new Date().getFullYear()} Yerosan Girma. All rights reserved.</p>
-          <p className="text-[11px]">
-            Engineered with React 18 · TypeScript · Tailwind CSS · Vite
-          </p>
+          <p>Built with React · TypeScript · Tailwind CSS · Vite</p>
         </div>
       </div>
     </footer>

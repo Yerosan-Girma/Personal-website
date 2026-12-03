@@ -96,7 +96,7 @@ export function LoadingScreen({ onDone }: LoadingScreenProps) {
           transition={{ delay: 0.8 }}
           className="text-cyan-400/60 text-xs mb-10 tracking-widest uppercase font-medium"
         >
-          Full Stack Software Engineer
+          Full-Stack Developer
         </motion.p>
 
         {/* Loader elements */}
