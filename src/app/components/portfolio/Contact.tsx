@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, AnimatePresence, useInView } from "motion/react";
+import emailjs from "@emailjs/browser";
 import {
   Mail,
   Github,
@@ -15,6 +16,19 @@ import {
 } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 import { SectionGlow } from "./SectionGlow";
+
+const DEFAULT_WEB3FORMS_KEY = "5114320f-8202-46c0-a706-f21bc385f91a";
+const DEFAULT_EMAILJS_CONFIG = {
+  serviceId: "service_zbdi773",
+  templateId: "template_2n8n6iw",
+  publicKey: "uqqy2Shg06aXNjM77",
+};
+
+function resolveEnvValue(value: string | undefined, fallback: string): string {
+  const trimmed = value?.trim();
+  if (!trimmed || trimmed.startsWith("your_")) return fallback;
+  return trimmed;
+}
 
 interface FormData {
   name: string;
@@ -110,16 +124,16 @@ export function Contact() {
     }
   };
 
-  const handleDirectEmail = () => {
-    const subject = encodeURIComponent(form.subject || "Full-Stack Engineering Inquiry");
+  const buildDirectEmailHref = () => {
+    const subject = encodeURIComponent(form.subject.trim() || "Full-Stack Engineering Inquiry");
     const body = encodeURIComponent(
-      `Hello Yerosan,\n\n${form.message || ""}\n\nBest regards,\n${form.name || "Client / Recruiter"}\n${form.email || ""}`
+      `Hello Yerosan,\n\n${form.message.trim() || ""}\n\nBest regards,\n${form.name.trim() || "Client / Recruiter"}\n${form.email.trim() || ""}`
     );
-    window.open(`mailto:yerosang463@gmail.com?subject=${subject}&body=${body}`, "_blank");
+    return `mailto:yerosang463@gmail.com?subject=${subject}&body=${body}`;
   };
 
-  // NOTE: Web3Forms integration preserved exactly as originally implemented.
-  // The access key is read from the environment and never logged or exposed.
+  // Primary delivery via Web3Forms with automatic EmailJS fallback so the form
+  // continues to work even if environment variables are unset on static hosts.
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
@@ -127,44 +141,100 @@ export function Contact() {
     setStatus("loading");
     setErrorMessage("");
 
-    const web3formsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+    const payload = {
+      name: form.name.trim(),
+      email: form.email.trim(),
+      subject: form.subject.trim() || "Portfolio Inquiry",
+      message: form.message.trim(),
+    };
 
-    if (!web3formsKey) {
-      setErrorMessage("The message form is not configured. Use the email link to send your message directly.");
-      setStatus("error");
-      return;
-    }
+    const web3formsKey = resolveEnvValue(
+      import.meta.env.VITE_WEB3FORMS_ACCESS_KEY,
+      DEFAULT_WEB3FORMS_KEY
+    );
+
+    const emailJsConfig = {
+      serviceId: resolveEnvValue(import.meta.env.VITE_EMAILJS_SERVICE_ID, DEFAULT_EMAILJS_CONFIG.serviceId),
+      templateId: resolveEnvValue(import.meta.env.VITE_EMAILJS_TEMPLATE_ID, DEFAULT_EMAILJS_CONFIG.templateId),
+      publicKey: resolveEnvValue(import.meta.env.VITE_EMAILJS_PUBLIC_KEY, DEFAULT_EMAILJS_CONFIG.publicKey),
+    };
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: web3formsKey,
-          name: form.name,
-          email: form.email,
-          subject: form.subject || "Portfolio Inquiry",
-          message: form.message,
-          from_name: `${form.name} (Portfolio Inquiry)`,
-        }),
-      });
+      let delivered = false;
+      let lastError = "Unable to complete automated delivery.";
 
-      const data = await response.json();
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: web3formsKey,
+            name: payload.name,
+            email: payload.email,
+            replyto: payload.email,
+            subject: payload.subject,
+            message: payload.message,
+            from_name: `${payload.name} (Portfolio Inquiry)`,
+          }),
+        });
 
-      if (data.success) {
-        setStatus("success");
-        setForm({ name: "", email: "", subject: "", message: "" });
-        setTimeout(() => setStatus("idle"), 6000);
-      } else {
-        throw new Error(data.message || "Gateway response indicated failure.");
+        const data = await response.json().catch(() => null);
+        if (response.ok && data?.success) {
+          delivered = true;
+        } else {
+          lastError = data?.message || `Web3Forms request failed (${response.status}).`;
+        }
+      } catch (err: unknown) {
+        if (err instanceof Error && err.message) {
+          lastError = err.message;
+        }
       }
-    } catch (err: any) {
-      console.warn("Contact form gateway notice:", err?.message || err);
+
+      if (!delivered) {
+        try {
+          await emailjs.send(
+            emailJsConfig.serviceId,
+            emailJsConfig.templateId,
+            {
+              from_name: payload.name,
+              from_email: payload.email,
+              reply_to: payload.email,
+              subject: payload.subject,
+              message: payload.message,
+              to_name: "Yerosan Girma",
+              to_email: "yerosang463@gmail.com",
+            },
+            { publicKey: emailJsConfig.publicKey }
+          );
+          delivered = true;
+        } catch (err: unknown) {
+          const emailJsMessage =
+            typeof err === "object" && err !== null && "text" in err
+              ? String((err as { text: unknown }).text)
+              : err instanceof Error
+                ? err.message
+                : "";
+          if (emailJsMessage) {
+            lastError = emailJsMessage;
+          }
+        }
+      }
+
+      if (!delivered) {
+        throw new Error(lastError);
+      }
+
+      setStatus("success");
+      setForm({ name: "", email: "", subject: "", message: "" });
+      window.setTimeout(() => setStatus("idle"), 6000);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "";
+      console.warn("Contact form gateway notice:", msg || err);
       setErrorMessage(
-        err?.message || "Automated form delivery was unable to complete. You can send directly via your email client."
+        msg || "Automated form delivery was unable to complete. You can send directly via your email client."
       );
       setStatus("error");
     }
@@ -424,14 +494,13 @@ export function Contact() {
                     </div>
                     <div className="pt-2 border-t border-rose-500/20 flex items-center justify-between gap-2 flex-wrap">
                       <span>Send via your email app instead:</span>
-                      <button
-                        type="button"
-                        onClick={handleDirectEmail}
+                      <a
+                        href={buildDirectEmailHref()}
                         className="px-3 py-1.5 min-h-[44px] sm:min-h-0 rounded-md bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs cursor-pointer flex items-center gap-1.5 transition-colors"
                       >
                         <Mail size={12} />
                         <span>Email app</span>
-                      </button>
+                      </a>
                     </div>
                   </motion.div>
                 )}
