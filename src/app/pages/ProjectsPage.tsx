@@ -67,7 +67,7 @@ export function ProjectsPage() {
                 title="Four more products,"
                 titleAccent="built end-to-end"
                 align="left"
-                lead="Additional full-stack web applications covering multi-vendor commerce, real-time seminars, digital savings groups, and hospitality."
+                lead="Additional full-stack applications covering multi-vendor commerce, real-time seminars, digital savings groups, and team collaboration."
               />
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 lg:gap-6">

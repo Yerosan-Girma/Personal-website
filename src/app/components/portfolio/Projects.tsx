@@ -39,7 +39,7 @@ export function Projects() {
               More Work · {moreProjects.length} Projects
             </p>
             <p className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mt-1">
-              Explore MarketHub, WabiSeminar Live, Digital Equb, and Future Cafe.
+              Explore MarketHub, WabiSeminar Live, Digital Equb, and TeamFlow.
             </p>
           </div>
           <Link
