@@ -15,12 +15,12 @@ A personal portfolio for **Yerosan Girma**, a Software Engineering student at Ha
 - **Dark & Light Modes:** Seamless theme switching with OS preference auto-detection and persistent storage.
 - **Interactive Resume Modal:** Integrated, printable/downloadable Curriculum Vitae viewer (`window.print()` formatted for A4/Letter).
 - **Selected Projects:** Project summaries, implementation notes, technologies, source links, and live sites where available:
-  1. **Kiray Bet (ኪራይ ቤት)** — Ethiopian Home Rental Marketplace (Featured Flagship)
-  2. **E-Learning Platform** — Course Management & Automated Certification System
-  3. **MarketHub** — Multi-Vendor E-Commerce Platform with Stripe
-  4. **WabiSeminar Live** — Low-Latency Seminar & WebSocket Communication
-  5. **Digital Equb (ዲጂታል እቁብ)** — Rotational Savings Fintech Platform
-  6. **Future Cafe** — Restaurant Menu & Table Reservation
+  1. **Future Cafe** — Restaurant Menu & Table Reservation
+  2. **Kiray Bet (ኪራይ ቤት)** — Ethiopian Home Rental Marketplace
+  3. **E-Learning Platform** — Course Management & Automated Certification System
+  4. **MarketHub** — Multi-Vendor E-Commerce Platform with Stripe
+  5. **WabiSeminar Live** — Real-Time Seminar & Video Meeting Platform
+  6. **Digital Equb (ዲጂታል እቁብ)** — Rotational Savings Fintech Platform
   7. **TeamFlow** — Project Management & Team Collaboration
 - **Recruiter-Friendly Technical Skills:** Scannable, filterable skill directory across Frontend, Backend, Databases, and DevOps with real-time search.
 - **GitHub:** A direct profile link and source links beside the relevant projects.
