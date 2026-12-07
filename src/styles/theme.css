@@ -284,7 +284,36 @@
 }
 
 .dark .grain-overlay {
-  opacity: 0.35;
+  opacity: 0.18;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.section-eyebrow::before {
+  content: "";
+  width: 1.7rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #22d3ee, #818cf8);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.5);
+}
+
+.hero-portrait {
+  overflow: hidden;
+  border: 1px solid rgba(34, 211, 238, 0.38);
+  border-radius: 2rem;
+  background: var(--surface);
+  box-shadow:
+    0 26px 72px -22px rgba(34, 211, 238, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.hero-portrait-shade {
+  background: linear-gradient(180deg, transparent 62%, rgba(6, 9, 19, 0.36));
 }
 
 /* =============================================
@@ -308,48 +337,48 @@
 .section-glow--cyan-tl {
   width: 70vmax; height: 70vmax;
   top: -30vmax; left: -22vmax;
-  background: radial-gradient(circle, rgba(34, 211, 238, 0.10) 0%, rgba(34, 211, 238, 0.04) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.14) 0%, rgba(34, 211, 238, 0.06) 45%, transparent 70%);
 }
 .section-glow--violet-br {
   width: 75vmax; height: 75vmax;
   bottom: -35vmax; right: -25vmax;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.10) 0%, rgba(139, 92, 246, 0.04) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.13) 0%, rgba(139, 92, 246, 0.05) 45%, transparent 70%);
 }
 .section-glow--cyan-bl {
   width: 65vmax; height: 65vmax;
   bottom: -28vmax; left: -20vmax;
-  background: radial-gradient(circle, rgba(34, 211, 238, 0.08) 0%, rgba(34, 211, 238, 0.03) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.12) 0%, rgba(34, 211, 238, 0.05) 45%, transparent 70%);
 }
 .section-glow--violet-tr {
   width: 68vmax; height: 68vmax;
   top: -30vmax; right: -22vmax;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.09) 0%, rgba(139, 92, 246, 0.035) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.13) 0%, rgba(139, 92, 246, 0.05) 45%, transparent 70%);
 }
 .section-glow--emerald-tr {
   width: 62vmax; height: 62vmax;
   top: -26vmax; right: -18vmax;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.03) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, rgba(16, 185, 129, 0.05) 45%, transparent 70%);
 }
 .section-glow--amber-bl {
   width: 60vmax; height: 60vmax;
   bottom: -26vmax; left: -16vmax;
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.07) 0%, rgba(245, 158, 11, 0.025) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.10) 0%, rgba(245, 158, 11, 0.04) 45%, transparent 70%);
 }
 
 /* Dark theme gets slightly stronger presence */
 .dark .section-glow--cyan-tl,
 .dark .section-glow--cyan-bl {
-  background: radial-gradient(circle, rgba(34, 211, 238, 0.13) 0%, rgba(34, 211, 238, 0.05) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.20) 0%, rgba(34, 211, 238, 0.08) 45%, transparent 70%);
 }
 .dark .section-glow--violet-br,
 .dark .section-glow--violet-tr {
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.13) 0%, rgba(139, 92, 246, 0.05) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.19) 0%, rgba(139, 92, 246, 0.07) 45%, transparent 70%);
 }
 .dark .section-glow--emerald-tr {
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.11) 0%, rgba(16, 185, 129, 0.04) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.17) 0%, rgba(16, 185, 129, 0.065) 45%, transparent 70%);
 }
 .dark .section-glow--amber-bl {
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.10) 0%, rgba(245, 158, 11, 0.035) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0.055) 45%, transparent 70%);
 }
 
 /* Disable drift on small screens and reduced-motion users;
@@ -380,7 +409,7 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 479px), (prefers-reduced-motion: reduce) {
   .bg-image-drift {
     animation: none;
     transform: scale(1.04);
@@ -445,5 +474,49 @@
   }
   .no-print {
     display: none !important;
+  }
+}
+
+/* Restrained glass surfaces let the shared backdrop add depth without reducing legibility. */
+.bg-surface.border.border-border {
+  border-color: color-mix(in srgb, var(--accent-cyan) 18%, var(--border));
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 280ms ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 48px -30px rgba(34, 211, 238, 0.48);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .bg-surface.border.border-border {
+    background-color: color-mix(in srgb, var(--surface) 76%, transparent);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+}
+
+.dark .bg-surface.border.border-border {
+  border-color: color-mix(in srgb, var(--accent-cyan) 24%, var(--border));
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .group.rounded-2xl.bg-surface.border.border-border {
+    transition:
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 240ms ease,
+      box-shadow 280ms ease;
+  }
+
+  .group.rounded-2xl.bg-surface.border.border-border:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--accent-cyan) 68%, var(--border));
+    box-shadow: 0 24px 58px -28px rgba(34, 211, 238, 0.58);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-glow {
+    animation: none !important;
+    transform: none !important;
   }
 }

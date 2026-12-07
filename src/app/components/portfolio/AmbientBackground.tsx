@@ -144,23 +144,23 @@ export function AmbientBackground() {
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 bg-background transition-colors duration-300"
+        className="pointer-events-none fixed inset-0 z-0 bg-background transition-colors duration-300"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       >
         <img
           src={heroBackdrop}
           alt=""
-          className="bg-image-drift w-full h-full object-cover object-center opacity-[0.06] dark:opacity-[0.22] select-none"
+          className="bg-image-drift w-full h-full object-cover object-center opacity-[0.16] dark:opacity-[0.38] select-none"
         />
       </div>
       {enabled && (
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 -z-10"
+          className="pointer-events-none fixed inset-0 z-0"
         />
       )}
       <div className="grain-overlay" aria-hidden="true" />
