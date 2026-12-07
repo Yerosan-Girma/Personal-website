@@ -30,7 +30,7 @@ export function SectionHeader({
       {/* Eyebrow */}
       {eyebrow && (
         <div className={`flex items-center gap-3 mb-3 ${centered ? "justify-center" : ""}`}>
-          <span className="font-mono text-xs font-bold tracking-[0.18em] uppercase text-cyan-700 dark:text-cyan-400">
+          <span className="section-eyebrow font-mono text-xs font-bold tracking-[0.18em] uppercase text-cyan-700 dark:text-cyan-400">
             {eyebrow}
           </span>
         </div>

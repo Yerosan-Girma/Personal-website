@@ -187,15 +187,9 @@ export function Hero({ onOpenResume }: HeroProps) {
               aria-hidden="true"
             />
 
-            {/* Portrait feathered using closest-side so alpha reaches 0 BEFORE touching box perimeter */}
+            {/* Framed portrait */}
             <div
-              className="relative z-10 w-[280px] sm:w-[340px] lg:w-[380px] xl:w-[410px] aspect-[4/5]"
-              style={{
-                WebkitMaskImage:
-                  "radial-gradient(ellipse 46% 48% at 50% 50%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.75) 68%, rgba(0,0,0,0) 99%)",
-                maskImage:
-                  "radial-gradient(ellipse 46% 48% at 50% 50%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.75) 68%, rgba(0,0,0,0) 99%)",
-              }}
+              className="hero-portrait relative z-10 w-[280px] sm:w-[340px] lg:w-[380px] xl:w-[410px] aspect-[4/5]"
             >
               <img
                 src={heroImg}
@@ -205,15 +199,7 @@ export function Hero({ onOpenResume }: HeroProps) {
                 width={410}
                 height={512}
               />
-              {/* Subtle atmospheric edge tint in dark mode to soften sky edges */}
-              <div
-                aria-hidden="true"
-                className="hidden dark:block pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "radial-gradient(ellipse 46% 48% at 50% 48%, transparent 50%, rgba(10, 18, 40, 0.35) 78%, rgba(6, 9, 19, 0.85) 100%)",
-                }}
-              />
+              <div aria-hidden="true" className="hero-portrait-shade pointer-events-none absolute inset-0" />
             </div>
           </motion.div>
 
