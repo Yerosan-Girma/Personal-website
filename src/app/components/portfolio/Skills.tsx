@@ -11,6 +11,7 @@ import {
 import { Code2, Server, Database, Wrench } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 import { TechIcon } from "./TechIcon";
+import { useTheme } from "../../context/ThemeContext";
 
 interface SkillLogo {
   iconName: string;
@@ -140,6 +141,34 @@ const skillSections: SkillSectionCard[] = [
 const ORBIT_RADIUS_PCT = 35;
 const SVG_CIRCUMFERENCE = 2 * Math.PI * ORBIT_RADIUS_PCT;
 
+const LIGHT_GLOW_MAP: Record<string, string> = {
+  "#61DAFB": "#0284C7",
+  "#3178C6": "#1D4ED8",
+  "#F7DF1E": "#B45309",
+  "#06B6D4": "#0E7490",
+  "#E34F26": "#C2410C",
+  "#8B5CF6": "#6D28D9",
+  "#A78BFA": "#7C3AED",
+  "#5FA04E": "#15803D",
+  "#94A3B8": "#334155",
+  "#38BDF8": "#0369A1",
+  "#22D3EE": "#0E7490",
+  "#F59E0B": "#B45309",
+  "#34D399": "#047857",
+  "#60A5FA": "#1D4ED8",
+  "#47A248": "#15803D",
+  "#F87171": "#B91C1C",
+  "#F03C2E": "#DC2626",
+  "#9135FF": "#7E22CE",
+  "#FF6C37": "#C2410C",
+  "#6172FF": "#4338CA",
+};
+
+function getSkillGlow(glow: string, isDark: boolean) {
+  if (isDark) return glow;
+  return LIGHT_GLOW_MAP[glow] ?? glow;
+}
+
 function OrbitalSkillCard({
   section,
   sectionIdx,
@@ -156,8 +185,10 @@ function OrbitalSkillCard({
   const [paused, setPaused] = useState(false);
 
   const total = section.items.length;
+  const { isDark } = useTheme();
   const activeIdx = ((stepCount % total) + total) % total;
   const activeSkill = section.items[activeIdx];
+  const activeGlow = getSkillGlow(activeSkill.glow, isDark);
   const SectionIcon = section.icon;
 
   // Smoothly rotatable orbit angle that pauses in-place on hover/focus
@@ -206,7 +237,8 @@ function OrbitalSkillCard({
       transition={{ duration: 0.48, delay: sectionIdx * 0.07, ease: [0.22, 1, 0.36, 1] }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className={`relative rounded-2xl sm:rounded-3xl border bg-surface/90 backdrop-blur-xs p-3.5 sm:p-6 overflow-hidden transition-colors duration-300 flex flex-col ${section.cardBorder}`}
+      style={isDark ? undefined : { boxShadow: "var(--shadow-card)" }}
+      className={`relative rounded-2xl sm:rounded-3xl border bg-surface dark:bg-surface/90 backdrop-blur-xs p-3.5 sm:p-6 overflow-hidden transition-colors duration-300 flex flex-col ${section.cardBorder}`}
     >
       {/* Top corner ambient radial accent */}
       <div
@@ -269,13 +301,13 @@ function OrbitalSkillCard({
 
       {/* Orbital Ring Stage */}
       <div className="relative z-10 flex-1 flex items-center justify-center py-5 sm:py-6">
-        <div className="relative w-[276px] h-[276px] sm:w-[356px] sm:h-[356px] select-none">
+        <div className="relative w-full max-w-[296px] sm:max-w-[356px] aspect-square select-none">
           {/* Dynamic ambient glow tied to the currently highlighted tech */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-10 rounded-full transition-colors duration-500 opacity-35 dark:opacity-45 blur-xl"
             style={{
-              background: `radial-gradient(circle, ${activeSkill.glow}45 0%, transparent 70%)`,
+              background: `radial-gradient(circle, ${activeGlow}45 0%, transparent 70%)`,
             }}
           />
 
@@ -329,7 +361,7 @@ function OrbitalSkillCard({
                     y1={y1}
                     x2={x2}
                     y2={y2}
-                    stroke={isActive ? skill.glow : "currentColor"}
+                    stroke={isActive ? getSkillGlow(skill.glow, isDark) : "currentColor"}
                     strokeWidth={isActive ? "0.7" : "0.35"}
                     strokeOpacity={isActive ? 0.85 : 0.45}
                     className={isActive ? "transition-all duration-300" : "text-border"}
@@ -353,7 +385,7 @@ function OrbitalSkillCard({
                   cy="50"
                   r={ORBIT_RADIUS_PCT}
                   fill="none"
-                  stroke={activeSkill.glow}
+                  stroke={activeGlow}
                   strokeWidth="1.15"
                   strokeLinecap="round"
                   strokeDasharray={`${tailLength} ${SVG_CIRCUMFERENCE}`}
@@ -365,7 +397,7 @@ function OrbitalSkillCard({
                   cx="50"
                   cy={50 - ORBIT_RADIUS_PCT}
                   r="1.45"
-                  fill={activeSkill.glow}
+                  fill={activeGlow}
                 />
               </m.g>
             </svg>
@@ -412,8 +444,8 @@ function OrbitalSkillCard({
                               : { type: "spring", stiffness: 260, damping: 20 }
                           }
                           style={{
-                            borderColor: skill.glow,
-                            boxShadow: `0 0 18px -2px ${skill.glow}80`,
+                            borderColor: getSkillGlow(skill.glow, isDark),
+                            boxShadow: `0 0 18px -2px ${getSkillGlow(skill.glow, isDark)}80`,
                           }}
                           className="pointer-events-none absolute -inset-1.5 rounded-full border-2"
                           aria-hidden="true"
@@ -424,8 +456,8 @@ function OrbitalSkillCard({
                         style={
                           isActive
                             ? {
-                                borderColor: skill.glow,
-                                boxShadow: `0 8px 20px -6px ${skill.glow}55`,
+                                borderColor: getSkillGlow(skill.glow, isDark),
+                                boxShadow: `0 8px 20px -6px ${getSkillGlow(skill.glow, isDark)}55`,
                               }
                             : undefined
                         }
@@ -468,7 +500,7 @@ function OrbitalSkillCard({
                 >
                   <div
                     className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-border flex items-center justify-center mb-1.5 bg-surface-sunken"
-                    style={{ boxShadow: `0 0 16px -4px ${activeSkill.glow}75` }}
+                    style={{ boxShadow: `0 0 16px -4px ${activeGlow}75` }}
                   >
                     <TechIcon name={activeSkill.iconName} className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>

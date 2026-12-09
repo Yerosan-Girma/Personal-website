@@ -284,8 +284,8 @@ export function About() {
               />
             </div>
 
-            {/* 4 aligned step dots on desktop */}
-            <div className="hidden lg:grid grid-cols-4 gap-8 -mt-2.5 relative z-10">
+            {/* 4 aligned step dots */}
+            <div className="grid grid-cols-4 gap-3 sm:gap-5 lg:gap-8 -mt-2.5 relative z-10">
               {pillars.map((p, i) => {
                 const isActive = activeIdx === i;
                 return (
@@ -365,11 +365,11 @@ export function About() {
                     }
                     transition={{
                       type: "spring",
-                      stiffness: 260,
-                      damping: 22,
+                      stiffness: 210,
+                      damping: 24,
                     }}
                     whileTap={reducedMotion ? undefined : { scale: 0.98 }}
-                    className={`group relative rounded-2xl border bg-surface p-5 transition-colors duration-300 cursor-pointer overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col justify-between ${
+                    className={`group relative rounded-2xl border bg-surface p-4 sm:p-5 shadow-[var(--shadow-card)] transition-colors duration-300 cursor-pointer overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col justify-between ${
                       isActive ? `z-20 ${p.activeRing}` : "z-10 border-border hover:border-border-strong"
                     }`}
                   >
@@ -378,7 +378,7 @@ export function About() {
                       <m.div
                         layoutId="focus-card-glider"
                         transition={{ type: "spring", stiffness: 280, damping: 26 }}
-                        className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-b from-white/[0.05] to-transparent"
+                        className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-b from-primary/[0.08] dark:from-white/[0.05] to-transparent"
                         aria-hidden="true"
                       />
                     )}
@@ -393,7 +393,7 @@ export function About() {
                           repeat: Infinity,
                           ease: "easeInOut",
                         }}
-                        className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.05] to-transparent"
+                        className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-primary/[0.08] dark:via-white/[0.05] to-transparent"
                       />
                     )}
 

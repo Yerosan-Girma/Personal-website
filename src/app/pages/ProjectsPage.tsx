@@ -81,7 +81,7 @@ export function ProjectsPage() {
           ref={progressRef}
           aria-hidden="true"
           style={{ transform: "scaleX(0)" }}
-          className="fixed top-0 left-0 right-0 h-[2px] bg-primary origin-left z-[60] pointer-events-none transition-transform duration-75"
+          className="fixed top-0 left-0 right-0 h-[2px] bg-primary origin-left z-[60] pointer-events-none"
         />
 
         <div className="relative z-[2] max-w-full overflow-x-clip flex-1 flex flex-col">

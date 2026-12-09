@@ -1,14 +1,32 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 interface SmoothScrollProps {
   paused?: boolean;
 }
 
+interface LenisLike {
+  raf: (t: number) => void;
+  destroy: () => void;
+  stop: () => void;
+  start: () => void;
+}
+
 /**
- * SmoothScroll — Dynamically loads Lenis after initial paint idle
- * so it adds zero critical-path JS and zero TBT during hydration.
+ * SmoothScroll — Dynamically loads a single persistent Lenis instance
+ * after initial paint idle and pauses cleanly without destroying state.
  */
 export function SmoothScroll({ paused = false }: SmoothScrollProps) {
+  const lenisRef = useRef<LenisLike | null>(null);
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
+
+  useEffect(() => {
+    const instance = lenisRef.current;
+    if (!instance) return;
+    if (paused) instance.stop();
+    else instance.start();
+  }, [paused]);
+
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarse = window.matchMedia("(pointer: coarse)").matches;
@@ -17,7 +35,6 @@ export function SmoothScroll({ paused = false }: SmoothScrollProps) {
     let cancelled = false;
     let started = false;
     let rafId = 0;
-    let instance: { raf: (t: number) => void; destroy: () => void; stop: () => void } | null = null;
 
     const startLenis = async () => {
       if (started || cancelled) return;
@@ -27,13 +44,14 @@ export function SmoothScroll({ paused = false }: SmoothScrollProps) {
         if (cancelled) return;
 
         const lenis = new Lenis({
-          duration: 1.0,
+          duration: 1.15,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           smoothWheel: true,
+          wheelMultiplier: 0.95,
           anchors: true,
         });
-        instance = lenis;
-        if (paused) lenis.stop();
+        lenisRef.current = lenis;
+        if (pausedRef.current) lenis.stop();
 
         const raf = (time: number) => {
           lenis.raf(time);
@@ -47,14 +65,17 @@ export function SmoothScroll({ paused = false }: SmoothScrollProps) {
 
     const events: (keyof WindowEventMap)[] = ["wheel", "touchmove", "keydown"];
     events.forEach((ev) => window.addEventListener(ev, startLenis, { once: true, passive: true }));
+    const idleTimer = window.setTimeout(startLenis, 900);
 
     return () => {
       cancelled = true;
+      window.clearTimeout(idleTimer);
       events.forEach((ev) => window.removeEventListener(ev, startLenis));
       cancelAnimationFrame(rafId);
-      instance?.destroy();
+      lenisRef.current?.destroy();
+      lenisRef.current = null;
     };
-  }, [paused]);
+  }, []);
 
   return null;
 }

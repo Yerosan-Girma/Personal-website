@@ -68,7 +68,7 @@ export function ProjectCard({
       >
         <div
           className={`relative aspect-[16/9] w-full overflow-hidden ${
-            isContain ? "bg-[#0c1020]" : "bg-surface-sunken"
+            isContain ? "bg-surface-raised dark:bg-[#0c1020]" : "bg-surface-sunken"
           }`}
         >
           <OptimizedPicture
@@ -123,7 +123,7 @@ export function ProjectCard({
     return (
       <m.article
         {...motionProps}
-        className="group rounded-3xl border border-border bg-surface p-5 sm:p-7 lg:p-8 hover:border-primary/45 transition-colors duration-300 text-left"
+        className="group rounded-3xl border border-border bg-surface p-5 sm:p-7 lg:p-8 shadow-[var(--shadow-card)] hover:border-primary/45 transition-colors duration-300 text-left"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
           <div className={`lg:col-span-7 ${isFlipped ? "lg:order-2" : ""}`}>{browserMockup}</div>
@@ -162,7 +162,7 @@ export function ProjectCard({
               ))}
             </div>
 
-            <div className="flex items-center justify-between gap-2 pt-4 border-t border-border-subtle">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t border-border-subtle">
               <div className="flex items-center gap-2">
                 {project.demo && (
                   <a
@@ -203,7 +203,7 @@ export function ProjectCard({
   return (
     <m.article
       {...motionProps}
-      className="group rounded-2xl border border-border bg-surface p-4 sm:p-5 hover:border-primary/45 transition-colors duration-300 text-left flex flex-col h-full"
+      className="group rounded-2xl border border-border bg-surface p-4 sm:p-5 shadow-[var(--shadow-card)] hover:border-primary/45 transition-colors duration-300 text-left flex flex-col h-full"
     >
       {browserMockup}
 
@@ -245,7 +245,7 @@ export function ProjectCard({
           )}
         </div>
 
-        <div className="mt-auto flex items-center justify-between gap-2 pt-3.5 border-t border-border-subtle">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2.5 pt-3.5 border-t border-border-subtle">
           <div className="flex items-center gap-2">
             {project.demo && (
               <a

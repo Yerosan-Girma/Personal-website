@@ -165,7 +165,7 @@ export function Hero({ onOpenResume }: HeroProps) {
             <div
               onPointerMove={handlePortraitMove}
               onPointerLeave={resetPortrait}
-              className="relative w-full max-w-[330px] sm:max-w-[380px] lg:max-w-[400px]"
+              className="relative w-full max-w-[296px] sm:max-w-[380px] lg:max-w-[400px]"
             >
               <div
                 aria-hidden="true"
@@ -195,7 +195,7 @@ export function Hero({ onOpenResume }: HeroProps) {
                   height={500}
                   className="w-full h-full object-cover object-[center_14%] select-none brightness-[0.94] contrast-[1.06] saturate-[0.92]"
                 />
-                <div className="pointer-events-none absolute inset-x-3.5 bottom-3.5 z-20 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-background/82 backdrop-blur-md border border-border-strong/70">
+                <div className="pointer-events-none absolute inset-x-3.5 bottom-3.5 z-20 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-surface/90 dark:bg-background/82 backdrop-blur-md border border-border-strong/70 shadow-md">
                   <div className="text-left min-w-0">
                     <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
                       Software Engineering

@@ -30,13 +30,13 @@ export function PortfolioPage() {
   const progressRef = useRef<HTMLDivElement>(null);
   const { hash } = useLocation();
 
-  // Mount below-the-fold sections cleanly on first interaction or after initial idle window
+  // Mount below-the-fold sections cleanly on first interaction or brief post-paint idle
   useEffect(() => {
     if (mountBelowFold) return;
     const activate = () => setMountBelowFold(true);
     const events: (keyof WindowEventMap)[] = ["scroll", "wheel", "pointermove", "pointerdown", "keydown", "touchstart"];
     events.forEach((ev) => window.addEventListener(ev, activate, { once: true, passive: true }));
-    const timer = window.setTimeout(activate, 5500);
+    const timer = window.setTimeout(activate, 750);
     return () => {
       window.clearTimeout(timer);
       events.forEach((ev) => window.removeEventListener(ev, activate));
@@ -110,7 +110,7 @@ export function PortfolioPage() {
         ref={progressRef}
         aria-hidden="true"
         style={{ transform: "scaleX(0)" }}
-        className="fixed top-0 left-0 right-0 h-[2px] bg-primary origin-left z-[60] pointer-events-none transition-transform duration-75"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-primary origin-left z-[60] pointer-events-none"
       />
 
       <div className="relative z-[2] max-w-full overflow-x-clip">
