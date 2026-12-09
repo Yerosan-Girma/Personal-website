@@ -282,7 +282,7 @@ export function Contact() {
         />
 
         {/* Validated inquiry form with inline logo links */}
-        <div className="max-w-3xl p-5 sm:p-8 rounded-2xl bg-surface border border-border text-left">
+        <div className="max-w-3xl p-5 sm:p-8 rounded-2xl bg-surface border border-border shadow-[var(--shadow-card)] text-left">
           <form onSubmit={handleSubmit} className="space-y-4" aria-busy={status === "loading"} noValidate>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>

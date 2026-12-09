@@ -5,38 +5,38 @@
    ============================================================================ */
 
 :root {
-  --background: oklch(0.98 0.005 85);
-  --foreground: oklch(0.16 0.02 255);
+  --background: oklch(0.962 0.008 248);
+  --foreground: oklch(0.165 0.025 256);
   --surface: oklch(1 0 0);
-  --surface-raised: oklch(0.945 0.008 245);
-  --surface-sunken: oklch(0.96 0.006 85);
+  --surface-raised: oklch(0.94 0.012 248);
+  --surface-sunken: oklch(0.955 0.01 248);
 
-  --ink-secondary: oklch(0.33 0.022 255);
-  --ink-muted: oklch(0.45 0.02 255);
+  --ink-secondary: oklch(0.34 0.024 256);
+  --ink-muted: oklch(0.47 0.022 256);
 
-  --primary: oklch(0.45 0.125 206);
+  --primary: oklch(0.50 0.155 218);
   --primary-foreground: oklch(0.99 0 0);
-  --primary-hover: oklch(0.39 0.125 206);
+  --primary-hover: oklch(0.44 0.16 220);
 
-  --accent-cyan: oklch(0.45 0.125 206);
-  --accent-warm: oklch(0.50 0.14 64);
-  --accent-emerald: oklch(0.40 0.135 162);
+  --accent-cyan: oklch(0.50 0.155 218);
+  --accent-warm: oklch(0.56 0.165 55);
+  --accent-emerald: oklch(0.47 0.145 162);
 
-  --border: oklch(0.2 0.02 255 / 0.13);
-  --border-subtle: oklch(0.2 0.02 255 / 0.08);
-  --border-strong: oklch(0.2 0.02 255 / 0.24);
-  --input-background: oklch(0.985 0.004 245);
-  --ring: oklch(0.50 0.125 206);
+  --border: oklch(0.22 0.025 256 / 0.13);
+  --border-subtle: oklch(0.22 0.025 256 / 0.08);
+  --border-strong: oklch(0.22 0.025 256 / 0.23);
+  --input-background: oklch(0.985 0.005 248);
+  --ring: oklch(0.50 0.155 218);
 
-  --success: oklch(0.52 0.14 162);
-  --warning: oklch(0.64 0.16 70);
+  --success: oklch(0.49 0.145 162);
+  --warning: oklch(0.62 0.165 65);
   --destructive: oklch(0.55 0.21 25);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --shadow-card: 0 1px 2px oklch(0.15 0.02 255 / 0.05), 0 12px 32px -16px oklch(0.15 0.02 255 / 0.08);
-  --shadow-elevated: 0 24px 56px -20px oklch(0.15 0.02 255 / 0.14);
+  --shadow-card: 0 1px 2px oklch(0.16 0.03 256 / 0.06), 0 12px 32px -16px oklch(0.16 0.03 256 / 0.12);
+  --shadow-elevated: 0 2px 6px oklch(0.16 0.03 256 / 0.06), 0 24px 56px -20px oklch(0.16 0.03 256 / 0.17);
 }
 
 .dark {
@@ -115,6 +115,12 @@
     scrollbar-gutter: stable;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     background-color: var(--background);
     color: var(--foreground);
@@ -189,6 +195,16 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 62%,
+      oklch(0.13 0.02 258 / 0.52) 100%
+    );
+}
+
+.dark .portrait-monolith::after {
   background:
     linear-gradient(
       to bottom,

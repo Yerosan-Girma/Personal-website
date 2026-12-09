@@ -144,7 +144,7 @@ function TimelineEntry({
       </div>
 
       {/* Milestone Card */}
-      <div className="flex-1 min-w-0 rounded-2xl p-5 sm:p-7 bg-surface border border-border hover:border-primary/40 transition-colors">
+      <div className="flex-1 min-w-0 rounded-2xl p-5 sm:p-7 bg-surface border border-border shadow-[var(--shadow-card)] hover:border-primary/40 transition-colors">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <span className="font-mono text-[11px] font-bold tracking-[0.14em] uppercase text-primary">
             {kindMeta[item.kind].label}
@@ -407,7 +407,7 @@ export function Experience({ onOpenResume }: ExperienceProps) {
               ref={progressLineRef}
               aria-hidden="true"
               style={{ transform: "scaleY(0)" }}
-              className="absolute left-[21px] sm:left-[25px] top-4 bottom-4 w-px bg-primary origin-top transition-transform duration-75"
+              className="absolute left-[21px] sm:left-[25px] top-4 bottom-4 w-px bg-primary origin-top"
             />
           )}
 
@@ -452,7 +452,7 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
-                className="group rounded-2xl p-5 sm:p-6 bg-surface border border-border hover:border-primary/45 transition-colors flex flex-col justify-between text-left"
+                className="group rounded-2xl p-5 sm:p-6 bg-surface border border-border shadow-[var(--shadow-card)] hover:border-primary/45 transition-colors flex flex-col justify-between text-left"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-4">

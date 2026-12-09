@@ -119,7 +119,7 @@ export function ProjectModal({
           <div className="relative bg-surface-sunken border-b border-border">
             <div
               className={`relative aspect-[16/9] max-h-[360px] w-full overflow-hidden ${
-                isContain ? "bg-[#0c1020]" : "bg-surface-sunken"
+                isContain ? "bg-surface-raised dark:bg-[#0c1020]" : "bg-surface-sunken"
               }`}
             >
               <OptimizedPicture
