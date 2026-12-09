@@ -309,21 +309,21 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
                 <div>
                   <div className="flex items-center justify-between font-semibold text-foreground">
-                    <span>Udacity certificate.pdf — Programming Fundamentals (Udacity)</span>
+                    <span>Programming Fundamentals Nanodegree — Udacity</span>
                     <span className="font-mono text-xs text-ink-muted">August 11, 2025</span>
                   </div>
                   <p className="text-ink-secondary text-xs">
-                    Verified Certificate Of Nanodegree Program Completion.
+                    Verified Certificate of Nanodegree Program Completion (Udacity certificate.pdf).
                   </p>
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between font-semibold text-foreground">
-                    <span>wabiskills.pdf — Full-Stack Development (Wabiskills)</span>
+                    <span>Full-Stack Development Program — Wabiskills</span>
                     <span className="font-mono text-xs text-ink-muted">May, 2026</span>
                   </div>
                   <p className="text-ink-secondary text-xs">
-                    Certificate of Achievement — 6-month training program in Full-Stack Development (Yomtech Global's Educational Platform).
+                    Certificate of Achievement — 6-month training program in Full-Stack Development (wabiskills.pdf).
                   </p>
                 </div>
 

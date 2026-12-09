@@ -26,6 +26,8 @@ export function ProjectModal({
   const reducedMotion = useReducedMotion();
 
   const images = project.screenshots.length > 0 ? project.screenshots : [project.image];
+  const labels = project.screenshotLabels ?? [];
+  const isContain = project.imageFit === "contain";
 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
@@ -115,13 +117,17 @@ export function ProjectModal({
 
         <div className="overflow-y-auto flex-1">
           <div className="relative bg-surface-sunken border-b border-border">
-            <div className="relative aspect-[16/9] max-h-[360px] w-full overflow-hidden">
+            <div
+              className={`relative aspect-[16/9] max-h-[360px] w-full overflow-hidden ${
+                isContain ? "bg-[#0c1020]" : "bg-surface-sunken"
+              }`}
+            >
               <OptimizedPicture
                 src={images[activeIdx]}
-                alt={`${project.title} screenshot ${activeIdx + 1}`}
+                alt={`${project.title} — ${labels[activeIdx] ?? `screenshot ${activeIdx + 1}`}`}
                 sizes="(max-width: 768px) 100vw, 860px"
                 loading="eager"
-                className="w-full h-full object-cover object-top"
+                className={`w-full h-full ${isContain ? "object-contain p-2" : "object-cover object-top"}`}
               />
             </div>
 
@@ -150,20 +156,27 @@ export function ProjectModal({
                       key={i}
                       type="button"
                       onClick={() => setActiveIdx(i)}
-                      className={`h-10 w-16 rounded-md overflow-hidden shrink-0 border transition-all cursor-pointer ${
+                      className={`inline-flex items-center gap-2 p-1 pr-2.5 rounded-lg shrink-0 border transition-all cursor-pointer ${
                         activeIdx === i
-                          ? "border-primary ring-2 ring-primary/30"
-                          : "border-border opacity-60 hover:opacity-100"
+                          ? "border-primary bg-primary/10 text-primary"
+                          : "border-border bg-surface-sunken text-ink-muted hover:text-foreground"
                       }`}
-                      aria-label={`View screenshot ${i + 1}`}
+                      aria-label={`View ${labels[i] ?? `screenshot ${i + 1}`}`}
                     >
-                      <OptimizedPicture
-                        src={shot}
-                        alt=""
-                        sizes="64px"
-                        loading="lazy"
-                        className="w-full h-full object-cover object-top"
-                      />
+                      <span className="h-8 w-14 rounded overflow-hidden shrink-0 border border-border-subtle block">
+                        <OptimizedPicture
+                          src={shot}
+                          alt=""
+                          sizes="56px"
+                          loading="lazy"
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </span>
+                      {labels[i] && (
+                        <span className="font-mono text-[10px] font-bold whitespace-nowrap">
+                          {labels[i]}
+                        </span>
+                      )}
                     </button>
                   ))}
                 </div>

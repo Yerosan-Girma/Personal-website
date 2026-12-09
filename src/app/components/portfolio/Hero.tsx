@@ -1,12 +1,11 @@
 import { useRef } from "react";
-import { Github, Linkedin, Mail, ArrowRight, FileText, MapPin, Command } from "lucide-react";
+import { Github, Linkedin, Mail, ArrowRight, FileText, MapPin } from "lucide-react";
 import heroImg from "../image/yeroimage1.jpg";
 import { OptimizedPicture } from "./OptimizedPicture";
 import { Magnetic } from "./Magnetic";
 
 interface HeroProps {
   onOpenResume: () => void;
-  onOpenCommand?: () => void;
 }
 
 const socials = [
@@ -15,7 +14,7 @@ const socials = [
   { icon: Mail, href: "mailto:yerosang463@gmail.com", label: "Email" },
 ];
 
-export function Hero({ onOpenResume, onOpenCommand }: HeroProps) {
+export function Hero({ onOpenResume }: HeroProps) {
   const monolithRef = useRef<HTMLDivElement>(null);
 
   const scrollTo = (id: string) => {
@@ -45,24 +44,36 @@ export function Hero({ onOpenResume, onOpenCommand }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 min-h-[100svh] lg:min-h-[92svh] overflow-hidden"
+      className="relative flex items-center pt-24 pb-16 sm:pt-28 sm:pb-20 lg:py-24 min-h-[100svh] lg:min-h-[92svh] overflow-hidden"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 -left-24 w-[480px] h-[480px] rounded-full opacity-25 dark:opacity-20"
+        style={{
+          background:
+            "radial-gradient(circle, color-mix(in oklch, var(--primary) 24%, transparent) 0%, transparent 68%)",
+        }}
+      />
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Editorial copy column — renders immediately at opacity 1 for fast FCP/LCP */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-border mb-6">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-accent-emerald/[0.08] border border-accent-emerald/25 mb-6">
               <span className="relative flex h-2 w-2 shrink-0">
+                <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-emerald opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-emerald" />
               </span>
-              <span className="font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-foreground">
+              <span className="font-mono text-[11px] font-bold tracking-[0.15em] uppercase text-foreground">
                 Open to opportunities
               </span>
             </div>
 
-            <p className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-primary mb-2.5">
-              Hello, I am
-            </p>
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <span aria-hidden="true" className="w-5 h-px bg-primary/70" />
+              <p className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-primary">
+                Hello, I'm
+              </p>
+            </div>
 
             <h1 className="type-display text-foreground mb-5">
               Yerosan{" "}
@@ -71,27 +82,42 @@ export function Hero({ onOpenResume, onOpenCommand }: HeroProps) {
               </span>
             </h1>
 
-            <p className="text-lg sm:text-2xl font-display font-semibold text-foreground tracking-tight leading-snug mb-4 max-w-[34ch]">
-              Building full-stack web applications —{" "}
-              <span className="text-primary">from UI to API</span>
+            <p className="text-xl sm:text-[26px] font-display font-semibold text-foreground tracking-tight leading-[1.26] mb-4 max-w-[38ch]">
+              Crafting fast, reliable web apps
+              <br className="hidden sm:inline" />{" "}
+              <span className="text-primary sm:whitespace-nowrap">from clean UI to API.</span>
             </p>
 
-            <p className="type-body text-ink-secondary mb-8 max-w-[54ch]">
-              I'm a Software Engineering student at{" "}
-              <strong className="text-foreground font-semibold">Haramaya University</strong>,
-              Addis Ababa. I build full-stack products with React, TypeScript, Node.js and
-              PostgreSQL — including{" "}
-              <strong className="text-foreground font-semibold">TeamFlow</strong>,{" "}
-              <strong className="text-foreground font-semibold">Kiray Bet</strong>, and{" "}
-              <strong className="text-foreground font-semibold">Digital Equb</strong>.
+            <p className="type-body text-ink-secondary mb-6 max-w-[50ch]">
+              I focus on responsive user interfaces, predictable backend services, and real-time
+              features built for everyday use.
             </p>
+
+            <div className="flex flex-wrap items-center gap-2 mb-8">
+              {[
+                { label: "Interface Systems", dot: "bg-primary" },
+                { label: "REST & Real-Time APIs", dot: "bg-accent-emerald" },
+                { label: "Structured Data", dot: "bg-accent-warm" },
+              ].map((pillar) => (
+                <span
+                  key={pillar.label}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface/85 border border-border font-mono text-[11px] font-semibold text-ink-secondary"
+                >
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${pillar.dot} shrink-0`}
+                    aria-hidden="true"
+                  />
+                  <span>{pillar.label}</span>
+                </span>
+              ))}
+            </div>
 
             <div className="flex flex-wrap items-center gap-3 mb-8">
               <Magnetic>
                 <button
                   type="button"
                   onClick={() => scrollTo("projects")}
-                  className="inline-flex items-center gap-2.5 h-11 px-6 rounded-xl bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-sm transition-colors cursor-pointer active:scale-[0.98] group shrink-0"
+                  className="inline-flex items-center gap-2.5 h-11 px-6 rounded-xl bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-sm transition-all cursor-pointer active:scale-[0.98] group shrink-0 shadow-[0_10px_28px_-8px_color-mix(in_oklch,var(--primary)_50%,transparent)]"
                 >
                   <span>View Projects</span>
                   <ArrowRight
@@ -106,24 +132,12 @@ export function Hero({ onOpenResume, onOpenCommand }: HeroProps) {
                 <button
                   type="button"
                   onClick={onOpenResume}
-                  className="inline-flex items-center gap-2 h-11 px-5 rounded-xl border border-border-strong bg-surface hover:border-primary/60 text-foreground hover:text-primary font-semibold text-sm transition-colors cursor-pointer active:scale-[0.98] shrink-0"
+                  className="inline-flex items-center gap-2 h-11 px-5 rounded-xl border border-border-strong bg-surface hover:bg-surface-raised/60 hover:border-primary/60 text-foreground hover:text-primary font-semibold text-sm transition-colors cursor-pointer active:scale-[0.98] shrink-0"
                 >
                   <FileText size={15} aria-hidden="true" />
                   <span>View CV</span>
                 </button>
               </Magnetic>
-
-              {onOpenCommand && (
-                <button
-                  type="button"
-                  onClick={onOpenCommand}
-                  className="hidden sm:inline-flex items-center gap-1.5 h-11 px-3.5 rounded-xl text-xs font-mono text-ink-muted hover:text-foreground transition-colors cursor-pointer"
-                  aria-label="Open quick jump palette"
-                >
-                  <Command size={13} aria-hidden="true" />
-                  <span>K</span>
-                </button>
-              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5 pt-5 border-t border-border-subtle w-full max-w-md">
@@ -181,6 +195,20 @@ export function Hero({ onOpenResume, onOpenCommand }: HeroProps) {
                   height={500}
                   className="w-full h-full object-cover object-[center_14%] select-none brightness-[0.94] contrast-[1.06] saturate-[0.92]"
                 />
+                <div className="pointer-events-none absolute inset-x-3.5 bottom-3.5 z-20 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-background/82 backdrop-blur-md border border-border-strong/70">
+                  <div className="text-left min-w-0">
+                    <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
+                      Software Engineering
+                    </p>
+                    <p className="text-xs font-semibold text-foreground truncate">
+                      Product & Systems Builder
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-surface-sunken border border-border font-mono text-[10px] font-bold text-ink-secondary shrink-0 tabular-nums">
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald" aria-hidden="true" />
+                    GMT+3
+                  </span>
+                </div>
               </div>
             </div>
           </div>

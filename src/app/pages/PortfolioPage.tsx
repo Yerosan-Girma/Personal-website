@@ -120,10 +120,7 @@ export function PortfolioPage() {
         />
 
         <main id="main-content">
-          <Hero
-            onOpenResume={() => setIsResumeOpen(true)}
-            onOpenCommand={() => setCommandOpen(true)}
-          />
+          <Hero onOpenResume={() => setIsResumeOpen(true)} />
 
           {mountBelowFold ? (
             <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>

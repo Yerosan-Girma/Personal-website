@@ -33,6 +33,7 @@ interface TimelineItem {
 }
 
 interface CertificateItem {
+  title: string;
   filename: string;
   fileUrl: string;
   credentialType: string;
@@ -90,9 +91,10 @@ const timeline: TimelineItem[] = [
 
 const certificates: CertificateItem[] = [
   {
+    title: "Programming Fundamentals Nanodegree",
     filename: "Udacity certificate.pdf",
     fileUrl: udacityCertPdf,
-    credentialType: "Verified Certificate Of Nanodegree Program Completion",
+    credentialType: "Verified Certificate of Nanodegree Program Completion",
     program: "Programming Fundamentals",
     issuer: "Udacity (Part of Accenture)",
     recipient: "Yerosan Girma Tesema",
@@ -100,6 +102,7 @@ const certificates: CertificateItem[] = [
     verifyUrl: "https://www.udacity.com/certificate/e/8db48284-61cc-11f0-b5f3-a3d9d500b06b",
   },
   {
+    title: "Full-Stack Development Program",
     filename: "wabiskills.pdf",
     fileUrl: wabiskillsCertPdf,
     credentialType: "Certificate of Achievement",
@@ -291,10 +294,10 @@ function CertificateModal({
                 id="certificate-modal-title"
                 className="text-sm sm:text-base font-display font-bold text-foreground truncate"
               >
-                {cert.filename}
+                {cert.title}
               </h3>
               <p className="font-mono text-[11px] font-medium text-ink-muted truncate">
-                {cert.program} · {cert.date}
+                {cert.filename} · {cert.date}
               </p>
             </div>
           </div>
@@ -381,14 +384,14 @@ export function Experience({ onOpenResume }: ExperienceProps) {
 
   return (
     <section id="experience" className="py-16 sm:py-24 lg:py-28 relative overflow-hidden">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeader
           index="04"
           eyebrow="Background"
           title="Education,"
           titleAccent="training & certificates"
           align="left"
-          lead="Academic foundation, intensive full-stack training, and verified program certificates."
+          lead="Academic foundation in Software Engineering, intensive full-stack training, and verified certificates."
         />
 
         {/* Education & Training Timeline with scroll-drawn spine */}
@@ -466,8 +469,8 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                     </div>
                   </div>
 
-                  <h3 className="text-base sm:text-lg font-display font-bold text-foreground leading-snug break-words">
-                    {cert.filename}
+                  <h3 className="text-base sm:text-lg font-display font-bold text-foreground leading-snug">
+                    {cert.title}
                   </h3>
                   <p className="text-xs sm:text-sm font-bold text-primary mt-1">
                     {cert.program}
@@ -488,6 +491,12 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                         Recipient:
                       </span>
                       <span>{cert.recipient}</span>
+                    </p>
+                    <p>
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-ink-muted mr-1.5">
+                        File:
+                      </span>
+                      <span className="font-mono text-[11px] text-ink-muted">{cert.filename}</span>
                     </p>
                   </div>
                 </div>

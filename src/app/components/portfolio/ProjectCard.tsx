@@ -23,8 +23,10 @@ export function ProjectCard({
   const [activeShot, setActiveShot] = useState(0);
   const reducedMotion = useReducedMotion();
   const shots = project.screenshots.length > 0 ? project.screenshots : [project.image];
+  const labels = project.screenshotLabels ?? [];
   const displayIndex = `0${index + 1}`;
   const CardHeading = headingAs;
+  const isContain = project.imageFit === "contain";
 
   const motionProps = immediate
     ? {
@@ -64,10 +66,14 @@ export function ProjectCard({
         className="block w-full relative overflow-hidden bg-surface-sunken cursor-pointer focus-visible:outline-offset-[-2px]"
         aria-label={`Inspect ${project.title} case study`}
       >
-        <div className="relative aspect-[16/9] w-full overflow-hidden">
+        <div
+          className={`relative aspect-[16/9] w-full overflow-hidden ${
+            isContain ? "bg-[#0c1020]" : "bg-surface-sunken"
+          }`}
+        >
           <OptimizedPicture
             src={shots[activeShot] ?? project.image}
-            alt={`${project.title} — ${project.subtitle}`}
+            alt={`${project.title} — ${labels[activeShot] ?? project.subtitle}`}
             sizes={
               variant === "featured"
                 ? "(max-width: 1024px) 100vw, 640px"
@@ -75,7 +81,11 @@ export function ProjectCard({
             }
             loading={immediate ? "eager" : "lazy"}
             decoding={immediate ? "sync" : "async"}
-            className="w-full h-full object-cover object-top transition-transform duration-500 ease-out md:group-hover/frame:scale-[1.03]"
+            className={`w-full h-full transition-transform duration-500 ease-out ${
+              isContain
+                ? "object-contain p-1.5 md:group-hover/frame:scale-[1.02]"
+                : "object-cover object-top md:group-hover/frame:scale-[1.03]"
+            }`}
           />
         </div>
       </button>
@@ -92,7 +102,7 @@ export function ProjectCard({
                   ? "border-primary ring-2 ring-primary/25 opacity-100"
                   : "border-border opacity-55 hover:opacity-90"
               }`}
-              aria-label={`Preview ${project.title} screen ${i + 1}`}
+              aria-label={`Preview ${project.title} ${labels[i] ?? `screen ${i + 1}`}`}
             >
               <OptimizedPicture
                 src={shot}
@@ -152,31 +162,33 @@ export function ProjectCard({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-border-subtle">
-              {project.demo && (
+            <div className="flex items-center justify-between gap-2 pt-4 border-t border-border-subtle">
+              <div className="flex items-center gap-2">
+                {project.demo && (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 h-10 px-3 sm:px-4 rounded-xl bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <span>Live Demo</span>
+                    <ExternalLink size={12} aria-hidden="true" />
+                  </a>
+                )}
                 <a
-                  href={project.demo}
+                  href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs transition-colors"
+                  className="inline-flex items-center gap-1.5 h-10 px-3 sm:px-3.5 rounded-xl border border-border-strong bg-surface-sunken text-foreground text-xs font-semibold hover:border-primary/60 hover:text-primary transition-colors whitespace-nowrap shrink-0"
                 >
-                  <span>Live Demo</span>
-                  <ExternalLink size={12} aria-hidden="true" />
+                  <Github size={13} aria-hidden="true" />
+                  <span>Code</span>
                 </a>
-              )}
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl border border-border-strong bg-surface-sunken text-foreground text-xs font-semibold hover:border-primary/60 hover:text-primary transition-colors"
-              >
-                <Github size={13} aria-hidden="true" />
-                <span>Code</span>
-              </a>
+              </div>
               <button
                 type="button"
                 onClick={onOpen}
-                className="ml-auto inline-flex items-center gap-1 h-10 px-3 rounded-xl text-xs font-mono font-bold text-primary hover:bg-primary/10 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 h-10 px-2.5 sm:px-3 rounded-xl text-xs font-mono font-bold text-primary hover:bg-primary/10 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>Case Study</span>
                 <ArrowUpRight size={14} aria-hidden="true" />
@@ -233,31 +245,33 @@ export function ProjectCard({
           )}
         </div>
 
-        <div className="mt-auto flex flex-wrap items-center gap-2 pt-3.5 border-t border-border-subtle">
-          {project.demo && (
+        <div className="mt-auto flex items-center justify-between gap-2 pt-3.5 border-t border-border-subtle">
+          <div className="flex items-center gap-2">
+            {project.demo && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs transition-colors whitespace-nowrap"
+              >
+                <span>Live</span>
+                <ExternalLink size={11} aria-hidden="true" />
+              </a>
+            )}
             <a
-              href={project.demo}
+              href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs transition-colors"
+              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-border-strong bg-surface-sunken text-foreground text-xs font-semibold hover:border-primary/60 hover:text-primary transition-colors whitespace-nowrap"
             >
-              <span>Live</span>
-              <ExternalLink size={11} aria-hidden="true" />
+              <Github size={12} aria-hidden="true" />
+              <span>Code</span>
             </a>
-          )}
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-border-strong bg-surface-sunken text-foreground text-xs font-semibold hover:border-primary/60 hover:text-primary transition-colors"
-          >
-            <Github size={12} aria-hidden="true" />
-            <span>Code</span>
-          </a>
+          </div>
           <button
             type="button"
             onClick={onOpen}
-            className="ml-auto inline-flex items-center gap-1 h-9 px-2.5 rounded-lg text-xs font-mono font-bold text-primary hover:bg-primary/10 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 h-9 px-2.5 rounded-lg text-xs font-mono font-bold text-primary hover:bg-primary/10 transition-colors cursor-pointer whitespace-nowrap"
           >
             <span>More</span>
             <ArrowUpRight size={13} aria-hidden="true" />

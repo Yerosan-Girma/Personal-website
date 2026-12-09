@@ -8,13 +8,32 @@ import {
   CheckCircle,
   AlertCircle,
   MapPin,
-  Copy,
-  Check,
   Loader2,
-  ArrowUpRight,
 } from "lucide-react";
 import { toast } from "./Toast";
 import { SectionHeader } from "./SectionHeader";
+
+function TelegramIcon({
+  size = 18,
+  className = "",
+}: {
+  size?: number;
+  strokeWidth?: number;
+  className?: string;
+}) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+    </svg>
+  );
+}
 
 const DEFAULT_WEB3FORMS_KEY = "5114320f-8202-46c0-a706-f21bc385f91a";
 const DEFAULT_EMAILJS_CONFIG = {
@@ -72,6 +91,13 @@ const contactChannels = [
     icon: MapPin,
     isExternal: true,
   },
+  {
+    name: "Telegram",
+    value: "@PROTONPASSID16",
+    href: "https://t.me/PROTONPASSID16",
+    icon: TelegramIcon,
+    isExternal: true,
+  },
 ];
 
 const inputBase =
@@ -94,7 +120,6 @@ export function Contact() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
-  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const validate = (): boolean => {
     const errs: FormErrors = {};
@@ -114,20 +139,6 @@ export function Contact() {
     }
     setErrors(errs);
     return Object.keys(errs).length === 0;
-  };
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText("yerosang463@gmail.com");
-      setCopiedEmail(true);
-      toast.success("Email copied to clipboard", {
-        description: "yerosang463@gmail.com",
-      });
-      window.setTimeout(() => setCopiedEmail(false), 2400);
-    } catch {
-      setCopiedEmail(false);
-      toast.error("Copy unavailable — yerosang463@gmail.com");
-    }
   };
 
   const buildDirectEmailHref = () => {
@@ -267,81 +278,12 @@ export function Contact() {
           title="Let's build something"
           titleAccent="together"
           align="left"
-          lead="Hiring, internships, or project collaborations — reach out through any channel or the form."
+          lead="Open to full-stack roles, internships, and software collaborations."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Channels rail */}
-          <div className="lg:col-span-5 text-left">
-            <div className="border border-border rounded-2xl overflow-hidden bg-surface divide-y divide-border-subtle">
-              {contactChannels.map((item) => {
-                const Icon = item.icon;
-                const isEmail = item.name === "Email";
-                return (
-                  <div
-                    key={item.name}
-                    className="flex items-center justify-between gap-2 px-4 py-4 group hover:bg-surface-raised/50 transition-colors"
-                  >
-                    <a
-                      href={item.href}
-                      target={item.isExternal ? "_blank" : "_self"}
-                      rel={item.isExternal ? "noopener noreferrer" : undefined}
-                      className="flex items-center gap-3.5 min-w-0 flex-1 cursor-pointer py-0.5"
-                    >
-                      <span className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0">
-                        <Icon size={17} className="text-primary" strokeWidth={2.1} aria-hidden="true" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
-                          {item.name}
-                        </p>
-                        <p className="text-sm font-bold text-foreground group-hover:text-primary transition-colors truncate">
-                          {item.value}
-                        </p>
-                      </div>
-                    </a>
-
-                    <div className="flex items-center shrink-0">
-                      {isEmail && (
-                        <button
-                          type="button"
-                          onClick={handleCopyEmail}
-                          title="Copy email address"
-                          className="w-11 h-11 md:w-9 md:h-9 rounded-lg flex items-center justify-center text-ink-secondary hover:text-primary hover:bg-surface-sunken transition-colors cursor-pointer"
-                          aria-label="Copy email address"
-                        >
-                          {copiedEmail ? (
-                            <Check size={16} className="text-accent-emerald" />
-                          ) : (
-                            <Copy size={15} />
-                          )}
-                        </button>
-                      )}
-                      {item.isExternal && (
-                        <a
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-11 h-11 md:w-9 md:h-9 rounded-lg flex items-center justify-center text-ink-secondary group-hover:text-primary transition-colors"
-                          aria-label={`Open ${item.name}`}
-                        >
-                          <ArrowUpRight size={16} />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <p className="mt-4 text-xs font-mono font-medium text-ink-muted leading-relaxed">
-              GMT+3 · Email is the fastest way to reach me.
-            </p>
-          </div>
-
-          {/* Validated inquiry form */}
-          <div className="lg:col-span-7 p-5 sm:p-8 rounded-2xl bg-surface border border-border text-left">
-            <form onSubmit={handleSubmit} className="space-y-4" aria-busy={status === "loading"} noValidate>
+        {/* Validated inquiry form with inline logo links */}
+        <div className="max-w-3xl p-5 sm:p-8 rounded-2xl bg-surface border border-border text-left">
+          <form onSubmit={handleSubmit} className="space-y-4" aria-busy={status === "loading"} noValidate>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="contact-name" className={labelClass}>
@@ -468,23 +410,44 @@ export function Contact() {
                 )}
               </div>
 
-              <button
-                type="submit"
-                disabled={status === "loading"}
-                className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-60 text-primary-foreground font-bold text-sm transition-colors cursor-pointer active:scale-[0.98]"
-              >
-                {status === "loading" ? (
-                  <>
-                    <Loader2 size={15} className="animate-spin" aria-hidden="true" />
-                    <span>Sending…</span>
-                  </>
-                ) : (
-                  <>
-                    <Send size={14} aria-hidden="true" />
-                    <span>Send message</span>
-                  </>
-                )}
-              </button>
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                <button
+                  type="submit"
+                  disabled={status === "loading"}
+                  className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-60 text-primary-foreground font-bold text-sm transition-colors cursor-pointer active:scale-[0.98]"
+                >
+                  {status === "loading" ? (
+                    <>
+                      <Loader2 size={15} className="animate-spin" aria-hidden="true" />
+                      <span>Sending…</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send size={14} aria-hidden="true" />
+                      <span>Send message</span>
+                    </>
+                  )}
+                </button>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  {contactChannels.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <a
+                        key={item.name}
+                        href={item.href}
+                        target={item.isExternal ? "_blank" : undefined}
+                        rel={item.isExternal ? "noopener noreferrer" : undefined}
+                        title={item.value}
+                        aria-label={`${item.name}: ${item.value}`}
+                        className="w-11 h-11 rounded-xl border border-primary/35 bg-primary/[0.1] flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all cursor-pointer shrink-0 shadow-[0_6px_18px_-8px_color-mix(in_oklch,var(--primary)_50%,transparent)]"
+                      >
+                        <Icon size={18} strokeWidth={2.1} aria-hidden="true" />
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
 
               <AnimatePresence>
                 {status === "success" && (
@@ -531,7 +494,6 @@ export function Contact() {
                 )}
               </AnimatePresence>
             </form>
-          </div>
         </div>
       </div>
     </section>

@@ -9,6 +9,16 @@ import cafe_webp_480 from "../../assets/optimized/cafe-480w.webp";
 import cafe_avif_960 from "../../assets/optimized/cafe-960w.avif";
 import cafe_webp_960 from "../../assets/optimized/cafe-960w.webp";
 import cafe_orig from "../components/image/cafe.jpg";
+import cafeMenu_avif_480 from "../../assets/optimized/cafe-menu-480w.avif";
+import cafeMenu_webp_480 from "../../assets/optimized/cafe-menu-480w.webp";
+import cafeMenu_avif_960 from "../../assets/optimized/cafe-menu-960w.avif";
+import cafeMenu_webp_960 from "../../assets/optimized/cafe-menu-960w.webp";
+import cafeMenu_orig from "../components/image/cafe-menu.jpg";
+import cafeReservation_avif_480 from "../../assets/optimized/cafe-reservation-480w.avif";
+import cafeReservation_webp_480 from "../../assets/optimized/cafe-reservation-480w.webp";
+import cafeReservation_avif_960 from "../../assets/optimized/cafe-reservation-960w.avif";
+import cafeReservation_webp_960 from "../../assets/optimized/cafe-reservation-960w.webp";
+import cafeReservation_orig from "../components/image/cafe-reservation.jpg";
 import kirayHero_avif_480 from "../../assets/optimized/kiray-bet-hero-480w.avif";
 import kirayHero_webp_480 from "../../assets/optimized/kiray-bet-hero-480w.webp";
 import kirayHero_avif_960 from "../../assets/optimized/kiray-bet-hero-960w.avif";
@@ -29,6 +39,16 @@ import eLearn_webp_480 from "../../assets/optimized/e-learn-480w.webp";
 import eLearn_avif_960 from "../../assets/optimized/e-learn-960w.avif";
 import eLearn_webp_960 from "../../assets/optimized/e-learn-960w.webp";
 import eLearn_orig from "../components/image/e-learn.jpg";
+import eLearnCourses_avif_480 from "../../assets/optimized/e-learn-courses-480w.avif";
+import eLearnCourses_webp_480 from "../../assets/optimized/e-learn-courses-480w.webp";
+import eLearnCourses_avif_960 from "../../assets/optimized/e-learn-courses-960w.avif";
+import eLearnCourses_webp_960 from "../../assets/optimized/e-learn-courses-960w.webp";
+import eLearnCourses_orig from "../components/image/e-learn-courses.jpg";
+import eLearnCertificate_avif_480 from "../../assets/optimized/e-learn-certificate-480w.avif";
+import eLearnCertificate_webp_480 from "../../assets/optimized/e-learn-certificate-480w.webp";
+import eLearnCertificate_avif_960 from "../../assets/optimized/e-learn-certificate-960w.avif";
+import eLearnCertificate_webp_960 from "../../assets/optimized/e-learn-certificate-960w.webp";
+import eLearnCertificate_orig from "../components/image/e-learn-certificate.jpg";
 import ecommerce_avif_480 from "../../assets/optimized/ecommerce-480w.avif";
 import ecommerce_webp_480 from "../../assets/optimized/ecommerce-480w.webp";
 import ecommerce_avif_960 from "../../assets/optimized/ecommerce-960w.avif";
@@ -107,9 +127,25 @@ export const optimizedImages = {
     src: cafe_orig,
     avifSrcSet: `${cafe_avif_480} 480w, ${cafe_avif_960} 960w`,
     webpSrcSet: `${cafe_webp_480} 480w, ${cafe_webp_960} 960w`,
-    width: 1410,
-    height: 805,
-    blurDataUrl: "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JZwAAW+yjGn73l8g/bMAA/qN+V+aPHGdnOzlIaS8dfC2JJw2Ib1aAhqvP54cCU3p65s1XC2g/C+WmpvCIVM450p/BAAAA",
+    width: 1440,
+    height: 810,
+    blurDataUrl: "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwAwCdASoUAAsAPu1iqk2ppaQiMAgBMB2JZwAAW+yZy4mvaXAIcAD+eT0MwCRcQdyFULL2NKfJ+e7Nc4rWznB2M0r0klS91swbqyxvYzeusF621eQGJKGRdU8QuAAA",
+  },
+  "cafe-menu.jpg": {
+    src: cafeMenu_orig,
+    avifSrcSet: `${cafeMenu_avif_480} 480w, ${cafeMenu_avif_960} 960w`,
+    webpSrcSet: `${cafeMenu_webp_480} 480w, ${cafeMenu_webp_960} 960w`,
+    width: 1440,
+    height: 810,
+    blurDataUrl: "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASoUAAsAPu1iqU2ppaQiMAgBMB2JZQCuHCHf/Zbi/ifQwiAA/vA15XCjKjn+6CEF608Z7xYRknVAc3J9+nZhkoxfaumKFWV/5615ADUwgzXmgsLvGE2qD3W1hRt1kBwX4AYpgAAA",
+  },
+  "cafe-reservation.jpg": {
+    src: cafeReservation_orig,
+    avifSrcSet: `${cafeReservation_avif_480} 480w, ${cafeReservation_avif_960} 960w`,
+    webpSrcSet: `${cafeReservation_webp_480} 480w, ${cafeReservation_webp_960} 960w`,
+    width: 1440,
+    height: 810,
+    blurDataUrl: "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACwAwCdASoUAAsAPu1kqU2ppaOiMAgBMB2JYwCsACHfJx7fVQNyWAD+8DnExEza1s8Ohl/+MaCJsc2FWxWiVeQXXAWMrE+thdMtIhHbSkp+dbYH7EZQxXL2tIwURQ7r2+20AA==",
   },
   "kiray-bet-hero.jpg": {
     src: kirayHero_orig,
@@ -143,6 +179,22 @@ export const optimizedImages = {
     height: 1170,
     blurDataUrl: "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBACdASoUAAwAPu1kqk4ppaQiMAgBMB2JQBdioAc+qA8gedYJ+tfqdgD+78RDNb3eNSR/yoSf8ioAHG7Iptz0fEoq1mat72H/jC/imAaDzGAesbP2WQRxPNJmkvd0+uiM/gEF9hwAUuiHUzl9XDo8gk0HnKqAo9TxgAAA",
   },
+  "e-learn-courses.jpg": {
+    src: eLearnCourses_orig,
+    avifSrcSet: `${eLearnCourses_avif_480} 480w, ${eLearnCourses_avif_960} 960w`,
+    webpSrcSet: `${eLearnCourses_webp_480} 480w, ${eLearnCourses_webp_960} 960w`,
+    width: 1440,
+    height: 810,
+    blurDataUrl: "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoUAAsAPu1kqU2ppaOiMAgBMB2JZQDG9YvC320i5VooKKDGAAD+78WfiRyoGACIjGLXVCrOulce+VXR02bn3XJmMk6iVCnGrVSse3uNbcU7178k0+pO6ZFk8IxsjnXMAAA=",
+  },
+  "e-learn-certificate.jpg": {
+    src: eLearnCertificate_orig,
+    avifSrcSet: `${eLearnCertificate_avif_480} 480w, ${eLearnCertificate_avif_960} 960w`,
+    webpSrcSet: `${eLearnCertificate_webp_480} 480w, ${eLearnCertificate_webp_960} 960w`,
+    width: 1440,
+    height: 810,
+    blurDataUrl: "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAwCdASoUAAsAPu1mqk2ppaQiMAgBMB2JYwDImCHfSg0yhNfIAAD+77zaHUrhTfXNMgnr6tZhyvxx3z0+0iFf86xuVIPZBm8qwuRYAAA=",
+  },
   "ecommerce.jpg": {
     src: ecommerce_orig,
     avifSrcSet: `${ecommerce_avif_480} 480w, ${ecommerce_avif_960} 960w`,
@@ -173,7 +225,7 @@ export const optimizedImages = {
     webpSrcSet: `${equbHero_webp_480} 480w, ${equbHero_webp_960} 960w`,
     width: 1440,
     height: 810,
-    blurDataUrl: "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoUAAsAPu1kqU2ppaQiMAgBMB2JYwCw7B52YyXfSeNt74AA/sBnQ3wjKob0w24aROYuczZB4BJOXd44bS4Fb4ydGVuu/NrYhQ65ozDooUO+/BCVyirqhSr87XzH6DxBkEkDUBga2nD2EI2JspqLGOLB8gdAoAAA",
+    blurDataUrl: "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBACdASoUAAsAPu1iqU2ppaOiMAgBMB2JYwCo9CHhbVqHTd0N2XS1QAAA/rx27uS+VS9N058ZSinonkGQ2B/s56ixi7u9xloWNR8xLx1swuH1iB2mKJWgAzo9J/mWfw4GeYqcLoSAGmN9+Yp5qEjwAAA=",
   },
   "equb-live-features.jpg": {
     src: equbFeatures_orig,

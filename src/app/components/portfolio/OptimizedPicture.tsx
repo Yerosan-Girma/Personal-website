@@ -47,6 +47,11 @@ export function OptimizedPicture({
         }
       : undefined;
 
+  const fetchPriorityAttr =
+    fetchPriority && fetchPriority !== "auto"
+      ? ({ fetchpriority: fetchPriority } as Record<string, string>)
+      : {};
+
   if (!asset) {
     return (
       <img
@@ -58,6 +63,7 @@ export function OptimizedPicture({
         width={imgWidth}
         height={imgHeight}
         draggable={draggable}
+        {...fetchPriorityAttr}
       />
     );
   }
@@ -73,11 +79,11 @@ export function OptimizedPicture({
         height={imgHeight}
         loading={loading}
         decoding={decoding}
-        fetchPriority={fetchPriority}
         draggable={draggable}
         onLoad={() => setLoaded(true)}
         style={placeholderStyle}
         className={className}
+        {...fetchPriorityAttr}
       />
     </picture>
   );

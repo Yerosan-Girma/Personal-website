@@ -1,4 +1,4 @@
-import { LazyMotion, domAnimation, MotionConfig } from "motion/react";
+import { LazyMotion, domMax, MotionConfig } from "motion/react";
 import { About } from "../components/portfolio/About";
 import { Skills } from "../components/portfolio/Skills";
 import { Projects } from "../components/portfolio/Projects";
@@ -16,7 +16,7 @@ function SectionDivider() {
 
 export function BelowFoldPortfolio() {
   return (
-    <LazyMotion features={domAnimation}>
+    <LazyMotion features={domMax}>
       <MotionConfig reducedMotion="user">
         <SectionDivider />
         <About />
