@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/react";
+import {
+  m,
+  AnimatePresence,
+  useReducedMotion,
+} from "motion/react";
 import {
   GraduationCap,
   Award,
@@ -14,7 +18,6 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
-import { SectionGlow } from "./SectionGlow";
 
 import udacityCertPdf from "../../../certificate/Udacity certificate.pdf";
 import wabiskillsCertPdf from "../../../certificate/wabiskills.pdf";
@@ -115,89 +118,101 @@ const kindMeta = {
 function TimelineEntry({
   item,
   index,
-  trigger,
   reducedMotion,
 }: {
   item: TimelineItem;
   index: number;
-  trigger: boolean;
   reducedMotion: boolean | null;
 }) {
   const [expanded, setExpanded] = useState(index === 0);
   const Icon = kindMeta[item.kind].icon;
 
   return (
-    <motion.div
+    <m.div
       initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-      animate={trigger ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.45, delay: 0.1 + index * 0.08 }}
-      className="relative flex items-start gap-3.5 sm:gap-7 text-left"
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.45, delay: index * 0.06 }}
+      className="relative flex items-start gap-4 sm:gap-7 text-left"
     >
-      {/* Bold Rounded-Square Node */}
-      <div className="relative z-10 w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-indigo-600 text-white border-4 border-background shadow-md shadow-indigo-600/25 flex items-center justify-center shrink-0">
-        <Icon size={20} className="sm:w-6 sm:h-6" strokeWidth={2.2} />
+      {/* Spine Milestone Node */}
+      <div className="relative z-10 w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-surface border border-border-strong text-primary shadow-sm flex items-center justify-center shrink-0">
+        <Icon size={20} strokeWidth={2.1} aria-hidden="true" />
       </div>
 
-      {/* Elevated High-Contrast Card */}
-      <div className="flex-1 min-w-0 rounded-2xl sm:rounded-3xl p-4 sm:p-7 bg-surface border border-border shadow-sm hover:border-cyan-500/45 dark:hover:border-indigo-400/45 transition-colors">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span className="font-mono text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase text-indigo-600 dark:text-indigo-400">
+      {/* Milestone Card */}
+      <div className="flex-1 min-w-0 rounded-2xl p-5 sm:p-7 bg-surface border border-border hover:border-primary/40 transition-colors">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span className="font-mono text-[11px] font-bold tracking-[0.14em] uppercase text-primary">
             {kindMeta[item.kind].label}
           </span>
-          <span className="px-2.5 py-0.5 rounded-full bg-surface-raised border border-border font-mono text-[11px] font-bold text-slate-800 dark:text-slate-200">
+          <span className="px-2.5 py-0.5 rounded-full bg-surface-sunken border border-border font-mono text-[11px] font-bold text-foreground tabular-nums">
             {item.period}
           </span>
         </div>
 
-        <h3 className="text-lg sm:text-xl lg:text-2xl font-extrabold font-display text-slate-950 dark:text-white leading-snug">
+        <h3 className="text-lg sm:text-xl lg:text-2xl font-display font-bold text-foreground leading-snug">
           {item.title}
         </h3>
-        <p className="text-sm font-semibold text-slate-700 dark:text-slate-200 mt-1">
-          <span className="text-cyan-700 dark:text-cyan-400 font-bold">{item.org}</span>
-          <span className="mx-1.5 text-slate-400 dark:text-slate-500">·</span>
+        <p className="text-sm font-semibold text-ink-secondary mt-1">
+          <span className="text-primary font-bold">{item.org}</span>
+          <span className="mx-1.5 text-ink-muted">·</span>
           <span>{item.location}</span>
         </p>
 
-        <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed mt-3 max-w-[64ch]">
+        <p className="text-sm sm:text-[15px] text-ink-secondary leading-relaxed mt-3 max-w-[65ch]">
           {item.desc}
         </p>
 
         {/* Highlights toggle */}
         <div className="mt-4 pt-3.5 border-t border-border-subtle">
           <button
-            onClick={() => setExpanded(!expanded)}
-            className="flex items-center gap-1.5 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] text-slate-900 dark:text-slate-100 hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors cursor-pointer py-1 min-h-[36px]"
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-foreground hover:text-primary transition-colors cursor-pointer py-1.5 min-h-[40px]"
             aria-expanded={expanded}
           >
             <span>Highlights</span>
-            <motion.span animate={{ rotate: expanded ? 180 : 0 }} className="inline-flex">
-              <ChevronDown size={14} strokeWidth={2.4} />
-            </motion.span>
+            <m.span
+              animate={{ rotate: expanded ? 180 : 0 }}
+              transition={{ duration: 0.2 }}
+              className="inline-flex"
+            >
+              <ChevronDown size={14} strokeWidth={2.3} aria-hidden="true" />
+            </m.span>
           </button>
 
           <AnimatePresence initial={false}>
             {expanded && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
+              <m.div
+                initial={reducedMotion ? false : { opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
+                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
                 transition={{ duration: 0.22 }}
                 className="overflow-hidden"
               >
                 <ul className="space-y-2.5 pt-2.5 pb-1">
                   {item.highlights.map((h, i) => (
-                    <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">
-                      <CheckCircle2 size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" strokeWidth={2.2} />
+                    <li
+                      key={i}
+                      className="flex items-start gap-2.5 text-xs sm:text-sm font-medium text-ink-secondary"
+                    >
+                      <CheckCircle2
+                        size={16}
+                        className="text-accent-emerald shrink-0 mt-0.5"
+                        strokeWidth={2.1}
+                        aria-hidden="true"
+                      />
                       <span className="leading-snug">{h}</span>
                     </li>
                   ))}
                 </ul>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -208,15 +223,42 @@ function CertificateModal({
   cert: CertificateItem;
   onClose: () => void;
 }) {
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const reducedMotion = useReducedMotion();
+
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
+    const previouslyFocused = document.activeElement as HTMLElement | null;
     document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key === "Tab" && modalRef.current) {
+        const focusables = modalRef.current.querySelectorAll<HTMLElement>(
+          'button, a[href], [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
+      previouslyFocused?.focus?.();
     };
   }, [onClose]);
 
@@ -225,32 +267,33 @@ function CertificateModal({
       className="fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
       onClick={onClose}
     >
-      <div className="fixed inset-0 bg-slate-950/85 backdrop-blur-md" />
-      <motion.div
-        initial={{ opacity: 0, scale: 0.96, y: 14 }}
+      <div className="fixed inset-0 bg-black/82 backdrop-blur-md" aria-hidden="true" />
+      <m.div
+        ref={modalRef}
+        initial={reducedMotion ? false : { opacity: 0, scale: 0.96, y: 14 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.96, y: 14 }}
+        exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
         transition={{ type: "spring", stiffness: 320, damping: 28 }}
-        className="relative z-10 w-full max-w-4xl rounded-2xl sm:rounded-3xl bg-surface border border-border shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
+        className="relative z-10 w-full max-w-4xl rounded-2xl bg-surface border border-border-strong shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]"
         role="dialog"
         aria-modal="true"
         aria-labelledby="certificate-modal-title"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-border bg-surface-raised">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-border bg-surface-sunken">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
-              <FileCheck2 size={16} />
+            <span className="w-8 h-8 rounded-lg bg-primary/15 border border-primary/25 text-primary flex items-center justify-center shrink-0">
+              <FileCheck2 size={16} aria-hidden="true" />
             </span>
             <div className="min-w-0 text-left">
               <h3
                 id="certificate-modal-title"
-                className="text-sm sm:text-base font-extrabold font-display text-slate-950 dark:text-white truncate"
+                className="text-sm sm:text-base font-display font-bold text-foreground truncate"
               >
                 {cert.filename}
               </h3>
-              <p className="font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-300 truncate">
+              <p className="font-mono text-[11px] font-medium text-ink-muted truncate">
                 {cert.program} · {cert.date}
               </p>
             </div>
@@ -261,23 +304,24 @@ function CertificateModal({
               href={cert.fileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-cyan-600 hover:bg-cyan-700 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-[#06070B] font-bold text-xs transition-colors"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs transition-colors"
             >
-              <ExternalLink size={13} />
+              <ExternalLink size={13} aria-hidden="true" />
               <span>Open PDF</span>
             </a>
             <a
               href={cert.fileUrl}
               download={cert.filename}
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border bg-surface text-slate-900 dark:text-white font-semibold text-xs hover:border-cyan-500/60 transition-colors"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border bg-surface text-foreground font-semibold text-xs hover:border-primary/60 transition-colors"
             >
-              <Download size={13} />
+              <Download size={13} aria-hidden="true" />
               <span className="hidden sm:inline">Download</span>
             </a>
             <button
+              ref={closeBtnRef}
               type="button"
               onClick={onClose}
-              className="w-9 h-9 rounded-lg border border-border bg-surface text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white flex items-center justify-center cursor-pointer"
+              className="w-10 h-10 sm:w-9 sm:h-9 rounded-lg border border-border bg-surface text-ink-secondary hover:text-foreground flex items-center justify-center cursor-pointer"
               aria-label="Close certificate preview"
             >
               <X size={16} />
@@ -286,14 +330,14 @@ function CertificateModal({
         </div>
 
         {/* Embedded PDF Viewer + Mobile Fallback Banner */}
-        <div className="flex-1 min-h-[60vh] bg-slate-900/95 flex flex-col">
-          <div className="sm:hidden px-4 py-2.5 bg-indigo-600/15 border-b border-indigo-500/25 flex items-center justify-between gap-2 text-xs text-slate-200">
+        <div className="flex-1 min-h-[60vh] bg-surface-sunken flex flex-col">
+          <div className="sm:hidden px-4 py-2.5 bg-primary/10 border-b border-primary/25 flex items-center justify-between gap-2 text-xs text-foreground">
             <span>If inline preview doesn't load on mobile:</span>
             <a
               href={cert.fileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-cyan-300 underline shrink-0"
+              className="font-bold text-primary underline shrink-0"
             >
               Tap to open PDF
             </a>
@@ -304,7 +348,7 @@ function CertificateModal({
             className="w-full flex-1 min-h-[62vh] border-0 bg-white"
           />
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 }
@@ -314,16 +358,32 @@ interface ExperienceProps {
 }
 
 export function Experience({ onOpenResume }: ExperienceProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const spineRef = useRef<HTMLDivElement>(null);
+  const progressLineRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const [activeCert, setActiveCert] = useState<CertificateItem | null>(null);
 
+  useEffect(() => {
+    if (reducedMotion) return;
+    const onScroll = () => {
+      const el = spineRef.current;
+      const line = progressLineRef.current;
+      if (!el || !line) return;
+      const rect = el.getBoundingClientRect();
+      const start = window.innerHeight * 0.75;
+      const progress = Math.min(1, Math.max(0, (start - rect.top) / Math.max(1, rect.height)));
+      line.style.transform = `scaleY(${progress})`;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [reducedMotion]);
+
   return (
-    <section id="experience" ref={ref} className="py-12 sm:py-16 lg:py-24 relative overflow-hidden">
-      <SectionGlow variant="emerald-tr" />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="experience" className="py-16 sm:py-24 lg:py-28 relative overflow-hidden">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeader
+          index="04"
           eyebrow="Background"
           title="Education,"
           titleAccent="training & certificates"
@@ -331,10 +391,22 @@ export function Experience({ onOpenResume }: ExperienceProps) {
           lead="Academic foundation, intensive full-stack training, and verified program certificates."
         />
 
-        {/* Education & Training Timeline */}
-        <div className="relative">
-          {/* Vertical spine */}
-          <div className="absolute left-[21px] sm:left-[27px] top-3 bottom-3 w-0.5 bg-slate-200 dark:bg-slate-800" />
+        {/* Education & Training Timeline with scroll-drawn spine */}
+        <div ref={spineRef} className="relative">
+          {/* Static rail */}
+          <div
+            aria-hidden="true"
+            className="absolute left-[21px] sm:left-[25px] top-4 bottom-4 w-px bg-border"
+          />
+          {/* Scroll-drawn progress spine */}
+          {!reducedMotion && (
+            <div
+              ref={progressLineRef}
+              aria-hidden="true"
+              style={{ transform: "scaleY(0)" }}
+              className="absolute left-[21px] sm:left-[25px] top-4 bottom-4 w-px bg-primary origin-top transition-transform duration-75"
+            />
+          )}
 
           <div className="space-y-6 sm:space-y-8">
             {timeline.map((item, idx) => (
@@ -342,84 +414,77 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                 key={item.title}
                 item={item}
                 index={idx}
-                trigger={inView}
                 reducedMotion={reducedMotion}
               />
             ))}
           </div>
         </div>
 
-        {/* Verified Certificates integrated into Experience */}
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.25 }}
-          className="mt-10 sm:mt-14 pt-8 sm:pt-10 border-t border-border-subtle"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-5 sm:mb-6">
-            <div className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
-                <ShieldCheck size={17} strokeWidth={2.2} />
+        {/* Verified Certificates Archive */}
+        <div className="mt-12 sm:mt-16 pt-10 border-t border-border">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div className="flex items-center gap-3">
+              <span className="w-9 h-9 rounded-xl bg-accent-emerald/15 border border-accent-emerald/30 text-accent-emerald flex items-center justify-center">
+                <ShieldCheck size={18} strokeWidth={2.1} aria-hidden="true" />
               </span>
               <div className="text-left">
-                <p className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-emerald-700 dark:text-emerald-400">
+                <p className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-accent-emerald">
                   Verified Certificates
                 </p>
-                <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
+                <p className="text-xs sm:text-sm font-medium text-ink-muted">
                   Original certificate PDFs — view inline or open directly
                 </p>
               </div>
             </div>
-            <span className="px-2.5 py-0.5 rounded-full bg-surface border border-border font-mono text-[11px] font-bold text-slate-800 dark:text-slate-200">
+            <span className="px-2.5 py-0.5 rounded-full bg-surface border border-border font-mono text-[11px] font-bold text-foreground tabular-nums">
               {certificates.length} PDFs
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {certificates.map((cert, idx) => (
-              <motion.div
+              <m.div
                 key={cert.filename}
-                initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.4, delay: 0.3 + idx * 0.08 }}
-                whileHover={reducedMotion ? undefined : { y: -3 }}
-                className="group rounded-2xl sm:rounded-3xl p-5 sm:p-6 bg-surface border border-border shadow-sm hover:border-cyan-500/50 dark:hover:border-cyan-400/45 transition-colors flex flex-col justify-between text-left"
+                initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+                className="group rounded-2xl p-5 sm:p-6 bg-surface border border-border hover:border-primary/45 transition-colors flex flex-col justify-between text-left"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-3 mb-3.5">
-                    <div className="w-11 h-11 rounded-2xl bg-indigo-600 text-white shadow-md shadow-indigo-600/20 flex items-center justify-center shrink-0">
-                      <FileCheck2 size={20} strokeWidth={2.2} />
+                  <div className="flex items-start justify-between gap-3 mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/25 text-primary flex items-center justify-center shrink-0">
+                      <FileCheck2 size={20} strokeWidth={2} aria-hidden="true" />
                     </div>
                     <div className="flex items-center gap-1.5 flex-wrap justify-end">
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 font-mono text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-300">
+                      <span className="px-2 py-0.5 rounded-full bg-accent-emerald/12 border border-accent-emerald/30 font-mono text-[10px] font-bold uppercase text-accent-emerald">
                         PDF
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-surface-raised border border-border font-mono text-[11px] font-bold text-slate-800 dark:text-slate-200">
+                      <span className="px-2.5 py-0.5 rounded-full bg-surface-sunken border border-border font-mono text-[11px] font-bold text-foreground">
                         {cert.date}
                       </span>
                     </div>
                   </div>
 
-                  {/* Original filename preserved as displayed certificate name */}
-                  <h3 className="text-base sm:text-lg font-extrabold font-display text-slate-950 dark:text-white leading-snug break-words">
+                  <h3 className="text-base sm:text-lg font-display font-bold text-foreground leading-snug break-words">
                     {cert.filename}
                   </h3>
-                  <p className="text-xs sm:text-sm font-bold text-cyan-700 dark:text-cyan-400 mt-1">
+                  <p className="text-xs sm:text-sm font-bold text-primary mt-1">
                     {cert.program}
                   </p>
-                  <p className="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-0.5">
+                  <p className="text-xs font-medium text-ink-muted mt-0.5">
                     {cert.credentialType}
                   </p>
 
-                  <div className="mt-3.5 pt-3 border-t border-border-subtle space-y-1 text-xs font-medium text-slate-700 dark:text-slate-300">
+                  <div className="mt-4 pt-3.5 border-t border-border-subtle space-y-1 text-xs font-medium text-ink-secondary">
                     <p>
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1.5">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-ink-muted mr-1.5">
                         Issued by:
                       </span>
-                      <span className="font-semibold text-slate-900 dark:text-white">{cert.issuer}</span>
+                      <span className="font-semibold text-foreground">{cert.issuer}</span>
                     </p>
                     <p>
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1.5">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-ink-muted mr-1.5">
                         Recipient:
                       </span>
                       <span>{cert.recipient}</span>
@@ -427,14 +492,13 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                   </div>
                 </div>
 
-                {/* Actions — work cleanly on desktop & mobile */}
-                <div className="mt-4 pt-3.5 border-t border-border-subtle flex flex-wrap items-center gap-2">
+                <div className="mt-5 pt-4 border-t border-border-subtle flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setActiveCert(cert)}
-                    className="inline-flex items-center justify-center gap-1.5 h-9 min-h-[40px] sm:min-h-0 px-3.5 rounded-lg bg-cyan-600 hover:bg-cyan-700 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-[#06070B] font-bold text-xs shadow-sm transition-colors cursor-pointer active:scale-[0.98]"
+                    className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-lg bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs transition-colors cursor-pointer active:scale-[0.98]"
                   >
-                    <Eye size={13} />
+                    <Eye size={13} aria-hidden="true" />
                     <span>View Certificate</span>
                   </button>
 
@@ -442,9 +506,9 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                     href={cert.fileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 h-9 min-h-[40px] sm:min-h-0 px-3 rounded-lg border border-border bg-surface-raised text-slate-900 dark:text-white font-semibold text-xs hover:border-cyan-500/60 dark:hover:border-cyan-400/50 transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-lg border border-border bg-surface-sunken text-foreground font-semibold text-xs hover:border-primary/60 transition-colors"
                   >
-                    <ExternalLink size={12} />
+                    <ExternalLink size={12} aria-hidden="true" />
                     <span>Open PDF</span>
                   </a>
 
@@ -453,30 +517,31 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                       href={cert.verifyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="ml-auto inline-flex items-center gap-1 text-xs font-bold text-cyan-700 dark:text-cyan-400 hover:underline"
+                      className="ml-auto inline-flex items-center gap-1 min-h-[40px] px-2 text-xs font-mono font-bold text-primary hover:underline"
                     >
                       <span>Verify</span>
-                      <ExternalLink size={11} />
+                      <ExternalLink size={11} aria-hidden="true" />
                     </a>
                   )}
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* Resume CTA */}
         {onOpenResume && (
-          <div className="mt-8 sm:mt-10 pt-5 sm:pt-6 border-t border-border-subtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
-            <p className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
-              <FileText size={15} className="text-cyan-700 dark:text-cyan-400" />
-              Need a printable copy?
+          <div className="mt-10 pt-6 border-t border-border-subtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+            <p className="flex items-center gap-2 text-sm font-medium text-ink-secondary">
+              <FileText size={15} className="text-primary" aria-hidden="true" />
+              <span>Need a printable copy?</span>
             </p>
             <button
+              type="button"
               onClick={onOpenResume}
-              className="inline-flex items-center justify-center gap-2 h-10 min-h-[44px] sm:min-h-0 px-4 rounded-lg border border-border bg-surface text-slate-900 dark:text-white text-sm font-semibold hover:border-cyan-500/60 dark:hover:border-cyan-400/50 hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors cursor-pointer active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 h-11 sm:h-10 px-4 rounded-xl border border-border-strong bg-surface text-foreground text-sm font-semibold hover:border-primary/60 hover:text-primary transition-colors cursor-pointer active:scale-[0.98]"
             >
-              <FileText size={14} />
+              <FileText size={14} aria-hidden="true" />
               <span>View & Print CV</span>
             </button>
           </div>

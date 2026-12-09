@@ -1,14 +1,12 @@
-import { RouterProvider } from "react-router";
-import { MotionConfig } from "motion/react";
-import { router } from "./routes";
+import { AppRoutes } from "./routes";
 import { ThemeProvider } from "./context/ThemeContext";
+import { ToastViewport } from "./components/portfolio/Toast";
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <ThemeProvider>
-        <RouterProvider router={router} />
-      </ThemeProvider>
-    </MotionConfig>
+    <ThemeProvider>
+      <AppRoutes />
+      <ToastViewport />
+    </ThemeProvider>
   );
 }

@@ -1,32 +1,60 @@
-import { motion } from "motion/react";
 import { Sun, Moon } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const { theme, toggleTheme, isDark } = useTheme();
+  const { toggleTheme, isDark } = useTheme();
+
+  const handleToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || typeof document.startViewTransition !== "function") {
+      toggleTheme();
+      return;
+    }
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = document.startViewTransition(() => {
+      toggleTheme();
+    });
+
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 420,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        );
+      })
+      .catch(() => {});
+  };
 
   return (
-    <motion.button
+    <button
       type="button"
-      whileTap={{ scale: 0.92 }}
-      onClick={toggleTheme}
-      className={`relative inline-flex items-center justify-center w-9 h-9 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 rounded-lg border border-border bg-surface text-slate-800 dark:text-slate-100 hover:text-cyan-700 dark:hover:text-cyan-400 hover:border-cyan-500/60 dark:hover:border-cyan-400/50 transition-colors cursor-pointer ${className}`}
+      onClick={handleToggle}
+      className={`relative inline-flex items-center justify-center w-11 h-11 md:w-9 md:h-9 rounded-lg border border-border bg-surface text-foreground hover:text-primary hover:border-primary/50 active:scale-95 transition-all cursor-pointer ${className}`}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       title={isDark ? "Switch to light theme" : "Switch to dark theme"}
     >
-      <motion.div
-        key={theme}
-        initial={{ y: isDark ? -14 : 14, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.25, ease: "easeOut" }}
-        className="flex items-center justify-center"
-      >
-        {isDark ? (
-          <Sun className="w-4 h-4" strokeWidth={2} />
-        ) : (
-          <Moon className="w-4 h-4" strokeWidth={2} />
-        )}
-      </motion.div>
-    </motion.button>
+      {isDark ? (
+        <Sun className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+      ) : (
+        <Moon className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+      )}
+    </button>
   );
 }

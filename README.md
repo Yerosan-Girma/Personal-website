@@ -144,6 +144,47 @@ npm run build
 
 The optimized static assets will be compiled into the `dist/` directory.
 
+### 5. Quality Checks, Optimization Scripts & Preview
+
+```bash
+# Type-check & lint
+npm run typecheck
+npm run lint
+
+# Preview the production dist/ build locally
+npm run preview
+
+# Analyze bundle chunks (outputs dist/bundle-stats.html)
+ANALYZE=true npm run build
+
+# Regenerate AVIF/WebP responsive images + blur placeholders into src/assets/optimized/
+npm run optimize:images
+
+# Re-extract static brand SVG path strings from simple-icons into src/app/data/techIconPaths.ts
+npm run extract:icons
+```
+
+---
+
+## 🎨 Modifying Design Tokens & Animations (v2 — Kinetic Obsidian Atelier)
+
+### OKLCH Color System, Radii & Elevation (`src/styles/theme.css`)
+- **Theme Palettes**: Light mode (*Architectural Bone Ivory*) lives in `:root`, and dark mode (*Deep Obsidian Slate*, default) lives in `.dark`. All foreground/primary pairs (`--foreground`, `--ink-secondary`, `--ink-muted`, `--primary`, `--accent-warm`, `--accent-emerald`) use `oklch(...)` values calibrated for WCAG AA contrast.
+- **Tailwind v4 Mapping**: `@theme inline` maps CSS custom properties directly to Tailwind utilities (`bg-surface`, `text-ink-secondary`, `border-border-strong`, `font-editorial`, etc.).
+- **Surface & Portrait Framing**: Edit `.atelier-grid-bg` for background grid spacing (`64px`) or `.portrait-monolith` / `.portrait-monolith::after` to adjust the hero portrait aspect veil.
+
+### Typography Scale & Fallbacks (`src/styles/fonts.css`)
+- **Self-Hosted Latin WOFF2**: Display headings use `@fontsource-variable/space-grotesk`, editorial italics use `@fontsource/instrument-serif`, body copy uses `@fontsource-variable/plus-jakarta-sans`, and technical labels use `@fontsource-variable/jetbrains-mono` (zero render-blocking external font requests).
+- **Zero-CLS Fallback Overrides**: Adjust `size-adjust`, `ascent-override`, and `descent-override` inside `Space Grotesk Fallback`, `Jakarta Fallback`, `Instrument Serif Fallback`, and `JetBrains Fallback` when changing fonts so web-font swaps avoid layout shift.
+
+### Motion, Scroll & Reduced-Motion Controls
+- **Global Reduced-Motion Compliance**: `src/app/pages/BelowFoldPortfolio.tsx` wraps below-the-fold sections in `<LazyMotion features={domAnimation}>` and `<MotionConfig reducedMotion="user">`. CSS animations (`.animate-marquee`, `.animate-marquee-reverse` in `src/styles/theme.css`) also respect `@media (prefers-reduced-motion: reduce)`.
+- **Hero & Critical Path**: `src/app/components/portfolio/Hero.tsx` renders immediately (`opacity: 1`) without blocking preloaders. `vite.config.mjs` (`criticalHtmlPlugin`) inlines production CSS and injects `<link rel="preload">` tags for the hero AVIF portrait and display fonts.
+- **Deferred Below-the-Fold Hydration**: `src/app/pages/PortfolioPage.tsx` mounts `BelowFoldPortfolio` immediately on first scroll, pointer, keyboard, or hash navigation (with an idle fallback timer).
+- **Smooth Scrolling (`src/app/components/portfolio/SmoothScroll.tsx`)**: Dynamically imports `lenis` on first `wheel`, `touchmove`, or `keydown` interaction, skipping coarse pointers and `prefers-reduced-motion`.
+- **Ambient Particle Field (`src/app/components/portfolio/AmbientField.tsx`)**: Renders the pointer-reactive 2D node network only on fine-pointer desktop screens (`>= 768px`, `hardwareConcurrency > 2`, motion enabled) after interaction or idle.
+- **Interactive Micro-Physics**: Edit `strength` on `<Magnetic>` (`src/app/components/portfolio/Magnetic.tsx`) or adjust CSS timing tokens (`--ease-out-expo`, `--ease-smooth`) in `src/styles/theme.css`.
+
 ---
 
 ## 🚀 Deployment (Vercel)
