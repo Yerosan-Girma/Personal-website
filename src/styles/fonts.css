@@ -1,17 +1,87 @@
-/*
-  Typography system — Premium dark editor/studio identity
-  Space Grotesk (display) · Inter (body) · JetBrains Mono (labels/code)
-*/
+/* Self-hosted Latin variable/display WOFF2 fonts (zero external Google Fonts blocking) */
+@font-face {
+  font-family: "Space Grotesk Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url("@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2") format("woff2");
+}
+
+/* Metric-matched fallbacks to prevent layout shift during WOFF2 swap */
+@font-face {
+  font-family: "Space Grotesk Fallback";
+  src: local("Arial"), local("Segoe UI"), local("Helvetica Neue");
+  size-adjust: 102%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Jakarta Fallback";
+  src: local("Segoe UI"), local("Inter"), local("Arial");
+  size-adjust: 100%;
+  ascent-override: 98%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  font-style: italic;
+  size-adjust: 84%;
+  ascent-override: 105%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "JetBrains Fallback";
+  src: local("Consolas"), local("Courier New");
+  size-adjust: 95%;
+}
+
+:root {
+  --font-sans: "Plus Jakarta Sans Variable", "Jakarta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk Variable", "Space Grotesk Fallback", -apple-system, sans-serif;
+  --font-editorial: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Fallback", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
 
 html,
 body {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-wrap: break-word;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 h1,
@@ -20,98 +90,68 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Space Grotesk", "Inter", -apple-system, sans-serif;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
   text-wrap: balance;
-  line-height: 1.15;
+  line-height: 1.08;
   font-weight: 700;
 }
 
 p {
   text-wrap: pretty;
-  line-height: 1.65;
-}
-
-.font-primary {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 .font-display {
-  font-family: "Space Grotesk", "Inter", -apple-system, sans-serif;
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 .font-mono,
 code,
 pre {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono);
 }
 
-/* ============================================
-   Fluid type scale (clamped)
-   display: 48–84px · section: 32–44px
-   body: 15–17px · micro: 11–12px
-   ============================================ */
-
+/* Fluid typographic scale */
 .type-display {
-  font-family: "Space Grotesk", "Inter", sans-serif;
-  font-weight: 800;
-  font-size: clamp(2.5rem, 4.6vw + 1rem, 5.25rem); /* 40 → 84 */
-  line-height: 1.04;
-  letter-spacing: -0.035em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.55rem, 5vw + 0.9rem, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.036em;
 }
 
 .type-section {
-  font-family: "Space Grotesk", "Inter", sans-serif;
-  font-weight: 800;
-  font-size: clamp(1.9rem, 2.6vw + 0.8rem, 2.75rem); /* 30 → 44 */
-  line-height: 1.12;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.95rem, 2.8vw + 0.85rem, 3.1rem);
+  line-height: 1.08;
   letter-spacing: -0.03em;
 }
 
 .type-sub {
-  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.25rem, 1.4vw + 0.7rem, 1.75rem); /* 20 → 28 */
-  line-height: 1.25;
+  font-size: clamp(1.2rem, 1.3vw + 0.72rem, 1.65rem);
+  line-height: 1.22;
   letter-spacing: -0.02em;
 }
 
 .type-body {
-  font-size: clamp(0.9375rem, 0.2vw + 0.875rem, 1.0625rem); /* 15 → 17 */
+  font-size: clamp(0.95rem, 0.25vw + 0.88rem, 1.0625rem);
   line-height: 1.7;
 }
 
 .type-micro {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.75rem; /* 12px */
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-}
-
-.type-label {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.75rem; /* 12px */
-  font-weight: 600;
-  letter-spacing: 0.06em;
-}
-
-/* Gradient text — high-contrast cyan → indigo/violet duotone accent */
-.gradient-accent {
-  background: linear-gradient(120deg, #0284c7 0%, #4f46e5 55%, #7c3aed 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.dark .gradient-accent {
-  background: linear-gradient(120deg, #22d3ee 10%, #818cf8 60%, #a855f7 95%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Muted body text helper */
-.text-measure {
-  max-width: 65ch;
 }

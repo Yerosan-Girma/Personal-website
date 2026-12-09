@@ -1,6 +1,5 @@
-import { useRef, useState } from "react";
-import { motion, AnimatePresence, useInView } from "motion/react";
-import emailjs from "@emailjs/browser";
+import { useState } from "react";
+import { m, AnimatePresence, useReducedMotion } from "motion/react";
 import {
   Mail,
   Github,
@@ -9,13 +8,32 @@ import {
   CheckCircle,
   AlertCircle,
   MapPin,
-  Copy,
-  Check,
   Loader2,
-  ArrowUpRight,
 } from "lucide-react";
+import { toast } from "./Toast";
 import { SectionHeader } from "./SectionHeader";
-import { SectionGlow } from "./SectionGlow";
+
+function TelegramIcon({
+  size = 18,
+  className = "",
+}: {
+  size?: number;
+  strokeWidth?: number;
+  className?: string;
+}) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+    </svg>
+  );
+}
 
 const DEFAULT_WEB3FORMS_KEY = "5114320f-8202-46c0-a706-f21bc385f91a";
 const DEFAULT_EMAILJS_CONFIG = {
@@ -73,26 +91,35 @@ const contactChannels = [
     icon: MapPin,
     isExternal: true,
   },
+  {
+    name: "Telegram",
+    value: "@PROTONPASSID16",
+    href: "https://t.me/PROTONPASSID16",
+    icon: TelegramIcon,
+    isExternal: true,
+  },
 ];
 
 const inputBase =
-  "w-full px-3.5 py-2.5 rounded-lg bg-input-background border text-slate-950 dark:text-white font-medium text-sm outline-none transition-colors duration-200 placeholder:text-slate-500 dark:placeholder:text-slate-400";
+  "w-full px-3.5 py-2.5 min-h-[46px] rounded-xl bg-input-background border text-foreground font-medium text-sm sm:text-[15px] outline-none transition-colors duration-200 placeholder:text-ink-muted";
 
-const inputNormal = `${inputBase} border-border focus:border-cyan-600 dark:focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20`;
-const inputError = `${inputBase} border-rose-500/80 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20`;
+const inputNormal = `${inputBase} border-border focus:border-primary focus:ring-2 focus:ring-primary/20`;
+const inputError = `${inputBase} border-destructive focus:border-destructive focus:ring-2 focus:ring-destructive/20`;
 
 const labelClass =
-  "block font-mono text-xs font-bold uppercase tracking-[0.12em] text-slate-800 dark:text-slate-200 mb-1.5";
+  "block font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink-secondary mb-1.5";
 
 export function Contact() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-
-  const [form, setForm] = useState<FormData>({ name: "", email: "", subject: "", message: "" });
+  const reducedMotion = useReducedMotion();
+  const [form, setForm] = useState<FormData>({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
-  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const validate = (): boolean => {
     const errs: FormErrors = {};
@@ -114,16 +141,6 @@ export function Contact() {
     return Object.keys(errs).length === 0;
   };
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText("yerosang463@gmail.com");
-      setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 2400);
-    } catch {
-      setCopiedEmail(false);
-    }
-  };
-
   const buildDirectEmailHref = () => {
     const subject = encodeURIComponent(form.subject.trim() || "Full-Stack Engineering Inquiry");
     const body = encodeURIComponent(
@@ -132,8 +149,7 @@ export function Contact() {
     return `mailto:yerosang463@gmail.com?subject=${subject}&body=${body}`;
   };
 
-  // Primary delivery via Web3Forms with automatic EmailJS fallback so the form
-  // continues to work even if environment variables are unset on static hosts.
+  // Primary delivery via Web3Forms with dynamic EmailJS fallback
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
@@ -154,9 +170,18 @@ export function Contact() {
     );
 
     const emailJsConfig = {
-      serviceId: resolveEnvValue(import.meta.env.VITE_EMAILJS_SERVICE_ID, DEFAULT_EMAILJS_CONFIG.serviceId),
-      templateId: resolveEnvValue(import.meta.env.VITE_EMAILJS_TEMPLATE_ID, DEFAULT_EMAILJS_CONFIG.templateId),
-      publicKey: resolveEnvValue(import.meta.env.VITE_EMAILJS_PUBLIC_KEY, DEFAULT_EMAILJS_CONFIG.publicKey),
+      serviceId: resolveEnvValue(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        DEFAULT_EMAILJS_CONFIG.serviceId
+      ),
+      templateId: resolveEnvValue(
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        DEFAULT_EMAILJS_CONFIG.templateId
+      ),
+      publicKey: resolveEnvValue(
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        DEFAULT_EMAILJS_CONFIG.publicKey
+      ),
     };
 
     try {
@@ -195,6 +220,7 @@ export function Contact() {
 
       if (!delivered) {
         try {
+          const emailjs = (await import("@emailjs/browser")).default;
           await emailjs.send(
             emailJsConfig.serviceId,
             emailJsConfig.templateId,
@@ -229,110 +255,35 @@ export function Contact() {
 
       setStatus("success");
       setForm({ name: "", email: "", subject: "", message: "" });
+      toast.success("Message sent successfully");
       window.setTimeout(() => setStatus("idle"), 6000);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "";
       console.warn("Contact form gateway notice:", msg || err);
       setErrorMessage(
-        msg || "Automated form delivery was unable to complete. You can send directly via your email client."
+        msg ||
+          "Automated form delivery was unable to complete. You can send directly via your email client."
       );
       setStatus("error");
+      toast.error("Delivery failed — use the email fallback below.");
     }
   };
 
   return (
-    <section id="contact" ref={ref} className="py-12 sm:py-16 lg:py-24 relative overflow-hidden">
-      <SectionGlow variant="violet-br" />
+    <section id="contact" className="py-16 sm:py-24 lg:py-28 relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeader
+          index="05"
           eyebrow="Get In Touch"
           title="Let's build something"
           titleAccent="together"
           align="left"
-          lead="Hiring, internships, or project collaborations — reach out through any channel or the form."
+          lead="Open to full-stack roles, internships, and software collaborations."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,320px)_1fr] gap-6 sm:gap-8 lg:gap-12 items-start">
-          {/* Left: channels */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-left"
-          >
-            <div className="border border-border rounded-2xl overflow-hidden bg-surface shadow-sm">
-              {contactChannels.map((item, idx) => {
-                const Icon = item.icon;
-                const isEmail = item.name === "Email";
-                return (
-                  <div
-                    key={item.name}
-                    className={`flex items-center justify-between gap-2 px-4 py-4 group ${
-                      idx % 2 === 0
-                        ? "bg-surface"
-                        : "bg-surface-raised/60 dark:bg-surface-raised/50"
-                    } ${idx !== 0 ? "border-t border-border-subtle" : ""}`}
-                  >
-                    <a
-                      href={item.href}
-                      target={item.isExternal ? "_blank" : "_self"}
-                      rel={item.isExternal ? "noopener noreferrer" : undefined}
-                      className="flex items-center gap-3 min-w-0 flex-1 cursor-pointer py-0.5"
-                    >
-                      <span className="w-9 h-9 rounded-xl bg-cyan-600/10 dark:bg-cyan-400/15 border border-cyan-600/20 dark:border-cyan-400/25 flex items-center justify-center shrink-0">
-                        <Icon size={17} className="text-cyan-700 dark:text-cyan-400" strokeWidth={2.2} />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
-                          {item.name}
-                        </p>
-                        <p className="text-sm font-bold text-slate-950 dark:text-white group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors truncate">
-                          {item.value}
-                        </p>
-                      </div>
-                    </a>
-
-                    <div className="flex items-center shrink-0">
-                      {isEmail && (
-                        <button
-                          onClick={handleCopyEmail}
-                          title="Copy email address"
-                          className="w-9 h-9 min-h-[44px] sm:min-h-0 rounded-md flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors cursor-pointer"
-                          aria-label="Copy email address"
-                        >
-                          {copiedEmail ? <Check size={15} className="text-emerald-600 dark:text-emerald-400" /> : <Copy size={15} />}
-                        </button>
-                      )}
-                      {item.isExternal && (
-                        <a
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-9 h-9 min-h-[44px] sm:min-h-0 rounded-md flex items-center justify-center text-slate-700 dark:text-slate-300 group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors"
-                          aria-label={`Open ${item.name}`}
-                        >
-                          <ArrowUpRight size={16} />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <p className="mt-4 text-xs font-semibold text-slate-700 dark:text-slate-300 leading-relaxed font-mono">
-              GMT+3 · Email is the fastest way to reach me.
-            </p>
-          </motion.div>
-
-          {/* Right: form */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.18 }}
-            className="p-5 sm:p-7 rounded-2xl bg-surface border border-border shadow-sm text-left"
-          >
-            <form onSubmit={handleSubmit} className="space-y-4" aria-busy={status === "loading"}>
+        {/* Validated inquiry form with inline logo links */}
+        <div className="max-w-3xl p-5 sm:p-8 rounded-2xl bg-surface border border-border text-left">
+          <form onSubmit={handleSubmit} className="space-y-4" aria-busy={status === "loading"} noValidate>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="contact-name" className={labelClass}>
@@ -356,8 +307,12 @@ export function Contact() {
                     className={errors.name ? inputError : inputNormal}
                   />
                   {errors.name && (
-                    <p id="contact-name-error" role="alert" className="text-rose-500 text-xs mt-1 flex items-center gap-1">
-                      <AlertCircle size={11} /> {errors.name}
+                    <p
+                      id="contact-name-error"
+                      role="alert"
+                      className="text-destructive text-xs mt-1.5 flex items-center gap-1 font-medium"
+                    >
+                      <AlertCircle size={12} aria-hidden="true" /> {errors.name}
                     </p>
                   )}
                 </div>
@@ -383,8 +338,12 @@ export function Contact() {
                     className={errors.email ? inputError : inputNormal}
                   />
                   {errors.email && (
-                    <p id="contact-email-error" role="alert" className="text-rose-500 text-xs mt-1 flex items-center gap-1">
-                      <AlertCircle size={11} /> {errors.email}
+                    <p
+                      id="contact-email-error"
+                      role="alert"
+                      className="text-destructive text-xs mt-1.5 flex items-center gap-1 font-medium"
+                    >
+                      <AlertCircle size={12} aria-hidden="true" /> {errors.email}
                     </p>
                   )}
                 </div>
@@ -410,8 +369,12 @@ export function Contact() {
                   className={errors.subject ? inputError : inputNormal}
                 />
                 {errors.subject && (
-                  <p id="form-subject-error" role="alert" className="text-rose-500 text-xs mt-1 flex items-center gap-1">
-                    <AlertCircle size={11} /> {errors.subject}
+                  <p
+                    id="form-subject-error"
+                    role="alert"
+                    className="text-destructive text-xs mt-1.5 flex items-center gap-1 font-medium"
+                  >
+                    <AlertCircle size={12} aria-hidden="true" /> {errors.subject}
                   </p>
                 )}
               </div>
@@ -437,76 +400,100 @@ export function Contact() {
                   className={`${errors.message ? inputError : inputNormal} resize-none`}
                 />
                 {errors.message && (
-                  <p id="contact-message-error" role="alert" className="text-rose-500 text-xs mt-1 flex items-center gap-1">
-                    <AlertCircle size={11} /> {errors.message}
+                  <p
+                    id="contact-message-error"
+                    role="alert"
+                    className="text-destructive text-xs mt-1.5 flex items-center gap-1 font-medium"
+                  >
+                    <AlertCircle size={12} aria-hidden="true" /> {errors.message}
                   </p>
                 )}
               </div>
 
-              <button
-                type="submit"
-                disabled={status === "loading"}
-                className="inline-flex items-center justify-center gap-2 h-10 min-h-[44px] sm:min-h-0 px-5 rounded-lg bg-cyan-600 hover:bg-cyan-700 dark:bg-cyan-500 dark:hover:bg-cyan-400 disabled:opacity-60 text-white dark:text-[#06070B] font-bold text-sm shadow-md shadow-cyan-600/20 transition-colors cursor-pointer active:scale-[0.98]"
-              >
-                {status === "loading" ? (
-                  <>
-                    <Loader2 size={15} className="animate-spin" />
-                    <span>Sending…</span>
-                  </>
-                ) : (
-                  <>
-                    <Send size={14} />
-                    <span>Send message</span>
-                  </>
-                )}
-              </button>
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                <button
+                  type="submit"
+                  disabled={status === "loading"}
+                  className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-60 text-primary-foreground font-bold text-sm transition-colors cursor-pointer active:scale-[0.98]"
+                >
+                  {status === "loading" ? (
+                    <>
+                      <Loader2 size={15} className="animate-spin" aria-hidden="true" />
+                      <span>Sending…</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send size={14} aria-hidden="true" />
+                      <span>Send message</span>
+                    </>
+                  )}
+                </button>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  {contactChannels.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <a
+                        key={item.name}
+                        href={item.href}
+                        target={item.isExternal ? "_blank" : undefined}
+                        rel={item.isExternal ? "noopener noreferrer" : undefined}
+                        title={item.value}
+                        aria-label={`${item.name}: ${item.value}`}
+                        className="w-11 h-11 rounded-xl border border-primary/35 bg-primary/[0.1] flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all cursor-pointer shrink-0 shadow-[0_6px_18px_-8px_color-mix(in_oklch,var(--primary)_50%,transparent)]"
+                      >
+                        <Icon size={18} strokeWidth={2.1} aria-hidden="true" />
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
 
               <AnimatePresence>
                 {status === "success" && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
+                  <m.div
+                    initial={reducedMotion ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     role="status"
                     aria-live="polite"
-                    className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs flex items-center gap-2"
+                    className="p-3.5 rounded-xl bg-accent-emerald/12 border border-accent-emerald/30 text-accent-emerald text-xs sm:text-sm font-medium flex items-center gap-2.5"
                   >
-                    <CheckCircle size={15} className="shrink-0" />
+                    <CheckCircle size={16} className="shrink-0" aria-hidden="true" />
                     <span>Thank you — your message was sent. I'll reply by email shortly.</span>
-                  </motion.div>
+                  </m.div>
                 )}
 
                 {status === "error" && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
+                  <m.div
+                    initial={reducedMotion ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     role="alert"
                     aria-live="assertive"
-                    className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/25 text-rose-600 dark:text-rose-400 text-xs space-y-2"
+                    className="p-4 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-xs sm:text-sm space-y-2.5"
                   >
                     <div className="flex items-start gap-2">
-                      <AlertCircle size={14} className="shrink-0 mt-0.5" />
+                      <AlertCircle size={15} className="shrink-0 mt-0.5" aria-hidden="true" />
                       <div>
                         <p className="font-semibold">Delivery failed.</p>
-                        <p className="mt-0.5 text-muted-foreground">{errorMessage}</p>
+                        <p className="mt-0.5 text-ink-secondary">{errorMessage}</p>
                       </div>
                     </div>
-                    <div className="pt-2 border-t border-rose-500/20 flex items-center justify-between gap-2 flex-wrap">
-                      <span>Send via your email app instead:</span>
+                    <div className="pt-2.5 border-t border-destructive/20 flex items-center justify-between gap-2 flex-wrap">
+                      <span className="text-ink-secondary">Send via your email app instead:</span>
                       <a
                         href={buildDirectEmailHref()}
-                        className="px-3 py-1.5 min-h-[44px] sm:min-h-0 rounded-md bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs cursor-pointer flex items-center gap-1.5 transition-colors"
+                        className="px-3.5 py-2 min-h-[40px] rounded-lg bg-destructive text-white font-semibold text-xs cursor-pointer inline-flex items-center gap-1.5 transition-opacity hover:opacity-90"
                       >
-                        <Mail size={12} />
+                        <Mail size={13} aria-hidden="true" />
                         <span>Email app</span>
                       </a>
                     </div>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </form>
-          </motion.div>
         </div>
       </div>
     </section>

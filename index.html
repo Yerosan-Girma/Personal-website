@@ -1,31 +1,37 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    
+
     <title>Yerosan Girma — Full-Stack Developer</title>
-    <meta name="description" content="Portfolio of Yerosan Girma, a Software Engineering student at Haramaya University building full-stack web projects with React, TypeScript, Node.js, and databases." />
+    <meta
+      name="description"
+      content="Portfolio of Yerosan Girma, a Software Engineering student at Haramaya University building full-stack web projects with React, TypeScript, Node.js, and databases."
+    />
     <meta name="author" content="Yerosan Girma" />
     <link rel="canonical" href="https://yerosan-girma-3599.vercel.app/" />
-    <meta name="theme-color" content="#0A0A0F" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#FAFAFB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#070A12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://yerosan-girma-3599.vercel.app/" />
     <meta property="og:title" content="Yerosan Girma — Full-Stack Developer" />
-    <meta property="og:description" content="Software Engineering student at Haramaya University building full-stack web projects with React, TypeScript, Node.js, and databases." />
+    <meta
+      property="og:description"
+      content="Software Engineering student at Haramaya University building full-stack web projects with React, TypeScript, Node.js, and databases."
+    />
     <meta property="og:site_name" content="Yerosan Girma Portfolio" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Yerosan Girma — Full-Stack Developer" />
-    <meta name="twitter:description" content="Software Engineering student at Haramaya University building full-stack web projects with React, TypeScript, Node.js, and databases." />
+    <meta
+      name="twitter:description"
+      content="Software Engineering student at Haramaya University building full-stack web projects with React, TypeScript, Node.js, and databases."
+    />
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -58,38 +64,32 @@
       }
     </script>
 
+    <!-- Zero-flash theme initialization -->
     <script>
-      (function() {
+      (function () {
         try {
-          var stored = localStorage.getItem('theme');
-          if (stored === 'light') {
-            document.documentElement.classList.remove('dark');
+          var stored = localStorage.getItem("theme");
+          var root = document.documentElement;
+          if (stored === "light") {
+            root.classList.remove("dark");
+            root.setAttribute("data-theme", "light");
           } else {
-            // Dark-first: always default to dark, only skip if user explicitly chose light
-            document.documentElement.classList.add('dark');
-            if (!stored) { try { localStorage.setItem('theme', 'dark'); } catch(e){} }
+            root.classList.add("dark");
+            root.setAttribute("data-theme", "dark");
+            if (!stored) {
+              try {
+                localStorage.setItem("theme", "dark");
+              } catch (e) {}
+            }
           }
         } catch (e) {
-          document.documentElement.classList.add('dark');
+          document.documentElement.classList.add("dark");
+          document.documentElement.setAttribute("data-theme", "dark");
         }
       })();
     </script>
-    <style>
-      html, body {
-        min-height: 100%;
-        margin: 0;
-      }
-      ::selection {
-        background-color: rgba(34, 211, 238, 0.22);
-        color: inherit;
-      }
-      .dark ::selection {
-        background-color: rgba(34, 211, 238, 0.28);
-        color: #ffffff;
-      }
-    </style>
   </head>
-  <body class="antialiased selection:bg-blue-500/20 dark:selection:bg-cyan-400/25">
+  <body class="antialiased bg-background text-foreground selection:bg-primary/20">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

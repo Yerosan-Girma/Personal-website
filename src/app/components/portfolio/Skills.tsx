@@ -1,376 +1,530 @@
-import { useRef, useState } from "react";
-import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/react";
-import { SectionHeader } from "./SectionHeader";
-import { SectionGlow } from "./SectionGlow";
+import { useEffect, useRef, useState } from "react";
 import {
-  LayoutGrid,
-  Code2,
-  Server,
-  Database,
-  Wrench,
-  Radio,
-  ShieldCheck,
-  GitBranch,
-  Layers,
-  Cloud,
-  Boxes,
-} from "lucide-react";
+  m,
+  AnimatePresence,
+  useReducedMotion,
+  useInView,
+  useMotionValue,
+  useTransform,
+  useAnimationFrame,
+} from "motion/react";
+import { Code2, Server, Database, Wrench } from "lucide-react";
+import { SectionHeader } from "./SectionHeader";
+import { TechIcon } from "./TechIcon";
 
-const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
-
-interface Tech {
-  name: string;
-  logo?: string;
-  fallbackIcon?: typeof Code2;
-  invertDark?: boolean;
-  note?: string;
-}
-
-interface Category {
-  id: "frontend" | "backend" | "database" | "tools";
+interface SkillLogo {
+  iconName: string;
   label: string;
-  shortLabel: string;
-  summary: string;
-  icon: typeof Code2;
-  accentBar: string;
-  headerBg: string;
-  dotColor: string;
-  chipHoverBorder: string;
-  chipGlow: string;
-  techs: Tech[];
+  glow: string;
 }
 
-const categories: Category[] = [
+interface SkillSectionCard {
+  id: "frontend" | "backend" | "database" | "tools";
+  step: string;
+  label: string;
+  subtitle: string;
+  icon: typeof Code2;
+  accentColor: string;
+  accentText: string;
+  accentDot: string;
+  cardBorder: string;
+  badgeStyle: string;
+  topGlowColor: string;
+  beamGradient: string;
+  orbitSpeed: number;
+  items: SkillLogo[];
+}
+
+const skillSections: SkillSectionCard[] = [
   {
     id: "frontend",
+    step: "01",
     label: "Frontend",
-    shortLabel: "Frontend",
-    summary: "Component UIs, static typing, and responsive styling",
+    subtitle: "Interfaces & client architecture",
     icon: Code2,
-    accentBar: "from-cyan-500 to-sky-500",
-    headerBg: "text-cyan-700 dark:text-cyan-400 border-cyan-600/25 dark:border-cyan-500/25 bg-cyan-600/10 dark:bg-cyan-500/10",
-    dotColor: "bg-cyan-500",
-    chipHoverBorder: "hover:border-cyan-500/60 dark:hover:border-cyan-400/55",
-    chipGlow: "group-hover:bg-cyan-500/10",
-    techs: [
-      { name: "React.js", logo: `${DEVICON}/react/react-original.svg`, note: "UI Components" },
-      { name: "TypeScript", logo: `${DEVICON}/typescript/typescript-original.svg`, note: "Type Safety" },
-      { name: "JavaScript", logo: `${DEVICON}/javascript/javascript-original.svg`, note: "ES6+" },
-      { name: "Tailwind CSS", logo: `${DEVICON}/tailwindcss/tailwindcss-original.svg`, note: "Utility CSS" },
-      { name: "HTML5", logo: `${DEVICON}/html5/html5-original.svg`, note: "Markup" },
-      { name: "CSS3", logo: `${DEVICON}/css3/css3-original.svg`, note: "Layouts" },
-      { name: "Bootstrap", logo: `${DEVICON}/bootstrap/bootstrap-original.svg`, note: "UI Kit" },
+    accentColor: "var(--primary)",
+    accentText: "text-primary",
+    accentDot: "bg-primary",
+    cardBorder:
+      "border-primary/25 hover:border-primary/50 shadow-[0_0_0_1px_color-mix(in_oklch,var(--primary)_8%,transparent),inset_0_1px_0_0_rgba(255,255,255,0.06)]",
+    badgeStyle: "border-primary/30 bg-primary/10 text-primary",
+    topGlowColor: "color-mix(in oklch, var(--primary) 16%, transparent)",
+    beamGradient: "from-transparent via-primary to-transparent",
+    orbitSpeed: 9,
+    items: [
+      { iconName: "React.js", label: "React", glow: "#61DAFB" },
+      { iconName: "TypeScript", label: "TypeScript", glow: "#3178C6" },
+      { iconName: "JavaScript", label: "JavaScript", glow: "#F7DF1E" },
+      { iconName: "Tailwind CSS", label: "Tailwind", glow: "#06B6D4" },
+      { iconName: "HTML5", label: "HTML5", glow: "#E34F26" },
+      { iconName: "CSS3", label: "CSS3", glow: "#8B5CF6" },
+      { iconName: "Bootstrap", label: "Bootstrap", glow: "#A78BFA" },
     ],
   },
   {
     id: "backend",
+    step: "02",
     label: "Backend",
-    shortLabel: "Backend",
-    summary: "APIs, middleware pipelines, auth, and real-time events",
+    subtitle: "APIs, auth & real-time events",
     icon: Server,
-    accentBar: "from-emerald-500 to-teal-500",
-    headerBg: "text-emerald-700 dark:text-emerald-400 border-emerald-600/25 dark:border-emerald-500/25 bg-emerald-600/10 dark:bg-emerald-500/10",
-    dotColor: "bg-emerald-500",
-    chipHoverBorder: "hover:border-emerald-500/60 dark:hover:border-emerald-400/55",
-    chipGlow: "group-hover:bg-emerald-500/10",
-    techs: [
-      { name: "Node.js", logo: `${DEVICON}/nodejs/nodejs-original.svg`, note: "Runtime" },
-      { name: "Express.js", logo: `${DEVICON}/express/express-original.svg`, invertDark: true, note: "API Framework" },
-      { name: "REST APIs", fallbackIcon: Layers, note: "Architecture" },
-      { name: "WebSockets", fallbackIcon: Radio, note: "Real-time" },
-      { name: "Socket.IO", fallbackIcon: Radio, note: "Real-time" },
-      { name: "JWT Auth", fallbackIcon: ShieldCheck, note: "Security" },
-      { name: "MVC Pattern", fallbackIcon: GitBranch, note: "Architecture" },
+    accentColor: "var(--accent-emerald)",
+    accentText: "text-accent-emerald",
+    accentDot: "bg-accent-emerald",
+    cardBorder:
+      "border-accent-emerald/25 hover:border-accent-emerald/50 shadow-[0_0_0_1px_color-mix(in_oklch,var(--accent-emerald)_8%,transparent),inset_0_1px_0_0_rgba(255,255,255,0.06)]",
+    badgeStyle: "border-accent-emerald/30 bg-accent-emerald/10 text-accent-emerald",
+    topGlowColor: "color-mix(in oklch, var(--accent-emerald) 16%, transparent)",
+    beamGradient: "from-transparent via-accent-emerald to-transparent",
+    orbitSpeed: -8.5,
+    items: [
+      { iconName: "Node.js", label: "Node.js", glow: "#5FA04E" },
+      { iconName: "Express.js", label: "Express", glow: "#94A3B8" },
+      { iconName: "REST APIs", label: "REST APIs", glow: "#38BDF8" },
+      { iconName: "Socket.IO", label: "Socket.IO", glow: "#94A3B8" },
+      { iconName: "WebSockets", label: "WebSockets", glow: "#22D3EE" },
+      { iconName: "JWT Auth", label: "JWT", glow: "#F59E0B" },
+      { iconName: "MVC Pattern", label: "MVC", glow: "#34D399" },
     ],
   },
   {
     id: "database",
-    label: "Databases",
-    shortLabel: "Databases",
-    summary: "Relational schemas, document models, and ORMs",
+    step: "03",
+    label: "Database",
+    subtitle: "Schemas, queries & ORMs",
     icon: Database,
-    accentBar: "from-indigo-500 to-violet-500",
-    headerBg: "text-indigo-700 dark:text-indigo-400 border-indigo-600/25 dark:border-indigo-500/25 bg-indigo-600/10 dark:bg-indigo-500/10",
-    dotColor: "bg-indigo-500",
-    chipHoverBorder: "hover:border-indigo-500/60 dark:hover:border-indigo-400/55",
-    chipGlow: "group-hover:bg-indigo-500/10",
-    techs: [
-      { name: "PostgreSQL", logo: `${DEVICON}/postgresql/postgresql-original.svg`, note: "Relational SQL" },
-      { name: "MongoDB", logo: `${DEVICON}/mongodb/mongodb-original.svg`, note: "Document DB" },
-      { name: "MySQL", logo: `${DEVICON}/mysql/mysql-original.svg`, note: "Relational SQL" },
-      { name: "Prisma ORM", fallbackIcon: Boxes, note: "ORM" },
-      { name: "Mongoose", fallbackIcon: Database, note: "ODM" },
+    accentColor: "var(--accent-warm)",
+    accentText: "text-accent-warm",
+    accentDot: "bg-accent-warm",
+    cardBorder:
+      "border-accent-warm/25 hover:border-accent-warm/50 shadow-[0_0_0_1px_color-mix(in_oklch,var(--accent-warm)_8%,transparent),inset_0_1px_0_0_rgba(255,255,255,0.06)]",
+    badgeStyle: "border-accent-warm/30 bg-accent-warm/10 text-accent-warm",
+    topGlowColor: "color-mix(in oklch, var(--accent-warm) 16%, transparent)",
+    beamGradient: "from-transparent via-accent-warm to-transparent",
+    orbitSpeed: 8,
+    items: [
+      { iconName: "PostgreSQL", label: "PostgreSQL", glow: "#60A5FA" },
+      { iconName: "MongoDB", label: "MongoDB", glow: "#47A248" },
+      { iconName: "Prisma ORM", label: "Prisma", glow: "#94A3B8" },
+      { iconName: "Mongoose", label: "Mongoose", glow: "#F87171" },
+      { iconName: "MySQL", label: "MySQL", glow: "#38BDF8" },
     ],
   },
   {
     id: "tools",
-    label: "Tools & Development Technologies",
-    shortLabel: "Tools & Dev",
-    summary: "Version control, API testing, bundling, and deployment",
+    step: "04",
+    label: "Tools",
+    subtitle: "Tooling, testing & deployment",
     icon: Wrench,
-    accentBar: "from-amber-500 to-orange-500",
-    headerBg: "text-amber-700 dark:text-amber-400 border-amber-600/25 dark:border-amber-500/25 bg-amber-600/10 dark:bg-amber-500/10",
-    dotColor: "bg-amber-500",
-    chipHoverBorder: "hover:border-amber-500/60 dark:hover:border-amber-400/55",
-    chipGlow: "group-hover:bg-amber-500/10",
-    techs: [
-      { name: "Git", logo: `${DEVICON}/git/git-original.svg`, note: "Version Control" },
-      { name: "GitHub", logo: `${DEVICON}/github/github-original.svg`, invertDark: true, note: "Collaboration" },
-      { name: "Docker", logo: `${DEVICON}/docker/docker-original.svg`, note: "Containers" },
-      { name: "Postman", logo: `${DEVICON}/postman/postman-original.svg`, note: "API Testing" },
-      { name: "Vite", logo: `${DEVICON}/vitejs/vitejs-original.svg`, note: "Build Tool" },
-      { name: "Vercel", fallbackIcon: Cloud, note: "Deployment" },
-      { name: "Render", fallbackIcon: Cloud, note: "Cloud Host" },
+    accentColor: "var(--primary)",
+    accentText: "text-primary",
+    accentDot: "bg-primary",
+    cardBorder:
+      "border-primary/25 hover:border-primary/50 shadow-[0_0_0_1px_color-mix(in_oklch,var(--primary)_8%,transparent),inset_0_1px_0_0_rgba(255,255,255,0.06)]",
+    badgeStyle: "border-primary/30 bg-primary/10 text-primary",
+    topGlowColor: "color-mix(in oklch, var(--primary) 16%, transparent)",
+    beamGradient: "from-transparent via-primary to-transparent",
+    orbitSpeed: -9,
+    items: [
+      { iconName: "Git", label: "Git", glow: "#F03C2E" },
+      { iconName: "GitHub", label: "GitHub", glow: "#94A3B8" },
+      { iconName: "Vite", label: "Vite", glow: "#9135FF" },
+      { iconName: "Vercel", label: "Vercel", glow: "#94A3B8" },
+      { iconName: "Render", label: "Render", glow: "#38BDF8" },
+      { iconName: "Postman", label: "Postman", glow: "#FF6C37" },
+      { iconName: "Docker", label: "Docker", glow: "#6172FF" },
     ],
   },
 ];
 
-function TechChip({
-  tech,
-  cat,
-  index,
+// Normalized SVG coordinate space (0..100) so ring, spokes, and nodes share exact geometry
+const ORBIT_RADIUS_PCT = 35;
+const SVG_CIRCUMFERENCE = 2 * Math.PI * ORBIT_RADIUS_PCT;
+
+function OrbitalSkillCard({
+  section,
+  sectionIdx,
   reducedMotion,
 }: {
-  tech: Tech;
-  cat: Category;
-  index: number;
+  section: SkillSectionCard;
+  sectionIdx: number;
   reducedMotion: boolean | null;
 }) {
-  const FallbackIcon = tech.fallbackIcon ?? Code2;
+  const cardRef = useRef<HTMLElement>(null);
+  const inView = useInView(cardRef, { amount: 0.2 });
+
+  const [stepCount, setStepCount] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const total = section.items.length;
+  const activeIdx = ((stepCount % total) + total) % total;
+  const activeSkill = section.items[activeIdx];
+  const SectionIcon = section.icon;
+
+  // Smoothly rotatable orbit angle that pauses in-place on hover/focus
+  const orbitAngle = useMotionValue(0);
+  const counterOrbitAngle = useTransform(orbitAngle, (a) => -a);
+
+  useAnimationFrame((_, delta) => {
+    if (reducedMotion || paused || !inView) return;
+    // Cap delta so returning from a background tab doesn't cause a jump
+    const clampedDelta = Math.min(delta, 50);
+    orbitAngle.set(orbitAngle.get() + (clampedDelta / 1000) * section.orbitSpeed);
+  });
+
+  // Auto-advance the glowing pulse from one tech to the next along the circle
+  useEffect(() => {
+    if (reducedMotion || paused || !inView) return;
+    const id = window.setInterval(() => {
+      setStepCount((prev) => prev + 1);
+    }, 2200);
+    return () => window.clearInterval(id);
+  }, [reducedMotion, paused, inView]);
+
+  // Traveling SVG comet tail ending right at the active tech node
+  const segmentAngle = 360 / total;
+  const tailFraction = 0.82;
+  const tailLength = (SVG_CIRCUMFERENCE / total) * tailFraction;
+  const tailStartOffset = -90 - segmentAngle * tailFraction;
+  const targetArcRotation = stepCount * segmentAngle;
+
+  const handleSelectNode = (idx: number) => {
+    setStepCount((prev) => {
+      const currentMod = ((prev % total) + total) % total;
+      let diff = idx - currentMod;
+      if (diff > total / 2) diff -= total;
+      if (diff < -total / 2) diff += total;
+      return prev + diff;
+    });
+  };
 
   return (
-    <motion.div
-      initial={reducedMotion ? false : { opacity: 0, y: 12, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{
-        type: "spring",
-        stiffness: 280,
-        damping: 22,
-        delay: Math.min(index * 0.03, 0.35),
-      }}
-      whileHover={reducedMotion ? undefined : { y: -3, scale: 1.015 }}
-      whileTap={reducedMotion ? undefined : { scale: 0.985 }}
-      className={`group relative flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-surface-raised/85 dark:bg-surface-raised border border-border ${cat.chipHoverBorder} transition-colors duration-200 cursor-default overflow-hidden`}
+    <m.article
+      ref={cardRef}
+      initial={reducedMotion ? false : { opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.14 }}
+      transition={{ duration: 0.48, delay: sectionIdx * 0.07, ease: [0.22, 1, 0.36, 1] }}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className={`relative rounded-2xl sm:rounded-3xl border bg-surface/90 backdrop-blur-xs p-3.5 sm:p-6 overflow-hidden transition-colors duration-300 flex flex-col ${section.cardBorder}`}
     >
-      {/* Subtle hover shimmer */}
+      {/* Top corner ambient radial accent */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${cat.chipGlow}`}
+        className="pointer-events-none absolute -top-24 -left-16 w-72 h-44 rounded-full opacity-55"
+        style={{
+          background: `radial-gradient(circle, ${section.topGlowColor} 0%, transparent 72%)`,
+        }}
       />
 
-      {/* Animated Icon Container */}
-      <motion.div
-        whileHover={reducedMotion ? undefined : { rotate: -6, scale: 1.1 }}
-        transition={{ type: "spring", stiffness: 360, damping: 18 }}
-        className="relative z-10 w-8 h-8 rounded-lg bg-surface border border-border flex items-center justify-center shrink-0 shadow-xs"
-      >
-        {tech.logo ? (
-          <img
-            src={tech.logo}
-            alt={tech.name}
-            loading="lazy"
-            className={`w-4.5 h-4.5 object-contain transition-transform duration-200 group-hover:scale-110 ${
-              tech.invertDark ? "dark:invert dark:brightness-200" : ""
-            }`}
+      {/* Animated top border light-beam sweep */}
+      {!reducedMotion && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 inset-x-0 h-[2px] overflow-hidden"
+        >
+          <m.div
+            animate={{ x: ["-40%", "140%"] }}
+            transition={{
+              duration: 4.2,
+              repeat: Infinity,
+              repeatDelay: 1.8,
+              ease: "easeInOut",
+              delay: sectionIdx * 0.9,
+            }}
+            className={`h-full w-2/5 bg-gradient-to-r ${section.beamGradient}`}
           />
-        ) : (
-          <FallbackIcon
-            size={16}
-            className={`transition-transform duration-200 group-hover:scale-110 ${cat.headerBg.split(" ")[0]} ${cat.headerBg.split(" ")[1]}`}
-            strokeWidth={2.2}
-          />
-        )}
-      </motion.div>
+        </div>
+      )}
 
-      {/* Name + Context */}
-      <div className="relative z-10 min-w-0 flex-1">
-        <p className="font-mono text-xs sm:text-sm font-bold text-slate-950 dark:text-white truncate">
-          {tech.name}
-        </p>
-        {tech.note && (
-          <p className="font-mono text-[10px] font-semibold text-slate-600 dark:text-slate-300 truncate">
-            {tech.note}
-          </p>
-        )}
+      {/* Card Header */}
+      <div className="relative z-10 flex items-center justify-between gap-3 pb-3.5 mb-2 border-b border-border-subtle">
+        <div className="flex items-center gap-3 min-w-0">
+          <span
+            className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${section.badgeStyle}`}
+          >
+            <SectionIcon size={17} aria-hidden="true" />
+          </span>
+
+          <div className="min-w-0 text-left">
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-[11px] font-bold text-ink-muted tabular-nums">
+                {section.step}
+              </span>
+              <span className={`w-1.5 h-1.5 rounded-full ${section.accentDot} shrink-0`} />
+              <h3 className="font-display text-lg sm:text-xl font-bold text-foreground truncate">
+                {section.label}
+              </h3>
+            </div>
+            <p className="text-[11px] font-mono text-ink-muted truncate">{section.subtitle}</p>
+          </div>
+        </div>
+
+        <span
+          className={`px-2.5 py-0.5 rounded-full border font-mono text-[10px] font-bold uppercase tracking-wider shrink-0 tabular-nums ${section.badgeStyle}`}
+        >
+          0{total}
+        </span>
       </div>
 
-      {/* Subtle status dot on hover */}
-      <span
-        aria-hidden="true"
-        className={`relative z-10 w-1.5 h-1.5 rounded-full ${cat.dotColor} opacity-45 group-hover:opacity-100 group-hover:scale-125 transition-all shrink-0`}
-      />
-    </motion.div>
+      {/* Orbital Ring Stage */}
+      <div className="relative z-10 flex-1 flex items-center justify-center py-5 sm:py-6">
+        <div className="relative w-[276px] h-[276px] sm:w-[356px] sm:h-[356px] select-none">
+          {/* Dynamic ambient glow tied to the currently highlighted tech */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-10 rounded-full transition-colors duration-500 opacity-35 dark:opacity-45 blur-xl"
+            style={{
+              background: `radial-gradient(circle, ${activeSkill.glow}45 0%, transparent 70%)`,
+            }}
+          />
+
+          {/* Rotating Orbit Layer (ring track, spokes, traveling pulse, and nodes) */}
+          <m.div
+            style={reducedMotion ? undefined : { rotate: orbitAngle }}
+            className="absolute inset-0"
+          >
+            {/* Precision SVG Circuit Track & Animated Traveling Signal */}
+            <svg
+              viewBox="0 0 100 100"
+              className="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
+              aria-hidden="true"
+            >
+              {/* Dashed base circular track */}
+              <circle
+                cx="50"
+                cy="50"
+                r={ORBIT_RADIUS_PCT}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="0.45"
+                strokeDasharray="1.8 1.8"
+                className="text-border-strong"
+              />
+
+              {/* Inner subtle guide ring */}
+              <circle
+                cx="50"
+                cy="50"
+                r="20.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="0.35"
+                className="text-border-subtle"
+              />
+
+              {/* Radial spokes from center hub to each tech node */}
+              {section.items.map((skill, idx) => {
+                const rad = ((-90 + idx * (360 / total)) * Math.PI) / 180;
+                const x1 = 50 + 20.5 * Math.cos(rad);
+                const y1 = 50 + 20.5 * Math.sin(rad);
+                const x2 = 50 + ORBIT_RADIUS_PCT * Math.cos(rad);
+                const y2 = 50 + ORBIT_RADIUS_PCT * Math.sin(rad);
+                const isActive = idx === activeIdx;
+
+                return (
+                  <line
+                    key={skill.iconName}
+                    x1={x1}
+                    y1={y1}
+                    x2={x2}
+                    y2={y2}
+                    stroke={isActive ? skill.glow : "currentColor"}
+                    strokeWidth={isActive ? "0.7" : "0.35"}
+                    strokeOpacity={isActive ? 0.85 : 0.45}
+                    className={isActive ? "transition-all duration-300" : "text-border"}
+                  />
+                );
+              })}
+
+              {/* Traveling circular beam moving step-by-step between tech nodes */}
+              <m.g
+                initial={false}
+                animate={{ rotate: targetArcRotation }}
+                transition={
+                  reducedMotion
+                    ? { duration: 0 }
+                    : { type: "spring", stiffness: 120, damping: 18 }
+                }
+                style={{ transformOrigin: "50px 50px" }}
+              >
+                <circle
+                  cx="50"
+                  cy="50"
+                  r={ORBIT_RADIUS_PCT}
+                  fill="none"
+                  stroke={activeSkill.glow}
+                  strokeWidth="1.15"
+                  strokeLinecap="round"
+                  strokeDasharray={`${tailLength} ${SVG_CIRCUMFERENCE}`}
+                  transform={`rotate(${tailStartOffset} 50 50)`}
+                  opacity={0.85}
+                />
+                {/* Leading luminous pulse dot arriving right on the active tech node */}
+                <circle
+                  cx="50"
+                  cy={50 - ORBIT_RADIUS_PCT}
+                  r="1.45"
+                  fill={activeSkill.glow}
+                />
+              </m.g>
+            </svg>
+
+            {/* Orbiting Tech Nodes (counter-rotated so icons & labels stay upright) */}
+            {section.items.map((skill, idx) => {
+              const angleDeg = -90 + idx * (360 / total);
+              const rad = (angleDeg * Math.PI) / 180;
+              const leftPct = 50 + ORBIT_RADIUS_PCT * Math.cos(rad);
+              const topPct = 50 + ORBIT_RADIUS_PCT * Math.sin(rad);
+              const isActive = idx === activeIdx;
+
+              return (
+                <div
+                  key={skill.iconName}
+                  style={{
+                    left: `${leftPct.toFixed(3)}%`,
+                    top: `${topPct.toFixed(3)}%`,
+                  }}
+                  className="absolute -translate-x-1/2 -translate-y-1/2"
+                >
+                  <m.div style={reducedMotion ? undefined : { rotate: counterOrbitAngle }}>
+                    <button
+                      type="button"
+                      onMouseEnter={() => handleSelectNode(idx)}
+                      onFocus={() => {
+                        setPaused(true);
+                        handleSelectNode(idx);
+                      }}
+                      onBlur={() => setPaused(false)}
+                      onClick={() => handleSelectNode(idx)}
+                      aria-label={`Inspect ${skill.label} in ${section.label}`}
+                      aria-pressed={isActive}
+                      className="group/node relative block w-10 h-10 sm:w-12 sm:h-12 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full"
+                    >
+                      {/* Concentric active pulse halo locked around the circular icon */}
+                      {isActive && (
+                        <m.span
+                          initial={reducedMotion ? false : { scale: 0.78, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          transition={
+                            reducedMotion
+                              ? { duration: 0 }
+                              : { type: "spring", stiffness: 260, damping: 20 }
+                          }
+                          style={{
+                            borderColor: skill.glow,
+                            boxShadow: `0 0 18px -2px ${skill.glow}80`,
+                          }}
+                          className="pointer-events-none absolute -inset-1.5 rounded-full border-2"
+                          aria-hidden="true"
+                        />
+                      )}
+
+                      <span
+                        style={
+                          isActive
+                            ? {
+                                borderColor: skill.glow,
+                                boxShadow: `0 8px 20px -6px ${skill.glow}55`,
+                              }
+                            : undefined
+                        }
+                        className={`relative z-10 w-full h-full rounded-full border flex items-center justify-center transition-all duration-300 ${
+                          isActive
+                            ? "bg-surface scale-110"
+                            : "bg-surface-sunken/95 border-border-strong/75 group-hover/node:border-border-strong group-hover/node:scale-105"
+                        }`}
+                      >
+                        <TechIcon name={skill.iconName} className="w-5 h-5 sm:w-6 sm:h-6" />
+                      </span>
+
+                      <span
+                        className={`pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-1.5 px-1.5 py-0.5 rounded-md font-mono text-[9px] sm:text-[10px] font-semibold whitespace-nowrap border transition-colors ${
+                          isActive
+                            ? "bg-surface text-foreground border-border-strong shadow-xs"
+                            : "bg-surface-sunken/90 text-ink-muted border-border-subtle group-hover/node:text-foreground"
+                        }`}
+                      >
+                        {skill.label}
+                      </span>
+                    </button>
+                  </m.div>
+                </div>
+              );
+            })}
+          </m.div>
+
+          {/* Center Category & Active Tech Hub (fixed upright in the center) */}
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <div className="w-[104px] h-[104px] sm:w-[130px] sm:h-[130px] rounded-full bg-surface/95 border border-border-strong shadow-lg flex flex-col items-center justify-center p-2.5 text-center">
+              <AnimatePresence mode="wait">
+                <m.div
+                  key={activeSkill.iconName}
+                  initial={reducedMotion ? false : { opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.18 }}
+                  className="flex flex-col items-center justify-center"
+                >
+                  <div
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-border flex items-center justify-center mb-1.5 bg-surface-sunken"
+                    style={{ boxShadow: `0 0 16px -4px ${activeSkill.glow}75` }}
+                  >
+                    <TechIcon name={activeSkill.iconName} className="w-4 h-4 sm:w-5 sm:h-5" />
+                  </div>
+                  <p className="font-display text-xs sm:text-sm font-bold text-foreground leading-tight max-w-[92px] sm:max-w-[110px] truncate">
+                    {activeSkill.label}
+                  </p>
+                  <p className="font-mono text-[9px] sm:text-[10px] font-semibold text-ink-muted tabular-nums mt-0.5">
+                    0{activeIdx + 1} / 0{total}
+                  </p>
+                </m.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Subtle status footer */}
+      <div className="relative z-10 pt-3 border-t border-border-subtle flex items-center justify-between gap-2 text-[11px] font-mono text-ink-muted">
+        <span className="truncate">
+          Active:{" "}
+          <strong className="font-semibold text-foreground">{activeSkill.label}</strong>
+        </span>
+        <span className="shrink-0 text-[10px] uppercase tracking-wider">
+          {paused ? "Paused" : "Orbiting"}
+        </span>
+      </div>
+    </m.article>
   );
 }
 
 export function Skills() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-50px" });
   const reducedMotion = useReducedMotion();
-  const [selectedCategory, setSelectedCategory] = useState<"all" | Category["id"]>("all");
-
-  const visibleCategories =
-    selectedCategory === "all"
-      ? categories
-      : categories.filter((c) => c.id === selectedCategory);
 
   return (
-    <section id="skills" ref={ref} className="py-16 sm:py-20 lg:py-24 relative overflow-hidden">
-      <SectionGlow variant="violet-tr" />
+    <section id="skills" className="py-16 sm:py-24 lg:py-28 relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeader
-          eyebrow="Technical Skills"
-          title="Technologies &"
-          titleAccent="tools I use"
+          index="02"
+          eyebrow="Skills"
+          title="Tools &"
+          titleAccent="technologies"
           align="left"
-          lead="The stack I work with across frontend, backend, databases, and development tooling."
+          lead="Technologies I use across frontend interfaces, backend APIs, databases, and deployment. Hover or tap any node to inspect."
         />
 
-        {/* Animated Category Filter Switcher */}
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.4, delay: 0.08 }}
-          className="flex flex-wrap items-center gap-2 mb-6 sm:mb-8 p-1.5 rounded-2xl bg-surface border border-border shadow-sm w-fit max-w-full"
-          role="tablist"
-          aria-label="Filter skills by category"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={selectedCategory === "all"}
-            onClick={() => setSelectedCategory("all")}
-            className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl font-mono text-xs font-bold transition-colors cursor-pointer ${
-              selectedCategory === "all"
-                ? "text-white dark:text-[#06070B]"
-                : "text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white"
-            }`}
-          >
-            {selectedCategory === "all" && (
-              <motion.span
-                layoutId="skills-tab-pill"
-                transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                className="absolute inset-0 rounded-xl bg-cyan-600 dark:bg-cyan-500 shadow-sm"
-              />
-            )}
-            <LayoutGrid size={14} className="relative z-10" />
-            <span className="relative z-10">All</span>
-          </button>
-
-          {categories.map((cat) => {
-            const Icon = cat.icon;
-            const active = selectedCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl font-mono text-xs font-bold transition-colors cursor-pointer ${
-                  active
-                    ? "text-white dark:text-[#06070B]"
-                    : "text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white"
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="skills-tab-pill"
-                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                    className="absolute inset-0 rounded-xl bg-cyan-600 dark:bg-cyan-500 shadow-sm"
-                  />
-                )}
-                <Icon size={14} className="relative z-10" />
-                <span className="relative z-10">{cat.shortLabel}</span>
-              </button>
-            );
-          })}
-        </motion.div>
-
-        {/* Animated Category Cards Grid */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={selectedCategory}
-            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className={`grid gap-5 sm:gap-6 ${
-              visibleCategories.length === 1 ? "grid-cols-1" : "grid-cols-1 lg:grid-cols-2"
-            }`}
-          >
-            {visibleCategories.map((cat, ci) => {
-              const CatIcon = cat.icon;
-              return (
-                <motion.div
-                  key={cat.id}
-                  initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-                  animate={inView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.4, delay: 0.08 + ci * 0.07 }}
-                  className="relative rounded-2xl border border-border bg-surface shadow-sm overflow-hidden"
-                >
-                  {/* Top animated accent line */}
-                  <div className={`h-1 w-full bg-gradient-to-r ${cat.accentBar}`} aria-hidden="true" />
-
-                  {/* Category header */}
-                  <div className={`flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-border ${cat.headerBg}`}>
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="relative flex h-2.5 w-2.5 shrink-0">
-                        {!reducedMotion && (
-                          <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${cat.dotColor} opacity-60`} />
-                        )}
-                        <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${cat.dotColor}`} />
-                      </span>
-                      <CatIcon size={16} strokeWidth={2.3} className="shrink-0" />
-                      <span className="font-mono text-xs sm:text-sm font-extrabold tracking-wider uppercase truncate">
-                        {cat.label}
-                      </span>
-                    </div>
-                    <span className="px-2.5 py-0.5 rounded-full bg-surface border border-border font-mono text-[11px] font-bold text-slate-800 dark:text-slate-200 shrink-0">
-                      {cat.techs.length}
-                    </span>
-                  </div>
-
-                  {/* Category summary */}
-                  <div className="px-4 sm:px-5 pt-3.5 pb-1">
-                    <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
-                      {cat.summary}
-                    </p>
-                  </div>
-
-                  {/* Interactive Tech chips grid */}
-                  <div
-                    className={`p-4 sm:p-5 grid gap-2.5 ${
-                      visibleCategories.length === 1
-                        ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
-                        : "grid-cols-1 sm:grid-cols-2"
-                    }`}
-                  >
-                    {cat.techs.map((tech, ti) => (
-                      <TechChip
-                        key={tech.name}
-                        tech={tech}
-                        cat={cat}
-                        index={ci * 4 + ti}
-                        reducedMotion={reducedMotion}
-                      />
-                    ))}
-                  </div>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Bottom context note */}
-        <motion.p
-          initial={reducedMotion ? false : { opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.5, delay: 0.45 }}
-          className="mt-8 text-center font-mono text-xs font-semibold text-slate-700 dark:text-slate-300"
-        >
-          Actively learning: Prisma, Redis, CI/CD pipelines, cloud infrastructure
-        </motion.p>
+        {/* 2x2 grid of orbital skill cards: Frontend, Backend, Database, Tools */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          {skillSections.map((section, sectionIdx) => (
+            <OrbitalSkillCard
+              key={section.id}
+              section={section}
+              sectionIdx={sectionIdx}
+              reducedMotion={reducedMotion}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
