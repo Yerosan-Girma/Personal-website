@@ -113,13 +113,13 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-2.5 sm:top-3.5 inset-x-2.5 sm:inset-x-6 z-50 pointer-events-none">
-        <div className="max-w-6xl mx-auto pointer-events-auto">
+      <header className="fixed top-0 inset-x-0 z-50 pointer-events-none">
+        <div className="w-full max-w-6xl mx-auto pointer-events-auto">
           <div
-            className={`h-14 sm:h-[60px] px-3 sm:px-5 rounded-2xl border transition-all duration-300 flex items-center justify-between gap-3 ${
+            className={`h-14 sm:h-[60px] px-4 sm:px-6 lg:px-8 transition-all duration-300 flex items-center justify-between gap-3 ${
               scrolled || menuOpen
-                ? "bg-surface/92 border-border-strong backdrop-blur-xl shadow-[var(--shadow-nav)]"
-                : "bg-surface/75 border-border backdrop-blur-md shadow-[var(--shadow-card)]"
+                ? "bg-surface/95 border-b border-border-strong backdrop-blur-xl shadow-[var(--shadow-nav)]"
+                : "bg-transparent border-b border-transparent backdrop-blur-sm"
             }`}
           >
             {/* Brand Mark */}
@@ -149,20 +149,14 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
                     key={link.id}
                     type="button"
                     onClick={() => scrollTo(link.id)}
-                    className={`relative py-1.5 text-[13.5px] font-medium tracking-tight transition-colors duration-200 cursor-pointer whitespace-nowrap group ${
+                    className={`py-1.5 text-[13.5px] tracking-tight transition-colors duration-200 cursor-pointer whitespace-nowrap ${
                       isCurrent
-                        ? "text-foreground font-semibold"
-                        : "text-ink-secondary hover:text-foreground"
+                        ? "font-semibold text-primary"
+                        : "font-medium text-ink-secondary hover:text-primary"
                     }`}
                     aria-current={isCurrent ? "true" : undefined}
                   >
                     <span>{link.label}</span>
-                    <span
-                      aria-hidden="true"
-                      className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-primary origin-left transition-transform duration-200 ${
-                        isCurrent ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                      }`}
-                    />
                   </button>
                 );
               })}

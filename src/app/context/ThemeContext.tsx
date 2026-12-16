@@ -13,16 +13,15 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window === "undefined") return "dark";
+    if (typeof window === "undefined") return "light";
     let stored: string | null = null;
     try {
       stored = window.localStorage.getItem("theme");
     } catch {
-      return "dark";
+      return "light";
     }
     if (stored === "light") return "light";
-    // Dark-first: dark is the default unless user explicitly chose light
-    return "dark";
+    return "light";
   });
 
   useEffect(() => {

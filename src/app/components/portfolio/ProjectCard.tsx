@@ -1,4 +1,4 @@
-import { Fragment, useState, type PointerEvent } from "react";
+import { Fragment, useState } from "react";
 import { ExternalLink, Github, ArrowUpRight, Globe } from "lucide-react";
 import type { Project } from "../../data/projects";
 import { OptimizedPicture } from "./OptimizedPicture";
@@ -13,8 +13,6 @@ export function ProjectCard({
   immediate = false,
   headingAs = "h3",
   displayNumber,
-  onRowMove,
-  onRowLeave,
 }: {
   project: Project;
   index: number;
@@ -23,12 +21,6 @@ export function ProjectCard({
   immediate?: boolean;
   headingAs?: "h2" | "h3";
   displayNumber?: number;
-  onRowMove?: (
-    e: PointerEvent<HTMLElement>,
-    project: Project,
-    activeImage: string
-  ) => void;
-  onRowLeave?: () => void;
 }) {
   const [activeShot, setActiveShot] = useState(0);
   const shots = project.screenshots.length > 0 ? project.screenshots : [project.image];
@@ -42,8 +34,8 @@ export function ProjectCard({
 
   const mediaFrame = (
     <div
-      data-no-preview="true"
-      className="rounded-xl sm:rounded-2xl border border-border bg-surface-sunken overflow-hidden group/frame transition-colors duration-300 group-hover:border-primary/35"
+      {...(variant === "featured" ? { "data-tilt": "" } : {})}
+      className="rounded-xl sm:rounded-2xl border border-border bg-surface-sunken overflow-hidden group/frame transition-all duration-300 group-hover:border-primary/40 hover:shadow-[var(--shadow-elevated)]"
     >
       {/* Minimal Domain & Year Caption Strip */}
       <div className="flex items-center justify-between gap-2 px-3.5 py-2 border-b border-border bg-surface/90">
@@ -125,22 +117,9 @@ export function ProjectCard({
 
   if (variant === "featured") {
     const isFlipped = index % 2 === 1;
-    const handlePointerMove = (e: PointerEvent<HTMLElement>) => {
-      if (!onRowMove) return;
-      const target = e.target instanceof Element ? e.target : null;
-      if (target?.closest("[data-no-preview], a, button")) {
-        onRowLeave?.();
-        return;
-      }
-      onRowMove(e, project, activeImage);
-    };
 
     const rowContent = (
-      <article
-        onPointerMove={handlePointerMove}
-        onPointerLeave={() => onRowLeave?.()}
-        className="project-row group rounded-2xl border border-transparent border-b-border bg-surface-sunken/45 hover:bg-primary/[0.045] hover:border-primary/35 hover:shadow-[var(--shadow-elevated)] p-5 sm:p-7 transition-all duration-300 text-left"
-      >
+      <article className="project-row group rounded-2xl border border-transparent border-b-border bg-surface-sunken/45 hover:bg-primary/[0.045] hover:border-primary/35 hover:shadow-[var(--shadow-elevated)] p-5 sm:p-7 transition-all duration-300 text-left">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
           <div className={`lg:col-span-7 ${isFlipped ? "lg:order-2" : ""}`}>{mediaFrame}</div>
 

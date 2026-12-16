@@ -1,65 +1,18 @@
-import { useState, useRef, useCallback, lazy, Suspense, type PointerEvent } from "react";
+import { useState, lazy, Suspense } from "react";
 import { Link } from "react-router";
 import { AnimatePresence } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 import { ProjectCard } from "./ProjectCard";
 import { Magnetic } from "./Magnetic";
-import { OptimizedPicture } from "./OptimizedPicture";
 import { featuredProjects, moreProjects, type Project } from "../../data/projects";
 
 const ProjectModal = lazy(() =>
   import("./ProjectModal").then((m) => ({ default: m.ProjectModal }))
 );
 
-interface PreviewState {
-  visible: boolean;
-  x: number;
-  y: number;
-  project: Project;
-  image: string;
-}
-
 export function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
-  const [preview, setPreview] = useState<PreviewState>(() => ({
-    visible: false,
-    x: 0,
-    y: 0,
-    project: featuredProjects[0],
-    image: featuredProjects[0].image,
-  }));
-  const finePointerRef = useRef<boolean | null>(null);
-
-  const canShowHoverPreview = () => {
-    if (typeof window === "undefined") return false;
-    if (finePointerRef.current === null) {
-      finePointerRef.current =
-        window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    }
-    return finePointerRef.current && window.innerWidth >= 1024;
-  };
-
-  const handleRowMove = useCallback(
-    (e: PointerEvent<HTMLElement>, project: Project, activeImage: string) => {
-      if (!canShowHoverPreview()) return;
-      const clampedY = Math.min(Math.max(e.clientY - 105, 84), window.innerHeight - 250);
-      const clampedX = Math.min(e.clientX + 26, window.innerWidth - 360);
-      setPreview({
-        visible: true,
-        x: clampedX,
-        y: clampedY,
-        project,
-        image: activeImage,
-      });
-    },
-    []
-  );
-
-  const handleRowLeave = useCallback(() => {
-    setPreview((prev) => (prev.visible ? { ...prev, visible: false } : prev));
-  }, []);
 
   return (
     <section id="projects" className="py-5 sm:py-7 relative">
@@ -85,8 +38,6 @@ export function Projects() {
                 displayNumber={i + 1}
                 variant="featured"
                 onOpen={() => setSelected(p)}
-                onRowMove={handleRowMove}
-                onRowLeave={handleRowLeave}
               />
             ))}
           </div>
@@ -140,37 +91,6 @@ export function Projects() {
                 />
               ))}
             </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Reference-style floating desktop row hover preview */}
-      <div
-        aria-hidden="true"
-        className={`featured-preview bg-surface ${preview.visible ? "is-visible" : ""}`}
-        style={{
-          transform: `translate3d(${preview.x}px, ${preview.y}px, 0) rotate(-1deg)`,
-        }}
-      >
-        <div className="relative w-full h-full bg-surface-sunken">
-          <OptimizedPicture
-            src={preview.image}
-            alt=""
-            sizes="340px"
-            loading="eager"
-            className={`w-full h-full ${
-              preview.project.imageFit === "contain"
-                ? "object-contain p-2 bg-surface-raised dark:bg-[#0b101e]"
-                : "object-cover object-top"
-            }`}
-          />
-          <div className="absolute inset-x-0 bottom-0 px-3 py-2 bg-gradient-to-t from-black/85 via-black/45 to-transparent flex items-center justify-between gap-2">
-            <span className="font-display text-xs font-bold text-white truncate">
-              {preview.project.title}
-            </span>
-            <span className="font-mono text-[10px] font-semibold text-primary shrink-0 tabular-nums">
-              {preview.project.year}
-            </span>
           </div>
         </div>
       </div>

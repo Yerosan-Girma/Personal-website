@@ -6,33 +6,33 @@
    ============================================================================ */
 
 :root {
-  --background: #f8f7f3;
-  --foreground: #0f1420;
+  --background: #fafafa;
+  --foreground: #0f0f0f;
   --surface: #ffffff;
-  --surface-raised: #f2f0ea;
-  --surface-sunken: #eeebe3;
+  --surface-raised: #f0f0f0;
+  --surface-sunken: #f5f5f5;
 
-  --ink-secondary: #3b4559;
-  --ink-muted: #5a657a;
+  --ink-secondary: #3d3d3d;
+  --ink-muted: #777777;
 
-  --primary: #996510;
+  --primary: #d4521f;
   --primary-foreground: #ffffff;
-  --primary-hover: #7f520a;
+  --primary-hover: #c24218;
 
-  --accent-gold: #996510;
-  --accent-violet: #5e3dc9;
-  --accent-cyan: #0f7490;
-  --accent-warm: #a35b0a;
+  --accent-gold: #d4521f;
+  --accent-violet: #6634c9;
+  --accent-cyan: #0b5a70;
+  --accent-warm: #a8560a;
   --accent-emerald: #0f7a55;
 
-  --border: rgba(15, 20, 32, 0.11);
-  --border-subtle: rgba(15, 20, 32, 0.065);
-  --border-strong: rgba(15, 20, 32, 0.22);
-  --input-background: #f9f8f4;
-  --ring: #996510;
+  --border: rgba(0,0,0,0.1);
+  --border-subtle: rgba(16, 18, 23, 0.07);
+  --border-strong: rgba(0,0,0,0.18);
+  --input-background: #ffffff;
+  --ring: #155dcc;
 
   --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --floor-line: rgba(94, 61, 201, 0.14);
+  --floor-line: rgba(232,98,42,0.15);
 
   --success: #0f7a55;
   --warning: #a35b0a;
@@ -47,41 +47,41 @@
 }
 
 .dark {
-  --background: #070a12;
-  --foreground: #f3f6fc;
-  --surface: #0c111e;
-  --surface-raised: #12192b;
-  --surface-sunken: #05070e;
+  --background: #050505;
+  --foreground: #f2f5fa;
+  --surface: #0d0d0d;
+  --surface-raised: #1a1a1a;
+  --surface-sunken: #080808;
 
-  --ink-secondary: #a8b4cb;
-  --ink-muted: #8290aa;
+  --ink-secondary: #a0a0a0;
+  --ink-muted: #606060;
 
-  --primary: #e2b866;
-  --primary-foreground: #070a12;
-  --primary-hover: #ecc982;
+  --primary: #e8622a;
+  --primary-foreground: #ffffff;
+  --primary-hover: #f07048;
 
-  --accent-gold: #e2b866;
-  --accent-violet: #a796f8;
-  --accent-cyan: #67d4e6;
-  --accent-warm: #e2b866;
-  --accent-emerald: #4fd1a5;
+  --accent-gold: #e8622a;
+  --accent-violet: #b794f6;
+  --accent-cyan: #5eead4;
+  --accent-warm: #f0a76c;
+  --accent-emerald: #34d399;
 
-  --border: rgba(235, 241, 252, 0.10);
-  --border-subtle: rgba(235, 241, 252, 0.06);
-  --border-strong: rgba(235, 241, 252, 0.20);
-  --input-background: #080c16;
-  --ring: #e2b866;
+  --border: rgba(255,255,255,0.1);
+  --border-subtle: rgba(242, 245, 250, 0.07);
+  --border-strong: rgba(255,255,255,0.18);
+  --input-background: #111111;
+  --ring: #8ec5ff;
 
   --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --floor-line: rgba(167, 150, 248, 0.16);
+  --floor-line: rgba(142, 197, 255, 0.15);
 
   --success: #4fd1a5;
   --warning: #e2b866;
   --destructive: #f06e6a;
 
-  --shadow-nav: 0 8px 28px -8px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  --shadow-card: 0 1px 0 inset rgba(255, 255, 255, 0.05), 0 16px 40px -22px rgba(0, 0, 0, 0.72);
-  --shadow-elevated: 0 1px 0 inset rgba(255, 255, 255, 0.08), 0 28px 68px -24px rgba(0, 0, 0, 0.85);
+  --shadow-nav: 0 1px 0 rgba(255,255,255,0.05) inset, 0 8px 28px -8px rgba(0,0,0,0.80);
+  --shadow-card: 0 1px 0 rgba(255,255,255,0.04) inset, 0 16px 40px -22px rgba(0,0,0,0.80);
+  --shadow-elevated: 0 1px 0 rgba(255,255,255,0.07) inset, 0 28px 68px -24px rgba(0,0,0,0.90);
 }
 
 @theme inline {
@@ -126,7 +126,7 @@
   html {
     background-color: var(--background);
     color: var(--foreground);
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 4.5rem;
     scrollbar-gutter: stable;
   }
 
@@ -152,7 +152,7 @@
   }
 
   section[id] {
-    scroll-margin-top: 5.5rem;
+    scroll-margin-top: 4.5rem;
   }
 
   ::selection {
@@ -196,21 +196,21 @@
 }
 
 .cursor-blob--lead {
-  background: radial-gradient(circle at 36% 30%, #f5d88c 0%, #e2b866 42%, #4fd1a5 100%);
+  background: radial-gradient(circle at 36% 30%, #fbbf7c 0%, #e8622a 42%, #34d399 100%);
   filter: blur(2px);
   height: 24px;
   width: 24px;
 }
 
 .cursor-blob--mid {
-  background: radial-gradient(circle at 42% 36%, #e2b866 0%, #a796f8 55%, rgba(167, 150, 248, 0) 100%);
+  background: radial-gradient(circle at 42% 36%, #e8622a 0%, #c084fc 55%, rgba(192,132,252,0) 100%);
   filter: blur(7px);
   height: 44px;
   width: 44px;
 }
 
 .cursor-blob--tail {
-  background: radial-gradient(circle at 46% 40%, #4fd1a5 0%, #8b5cf6 52%, rgba(139, 92, 246, 0) 100%);
+  background: radial-gradient(circle at 46% 40%, #34d399 0%, #e8622a 52%, rgba(232,98,42,0) 100%);
   filter: blur(12px);
   height: 68px;
   width: 68px;
@@ -271,8 +271,8 @@
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    var(--beam-from, #e2b866) calc(var(--beam-arc, 140deg) * 0.5),
-    var(--beam-to, #a796f8) var(--beam-arc, 140deg),
+    #e8622a calc(var(--beam-arc, 140deg) * 0.5),
+    #f07048 var(--beam-arc, 140deg),
     transparent calc(var(--beam-arc, 140deg) + 60deg),
     transparent 1turn
   );
@@ -308,8 +308,8 @@
 .hero__spot {
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--primary) 16%, transparent) 0%,
-    color-mix(in srgb, var(--accent-violet) 10%, transparent) 40%,
+    color-mix(in srgb, var(--primary) 12%, transparent) 0%,
+    color-mix(in srgb, var(--accent-violet) 8%, transparent) 40%,
     transparent 70%
   );
   border-radius: 50%;
@@ -324,6 +324,12 @@
   width: 560px;
   will-change: transform, opacity;
   z-index: 1;
+}
+
+.hero-name-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--primary);
+  text-shadow: 0 0 40px color-mix(in srgb, var(--primary) 20%, transparent);
 }
 
 /* ============================================================================
@@ -389,41 +395,43 @@
   width: 1px;
 }
 
-/* ============================================================================
-   FLOATING CURSOR PREVIEW FOR FEATURED PROJECT ROWS
-   ============================================================================ */
-.featured-preview {
-  aspect-ratio: 16 / 10;
-  border: 1px solid color-mix(in srgb, var(--primary) 42%, var(--border-strong));
-  border-radius: 16px;
-  box-shadow: 0 28px 64px -12px rgba(0, 0, 0, 0.58);
-  left: 0;
-  opacity: 0;
-  overflow: hidden;
-  pointer-events: none;
-  position: fixed;
-  top: 0;
-  transition: opacity 0.2s ease, transform 0.08s linear;
-  width: min(340px, 32vw);
-  will-change: transform, opacity;
-  z-index: 45;
-}
-
-.featured-preview.is-visible {
-  opacity: 1;
-}
-
-@media (max-width: 1023px) {
-  .featured-preview {
-    display: none;
-  }
-}
-
 /* Architectural section shell — crisp hairline border + subtle top inner bezel */
 .section-frame {
-  border: 1px solid var(--border);
-  background-color: var(--surface);
-  box-shadow: var(--shadow-card);
+  border: 0;
+  border-radius: 0 !important;
+  background-color: transparent;
+  box-shadow: none;
+  padding: 0 !important;
+}
+
+.min-h-screen.bg-background {
+  background-image:
+    radial-gradient(ellipse 600px 480px at 8% 5%, color-mix(in srgb, var(--accent-violet) 5%, transparent), transparent 70%),
+    radial-gradient(ellipse 560px 460px at 96% 10%, color-mix(in srgb, var(--primary) 6%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--background), var(--surface-sunken) 48%, var(--background));
+}
+
+.dark .min-h-screen.bg-background {
+  background-image:
+    radial-gradient(ellipse 700px 500px at 10% 0%, rgba(232,98,42,0.04), transparent 70%),
+    radial-gradient(ellipse 600px 400px at 95% 5%, rgba(232,98,42,0.03), transparent 70%);
+}
+
+/* Contrast audit (dark mode base #050505, primary text #f2f5fa ≈ 18:1 — passes WCAG AA).
+   #about / #skills / #experience / #contact carry no explicit background; they inherit
+   the page background via the cascade, which is correct. Card/frame descendants use
+   --surface and --surface-raised as local backgrounds. No hardcoded value is present
+   that could break contrast, so no background override is required here. */
+#about,
+#skills,
+#projects,
+#experience,
+#contact {
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+}
+
+#projects {
+  background: var(--surface-sunken);
 }
 
 /* Hero subtle 3D perspective floor grid inspired by reference aesthetic */
@@ -481,8 +489,8 @@
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    transparent 58%,
-    rgba(7, 10, 18, 0.65) 100%
+    transparent 74%,
+    rgba(7, 10, 18, 0.28) 100%
   );
 }
 
@@ -490,22 +498,22 @@
   background:
     radial-gradient(
       ellipse 88% 85% at 50% 42%,
-      transparent 48%,
-      rgba(7, 10, 18, 0.44) 100%
+      transparent 52%,
+      rgba(7, 10, 18, 0.36) 100%
     ),
     linear-gradient(
       to bottom,
-      rgba(7, 10, 18, 0.22) 0%,
-      transparent 20%,
-      transparent 60%,
-      rgba(7, 10, 18, 0.88) 100%
+      rgba(7, 10, 18, 0.16) 0%,
+      transparent 18%,
+      transparent 68%,
+      rgba(7, 10, 18, 0.62) 100%
     ),
     linear-gradient(
       to right,
-      rgba(7, 10, 18, 0.2) 0%,
+      rgba(7, 10, 18, 0.16) 0%,
       transparent 14%,
       transparent 86%,
-      rgba(7, 10, 18, 0.2) 100%
+      rgba(7, 10, 18, 0.16) 100%
     );
 }
 

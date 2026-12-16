@@ -126,7 +126,7 @@ function TimelineRow({
 
   return (
     <Reveal delay={index * 65}>
-      <article className="group py-7 sm:py-9 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-2xl border-b border-border last:border-b-0 hover:bg-gradient-to-r hover:from-accent-emerald/[0.06] hover:to-transparent transition-all duration-300 text-left">
+      <article className="group py-7 sm:py-9 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-2xl border-b border-border last:border-b-0 hover:bg-gradient-to-r hover:from-primary/[0.05] hover:to-transparent transition-all duration-300 text-left">
         <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-10">
           {/* Left Metadata Column — Period, Kind & Location (inspired by reference timeline) */}
           <div className="md:w-52 lg:w-60 shrink-0 flex flex-row md:flex-col items-center md:items-start justify-between md:justify-start gap-2">

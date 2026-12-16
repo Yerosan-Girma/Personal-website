@@ -12,7 +12,7 @@ interface BeamBorderProps {
 
 export function BeamBorder({
   colorFrom = "var(--primary)",
-  colorTo = "var(--accent-violet)",
+  colorTo = "var(--primary-hover)",
   duration = 6,
   thickness = 1.75,
   arc = 135,
