@@ -13,15 +13,14 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window === "undefined") return "light";
-    let stored: string | null = null;
+    if (typeof window === "undefined") return "dark";
     try {
-      stored = window.localStorage.getItem("theme");
+      const stored = window.localStorage.getItem("theme");
+      if (stored === "light" || stored === "dark") return stored;
     } catch {
-      return "light";
+      return "dark";
     }
-    if (stored === "light") return "light";
-    return "light";
+    return "dark";
   });
 
   useEffect(() => {
@@ -33,37 +32,26 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       root.classList.remove("dark");
       root.setAttribute("data-theme", "light");
     }
+  }, [theme]);
+
+  const persistTheme = (next: Theme) => {
     try {
-      window.localStorage.setItem("theme", theme);
+      window.localStorage.setItem("theme", next);
     } catch {
       // Theme changes still work for the current page when storage is unavailable.
     }
-  }, [theme]);
-
-  // Listen to OS theme changes if user hasn't explicitly set a preference
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleChange = (e: MediaQueryListEvent) => {
-      let stored: string | null = null;
-      try {
-        stored = window.localStorage.getItem("theme");
-      } catch {
-        return;
-      }
-      if (!stored) {
-        setThemeState(e.matches ? "dark" : "light");
-      }
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, []);
+  };
 
   const toggleTheme = () => {
-    setThemeState((prev) => (prev === "dark" ? "light" : "dark"));
+    setThemeState((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      persistTheme(next);
+      return next;
+    });
   };
 
   const setTheme = (newTheme: Theme) => {
+    persistTheme(newTheme);
     setThemeState(newTheme);
   };
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -12,8 +12,8 @@
     />
     <meta name="author" content="Yerosan Girma" />
     <link rel="canonical" href="https://yerosan-girma-3599.vercel.app/" />
-    <meta name="theme-color" content="#070B12" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -64,22 +64,22 @@
       }
     </script>
 
-    <!-- Zero-flash theme initialization -->
+    <!-- Zero-flash theme initialization (dark default) -->
     <script>
       (function () {
         try {
           var stored = localStorage.getItem("theme");
           var root = document.documentElement;
-          if (stored === "dark") {
-            root.classList.add("dark");
-            root.setAttribute("data-theme", "dark");
-          } else {
+          if (stored === "light") {
             root.classList.remove("dark");
             root.setAttribute("data-theme", "light");
+          } else {
+            root.classList.add("dark");
+            root.setAttribute("data-theme", "dark");
           }
         } catch (e) {
-          document.documentElement.classList.remove("dark");
-          document.documentElement.setAttribute("data-theme", "light");
+          document.documentElement.classList.add("dark");
+          document.documentElement.setAttribute("data-theme", "dark");
         }
       })();
     </script>
