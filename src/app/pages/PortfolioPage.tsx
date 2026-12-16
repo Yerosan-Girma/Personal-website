@@ -1,11 +1,16 @@
 import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { useLocation } from "react-router";
+import { LazyMotion, domMax, MotionConfig } from "motion/react";
 import { ArrowUp } from "lucide-react";
 
 import { Navbar } from "../components/portfolio/Navbar";
 import { AmbientField } from "../components/portfolio/AmbientField";
 import { SmoothScroll } from "../components/portfolio/SmoothScroll";
+import { CustomCursor } from "../components/portfolio/CustomCursor";
+import { InteractiveEffects } from "../components/portfolio/InteractiveEffects";
+import { Magnetic } from "../components/portfolio/Magnetic";
 import { Hero } from "../components/portfolio/Hero";
+import { scrollToSection, scrollToTopSmooth } from "../utils/springPhysics";
 import type { Project } from "../data/projects";
 
 const BelowFoldPortfolio = lazy(() => import("./BelowFoldPortfolio"));
@@ -44,18 +49,18 @@ export function PortfolioPage() {
       return;
     }
     const id = hash.replace(/^#/, "");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let attempts = 0;
+    let timer = 0;
     const tryScroll = () => {
       const el = document.getElementById(id);
       if (el) {
-        el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        scrollToSection(id);
       } else if (attempts < 20) {
         attempts += 1;
-        window.setTimeout(tryScroll, 80);
+        timer = window.setTimeout(tryScroll, 80);
       }
     };
-    const timer = window.setTimeout(tryScroll, 40);
+    timer = window.setTimeout(tryScroll, 40);
     return () => window.clearTimeout(timer);
   }, [hash]);
 
@@ -75,9 +80,13 @@ export function PortfolioPage() {
   }, []);
 
   return (
-    <div className="isolate min-h-screen bg-background text-foreground max-w-full overflow-x-clip relative">
-      <SmoothScroll paused={isResumeOpen || commandOpen || Boolean(quickProject)} />
-      <AmbientField />
+    <LazyMotion features={domMax}>
+      <MotionConfig reducedMotion="user">
+        <div className="isolate min-h-screen bg-background text-foreground max-w-full overflow-x-clip relative">
+          <SmoothScroll paused={isResumeOpen || commandOpen || Boolean(quickProject)} />
+          <CustomCursor />
+          <InteractiveEffects />
+          <AmbientField />
 
       <a
         href="#main-content"
@@ -131,20 +140,21 @@ export function PortfolioPage() {
         </Suspense>
       )}
 
-      {showTop && (
-        <button
-          type="button"
-          onClick={() => {
-            const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-          }}
-          className="fixed bottom-5 right-5 w-11 h-11 md:w-10 md:h-10 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground flex items-center justify-center transition-all z-40 cursor-pointer shadow-lg hover:scale-105 active:scale-95"
-          aria-label="Back to top"
-        >
-          <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />
-        </button>
-      )}
-    </div>
+          {showTop && (
+            <Magnetic strength={0.26} className="fixed bottom-5 right-5 z-40">
+              <button
+                type="button"
+                onClick={scrollToTopSmooth}
+                className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+                aria-label="Back to top"
+              >
+                <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />
+              </button>
+            </Magnetic>
+          )}
+        </div>
+      </MotionConfig>
+    </LazyMotion>
   );
 }
 

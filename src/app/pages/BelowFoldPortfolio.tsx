@@ -1,4 +1,3 @@
-import { LazyMotion, domMax, MotionConfig } from "motion/react";
 import { About } from "../components/portfolio/About";
 import { Skills } from "../components/portfolio/Skills";
 import { Projects } from "../components/portfolio/Projects";
@@ -12,18 +11,14 @@ interface BelowFoldPortfolioProps {
 
 export function BelowFoldPortfolio({ onOpenResume }: BelowFoldPortfolioProps) {
   return (
-    <LazyMotion features={domMax}>
-      <MotionConfig reducedMotion="user">
-        <div className="pt-6 sm:pt-8">
-          <About />
-          <Skills />
-          <Projects />
-          <Experience onOpenResume={onOpenResume} />
-          <Contact />
-          <Footer />
-        </div>
-      </MotionConfig>
-    </LazyMotion>
+    <div className="pt-6 sm:pt-8">
+      <About />
+      <Skills />
+      <Projects />
+      <Experience onOpenResume={onOpenResume} />
+      <Contact />
+      <Footer />
+    </div>
   );
 }
 

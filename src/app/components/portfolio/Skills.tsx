@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { m, useReducedMotion } from "motion/react";
 import { Code2, Server, Database, Wrench } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 import { TechIcon } from "./TechIcon";
+import { Reveal } from "./Reveal";
 
 interface SkillLogo {
   iconName: string;
@@ -96,7 +96,6 @@ const skillCategories: SkillCategory[] = [
 type FilterId = "all" | SkillCategory["id"];
 
 export function Skills() {
-  const reducedMotion = useReducedMotion();
   const [filter, setFilter] = useState<FilterId>("all");
 
   const totalSkills = skillCategories.reduce((sum, c) => sum + c.items.length, 0);
@@ -128,9 +127,9 @@ export function Skills() {
               role="tab"
               aria-selected={filter === "all"}
               onClick={() => setFilter("all")}
-              className={`h-9 px-4 rounded-full text-xs font-mono font-semibold transition-all cursor-pointer inline-flex items-center gap-2 border ${
+              className={`h-9 px-4 rounded-full text-xs font-mono font-semibold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-2 border ${
                 filter === "all"
-                  ? "bg-primary text-primary-foreground border-primary"
+                  ? "bg-primary text-primary-foreground border-primary shadow-[0_6px_18px_-6px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
                   : "bg-surface-sunken/80 text-ink-secondary border-border hover:border-border-strong hover:text-foreground"
               }`}
             >
@@ -147,9 +146,9 @@ export function Skills() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setFilter(cat.id)}
-                  className={`h-9 px-4 rounded-full text-xs font-mono font-semibold transition-all cursor-pointer inline-flex items-center gap-2 border ${
+                  className={`h-9 px-4 rounded-full text-xs font-mono font-semibold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-2 border ${
                     isSelected
-                      ? "bg-primary text-primary-foreground border-primary"
+                      ? "bg-primary text-primary-foreground border-primary shadow-[0_6px_18px_-6px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
                       : "bg-surface-sunken/80 text-ink-secondary border-border hover:border-border-strong hover:text-foreground"
                   }`}
                 >
@@ -165,16 +164,9 @@ export function Skills() {
             {visibleCategories.map((category, catIdx) => {
               const CategoryIcon = category.icon;
               return (
-                <m.div
+                <Reveal
                   key={category.id}
-                  initial={reducedMotion ? false : { y: 10 }}
-                  whileInView={{ y: 0 }}
-                  viewport={{ once: true, amount: "some" }}
-                  transition={{
-                    duration: 0.32,
-                    delay: catIdx * 0.03,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
+                  delay={catIdx * 65}
                   className={
                     catIdx > 0 ? "pt-8 sm:pt-9 border-t border-border-subtle" : ""
                   }
@@ -205,13 +197,13 @@ export function Skills() {
                   </div>
 
                   {/* Clean horizontal logo + label tiles inspired by reference site */}
-                  <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3">
+                  <ul className="grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3">
                     {category.items.map((skill) => (
                       <li
                         key={skill.iconName}
-                        className="group flex items-center gap-3 px-3.5 py-3 min-h-[50px] rounded-xl border border-border bg-surface-sunken/85 hover:bg-surface-raised/85 hover:border-border-strong hover:-translate-y-0.5 transition-all duration-200 shadow-[var(--shadow-card)]"
+                        className="group flex items-center gap-3 px-3.5 py-3 min-h-[50px] rounded-xl border border-border bg-surface-sunken/85 hover:bg-surface-raised/85 hover:border-primary/45 hover:-translate-y-0.5 hover:shadow-[var(--shadow-elevated)] transition-all duration-200 shadow-[var(--shadow-card)]"
                       >
-                        <span className="w-7 h-7 rounded-lg bg-surface border border-border-subtle flex items-center justify-center shrink-0">
+                        <span className="w-7 h-7 rounded-lg bg-surface border border-border-subtle flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110">
                           <TechIcon name={skill.iconName} className="w-4 h-4" />
                         </span>
                         <span className="text-[13.5px] sm:text-sm font-semibold text-foreground truncate group-hover:text-primary transition-colors">
@@ -220,7 +212,7 @@ export function Skills() {
                       </li>
                     ))}
                   </ul>
-                </m.div>
+                </Reveal>
               );
             })}
           </div>

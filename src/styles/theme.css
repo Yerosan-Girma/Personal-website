@@ -130,10 +130,19 @@
     scrollbar-gutter: stable;
   }
 
+  html.has-smooth-scroll {
+    scroll-behavior: auto !important;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    html {
+    html:not(.has-smooth-scroll) {
       scroll-behavior: smooth;
     }
+  }
+
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
   }
 
   body {
@@ -155,6 +164,258 @@
     outline: 2px solid var(--ring);
     outline-offset: 3px;
     border-radius: 8px;
+  }
+}
+
+/* ============================================================================
+   MULTI-BLOB CUSTOM CURSOR (Reference physics: lead 0.42 / mid 0.20 / tail 0.10)
+   ============================================================================ */
+.cursor-dot,
+.cursor-blob {
+  border-radius: 50%;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.2s ease;
+  will-change: transform;
+}
+
+.cursor-blob {
+  z-index: 9998;
+}
+
+.cursor-dot {
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(15, 20, 32, 0.45), 0 0 10px rgba(226, 184, 102, 0.7);
+  height: 5px;
+  width: 5px;
+  z-index: 9999;
+}
+
+.cursor-blob--lead {
+  background: radial-gradient(circle at 36% 30%, #f5d88c 0%, #e2b866 42%, #4fd1a5 100%);
+  filter: blur(2px);
+  height: 24px;
+  width: 24px;
+}
+
+.cursor-blob--mid {
+  background: radial-gradient(circle at 42% 36%, #e2b866 0%, #a796f8 55%, rgba(167, 150, 248, 0) 100%);
+  filter: blur(7px);
+  height: 44px;
+  width: 44px;
+}
+
+.cursor-blob--tail {
+  background: radial-gradient(circle at 46% 40%, #4fd1a5 0%, #8b5cf6 52%, rgba(139, 92, 246, 0) 100%);
+  filter: blur(12px);
+  height: 68px;
+  width: 68px;
+}
+
+.cursor-dot.is-active {
+  opacity: 1;
+}
+
+.cursor-blob--lead.is-active {
+  opacity: 0.85;
+}
+
+.cursor-blob--mid.is-active {
+  opacity: 0.48;
+}
+
+.cursor-blob--tail.is-active {
+  opacity: 0.28;
+}
+
+:root:not(.dark) .cursor-dot {
+  background: #0f1420;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7), 0 0 8px rgba(153, 101, 16, 0.45);
+}
+
+:root:not(.dark) .cursor-blob--lead.is-active {
+  opacity: 0.65;
+}
+
+:root:not(.dark) .cursor-blob--mid.is-active {
+  opacity: 0.36;
+}
+
+:root:not(.dark) .cursor-blob--tail.is-active {
+  opacity: 0.2;
+}
+
+/* ============================================================================
+   ANIMATED CONIC BORDER BEAM (.beam)
+   ============================================================================ */
+.beam {
+  border-radius: var(--beam-radius, 999px);
+  inset: 0;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  overflow: hidden;
+  padding: var(--beam-thickness, 2px);
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+
+.beam::before {
+  animation: beam-spin var(--beam-duration, 6s) linear infinite;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    var(--beam-from, #e2b866) calc(var(--beam-arc, 140deg) * 0.5),
+    var(--beam-to, #a796f8) var(--beam-arc, 140deg),
+    transparent calc(var(--beam-arc, 140deg) + 60deg),
+    transparent 1turn
+  );
+  border-radius: 50%;
+  content: "";
+  height: 320%;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  translate: -50% -50%;
+  width: 320%;
+  will-change: transform;
+}
+
+@keyframes beam-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* ============================================================================
+   3D SPRING TILT & HERO SPOTLIGHT
+   ============================================================================ */
+[data-tilt] {
+  transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease, border-color 0.22s ease;
+}
+
+[data-tilt].is-tilting {
+  transition: box-shadow 0.42s ease, border-color 0.22s ease;
+}
+
+.hero__spot {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--primary) 16%, transparent) 0%,
+    color-mix(in srgb, var(--accent-violet) 10%, transparent) 40%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  filter: blur(22px);
+  height: 560px;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  transition: opacity 0.35s ease;
+  width: 560px;
+  will-change: transform, opacity;
+  z-index: 1;
+}
+
+/* ============================================================================
+   SCROLL REVEAL & HERO SCROLL HINT
+   ============================================================================ */
+.reveal-item {
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item[data-shown="false"] {
+  opacity: 0;
+  filter: blur(4px);
+}
+
+.reveal-item[data-reveal="slideInUp"][data-shown="false"] {
+  transform: translate3d(0, 28px, 0);
+}
+
+.reveal-item[data-reveal="slideInLeft"][data-shown="false"] {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.reveal-item[data-reveal="slideInRight"][data-shown="false"] {
+  transform: translate3d(28px, 0, 0);
+}
+
+.reveal-item[data-reveal="fade"][data-shown="false"] {
+  transform: none;
+}
+
+.reveal-item[data-shown="true"] {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes scrollLine {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+.hero__scroll-line {
+  animation: scrollLine 1.7s ease-in-out infinite;
+  background: linear-gradient(var(--primary), transparent);
+  display: block;
+  height: 32px;
+  width: 1px;
+}
+
+/* ============================================================================
+   FLOATING CURSOR PREVIEW FOR FEATURED PROJECT ROWS
+   ============================================================================ */
+.featured-preview {
+  aspect-ratio: 16 / 10;
+  border: 1px solid color-mix(in srgb, var(--primary) 42%, var(--border-strong));
+  border-radius: 16px;
+  box-shadow: 0 28px 64px -12px rgba(0, 0, 0, 0.58);
+  left: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  transition: opacity 0.2s ease, transform 0.08s linear;
+  width: min(340px, 32vw);
+  will-change: transform, opacity;
+  z-index: 45;
+}
+
+.featured-preview.is-visible {
+  opacity: 1;
+}
+
+@media (max-width: 1023px) {
+  .featured-preview {
+    display: none;
   }
 }
 
@@ -203,12 +464,6 @@
   animation-play-state: paused;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none !important;
-  }
-}
-
 /* Art-directed portrait frame treatment */
 .portrait-monolith {
   position: relative;
@@ -252,6 +507,32 @@
       transparent 86%,
       rgba(7, 10, 18, 0.2) 100%
     );
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .hero__scroll-line,
+  .beam::before {
+    animation: none !important;
+  }
+  .cursor-dot,
+  .cursor-blob,
+  .hero__spot,
+  .featured-preview {
+    display: none !important;
+  }
+  [data-tilt],
+  .reveal-item {
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: auto !important;
+  }
 }
 
 /* Scrollbar polish */

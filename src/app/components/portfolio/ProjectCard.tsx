@@ -1,9 +1,9 @@
-import { useState } from "react";
-import { m, useReducedMotion } from "motion/react";
+import { Fragment, useState, type PointerEvent } from "react";
 import { ExternalLink, Github, ArrowUpRight, Globe } from "lucide-react";
 import type { Project } from "../../data/projects";
 import { OptimizedPicture } from "./OptimizedPicture";
 import { TechIcon } from "./TechIcon";
+import { Reveal } from "./Reveal";
 
 export function ProjectCard({
   project,
@@ -13,6 +13,8 @@ export function ProjectCard({
   immediate = false,
   headingAs = "h3",
   displayNumber,
+  onRowMove,
+  onRowLeave,
 }: {
   project: Project;
   index: number;
@@ -21,35 +23,28 @@ export function ProjectCard({
   immediate?: boolean;
   headingAs?: "h2" | "h3";
   displayNumber?: number;
+  onRowMove?: (
+    e: PointerEvent<HTMLElement>,
+    project: Project,
+    activeImage: string
+  ) => void;
+  onRowLeave?: () => void;
 }) {
   const [activeShot, setActiveShot] = useState(0);
-  const reducedMotion = useReducedMotion();
   const shots = project.screenshots.length > 0 ? project.screenshots : [project.image];
   const labels = project.screenshotLabels ?? [];
+  const activeImage = shots[activeShot] ?? project.image;
   const num = displayNumber ?? index + 1;
   const displayIndex = num < 10 ? `0${num}` : `${num}`;
   const CardHeading = headingAs;
   const isContain = project.imageFit === "contain";
-
-  const motionProps = immediate
-    ? {
-        initial: reducedMotion ? false : { y: 10 },
-        animate: { y: 0 },
-        transition: { duration: 0.34, delay: Math.min(index * 0.04, 0.14) },
-      }
-    : {
-        initial: reducedMotion ? false : { y: 12 },
-        whileInView: { y: 0 },
-        viewport: { once: true, amount: "some" as const },
-        transition: {
-          duration: 0.38,
-          delay: Math.min(index * 0.04, 0.12),
-          ease: [0.22, 1, 0.36, 1] as const,
-        },
-      };
+  const revealDelay = Math.min(index * 65, 220);
 
   const mediaFrame = (
-    <div className="rounded-xl sm:rounded-2xl border border-border bg-surface-sunken overflow-hidden group/frame">
+    <div
+      data-no-preview="true"
+      className="rounded-xl sm:rounded-2xl border border-border bg-surface-sunken overflow-hidden group/frame transition-colors duration-300 group-hover:border-primary/35"
+    >
       {/* Minimal Domain & Year Caption Strip */}
       <div className="flex items-center justify-between gap-2 px-3.5 py-2 border-b border-border bg-surface/90">
         <div className="flex items-center gap-1.5 min-w-0">
@@ -75,7 +70,7 @@ export function ProjectCard({
           }`}
         >
           <OptimizedPicture
-            src={shots[activeShot] ?? project.image}
+            src={activeImage}
             alt={`${project.title} — ${labels[activeShot] ?? project.subtitle}`}
             sizes={
               variant === "featured"
@@ -84,10 +79,10 @@ export function ProjectCard({
             }
             loading={immediate ? "eager" : "lazy"}
             decoding={immediate ? "sync" : "async"}
-            className={`w-full h-full transition-transform duration-500 ease-out ${
+            className={`w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               isContain
-                ? "object-contain p-2 md:group-hover/frame:scale-[1.02]"
-                : "object-cover object-top md:group-hover/frame:scale-[1.035]"
+                ? "object-contain p-2 md:group-hover/frame:scale-[1.035]"
+                : "object-cover object-top md:group-hover/frame:scale-[1.07]"
             }`}
           />
         </div>
@@ -100,7 +95,7 @@ export function ProjectCard({
               key={i}
               type="button"
               onClick={() => setActiveShot(i)}
-              className={`h-7 px-2 rounded-md shrink-0 border transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`h-7 px-2 rounded-md shrink-0 border transition-all active:scale-[0.95] cursor-pointer flex items-center gap-1.5 ${
                 activeShot === i
                   ? "border-primary/70 bg-primary/10 text-primary"
                   : "border-border bg-surface-sunken text-ink-muted hover:text-foreground"
@@ -130,15 +125,30 @@ export function ProjectCard({
 
   if (variant === "featured") {
     const isFlipped = index % 2 === 1;
-    return (
-      <m.article
-        {...motionProps}
-        className="group rounded-2xl border border-border bg-surface-sunken/70 hover:border-border-strong p-5 sm:p-7 transition-all duration-300 text-left shadow-[var(--shadow-card)]"
+    const handlePointerMove = (e: PointerEvent<HTMLElement>) => {
+      if (!onRowMove) return;
+      const target = e.target instanceof Element ? e.target : null;
+      if (target?.closest("[data-no-preview], a, button")) {
+        onRowLeave?.();
+        return;
+      }
+      onRowMove(e, project, activeImage);
+    };
+
+    const rowContent = (
+      <article
+        onPointerMove={handlePointerMove}
+        onPointerLeave={() => onRowLeave?.()}
+        className="project-row group rounded-2xl border border-transparent border-b-border bg-surface-sunken/45 hover:bg-primary/[0.045] hover:border-primary/35 hover:shadow-[var(--shadow-elevated)] p-5 sm:p-7 transition-all duration-300 text-left"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
           <div className={`lg:col-span-7 ${isFlipped ? "lg:order-2" : ""}`}>{mediaFrame}</div>
 
-          <div className={`lg:col-span-5 flex flex-col ${isFlipped ? "lg:order-1" : ""}`}>
+          <div
+            className={`lg:col-span-5 flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              isFlipped ? "lg:order-1" : ""
+            }`}
+          >
             <div className="flex items-center gap-3 mb-3">
               <span className="font-mono text-xs font-bold text-primary tabular-nums">
                 {displayIndex}
@@ -149,7 +159,7 @@ export function ProjectCard({
               </span>
             </div>
 
-            <CardHeading className="text-2xl sm:text-[27px] font-display font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
+            <CardHeading className="text-2xl sm:text-[27px] font-display font-bold text-foreground leading-tight transition-all duration-300 group-hover:text-primary group-hover:translate-x-1">
               {project.title}
             </CardHeading>
             <p className="font-mono text-xs font-medium text-ink-muted mt-1.5 mb-4">
@@ -164,7 +174,7 @@ export function ProjectCard({
               {project.tech.map((t) => (
                 <span
                   key={t}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium border border-border bg-surface/90 text-ink-secondary"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium border border-border bg-surface/90 text-ink-secondary group-hover:border-border-strong transition-colors"
                 >
                   <TechIcon name={t} className="w-3 h-3" />
                   <span>{t}</span>
@@ -179,7 +189,7 @@ export function ProjectCard({
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs transition-all hover:-translate-y-0.5 active:scale-[0.96] whitespace-nowrap shrink-0"
                   >
                     <span>Live Demo</span>
                     <ExternalLink size={12} aria-hidden="true" />
@@ -189,7 +199,7 @@ export function ProjectCard({
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border border-border-strong bg-surface text-foreground text-xs font-semibold hover:border-primary/60 hover:text-primary transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border border-border-strong bg-surface text-foreground text-xs font-semibold hover:border-primary/60 hover:text-primary hover:-translate-y-0.5 active:scale-[0.96] transition-all whitespace-nowrap shrink-0"
                 >
                   <Github size={13} aria-hidden="true" />
                   <span>Code</span>
@@ -198,7 +208,7 @@ export function ProjectCard({
               <button
                 type="button"
                 onClick={onOpen}
-                className="inline-flex items-center gap-1 h-10 px-3 rounded-full text-xs font-mono font-semibold text-primary hover:bg-primary/10 transition-colors cursor-pointer whitespace-nowrap shrink-0 group/btn"
+                className="inline-flex items-center gap-1 h-10 px-3 rounded-full text-xs font-mono font-semibold text-primary hover:bg-primary/10 active:scale-[0.96] transition-all cursor-pointer whitespace-nowrap shrink-0 group/btn"
               >
                 <span>Case Study</span>
                 <ArrowUpRight
@@ -210,14 +220,17 @@ export function ProjectCard({
             </div>
           </div>
         </div>
-      </m.article>
+      </article>
     );
+
+    if (immediate) return <Fragment>{rowContent}</Fragment>;
+    return <Reveal delay={revealDelay}>{rowContent}</Reveal>;
   }
 
-  return (
-    <m.article
-      {...motionProps}
-      className="group rounded-2xl border border-border bg-surface-sunken/70 hover:border-border-strong hover:-translate-y-1 transition-all duration-300 text-left flex flex-col h-full p-4 sm:p-5 shadow-[var(--shadow-card)]"
+  const gridCard = (
+    <article
+      data-tilt
+      className="group rounded-2xl border border-border bg-surface-sunken/70 hover:bg-surface-raised/65 hover:border-primary/45 hover:shadow-[var(--shadow-elevated)] transition-all duration-300 text-left flex flex-col h-full p-4 sm:p-5 shadow-[var(--shadow-card)]"
     >
       {mediaFrame}
 
@@ -266,7 +279,7 @@ export function ProjectCard({
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs transition-all hover:-translate-y-0.5 active:scale-[0.96] whitespace-nowrap"
               >
                 <span>Live</span>
                 <ExternalLink size={11} aria-hidden="true" />
@@ -276,7 +289,7 @@ export function ProjectCard({
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-border-strong bg-surface text-foreground text-xs font-semibold hover:border-primary/60 hover:text-primary transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-border-strong bg-surface text-foreground text-xs font-semibold hover:border-primary/60 hover:text-primary hover:-translate-y-0.5 active:scale-[0.96] transition-all whitespace-nowrap"
             >
               <Github size={12} aria-hidden="true" />
               <span>Code</span>
@@ -285,13 +298,24 @@ export function ProjectCard({
           <button
             type="button"
             onClick={onOpen}
-            className="inline-flex items-center gap-1 h-9 px-3 rounded-full text-xs font-mono font-semibold text-primary hover:bg-primary/10 transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1 h-9 px-3 rounded-full text-xs font-mono font-semibold text-primary hover:bg-primary/10 active:scale-[0.96] transition-all cursor-pointer whitespace-nowrap group/btn"
           >
             <span>Case Study</span>
-            <ArrowUpRight size={13} aria-hidden="true" />
+            <ArrowUpRight
+              size={13}
+              className="transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+              aria-hidden="true"
+            />
           </button>
         </div>
       </div>
-    </m.article>
+    </article>
+  );
+
+  if (immediate) return gridCard;
+  return (
+    <Reveal delay={revealDelay} className="h-full">
+      {gridCard}
+    </Reveal>
   );
 }

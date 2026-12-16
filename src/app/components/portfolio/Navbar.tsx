@@ -1,7 +1,10 @@
 ﻿import { useState, useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router";
+import { AnimatePresence, m } from "motion/react";
 import { Menu, X, FileText, Command } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
+import { Magnetic } from "./Magnetic";
+import { scrollToSection } from "../../utils/springPhysics";
 
 interface NavbarProps {
   onOpenResume: () => void;
@@ -105,13 +108,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
       navigate(id === "home" ? "/" : `/#${id}`);
       return;
     }
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-    } else if (id === "home") {
-      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-    }
+    scrollToSection(id);
   };
 
   return (
@@ -185,7 +182,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
                 <button
                   type="button"
                   onClick={onOpenCommand}
-                  className="hidden lg:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl border border-border bg-surface-sunken/70 text-[11px] font-mono text-ink-muted hover:text-foreground hover:border-border-strong transition-colors cursor-pointer"
+                  className="hidden lg:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl border border-border bg-surface-sunken/70 text-[11px] font-mono text-ink-muted hover:text-foreground hover:border-border-strong active:scale-[0.96] transition-all cursor-pointer"
                   aria-label="Open command palette"
                   title="Command palette (Ctrl+K / Cmd+K)"
                 >
@@ -196,14 +193,16 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
 
               <ThemeToggle className="!rounded-full !w-9 !h-9" />
 
-              <button
-                type="button"
-                onClick={onOpenResume}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-border-strong bg-surface-raised/80 text-foreground text-xs font-mono font-semibold tracking-wide hover:border-primary hover:text-primary transition-colors cursor-pointer"
-              >
-                <FileText size={13} aria-hidden="true" />
-                <span>CV</span>
-              </button>
+              <Magnetic strength={0.22}>
+                <button
+                  type="button"
+                  onClick={onOpenResume}
+                  className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-border-strong bg-surface-raised/80 text-foreground text-xs font-mono font-semibold tracking-wide hover:border-primary hover:text-primary active:scale-[0.96] transition-all cursor-pointer"
+                >
+                  <FileText size={13} aria-hidden="true" />
+                  <span>CV</span>
+                </button>
+              </Magnetic>
             </div>
 
             {/* Mobile Controls */}
@@ -225,92 +224,106 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
         </div>
 
         {/* Detached Mobile Navigation Sheet */}
-        {menuOpen && (
-          <div
-            ref={sheetRef}
-            id="mobile-menu"
-            className="md:hidden pointer-events-auto mt-2 mx-auto max-w-md rounded-2xl border border-border-strong bg-surface/98 backdrop-blur-2xl shadow-[var(--shadow-elevated)] p-4 flex flex-col gap-3 max-h-[calc(100dvh-5.5rem)] overflow-y-auto"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Navigation menu"
-          >
-            <div className="flex flex-col gap-1">
-              <button
-                type="button"
-                onClick={() => scrollTo("home")}
-                className={`text-left min-h-[46px] px-3.5 rounded-xl flex items-center justify-between text-base font-display font-bold tracking-tight transition-colors cursor-pointer ${
-                  active === "home"
-                    ? "bg-surface-raised text-primary border border-border"
-                    : "text-foreground hover:bg-surface-raised/50 hover:text-primary"
-                }`}
-              >
-                <span>Home</span>
-                <span className="font-mono text-xs text-ink-muted tabular-nums">00</span>
-              </button>
-              {navLinks.map((link, idx) => (
+        <AnimatePresence>
+          {menuOpen && (
+            <m.div
+              key="mobile-menu"
+              ref={sheetRef}
+              id="mobile-menu"
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="md:hidden pointer-events-auto mt-2 mx-auto max-w-md rounded-2xl border border-border-strong bg-surface/98 backdrop-blur-2xl shadow-[var(--shadow-elevated)] p-4 flex flex-col gap-3 max-h-[calc(100dvh-5.5rem)] overflow-y-auto"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Navigation menu"
+            >
+              <div className="flex flex-col gap-1">
                 <button
-                  key={link.id}
                   type="button"
-                  onClick={() => scrollTo(link.id)}
-                  className={`text-left min-h-[46px] px-3.5 rounded-xl flex items-center justify-between text-base font-display font-bold tracking-tight transition-colors cursor-pointer ${
-                    active === link.id
+                  onClick={() => scrollTo("home")}
+                  className={`text-left min-h-[46px] px-3.5 rounded-xl flex items-center justify-between text-base font-display font-bold tracking-tight transition-colors cursor-pointer active:scale-[0.98] ${
+                    active === "home"
                       ? "bg-surface-raised text-primary border border-border"
                       : "text-foreground hover:bg-surface-raised/50 hover:text-primary"
                   }`}
                 >
-                  <span>{link.label}</span>
-                  <span className="font-mono text-xs text-ink-muted tabular-nums">
-                    0{idx + 1}
-                  </span>
+                  <span>Home</span>
+                  <span className="font-mono text-xs text-ink-muted tabular-nums">00</span>
                 </button>
-              ))}
-            </div>
+                {navLinks.map((link, idx) => (
+                  <button
+                    key={link.id}
+                    type="button"
+                    onClick={() => scrollTo(link.id)}
+                    className={`text-left min-h-[46px] px-3.5 rounded-xl flex items-center justify-between text-base font-display font-bold tracking-tight transition-colors cursor-pointer active:scale-[0.98] ${
+                      active === link.id
+                        ? "bg-surface-raised text-primary border border-border"
+                        : "text-foreground hover:bg-surface-raised/50 hover:text-primary"
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    <span className="font-mono text-xs text-ink-muted tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </button>
+                ))}
+              </div>
 
-            <div className="pt-3 border-t border-border flex flex-col gap-2.5">
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  onOpenResume();
-                }}
-                className="w-full min-h-[46px] rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-sm flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition-colors"
-              >
-                <FileText size={15} aria-hidden="true" />
-                <span>View CV</span>
-              </button>
-
-              {onOpenCommand && (
+              <div className="pt-3 border-t border-border flex flex-col gap-2.5">
                 <button
                   type="button"
                   onClick={() => {
                     setMenuOpen(false);
-                    onOpenCommand();
+                    onOpenResume();
                   }}
-                  className="w-full min-h-[44px] rounded-full border border-border bg-surface-sunken text-ink-secondary hover:text-foreground font-mono text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                  className="w-full min-h-[46px] rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-sm flex items-center justify-center gap-2 cursor-pointer active:scale-[0.97] transition-all"
                 >
-                  <Command size={13} aria-hidden="true" />
-                  <span>Quick Search</span>
+                  <FileText size={15} aria-hidden="true" />
+                  <span>View CV</span>
                 </button>
-              )}
 
-              <div className="flex items-center justify-center gap-2 pt-1 text-[11px] font-mono text-ink-muted">
-                <span>Addis Ababa, Ethiopia</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald inline-block" />
-                <span>Open to opportunities</span>
+                {onOpenCommand && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onOpenCommand();
+                    }}
+                    className="w-full min-h-[44px] rounded-full border border-border bg-surface-sunken text-ink-secondary hover:text-foreground font-mono text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition-all"
+                  >
+                    <Command size={13} aria-hidden="true" />
+                    <span>Quick Search</span>
+                  </button>
+                )}
+
+                <div className="flex items-center justify-center gap-2 pt-1 text-[11px] font-mono text-ink-muted">
+                  <span>Addis Ababa, Ethiopia</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald inline-block" />
+                  <span>Open to opportunities</span>
+                </div>
               </div>
-            </div>
-          </div>
-        )}
+            </m.div>
+          )}
+        </AnimatePresence>
       </header>
 
-      {menuOpen && (
-        <button
-          type="button"
-          onClick={() => setMenuOpen(false)}
-          className="fixed inset-0 bg-black/55 backdrop-blur-xs md:hidden z-[45] cursor-default"
-          aria-label="Close menu"
-        />
-      )}
+      <AnimatePresence>
+        {menuOpen && (
+          <m.button
+            key="mobile-backdrop"
+            type="button"
+            onClick={() => setMenuOpen(false)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 bg-black/55 backdrop-blur-xs md:hidden z-[45] cursor-default"
+            aria-label="Close menu"
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 }

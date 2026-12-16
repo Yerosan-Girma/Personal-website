@@ -1,30 +1,24 @@
 import { useEffect, useRef } from "react";
+import { registerLenisController, type LenisController } from "../../utils/springPhysics";
 
 interface SmoothScrollProps {
   paused?: boolean;
 }
 
-interface LenisLike {
-  raf: (t: number) => void;
-  destroy: () => void;
-  stop: () => void;
-  start: () => void;
-}
-
 /**
- * SmoothScroll — Dynamically loads a single persistent Lenis instance
- * after initial paint idle and pauses cleanly without destroying state.
+ * SmoothScroll — Initializes Lenis immediately on mount for silky wheel physics
+ * and pauses/resumes cleanly when modals open without destroying scroll state.
  */
 export function SmoothScroll({ paused = false }: SmoothScrollProps) {
-  const lenisRef = useRef<LenisLike | null>(null);
+  const lenisRef = useRef<LenisController | null>(null);
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
 
   useEffect(() => {
-    const instance = lenisRef.current;
-    if (!instance) return;
-    if (paused) instance.stop();
-    else instance.start();
+    const inst = lenisRef.current;
+    if (!inst) return;
+    if (paused) inst.stop();
+    else inst.start();
   }, [paused]);
 
   useEffect(() => {
@@ -33,24 +27,25 @@ export function SmoothScroll({ paused = false }: SmoothScrollProps) {
     if (reduced || coarse) return;
 
     let cancelled = false;
-    let started = false;
     let rafId = 0;
 
-    const startLenis = async () => {
-      if (started || cancelled) return;
-      started = true;
+    const init = async () => {
       try {
         const { default: Lenis } = await import("lenis");
         if (cancelled) return;
 
+        document.documentElement.classList.add("has-smooth-scroll");
+
         const lenis = new Lenis({
+          lerp: 0.09,
           duration: 1.15,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           smoothWheel: true,
           wheelMultiplier: 0.95,
-          anchors: true,
-        });
+        }) as unknown as LenisController;
+
         lenisRef.current = lenis;
+        registerLenisController(lenis);
         if (pausedRef.current) lenis.stop();
 
         const raf = (time: number) => {
@@ -63,17 +58,15 @@ export function SmoothScroll({ paused = false }: SmoothScrollProps) {
       }
     };
 
-    const events: (keyof WindowEventMap)[] = ["wheel", "touchmove", "keydown"];
-    events.forEach((ev) => window.addEventListener(ev, startLenis, { once: true, passive: true }));
-    const idleTimer = window.setTimeout(startLenis, 900);
+    init();
 
     return () => {
       cancelled = true;
-      window.clearTimeout(idleTimer);
-      events.forEach((ev) => window.removeEventListener(ev, startLenis));
       cancelAnimationFrame(rafId);
+      registerLenisController(null);
       lenisRef.current?.destroy();
       lenisRef.current = null;
+      document.documentElement.classList.remove("has-smooth-scroll");
     };
   }, []);
 

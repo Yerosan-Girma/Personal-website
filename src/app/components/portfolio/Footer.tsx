@@ -1,4 +1,6 @@
 import { Link, useLocation, useNavigate } from "react-router";
+import { Magnetic } from "./Magnetic";
+import { scrollToSection } from "../../utils/springPhysics";
 
 const footerLinks = [
   { label: "About", id: "about" },
@@ -22,11 +24,7 @@ export function Footer() {
       navigate(`/#${id}`);
       return;
     }
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById(id)?.scrollIntoView({
-      behavior: reduced ? "auto" : "smooth",
-      block: "start",
-    });
+    scrollToSection(id);
   };
 
   return (
@@ -34,14 +32,16 @@ export function Footer() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-7 mb-7 text-left">
           <div className="flex items-center gap-3.5">
-            <button
-              type="button"
-              onClick={() => scrollTo("home")}
-              aria-label="Back to top"
-              className="w-10 h-10 rounded-xl bg-surface-raised border border-border-strong flex items-center justify-center font-mono text-sm font-extrabold text-foreground tracking-tight hover:border-primary hover:-rotate-3 transition-all cursor-pointer shrink-0"
-            >
-              YG<span className="text-primary">.</span>
-            </button>
+            <Magnetic strength={0.26}>
+              <button
+                type="button"
+                onClick={() => scrollTo("home")}
+                aria-label="Back to top"
+                className="w-10 h-10 rounded-xl bg-surface-raised border border-border-strong flex items-center justify-center font-mono text-sm font-extrabold text-foreground tracking-tight hover:border-primary hover:-rotate-3 active:scale-[0.95] transition-all cursor-pointer shrink-0"
+              >
+                YG<span className="text-primary">.</span>
+              </button>
+            </Magnetic>
             <div className="min-w-0">
               <p className="font-display font-bold text-foreground tracking-tight text-base sm:text-lg leading-tight">
                 Yerosan Girma
@@ -62,14 +62,14 @@ export function Footer() {
                   key={id}
                   type="button"
                   onClick={() => scrollTo(id)}
-                  className="text-left min-h-[40px] sm:min-h-0 flex items-center text-sm font-medium text-ink-secondary hover:text-primary transition-colors cursor-pointer"
+                  className="text-left min-h-[40px] sm:min-h-0 flex items-center text-sm font-medium text-ink-secondary hover:text-primary active:scale-[0.97] transition-all cursor-pointer"
                 >
                   {label}
                 </button>
               ))}
               <Link
                 to="/projects"
-                className="text-left min-h-[40px] sm:min-h-0 flex items-center text-sm font-medium text-ink-secondary hover:text-primary transition-colors"
+                className="text-left min-h-[40px] sm:min-h-0 flex items-center text-sm font-medium text-ink-secondary hover:text-primary active:scale-[0.97] transition-all"
               >
                 More Projects
               </Link>

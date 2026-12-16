@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { toast } from "./Toast";
 import { SectionHeader } from "./SectionHeader";
+import { Reveal } from "./Reveal";
+import { Magnetic } from "./Magnetic";
 
 function TelegramIcon({
   size = 18,
@@ -332,7 +334,8 @@ export function Contact() {
           {/* 2-Column Editorial Grid: Validated Form + Structured Contact Aside */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start text-left">
             {/* Left: Contact Form */}
-            <div className="lg:col-span-7 rounded-2xl border border-border bg-surface-sunken/80 p-5 sm:p-7 shadow-[var(--shadow-card)]">
+            <Reveal variant="slideInLeft" className="lg:col-span-7">
+              <div className="rounded-2xl border border-border bg-surface-sunken/80 p-5 sm:p-7 shadow-[var(--shadow-card)]">
               <form
                 onSubmit={handleSubmit}
                 className="space-y-4"
@@ -466,23 +469,25 @@ export function Contact() {
                 </div>
 
                 <div className="pt-2">
-                  <button
-                    type="submit"
-                    disabled={status === "loading"}
-                    className="w-full inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-primary hover:bg-primary-hover disabled:opacity-60 text-primary-foreground font-bold text-sm transition-all cursor-pointer active:scale-[0.98] shadow-[0_10px_28px_-10px_color-mix(in_srgb,var(--primary)_48%,transparent)]"
-                  >
-                    {status === "loading" ? (
-                      <>
-                        <Loader2 size={15} className="animate-spin" aria-hidden="true" />
-                        <span>Sending…</span>
-                      </>
-                    ) : (
-                      <>
-                        <Send size={14} aria-hidden="true" />
-                        <span>Send message</span>
-                      </>
-                    )}
-                  </button>
+                  <Magnetic strength={0.18} className="w-full">
+                    <button
+                      type="submit"
+                      disabled={status === "loading"}
+                      className="w-full inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-primary hover:bg-primary-hover disabled:opacity-60 text-primary-foreground font-bold text-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.96] cursor-pointer shadow-[0_10px_28px_-10px_color-mix(in_srgb,var(--primary)_48%,transparent)]"
+                    >
+                      {status === "loading" ? (
+                        <>
+                          <Loader2 size={15} className="animate-spin" aria-hidden="true" />
+                          <span>Sending…</span>
+                        </>
+                      ) : (
+                        <>
+                          <Send size={14} aria-hidden="true" />
+                          <span>Send message</span>
+                        </>
+                      )}
+                    </button>
+                  </Magnetic>
                 </div>
 
                 <AnimatePresence>
@@ -532,83 +537,90 @@ export function Contact() {
                   )}
                 </AnimatePresence>
               </form>
-            </div>
+              </div>
+            </Reveal>
 
             {/* Right: Contact Details Aside */}
-            <aside className="lg:col-span-5 rounded-2xl border border-border bg-surface-sunken/80 p-5 sm:p-7 space-y-6 shadow-[var(--shadow-card)]">
-              <div>
-                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-1.5">
-                  Email
-                </p>
-                <div className="flex items-center justify-between gap-2">
-                  <a
-                    href="mailto:yerosang463@gmail.com"
-                    className="font-display text-base sm:text-lg font-bold text-primary hover:underline truncate"
-                  >
-                    yerosang463@gmail.com
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-border bg-surface text-[11px] font-mono font-semibold text-ink-secondary hover:text-primary hover:border-primary/50 transition-colors cursor-pointer shrink-0"
-                    aria-label="Copy email address"
-                  >
-                    {copied ? (
-                      <>
-                        <Check size={12} className="text-accent-emerald" aria-hidden="true" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy size={12} aria-hidden="true" />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
+            <Reveal variant="slideInRight" delay={80} className="lg:col-span-5">
+              <aside
+                data-tilt
+                className="rounded-2xl border border-border hover:border-primary/40 hover:shadow-[var(--shadow-elevated)] bg-surface-sunken/80 p-5 sm:p-7 space-y-6 shadow-[var(--shadow-card)] transition-all duration-300"
+              >
+                <div>
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-1.5">
+                    Email
+                  </p>
+                  <div className="flex items-center justify-between gap-2">
+                    <a
+                      href="mailto:yerosang463@gmail.com"
+                      className="font-display text-base sm:text-lg font-bold text-primary hover:underline truncate"
+                    >
+                      yerosang463@gmail.com
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-border bg-surface text-[11px] font-mono font-semibold text-ink-secondary hover:text-primary hover:border-primary/50 active:scale-[0.95] transition-all cursor-pointer shrink-0"
+                      aria-label="Copy email address"
+                    >
+                      {copied ? (
+                        <>
+                          <Check size={12} className="text-accent-emerald" aria-hidden="true" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy size={12} aria-hidden="true" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
-              </div>
 
-              <div className="pt-5 border-t border-border-subtle">
-                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-1.5">
-                  Based In
-                </p>
-                <p className="font-display text-base sm:text-lg font-bold text-foreground">
-                  Addis Ababa, Ethiopia
-                </p>
-              </div>
-
-              <div className="pt-5 border-t border-border-subtle">
-                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-1.5 flex items-center gap-1.5">
-                  <Clock size={12} aria-hidden="true" />
-                  <span>Local Time (GMT+3)</span>
-                </p>
-                <LocalTimeClock />
-              </div>
-
-              <div className="pt-5 border-t border-border-subtle">
-                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-3">
-                  Social &amp; Direct Links
-                </p>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  {contactChannels.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <a
-                        key={item.name}
-                        href={item.href}
-                        target={item.isExternal ? "_blank" : undefined}
-                        rel={item.isExternal ? "noopener noreferrer" : undefined}
-                        title={`${item.name}: ${item.value}`}
-                        aria-label={`${item.name}: ${item.value}`}
-                        className="w-11 h-11 rounded-full border border-border bg-surface flex items-center justify-center text-ink-secondary hover:text-primary hover:border-primary/60 hover:-translate-y-0.5 transition-all cursor-pointer shrink-0"
-                      >
-                        <Icon size={17} strokeWidth={2} aria-hidden="true" />
-                      </a>
-                    );
-                  })}
+                <div className="pt-5 border-t border-border-subtle">
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-1.5">
+                    Based In
+                  </p>
+                  <p className="font-display text-base sm:text-lg font-bold text-foreground">
+                    Addis Ababa, Ethiopia
+                  </p>
                 </div>
-              </div>
-            </aside>
+
+                <div className="pt-5 border-t border-border-subtle">
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-1.5 flex items-center gap-1.5">
+                    <Clock size={12} aria-hidden="true" />
+                    <span>Local Time (GMT+3)</span>
+                  </p>
+                  <LocalTimeClock />
+                </div>
+
+                <div className="pt-5 border-t border-border-subtle">
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-3">
+                    Social &amp; Direct Links
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {contactChannels.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <Magnetic key={item.name} strength={0.28}>
+                          <a
+                            href={item.href}
+                            target={item.isExternal ? "_blank" : undefined}
+                            rel={item.isExternal ? "noopener noreferrer" : undefined}
+                            title={`${item.name}: ${item.value}`}
+                            aria-label={`${item.name}: ${item.value}`}
+                            className="w-11 h-11 rounded-full border border-border bg-surface flex items-center justify-center text-ink-secondary hover:text-primary hover:border-primary/60 hover:-translate-y-0.5 active:scale-[0.95] transition-all cursor-pointer shrink-0"
+                          >
+                            <Icon size={17} strokeWidth={2} aria-hidden="true" />
+                          </a>
+                        </Magnetic>
+                      );
+                    })}
+                  </div>
+                </div>
+              </aside>
+            </Reveal>
           </div>
         </div>
       </div>

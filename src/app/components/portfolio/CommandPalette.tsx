@@ -18,6 +18,7 @@ import {
 import { toast } from "./Toast";
 import { projects, type Project } from "../../data/projects";
 import { useTheme } from "../../context/ThemeContext";
+import { scrollToSection } from "../../utils/springPhysics";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -62,9 +63,7 @@ export function CommandPalette({
       navigate(id === "home" ? "/" : `/#${id}`);
       return;
     }
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    else if (id === "home") window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToSection(id);
   };
 
   const handleCopyEmail = async () => {

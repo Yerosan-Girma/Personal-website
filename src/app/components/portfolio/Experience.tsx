@@ -13,6 +13,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
+import { Reveal } from "./Reveal";
+import { Magnetic } from "./Magnetic";
 
 import udacityCertPdf from "../../../certificate/Udacity certificate.pdf";
 import wabiskillsCertPdf from "../../../certificate/wabiskills.pdf";
@@ -116,67 +118,61 @@ const kindMeta = {
 function TimelineRow({
   item,
   index,
-  reducedMotion,
 }: {
   item: TimelineItem;
   index: number;
-  reducedMotion: boolean | null;
 }) {
   const Icon = kindMeta[item.kind].icon;
 
   return (
-    <m.article
-      initial={reducedMotion ? false : { y: 10 }}
-      whileInView={{ y: 0 }}
-      viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.36, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }}
-      className="py-7 sm:py-9 border-b border-border last:border-b-0 text-left"
-    >
-      <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-10">
-        {/* Left Metadata Column — Period, Kind & Location (inspired by reference timeline) */}
-        <div className="md:w-52 lg:w-60 shrink-0 flex flex-row md:flex-col items-center md:items-start justify-between md:justify-start gap-2">
-          <div className="inline-flex items-center gap-2">
-            <span className="w-7 h-7 rounded-lg border border-accent-emerald/30 bg-accent-emerald/10 text-accent-emerald flex items-center justify-center shrink-0">
-              <Icon size={14} strokeWidth={2} aria-hidden="true" />
-            </span>
-            <span className="font-mono text-xs font-bold tracking-[0.12em] uppercase text-accent-emerald tabular-nums">
-              {item.period}
-            </span>
+    <Reveal delay={index * 65}>
+      <article className="group py-7 sm:py-9 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-2xl border-b border-border last:border-b-0 hover:bg-gradient-to-r hover:from-accent-emerald/[0.06] hover:to-transparent transition-all duration-300 text-left">
+        <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-10">
+          {/* Left Metadata Column — Period, Kind & Location (inspired by reference timeline) */}
+          <div className="md:w-52 lg:w-60 shrink-0 flex flex-row md:flex-col items-center md:items-start justify-between md:justify-start gap-2">
+            <div className="inline-flex items-center gap-2">
+              <span className="w-7 h-7 rounded-lg border border-accent-emerald/30 bg-accent-emerald/10 text-accent-emerald flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                <Icon size={14} strokeWidth={2} aria-hidden="true" />
+              </span>
+              <span className="font-mono text-xs font-bold tracking-[0.12em] uppercase text-accent-emerald tabular-nums">
+                {item.period}
+              </span>
+            </div>
+            <p className="font-mono text-[11px] font-medium text-ink-muted md:pl-9">
+              {kindMeta[item.kind].label} · {item.location}
+            </p>
           </div>
-          <p className="font-mono text-[11px] font-medium text-ink-muted md:pl-9">
-            {kindMeta[item.kind].label} · {item.location}
-          </p>
+
+          {/* Right Detail Column — Title, Organization, Description & Bullet Highlights */}
+          <div className="flex-1 min-w-0">
+            <h3 className="text-lg sm:text-xl lg:text-[22px] font-display font-bold text-foreground leading-snug transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
+              {item.title}{" "}
+              <span className="text-ink-muted font-normal">·</span>{" "}
+              <span className="text-primary font-semibold">{item.org}</span>
+            </h3>
+
+            <p className="text-sm sm:text-[15px] text-ink-secondary leading-relaxed mt-2.5 max-w-[65ch]">
+              {item.desc}
+            </p>
+
+            <ul className="mt-4 space-y-2">
+              {item.highlights.map((h, i) => (
+                <li
+                  key={i}
+                  className="flex items-start gap-3 text-xs sm:text-sm text-ink-secondary leading-relaxed"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="w-1.5 h-1.5 rounded-full border border-accent-emerald mt-2 shrink-0"
+                  />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-
-        {/* Right Detail Column — Title, Organization, Description & Bullet Highlights */}
-        <div className="flex-1 min-w-0">
-          <h3 className="text-lg sm:text-xl lg:text-[22px] font-display font-bold text-foreground leading-snug">
-            {item.title}{" "}
-            <span className="text-ink-muted font-normal">·</span>{" "}
-            <span className="text-primary font-semibold">{item.org}</span>
-          </h3>
-
-          <p className="text-sm sm:text-[15px] text-ink-secondary leading-relaxed mt-2.5 max-w-[65ch]">
-            {item.desc}
-          </p>
-
-          <ul className="mt-4 space-y-2">
-            {item.highlights.map((h, i) => (
-              <li
-                key={i}
-                className="flex items-start gap-3 text-xs sm:text-sm text-ink-secondary leading-relaxed"
-              >
-                <span
-                  aria-hidden="true"
-                  className="w-1.5 h-1.5 rounded-full border border-accent-emerald mt-2 shrink-0"
-                />
-                <span>{h}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </m.article>
+      </article>
+    </Reveal>
   );
 }
 
@@ -321,7 +317,6 @@ interface ExperienceProps {
 }
 
 export function Experience({ onOpenResume }: ExperienceProps) {
-  const reducedMotion = useReducedMotion();
   const [activeCert, setActiveCert] = useState<CertificateItem | null>(null);
 
   return (
@@ -338,14 +333,16 @@ export function Experience({ onOpenResume }: ExperienceProps) {
             lead="Academic foundation in Software Engineering, intensive full-stack training, and verified certificates."
             action={
               onOpenResume ? (
-                <button
-                  type="button"
-                  onClick={onOpenResume}
-                  className="inline-flex items-center gap-2 h-10 px-5 rounded-full border border-border-strong bg-surface-sunken/80 hover:border-primary hover:text-primary text-foreground text-xs font-mono font-semibold transition-colors cursor-pointer"
-                >
-                  <FileText size={13} aria-hidden="true" />
-                  <span>View &amp; Print CV</span>
-                </button>
+                <Magnetic strength={0.2}>
+                  <button
+                    type="button"
+                    onClick={onOpenResume}
+                    className="inline-flex items-center gap-2 h-10 px-5 rounded-full border border-border-strong bg-surface-sunken/80 hover:border-primary hover:text-primary hover:-translate-y-0.5 active:scale-[0.96] text-foreground text-xs font-mono font-semibold transition-all cursor-pointer"
+                  >
+                    <FileText size={13} aria-hidden="true" />
+                    <span>View &amp; Print CV</span>
+                  </button>
+                </Magnetic>
               ) : undefined
             }
           />
@@ -353,12 +350,7 @@ export function Experience({ onOpenResume }: ExperienceProps) {
           {/* Clean Horizontal Education & Training Timeline */}
           <div className="border-t border-border">
             {timeline.map((item, idx) => (
-              <TimelineRow
-                key={item.title}
-                item={item}
-                index={idx}
-                reducedMotion={reducedMotion}
-              />
+              <TimelineRow key={item.title} item={item} index={idx} />
             ))}
           </div>
 
@@ -385,96 +377,94 @@ export function Experience({ onOpenResume }: ExperienceProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {certificates.map((cert, idx) => (
-                <m.article
-                  key={cert.filename}
-                  initial={reducedMotion ? false : { y: 10 }}
-                  whileInView={{ y: 0 }}
-                  viewport={{ once: true, amount: "some" }}
-                  transition={{ duration: 0.35, delay: idx * 0.04 }}
-                  className="group rounded-2xl p-5 sm:p-6 bg-surface-sunken/75 border border-border hover:border-border-strong hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between text-left shadow-[var(--shadow-card)]"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-3 mb-4">
-                      <div className="w-10 h-10 rounded-xl bg-accent-emerald/10 border border-accent-emerald/25 text-accent-emerald flex items-center justify-center shrink-0">
-                        <FileCheck2 size={18} strokeWidth={2} aria-hidden="true" />
+                <Reveal key={cert.filename} delay={idx * 75} className="h-full">
+                  <article
+                    data-tilt
+                    className="group h-full rounded-2xl p-5 sm:p-6 bg-surface-sunken/75 border border-border hover:bg-surface-raised/65 hover:border-primary/45 hover:shadow-[var(--shadow-elevated)] transition-all duration-300 flex flex-col justify-between text-left shadow-[var(--shadow-card)]"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-3 mb-4">
+                        <div className="w-10 h-10 rounded-xl bg-accent-emerald/10 border border-accent-emerald/25 text-accent-emerald flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                          <FileCheck2 size={18} strokeWidth={2} aria-hidden="true" />
+                        </div>
+                        <div className="flex items-center gap-1.5 flex-wrap justify-end">
+                          <span className="px-2.5 py-0.5 rounded-full bg-accent-emerald/12 border border-accent-emerald/30 font-mono text-[10px] font-bold uppercase text-accent-emerald">
+                            PDF
+                          </span>
+                          <span className="px-2.5 py-0.5 rounded-full bg-surface border border-border font-mono text-[11px] font-semibold text-foreground">
+                            {cert.date}
+                          </span>
+                        </div>
                       </div>
-                      <div className="flex items-center gap-1.5 flex-wrap justify-end">
-                        <span className="px-2.5 py-0.5 rounded-full bg-accent-emerald/12 border border-accent-emerald/30 font-mono text-[10px] font-bold uppercase text-accent-emerald">
-                          PDF
-                        </span>
-                        <span className="px-2.5 py-0.5 rounded-full bg-surface border border-border font-mono text-[11px] font-semibold text-foreground">
-                          {cert.date}
-                        </span>
+
+                      <h3 className="text-base sm:text-lg font-display font-bold text-foreground leading-snug group-hover:text-primary transition-colors">
+                        {cert.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm font-semibold text-primary mt-1">
+                        {cert.program}
+                      </p>
+                      <p className="text-xs font-medium text-ink-muted mt-0.5">
+                        {cert.credentialType}
+                      </p>
+
+                      <div className="mt-4 pt-3.5 border-t border-border-subtle space-y-1.5 text-xs font-medium text-ink-secondary">
+                        <p>
+                          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted mr-1.5">
+                            Issued by:
+                          </span>
+                          <span className="font-semibold text-foreground">{cert.issuer}</span>
+                        </p>
+                        <p>
+                          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted mr-1.5">
+                            Recipient:
+                          </span>
+                          <span>{cert.recipient}</span>
+                        </p>
+                        <p>
+                          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted mr-1.5">
+                            File:
+                          </span>
+                          <span className="font-mono text-[11px] text-ink-muted">
+                            {cert.filename}
+                          </span>
+                        </p>
                       </div>
                     </div>
 
-                    <h3 className="text-base sm:text-lg font-display font-bold text-foreground leading-snug">
-                      {cert.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm font-semibold text-primary mt-1">
-                      {cert.program}
-                    </p>
-                    <p className="text-xs font-medium text-ink-muted mt-0.5">
-                      {cert.credentialType}
-                    </p>
+                    <div className="mt-5 pt-4 border-t border-border-subtle flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setActiveCert(cert)}
+                        className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs transition-all hover:-translate-y-0.5 active:scale-[0.96] cursor-pointer"
+                      >
+                        <Eye size={13} aria-hidden="true" />
+                        <span>View Certificate</span>
+                      </button>
 
-                    <div className="mt-4 pt-3.5 border-t border-border-subtle space-y-1.5 text-xs font-medium text-ink-secondary">
-                      <p>
-                        <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted mr-1.5">
-                          Issued by:
-                        </span>
-                        <span className="font-semibold text-foreground">{cert.issuer}</span>
-                      </p>
-                      <p>
-                        <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted mr-1.5">
-                          Recipient:
-                        </span>
-                        <span>{cert.recipient}</span>
-                      </p>
-                      <p>
-                        <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted mr-1.5">
-                          File:
-                        </span>
-                        <span className="font-mono text-[11px] text-ink-muted">
-                          {cert.filename}
-                        </span>
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mt-5 pt-4 border-t border-border-subtle flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setActiveCert(cert)}
-                      className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs transition-colors cursor-pointer active:scale-[0.98]"
-                    >
-                      <Eye size={13} aria-hidden="true" />
-                      <span>View Certificate</span>
-                    </button>
-
-                    <a
-                      href={cert.fileUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-full border border-border bg-surface text-foreground font-semibold text-xs hover:border-primary/60 transition-colors"
-                    >
-                      <ExternalLink size={12} aria-hidden="true" />
-                      <span>Open PDF</span>
-                    </a>
-
-                    {cert.verifyUrl && (
                       <a
-                        href={cert.verifyUrl}
+                        href={cert.fileUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="ml-auto inline-flex items-center gap-1 min-h-[36px] px-2 text-xs font-mono font-bold text-primary hover:underline"
+                        className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-full border border-border bg-surface text-foreground font-semibold text-xs hover:border-primary/60 hover:text-primary active:scale-[0.96] transition-all"
                       >
-                        <span>Verify</span>
-                        <ExternalLink size={11} aria-hidden="true" />
+                        <ExternalLink size={12} aria-hidden="true" />
+                        <span>Open PDF</span>
                       </a>
-                    )}
-                  </div>
-                </m.article>
+
+                      {cert.verifyUrl && (
+                        <a
+                          href={cert.verifyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="ml-auto inline-flex items-center gap-1 min-h-[36px] px-2 text-xs font-mono font-bold text-primary hover:underline"
+                        >
+                          <span>Verify</span>
+                          <ExternalLink size={11} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -485,14 +475,16 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                 <FileText size={15} className="text-primary" aria-hidden="true" />
                 <span>Need a printable copy?</span>
               </p>
-              <button
-                type="button"
-                onClick={onOpenResume}
-                className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full border border-border-strong bg-surface-sunken text-foreground text-xs sm:text-sm font-semibold hover:border-primary/60 hover:text-primary transition-colors cursor-pointer active:scale-[0.98]"
-              >
-                <FileText size={14} aria-hidden="true" />
-                <span>View &amp; Print CV</span>
-              </button>
+              <Magnetic strength={0.2}>
+                <button
+                  type="button"
+                  onClick={onOpenResume}
+                  className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full border border-border-strong bg-surface-sunken text-foreground text-xs sm:text-sm font-semibold hover:border-primary/60 hover:text-primary hover:-translate-y-0.5 active:scale-[0.96] transition-all cursor-pointer"
+                >
+                  <FileText size={14} aria-hidden="true" />
+                  <span>View &amp; Print CV</span>
+                </button>
+              </Magnetic>
             </div>
           )}
         </div>

@@ -1,8 +1,10 @@
-import { useRef } from "react";
+import { m, useReducedMotion } from "motion/react";
 import { Github, Linkedin, Mail, ArrowRight, FileText } from "lucide-react";
 import heroImg from "../image/yeroimage1.jpg";
 import { OptimizedPicture } from "./OptimizedPicture";
 import { Magnetic } from "./Magnetic";
+import { BeamBorder } from "./BeamBorder";
+import { scrollToSection } from "../../utils/springPhysics";
 
 interface HeroProps {
   onOpenResume: () => void;
@@ -26,31 +28,7 @@ const marqueeItems = [
 ];
 
 export function Hero({ onOpenResume }: HeroProps) {
-  const monolithRef = useRef<HTMLDivElement>(null);
-
-  const scrollTo = (id: string) => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById(id)?.scrollIntoView({
-      behavior: reduced ? "auto" : "smooth",
-      block: "start",
-    });
-  };
-
-  const handlePortraitMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!monolithRef.current) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const rect = monolithRef.current.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    monolithRef.current.style.transform = `perspective(1000px) rotateX(${(-ny * 5.5).toFixed(2)}deg) rotateY(${(nx * 5.5).toFixed(2)}deg)`;
-  };
-
-  const resetPortrait = () => {
-    if (monolithRef.current) {
-      monolithRef.current.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
-    }
-  };
+  const reducedMotion = useReducedMotion();
 
   return (
     <>
@@ -58,11 +36,12 @@ export function Hero({ onOpenResume }: HeroProps) {
         id="home"
         className="relative flex flex-col justify-center pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 min-h-[100svh] lg:min-h-[92svh] overflow-hidden"
       >
-        {/* Architectural 3D perspective floor grid inspired by reference */}
+        {/* Architectural 3D perspective floor grid + pointer radial spotlight inspired by reference */}
         <div
           aria-hidden="true"
           className="hero-floor-grid pointer-events-none absolute inset-x-0 bottom-0 h-[48%] lg:h-[60%] opacity-65 dark:opacity-55"
         />
+        <div aria-hidden="true" className="hero__spot" />
 
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
@@ -81,11 +60,27 @@ export function Hero({ onOpenResume }: HeroProps) {
                 </span>
               </div>
 
-              {/* Monumental stacked name composition */}
+              {/* Monumental stacked name composition with masked GPU slide reveal */}
               <h1 className="type-display text-foreground mb-5">
-                <span className="block">Yerosan</span>
-                <span className="block font-editorial text-[1.08em] font-normal text-primary">
-                  Girma
+                <span className="block overflow-hidden pb-1">
+                  <m.span
+                    initial={reducedMotion ? false : { y: "28%" }}
+                    animate={{ y: "0%" }}
+                    transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                    className="block"
+                  >
+                    Yerosan
+                  </m.span>
+                </span>
+                <span className="block overflow-hidden pb-2">
+                  <m.span
+                    initial={reducedMotion ? false : { y: "28%" }}
+                    animate={{ y: "0%" }}
+                    transition={{ duration: 0.72, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                    className="block font-editorial text-[1.08em] font-normal text-primary"
+                  >
+                    Girma
+                  </m.span>
                 </span>
               </h1>
 
@@ -103,26 +98,35 @@ export function Hero({ onOpenResume }: HeroProps) {
 
               {/* CTAs */}
               <div className="flex flex-wrap items-center gap-3 mb-8 w-full sm:w-auto">
-                <Magnetic className="w-full sm:w-auto">
+                <Magnetic strength={0.26} className="w-full sm:w-auto">
                   <button
                     type="button"
-                    onClick={() => scrollTo("projects")}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-11 px-6 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-sm transition-all cursor-pointer active:scale-[0.97] group shadow-[0_12px_30px_-10px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
+                    onClick={() => scrollToSection("projects")}
+                    className="relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-11 px-6 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.96] cursor-pointer group shadow-[0_12px_30px_-10px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
                   >
-                    <span>View Projects</span>
+                    <BeamBorder
+                      colorFrom="#fff7df"
+                      colorTo="var(--accent-violet)"
+                      duration={4.5}
+                      thickness={2}
+                      arc={130}
+                      radius={999}
+                      className="z-10 opacity-85"
+                    />
+                    <span className="relative z-20">View Projects</span>
                     <ArrowRight
                       size={15}
-                      className="transition-transform duration-200 group-hover:translate-x-1"
+                      className="relative z-20 transition-transform duration-200 group-hover:translate-x-1"
                       aria-hidden="true"
                     />
                   </button>
                 </Magnetic>
 
-                <Magnetic strength={0.14} className="w-full sm:w-auto">
+                <Magnetic strength={0.2} className="w-full sm:w-auto">
                   <button
                     type="button"
                     onClick={onOpenResume}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full border border-border-strong bg-surface/85 hover:bg-surface-raised hover:border-primary/60 text-foreground hover:text-primary font-semibold text-sm transition-colors cursor-pointer active:scale-[0.97]"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full border border-border-strong bg-surface/85 hover:bg-surface-raised hover:border-primary/60 text-foreground hover:text-primary font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.96] cursor-pointer"
                   >
                     <FileText size={14} aria-hidden="true" />
                     <span>View CV</span>
@@ -161,16 +165,17 @@ export function Hero({ onOpenResume }: HeroProps) {
               {/* Circular Social Controls + Open to opportunities badge */}
               <div className="flex flex-wrap items-center gap-2.5">
                 {socials.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target={s.href.startsWith("mailto:") ? undefined : "_blank"}
-                    rel={s.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                    className="w-10 h-10 rounded-full border border-border bg-surface/85 flex items-center justify-center text-ink-secondary hover:text-primary hover:border-primary/60 hover:-translate-y-0.5 transition-all cursor-pointer shrink-0"
-                    aria-label={s.label}
-                  >
-                    <s.icon size={16} aria-hidden="true" />
-                  </a>
+                  <Magnetic key={s.label} strength={0.28}>
+                    <a
+                      href={s.href}
+                      target={s.href.startsWith("mailto:") ? undefined : "_blank"}
+                      rel={s.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                      className="w-10 h-10 rounded-full border border-border bg-surface/85 flex items-center justify-center text-ink-secondary hover:text-primary hover:border-primary/60 hover:-translate-y-0.5 active:scale-[0.95] transition-all cursor-pointer shrink-0"
+                      aria-label={s.label}
+                    >
+                      <s.icon size={16} aria-hidden="true" />
+                    </a>
+                  </Magnetic>
                 ))}
 
                 <span className="inline-flex items-center gap-2 px-3.5 h-10 rounded-full bg-surface/85 border border-border font-mono text-[11px] font-medium text-ink-secondary ml-0.5">
@@ -183,13 +188,9 @@ export function Hero({ onOpenResume }: HeroProps) {
               </div>
             </div>
 
-            {/* Depth-layered Portrait Panel (reference visual composition adapted to Yerosan's portrait) */}
+            {/* Depth-layered Portrait Panel (delegated [data-tilt] spring physics + orbiting border beam) */}
             <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end">
-              <div
-                onPointerMove={handlePortraitMove}
-                onPointerLeave={resetPortrait}
-                className="relative w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[390px]"
-              >
+              <div className="relative w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[390px]">
                 {/* Architectural offset backplate */}
                 <div
                   aria-hidden="true"
@@ -197,22 +198,31 @@ export function Hero({ onOpenResume }: HeroProps) {
                 />
 
                 {/* Top-left floating pillar chip (desktop/tablet) */}
-                <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface/95 border border-border-strong shadow-[var(--shadow-card)] font-mono text-[11px] font-semibold text-foreground absolute -top-3.5 -left-4 z-30">
+                <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface/95 border border-border-strong shadow-[var(--shadow-card)] font-mono text-[11px] font-semibold text-foreground absolute -top-3.5 -left-4 z-30 pointer-events-none">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent-violet shrink-0" aria-hidden="true" />
                   <span>Interface Systems</span>
                 </div>
 
                 {/* Bottom-right floating pillar chip (desktop/tablet) */}
-                <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface/95 border border-border-strong shadow-[var(--shadow-card)] font-mono text-[11px] font-semibold text-foreground absolute -bottom-3.5 -right-3 z-30">
+                <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface/95 border border-border-strong shadow-[var(--shadow-card)] font-mono text-[11px] font-semibold text-foreground absolute -bottom-3.5 -right-3 z-30 pointer-events-none">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
                   <span>REST &amp; Real-Time APIs</span>
                 </div>
 
                 {/* Main portrait monolith */}
                 <div
-                  ref={monolithRef}
-                  className="portrait-monolith relative z-10 aspect-[4/5] border border-border-strong transition-transform duration-300 ease-out"
+                  data-tilt
+                  className="portrait-monolith relative z-10 aspect-[4/5] border border-border-strong"
                 >
+                  <BeamBorder
+                    colorFrom="var(--primary)"
+                    colorTo="var(--accent-violet)"
+                    duration={7}
+                    thickness={2.5}
+                    arc={160}
+                    radius={24}
+                    className="z-[25]"
+                  />
                   <OptimizedPicture
                     src={heroImg}
                     alt="Yerosan Girma"
@@ -243,6 +253,17 @@ export function Hero({ onOpenResume }: HeroProps) {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Reference-style desktop scroll indicator */}
+        <div
+          aria-hidden="true"
+          className="hidden lg:flex flex-col items-center gap-2 pointer-events-none select-none absolute bottom-5 left-1/2 -translate-x-1/2 z-10"
+        >
+          <span className="font-mono text-[10px] font-semibold tracking-[0.26em] uppercase text-ink-muted">
+            Scroll
+          </span>
+          <span className="hero__scroll-line" />
         </div>
       </section>
 

@@ -1,14 +1,18 @@
 import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { Link } from "react-router";
-import { LazyMotion, domAnimation, MotionConfig, AnimatePresence } from "motion/react";
+import { LazyMotion, domMax, MotionConfig, AnimatePresence } from "motion/react";
 import { ArrowLeft, ArrowUp } from "lucide-react";
 
 import { Navbar } from "../components/portfolio/Navbar";
 import { AmbientField } from "../components/portfolio/AmbientField";
 import { SmoothScroll } from "../components/portfolio/SmoothScroll";
+import { CustomCursor } from "../components/portfolio/CustomCursor";
+import { InteractiveEffects } from "../components/portfolio/InteractiveEffects";
+import { Magnetic } from "../components/portfolio/Magnetic";
 import { SectionHeader } from "../components/portfolio/SectionHeader";
 import { ProjectCard } from "../components/portfolio/ProjectCard";
 import { Footer } from "../components/portfolio/Footer";
+import { scrollToTopSmooth } from "../utils/springPhysics";
 import { moreProjects, type Project } from "../data/projects";
 
 const ProjectModal = lazy(() =>
@@ -64,10 +68,12 @@ export function ProjectsPage() {
   }, []);
 
   return (
-    <LazyMotion features={domAnimation}>
+    <LazyMotion features={domMax}>
       <MotionConfig reducedMotion="user">
         <div className="isolate min-h-screen bg-background text-foreground max-w-full overflow-x-clip relative flex flex-col">
           <SmoothScroll paused={isResumeOpen || commandOpen || Boolean(selected)} />
+          <CustomCursor />
+          <InteractiveEffects />
           <AmbientField />
 
           <a
@@ -95,7 +101,7 @@ export function ProjectsPage() {
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                   <Link
                     to="/#projects"
-                    className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-border bg-surface text-xs sm:text-sm font-mono font-semibold text-foreground hover:border-primary/60 hover:text-primary transition-colors mb-6 group"
+                    className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-border bg-surface text-xs sm:text-sm font-mono font-semibold text-foreground hover:border-primary/60 hover:text-primary active:scale-[0.96] transition-all mb-6 group"
                   >
                     <ArrowLeft
                       size={14}
@@ -164,17 +170,16 @@ export function ProjectsPage() {
           </AnimatePresence>
 
           {showTop && (
-            <button
-              type="button"
-              onClick={() => {
-                const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-                window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-              }}
-              className="fixed bottom-5 right-5 w-11 h-11 md:w-10 md:h-10 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground flex items-center justify-center transition-all z-40 cursor-pointer shadow-lg hover:scale-105 active:scale-95"
-              aria-label="Back to top"
-            >
-              <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />
-            </button>
+            <Magnetic strength={0.26} className="fixed bottom-5 right-5 z-40">
+              <button
+                type="button"
+                onClick={scrollToTopSmooth}
+                className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+                aria-label="Back to top"
+              >
+                <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />
+              </button>
+            </Magnetic>
           )}
         </div>
       </MotionConfig>

@@ -1,4 +1,3 @@
-import { m, useReducedMotion } from "motion/react";
 import {
   Code2,
   Server,
@@ -10,7 +9,10 @@ import {
   Award,
 } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
+import { Reveal } from "./Reveal";
+import { Magnetic } from "./Magnetic";
 import { projects } from "../../data/projects";
+import { scrollToSection } from "../../utils/springPhysics";
 
 const pillars = [
   {
@@ -81,36 +83,27 @@ const bioParagraphs = [
 ];
 
 export function About() {
-  const reducedMotion = useReducedMotion();
-
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({
-      behavior: reducedMotion ? "auto" : "smooth",
-      block: "start",
-    });
-  };
-
   const summaryItems = [
     {
       icon: FolderGit2,
       value: projects.length,
       label: "Projects",
       iconClass: "text-primary",
-      onClick: () => scrollTo("projects"),
+      onClick: () => scrollToSection("projects"),
     },
     {
       icon: Layers,
       value: pillars.length,
       label: "Pillars",
       iconClass: "text-accent-violet",
-      onClick: () => scrollTo("about-focus"),
+      onClick: () => scrollToSection("about-focus"),
     },
     {
       icon: Award,
       value: 2,
       label: "Certs",
       iconClass: "text-accent-emerald",
-      onClick: () => scrollTo("experience"),
+      onClick: () => scrollToSection("experience"),
     },
   ];
 
@@ -130,11 +123,8 @@ export function About() {
 
           {/* Editorial Bio + Summary Strip */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pb-10 sm:pb-12 border-b border-border">
-            <m.div
-              initial={reducedMotion ? false : { y: 10 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            <Reveal
+              variant="slideInLeft"
               className="lg:col-span-8 max-w-[64ch] space-y-5 border-l-2 border-primary/40 pl-5 sm:pl-7 text-left"
             >
               {bioParagraphs.map((paragraph, idx) => (
@@ -145,9 +135,13 @@ export function About() {
                   {paragraph}
                 </p>
               ))}
-            </m.div>
+            </Reveal>
 
-            <div className="lg:col-span-4 flex flex-col justify-between gap-5">
+            <Reveal
+              variant="slideInRight"
+              delay={70}
+              className="lg:col-span-4 flex flex-col justify-between gap-5"
+            >
               {/* Compact factual stats cards — full labels visible on all screens */}
               <div className="flex flex-wrap lg:flex-col gap-2.5">
                 {summaryItems.map((stat) => {
@@ -157,7 +151,7 @@ export function About() {
                       key={stat.label}
                       type="button"
                       onClick={stat.onClick}
-                      className="group flex-1 min-w-[118px] lg:flex-none flex items-center justify-between gap-2.5 px-3.5 sm:px-4 py-3 rounded-xl border border-border bg-surface-sunken/80 hover:bg-surface-raised/70 hover:border-border-strong transition-all cursor-pointer text-left"
+                      className="group flex-1 min-w-[118px] lg:flex-none flex items-center justify-between gap-2.5 px-3.5 sm:px-4 py-3 rounded-xl border border-border bg-surface-sunken/80 hover:bg-surface-raised/70 hover:border-border-strong hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer text-left"
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         <StatIcon
@@ -179,23 +173,25 @@ export function About() {
 
               {/* Action buttons */}
               <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5">
+                <Magnetic strength={0.22} className="sm:flex-1 lg:flex-none">
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("projects")}
+                    className="w-full inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-sm transition-all hover:-translate-y-0.5 cursor-pointer active:scale-[0.96] whitespace-nowrap"
+                  >
+                    <span>See my projects</span>
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </button>
+                </Magnetic>
                 <button
                   type="button"
-                  onClick={() => scrollTo("projects")}
-                  className="sm:flex-1 lg:flex-none inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-sm transition-colors cursor-pointer active:scale-[0.98] whitespace-nowrap"
-                >
-                  <span>See my projects</span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollTo("contact")}
-                  className="sm:flex-1 lg:flex-none inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full border border-border-strong bg-surface-sunken/70 hover:bg-surface-raised hover:border-primary/60 text-foreground hover:text-primary font-semibold text-sm transition-colors cursor-pointer active:scale-[0.98] whitespace-nowrap"
+                  onClick={() => scrollToSection("contact")}
+                  className="sm:flex-1 lg:flex-none inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full border border-border-strong bg-surface-sunken/70 hover:bg-surface-raised hover:border-primary/60 text-foreground hover:text-primary font-semibold text-sm transition-all hover:-translate-y-0.5 cursor-pointer active:scale-[0.96] whitespace-nowrap"
                 >
                   Get in touch
                 </button>
               </div>
-            </div>
+            </Reveal>
           </div>
 
           {/* What I focus on — Clean Architectural Working Approach Grid */}
@@ -216,47 +212,41 @@ export function About() {
               {pillars.map((p, i) => {
                 const Icon = p.icon;
                 return (
-                  <m.article
-                    key={p.title}
-                    initial={reducedMotion ? false : { y: 10 }}
-                    whileInView={{ y: 0 }}
-                    viewport={{ once: true, amount: "some" }}
-                    transition={{
-                      duration: 0.35,
-                      delay: i * 0.04,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="group rounded-2xl border border-border bg-surface-sunken/75 hover:bg-surface-raised/65 hover:border-border-strong p-5 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-3 mb-4">
-                        <span
-                          className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${p.iconSurface}`}
-                        >
-                          <Icon size={18} strokeWidth={2} aria-hidden="true" />
-                        </span>
-                        <span className="font-mono text-xs font-semibold text-ink-muted tabular-nums">
-                          0{i + 1}
-                        </span>
+                  <Reveal key={p.title} delay={i * 70}>
+                    <article
+                      data-tilt
+                      className="group h-full rounded-2xl border border-border bg-surface-sunken/75 hover:bg-surface-raised/65 hover:border-primary/40 hover:shadow-[var(--shadow-elevated)] p-5 sm:p-6 transition-all duration-200 flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-3 mb-4">
+                          <span
+                            className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 ${p.iconSurface}`}
+                          >
+                            <Icon size={18} strokeWidth={2} aria-hidden="true" />
+                          </span>
+                          <span className="font-mono text-xs font-semibold text-ink-muted tabular-nums">
+                            0{i + 1}
+                          </span>
+                        </div>
+
+                        <h4 className="font-display text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                          {p.title}
+                        </h4>
+                        <p className="text-sm text-ink-secondary leading-relaxed">{p.desc}</p>
                       </div>
 
-                      <h4 className="font-display text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                        {p.title}
-                      </h4>
-                      <p className="text-sm text-ink-secondary leading-relaxed">{p.desc}</p>
-                    </div>
-
-                    <div className="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-border-subtle">
-                      {p.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2.5 py-0.5 rounded-full border border-border bg-surface/80 font-mono text-[11px] font-medium text-ink-muted"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </m.article>
+                      <div className="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-border-subtle">
+                        {p.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="px-2.5 py-0.5 rounded-full border border-border bg-surface/80 font-mono text-[11px] font-medium text-ink-muted"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </article>
+                  </Reveal>
                 );
               })}
             </div>
