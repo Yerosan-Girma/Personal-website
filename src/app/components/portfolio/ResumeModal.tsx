@@ -103,7 +103,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               <button
                 type="button"
                 onClick={handlePrint}
-                className="inline-flex items-center gap-1.5 h-10 sm:h-9 px-3.5 rounded-lg bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-bold transition-colors cursor-pointer"
                 title="Print or Save as PDF"
               >
                 <Printer size={13} aria-hidden="true" />
@@ -114,7 +114,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 ref={closeBtnRef}
                 type="button"
                 onClick={onClose}
-                className="w-10 h-10 sm:w-9 sm:h-9 rounded-lg border border-border bg-surface text-ink-secondary hover:text-foreground flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full border border-border bg-surface text-ink-secondary hover:text-foreground flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Close CV modal"
               >
                 <X size={16} />

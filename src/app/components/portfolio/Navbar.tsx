@@ -34,7 +34,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 24);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -56,7 +56,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
         ([entry]) => {
           if (entry.isIntersecting) setActive(id);
         },
-        { threshold: 0.12, rootMargin: "-72px 0px -55% 0px" }
+        { threshold: 0.1, rootMargin: "-90px 0px -55% 0px" }
       );
       obs.observe(el);
       observers.push(obs);
@@ -116,34 +116,33 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50">
-        <div
-          className={`transition-colors duration-300 ${
-            scrolled || menuOpen
-              ? "bg-background/90 backdrop-blur-md border-b border-border"
-              : "bg-transparent border-b border-transparent"
-          }`}
-        >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <header className="fixed top-2.5 sm:top-3.5 inset-x-2.5 sm:inset-x-6 z-50 pointer-events-none">
+        <div className="max-w-6xl mx-auto pointer-events-auto">
+          <div
+            className={`h-14 sm:h-[60px] px-3 sm:px-5 rounded-2xl border transition-all duration-300 flex items-center justify-between gap-3 ${
+              scrolled || menuOpen
+                ? "bg-surface/92 border-border-strong backdrop-blur-xl shadow-[var(--shadow-nav)]"
+                : "bg-surface/75 border-border backdrop-blur-md shadow-[var(--shadow-card)]"
+            }`}
+          >
+            {/* Brand Mark */}
             <button
               type="button"
               onClick={() => scrollTo("home")}
               className="inline-flex items-center gap-2.5 min-h-[44px] md:min-h-0 px-1 py-1 rounded-xl cursor-pointer group shrink-0"
             >
-              <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary/20 via-surface to-surface-sunken border border-primary/50 flex items-center justify-center font-mono text-sm font-extrabold text-foreground tracking-tight shadow-[0_0_20px_-6px_color-mix(in_oklch,var(--primary)_60%,transparent)] group-hover:border-primary transition-colors">
+              <span className="w-8 h-8 rounded-lg bg-surface-raised border border-border-strong flex items-center justify-center font-mono text-xs font-bold text-foreground tracking-tight group-hover:border-primary group-hover:-rotate-3 group-hover:scale-105 transition-all duration-200">
                 YG<span className="text-primary">.</span>
               </span>
-              <span className="font-display text-sm font-bold text-foreground tracking-tight whitespace-nowrap">
-                Yerosan
-              </span>
-              <span className="hidden lg:inline-block font-mono text-xs font-medium text-ink-muted group-hover:text-foreground transition-colors whitespace-nowrap">
-                · Full-Stack
+              <span className="font-display text-[15px] font-bold text-foreground tracking-tight whitespace-nowrap">
+                Yerosan Girma
               </span>
               <span className="sr-only">Yerosan Girma — back to top</span>
             </button>
 
+            {/* Center Editorial Links with Animated Underline */}
             <nav
-              className="hidden md:flex items-center gap-0.5 px-1.5 py-1 rounded-full border border-border bg-surface/80 backdrop-blur-sm"
+              className="hidden md:flex items-center gap-6 lg:gap-7"
               aria-label="Primary"
             >
               {navLinks.map((link) => {
@@ -153,25 +152,40 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
                     key={link.id}
                     type="button"
                     onClick={() => scrollTo(link.id)}
-                    className={`relative px-3.5 h-8 rounded-full font-mono text-xs font-semibold tracking-wide transition-colors duration-200 cursor-pointer whitespace-nowrap ${
+                    className={`relative py-1.5 text-[13.5px] font-medium tracking-tight transition-colors duration-200 cursor-pointer whitespace-nowrap group ${
                       isCurrent
-                        ? "bg-primary text-primary-foreground shadow-xs"
+                        ? "text-foreground font-semibold"
                         : "text-ink-secondary hover:text-foreground"
                     }`}
                     aria-current={isCurrent ? "true" : undefined}
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-primary origin-left transition-transform duration-200 ${
+                        isCurrent ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                      }`}
+                    />
                   </button>
                 );
               })}
             </nav>
 
+            {/* Right Controls */}
             <div className="hidden md:flex items-center gap-2 shrink-0">
+              <span className="hidden xl:inline-flex items-center gap-2 h-8 px-3 rounded-full border border-border bg-surface-sunken/80 font-mono text-[11px] font-medium text-ink-secondary whitespace-nowrap">
+                <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
+                  <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-emerald opacity-75" />
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-accent-emerald" />
+                </span>
+                <span>Open to opportunities</span>
+              </span>
+
               {onOpenCommand && (
                 <button
                   type="button"
                   onClick={onOpenCommand}
-                  className="hidden lg:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg border border-border bg-surface text-xs font-mono text-ink-muted hover:text-foreground hover:border-border-strong transition-colors cursor-pointer"
+                  className="hidden lg:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl border border-border bg-surface-sunken/70 text-[11px] font-mono text-ink-muted hover:text-foreground hover:border-border-strong transition-colors cursor-pointer"
                   aria-label="Open command palette"
                   title="Command palette (Ctrl+K / Cmd+K)"
                 >
@@ -179,39 +193,43 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
                   <span>K</span>
                 </button>
               )}
-              <ThemeToggle />
+
+              <ThemeToggle className="!rounded-full !w-9 !h-9" />
+
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-border bg-surface text-foreground text-xs font-mono font-bold tracking-wide hover:border-primary/60 hover:text-primary transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-border-strong bg-surface-raised/80 text-foreground text-xs font-mono font-semibold tracking-wide hover:border-primary hover:text-primary transition-colors cursor-pointer"
               >
                 <FileText size={13} aria-hidden="true" />
                 <span>CV</span>
               </button>
             </div>
 
-            <div className="flex md:hidden items-center gap-2">
-              <ThemeToggle />
+            {/* Mobile Controls */}
+            <div className="flex md:hidden items-center gap-1.5">
+              <ThemeToggle className="!rounded-full !w-10 !h-10" />
               <button
                 ref={toggleBtnRef}
                 type="button"
                 onClick={() => setMenuOpen((prev) => !prev)}
-                className="w-11 h-11 rounded-lg border border-border bg-surface flex items-center justify-center text-foreground transition-colors cursor-pointer"
+                className="w-10 h-10 rounded-full border border-border bg-surface-raised/80 flex items-center justify-center text-foreground hover:border-border-strong transition-colors cursor-pointer"
                 aria-label="Toggle navigation menu"
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"
               >
-                {menuOpen ? <X size={19} /> : <Menu size={19} />}
+                {menuOpen ? <X size={18} /> : <Menu size={18} />}
               </button>
             </div>
           </div>
         </div>
 
+        {/* Detached Mobile Navigation Sheet */}
         {menuOpen && (
           <div
             ref={sheetRef}
             id="mobile-menu"
-            className="md:hidden fixed inset-x-0 top-16 h-[calc(100dvh-4rem)] bg-background/97 backdrop-blur-2xl border-t border-border flex flex-col justify-between px-5 pt-5 pb-[max(2rem,env(safe-area-inset-bottom))] z-40 overflow-y-auto"
+            className="md:hidden pointer-events-auto mt-2 mx-auto max-w-md rounded-2xl border border-border-strong bg-surface/98 backdrop-blur-2xl shadow-[var(--shadow-elevated)] p-4 flex flex-col gap-3 max-h-[calc(100dvh-5.5rem)] overflow-y-auto"
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
@@ -220,48 +238,65 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
               <button
                 type="button"
                 onClick={() => scrollTo("home")}
-                className={`text-left min-h-[46px] px-3.5 rounded-xl flex items-center justify-between text-lg font-display font-bold tracking-tight transition-colors cursor-pointer ${
+                className={`text-left min-h-[46px] px-3.5 rounded-xl flex items-center justify-between text-base font-display font-bold tracking-tight transition-colors cursor-pointer ${
                   active === "home"
-                    ? "bg-surface text-primary border border-border"
-                    : "text-foreground hover:text-primary"
+                    ? "bg-surface-raised text-primary border border-border"
+                    : "text-foreground hover:bg-surface-raised/50 hover:text-primary"
                 }`}
               >
                 <span>Home</span>
-                <span className="font-mono text-xs text-ink-muted">00</span>
+                <span className="font-mono text-xs text-ink-muted tabular-nums">00</span>
               </button>
               {navLinks.map((link, idx) => (
                 <button
                   key={link.id}
                   type="button"
                   onClick={() => scrollTo(link.id)}
-                  className={`text-left min-h-[46px] px-3.5 rounded-xl flex items-center justify-between text-lg font-display font-bold tracking-tight transition-colors cursor-pointer ${
+                  className={`text-left min-h-[46px] px-3.5 rounded-xl flex items-center justify-between text-base font-display font-bold tracking-tight transition-colors cursor-pointer ${
                     active === link.id
-                      ? "bg-surface text-primary border border-border"
-                      : "text-foreground hover:text-primary"
+                      ? "bg-surface-raised text-primary border border-border"
+                      : "text-foreground hover:bg-surface-raised/50 hover:text-primary"
                   }`}
                 >
                   <span>{link.label}</span>
-                  <span className="font-mono text-xs text-ink-muted">0{idx + 1}</span>
+                  <span className="font-mono text-xs text-ink-muted tabular-nums">
+                    0{idx + 1}
+                  </span>
                 </button>
               ))}
             </div>
 
-            <div className="pt-4 border-t border-border flex flex-col gap-3">
+            <div className="pt-3 border-t border-border flex flex-col gap-2.5">
               <button
                 type="button"
                 onClick={() => {
                   setMenuOpen(false);
                   onOpenResume();
                 }}
-                className="w-full min-h-[48px] rounded-xl bg-primary text-primary-foreground font-bold text-sm flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition-colors"
+                className="w-full min-h-[46px] rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-sm flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition-colors"
               >
-                <FileText size={16} aria-hidden="true" />
+                <FileText size={15} aria-hidden="true" />
                 <span>View CV</span>
               </button>
-              <div className="flex items-center justify-center gap-2 text-xs font-mono text-ink-muted">
+
+              {onOpenCommand && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenCommand();
+                  }}
+                  className="w-full min-h-[44px] rounded-full border border-border bg-surface-sunken text-ink-secondary hover:text-foreground font-mono text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                >
+                  <Command size={13} aria-hidden="true" />
+                  <span>Quick Search</span>
+                </button>
+              )}
+
+              <div className="flex items-center justify-center gap-2 pt-1 text-[11px] font-mono text-ink-muted">
                 <span>Addis Ababa, Ethiopia</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald inline-block" />
-                <span>Open to work</span>
+                <span>Open to opportunities</span>
               </div>
             </div>
           </div>
@@ -272,7 +307,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
         <button
           type="button"
           onClick={() => setMenuOpen(false)}
-          className="fixed inset-0 bg-black/50 md:hidden z-[45] cursor-default"
+          className="fixed inset-0 bg-black/55 backdrop-blur-xs md:hidden z-[45] cursor-default"
           aria-label="Close menu"
         />
       )}

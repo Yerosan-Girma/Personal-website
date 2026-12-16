@@ -1,74 +1,87 @@
 /* ============================================================================
-   KINETIC OBSIDIAN ATELIER — OKLCH Design System Tokens
-   Light: Architectural Bone Ivory  |  Dark (Default): Deep Obsidian Slate
-   All primary foreground/accent pairs verified >= WCAG AA (4.5:1+)
+   EDITORIAL ARCHITECTURAL SYSTEM — Deep Navy Obsidian & Warm Ivory
+   Dark (Default): Deep Navy & Near-Black (#070a12) with Champagne Gold & Violet
+   Light: Architectural Ivory (#f8f7f3) with Burnished Gold & Deep Violet
+   All foreground/accent pairs calibrated for >= WCAG AA (4.5:1+)
    ============================================================================ */
 
 :root {
-  --background: oklch(0.962 0.008 248);
-  --foreground: oklch(0.165 0.025 256);
-  --surface: oklch(1 0 0);
-  --surface-raised: oklch(0.94 0.012 248);
-  --surface-sunken: oklch(0.955 0.01 248);
+  --background: #f8f7f3;
+  --foreground: #0f1420;
+  --surface: #ffffff;
+  --surface-raised: #f2f0ea;
+  --surface-sunken: #eeebe3;
 
-  --ink-secondary: oklch(0.34 0.024 256);
-  --ink-muted: oklch(0.47 0.022 256);
+  --ink-secondary: #3b4559;
+  --ink-muted: #5a657a;
 
-  --primary: oklch(0.50 0.155 218);
-  --primary-foreground: oklch(0.99 0 0);
-  --primary-hover: oklch(0.44 0.16 220);
+  --primary: #996510;
+  --primary-foreground: #ffffff;
+  --primary-hover: #7f520a;
 
-  --accent-cyan: oklch(0.50 0.155 218);
-  --accent-warm: oklch(0.56 0.165 55);
-  --accent-emerald: oklch(0.47 0.145 162);
+  --accent-gold: #996510;
+  --accent-violet: #5e3dc9;
+  --accent-cyan: #0f7490;
+  --accent-warm: #a35b0a;
+  --accent-emerald: #0f7a55;
 
-  --border: oklch(0.22 0.025 256 / 0.13);
-  --border-subtle: oklch(0.22 0.025 256 / 0.08);
-  --border-strong: oklch(0.22 0.025 256 / 0.23);
-  --input-background: oklch(0.985 0.005 248);
-  --ring: oklch(0.50 0.155 218);
+  --border: rgba(15, 20, 32, 0.11);
+  --border-subtle: rgba(15, 20, 32, 0.065);
+  --border-strong: rgba(15, 20, 32, 0.22);
+  --input-background: #f9f8f4;
+  --ring: #996510;
 
-  --success: oklch(0.49 0.145 162);
-  --warning: oklch(0.62 0.165 65);
-  --destructive: oklch(0.55 0.21 25);
+  --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --floor-line: rgba(94, 61, 201, 0.14);
+
+  --success: #0f7a55;
+  --warning: #a35b0a;
+  --destructive: #c4302b;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --shadow-card: 0 1px 2px oklch(0.16 0.03 256 / 0.06), 0 12px 32px -16px oklch(0.16 0.03 256 / 0.12);
-  --shadow-elevated: 0 2px 6px oklch(0.16 0.03 256 / 0.06), 0 24px 56px -20px oklch(0.16 0.03 256 / 0.17);
+  --shadow-nav: 0 2px 6px rgba(15, 20, 32, 0.04), 0 14px 32px -12px rgba(15, 20, 32, 0.1);
+  --shadow-card: 0 1px 2px rgba(15, 20, 32, 0.04), 0 12px 30px -16px rgba(15, 20, 32, 0.1);
+  --shadow-elevated: 0 4px 10px rgba(15, 20, 32, 0.06), 0 24px 52px -20px rgba(15, 20, 32, 0.16);
 }
 
 .dark {
-  --background: oklch(0.135 0.015 258);
-  --foreground: oklch(0.97 0.006 95);
-  --surface: oklch(0.175 0.017 258);
-  --surface-raised: oklch(0.22 0.02 258);
-  --surface-sunken: oklch(0.115 0.014 258);
+  --background: #070a12;
+  --foreground: #f3f6fc;
+  --surface: #0c111e;
+  --surface-raised: #12192b;
+  --surface-sunken: #05070e;
 
-  --ink-secondary: oklch(0.83 0.013 250);
-  --ink-muted: oklch(0.69 0.016 250);
+  --ink-secondary: #a8b4cb;
+  --ink-muted: #8290aa;
 
-  --primary: oklch(0.79 0.13 196);
-  --primary-foreground: oklch(0.12 0.018 258);
-  --primary-hover: oklch(0.85 0.11 196);
+  --primary: #e2b866;
+  --primary-foreground: #070a12;
+  --primary-hover: #ecc982;
 
-  --accent-cyan: oklch(0.79 0.13 196);
-  --accent-warm: oklch(0.81 0.14 78);
-  --accent-emerald: oklch(0.75 0.15 162);
+  --accent-gold: #e2b866;
+  --accent-violet: #a796f8;
+  --accent-cyan: #67d4e6;
+  --accent-warm: #e2b866;
+  --accent-emerald: #4fd1a5;
 
-  --border: oklch(0.95 0.01 250 / 0.12);
-  --border-subtle: oklch(0.95 0.01 250 / 0.07);
-  --border-strong: oklch(0.95 0.01 250 / 0.24);
-  --input-background: oklch(0.15 0.016 258);
-  --ring: oklch(0.79 0.13 196);
+  --border: rgba(235, 241, 252, 0.10);
+  --border-subtle: rgba(235, 241, 252, 0.06);
+  --border-strong: rgba(235, 241, 252, 0.20);
+  --input-background: #080c16;
+  --ring: #e2b866;
 
-  --success: oklch(0.75 0.15 162);
-  --warning: oklch(0.81 0.14 78);
-  --destructive: oklch(0.69 0.19 22);
+  --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --floor-line: rgba(167, 150, 248, 0.16);
 
-  --shadow-card: 0 1px 0 inset oklch(1 0 0 / 0.04), 0 16px 40px -22px oklch(0 0 0 / 0.65);
-  --shadow-elevated: 0 1px 0 inset oklch(1 0 0 / 0.07), 0 28px 68px -24px oklch(0 0 0 / 0.8);
+  --success: #4fd1a5;
+  --warning: #e2b866;
+  --destructive: #f06e6a;
+
+  --shadow-nav: 0 8px 28px -8px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --shadow-card: 0 1px 0 inset rgba(255, 255, 255, 0.05), 0 16px 40px -22px rgba(0, 0, 0, 0.72);
+  --shadow-elevated: 0 1px 0 inset rgba(255, 255, 255, 0.08), 0 28px 68px -24px rgba(0, 0, 0, 0.85);
 }
 
 @theme inline {
@@ -83,6 +96,8 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-violet: var(--accent-violet);
   --color-accent-cyan: var(--accent-cyan);
   --color-accent-warm: var(--accent-warm);
   --color-accent-emerald: var(--accent-emerald);
@@ -111,7 +126,7 @@
   html {
     background-color: var(--background);
     color: var(--foreground);
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 5.5rem;
     scrollbar-gutter: stable;
   }
 
@@ -128,22 +143,41 @@
   }
 
   section[id] {
-    scroll-margin-top: 4.5rem;
+    scroll-margin-top: 5.5rem;
   }
 
   ::selection {
-    background-color: color-mix(in oklch, var(--primary) 28%, transparent);
+    background-color: color-mix(in srgb, var(--primary) 26%, transparent);
     color: var(--foreground);
   }
 
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 8px;
   }
 }
 
-/* Subtle static micro-grid texture with zero composite cost */
+/* Architectural section shell — crisp hairline border + subtle top inner bezel */
+.section-frame {
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Hero subtle 3D perspective floor grid inspired by reference aesthetic */
+.hero-floor-grid {
+  background-image:
+    linear-gradient(to right, var(--floor-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--floor-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(540px) rotateX(66deg);
+  transform-origin: center bottom;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.75) 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.75) 55%, transparent 100%);
+}
+
+/* Subtle static micro-grid texture for Hero/empty states */
 .atelier-grid-bg {
   background-image:
     linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
@@ -151,7 +185,7 @@
   background-size: 64px 64px;
 }
 
-/* Marquee animation for technical skills strip */
+/* Capabilities ribbon marquee (respects reduced motion) */
 @keyframes marquee-scroll {
   from {
     transform: translate3d(0, 0, 0);
@@ -162,30 +196,24 @@
 }
 
 .animate-marquee {
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 36s linear infinite;
 }
 
-.animate-marquee-reverse {
-  animation: marquee-scroll 40s linear infinite reverse;
-}
-
-.marquee-track:hover .animate-marquee,
-.marquee-track:hover .animate-marquee-reverse {
+.marquee-track:hover .animate-marquee {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-marquee-reverse {
+  .animate-marquee {
     animation: none !important;
   }
 }
 
-/* Art-directed portrait frame treatment — smooth atmospheric edge veil (zero harsh circular halo) */
+/* Art-directed portrait frame treatment */
 .portrait-monolith {
   position: relative;
   overflow: hidden;
-  border-radius: 2rem 2rem 1.25rem 1.25rem;
+  border-radius: 1.5rem;
   background: var(--surface);
   box-shadow: var(--shadow-elevated);
 }
@@ -195,30 +223,34 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      transparent 62%,
-      oklch(0.13 0.02 258 / 0.52) 100%
-    );
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 58%,
+    rgba(7, 10, 18, 0.65) 100%
+  );
 }
 
 .dark .portrait-monolith::after {
   background:
+    radial-gradient(
+      ellipse 88% 85% at 50% 42%,
+      transparent 48%,
+      rgba(7, 10, 18, 0.44) 100%
+    ),
     linear-gradient(
       to bottom,
-      color-mix(in oklch, var(--background) 10%, transparent) 0%,
-      transparent 18%,
-      transparent 72%,
-      color-mix(in oklch, var(--background) 78%, transparent) 100%
+      rgba(7, 10, 18, 0.22) 0%,
+      transparent 20%,
+      transparent 60%,
+      rgba(7, 10, 18, 0.88) 100%
     ),
     linear-gradient(
       to right,
-      color-mix(in oklch, var(--background) 14%, transparent) 0%,
+      rgba(7, 10, 18, 0.2) 0%,
       transparent 14%,
       transparent 86%,
-      color-mix(in oklch, var(--background) 14%, transparent) 100%
+      rgba(7, 10, 18, 0.2) 100%
     );
 }
 

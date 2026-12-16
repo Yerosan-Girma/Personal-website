@@ -93,12 +93,7 @@ export function ProjectModal({
       >
         <div className="flex items-center justify-between gap-3 px-4 py-3 bg-surface-sunken border-b border-border shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-              <span className="w-2.5 h-2.5 rounded-full bg-border-strong" />
-              <span className="w-2.5 h-2.5 rounded-full bg-border-strong" />
-              <span className="w-2.5 h-2.5 rounded-full bg-border-strong" />
-            </span>
-            <span className="ml-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface border border-border font-mono text-[11px] text-ink-muted truncate">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface border border-border font-mono text-[11px] text-ink-muted truncate">
               <Globe size={11} className="text-primary shrink-0" aria-hidden="true" />
               <span className="truncate">{project.domainUrl}</span>
             </span>
@@ -108,7 +103,7 @@ export function ProjectModal({
             ref={closeBtnRef}
             type="button"
             onClick={onClose}
-            className="w-10 h-10 sm:w-9 sm:h-9 rounded-lg border border-border bg-surface text-ink-secondary hover:text-foreground flex items-center justify-center cursor-pointer transition-colors shrink-0"
+            className="w-9 h-9 rounded-full border border-border bg-surface text-ink-secondary hover:text-foreground flex items-center justify-center cursor-pointer transition-colors shrink-0"
             aria-label="Close project details"
           >
             <X size={16} />
@@ -270,7 +265,7 @@ export function ProjectModal({
                   href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 h-10 px-5 rounded-xl bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs sm:text-sm transition-colors"
+                  className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs sm:text-sm transition-colors"
                 >
                   <span>Live Demo</span>
                   <ExternalLink size={13} aria-hidden="true" />
@@ -280,7 +275,7 @@ export function ProjectModal({
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-border-strong bg-surface text-foreground hover:border-primary/60 hover:text-primary font-semibold text-xs sm:text-sm transition-colors"
+                className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-border-strong bg-surface text-foreground hover:border-primary/60 hover:text-primary font-semibold text-xs sm:text-sm transition-colors"
               >
                 <Github size={14} aria-hidden="true" />
                 <span>GitHub</span>
@@ -288,7 +283,7 @@ export function ProjectModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="ml-auto h-10 px-4 rounded-xl text-ink-muted hover:text-foreground text-xs sm:text-sm font-medium cursor-pointer transition-colors"
+                className="ml-auto h-10 px-4 rounded-full text-ink-muted hover:text-foreground text-xs sm:text-sm font-medium cursor-pointer transition-colors"
               >
                 Close
               </button>

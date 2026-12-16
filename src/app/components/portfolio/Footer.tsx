@@ -30,21 +30,20 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-border py-10 sm:py-12 pb-20 sm:pb-12 relative overflow-hidden bg-surface-sunken/60">
+    <footer className="mt-8 border-t border-border py-10 sm:py-12 pb-20 sm:pb-12 relative overflow-hidden bg-surface-sunken/70">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-8 text-left">
-          {/* Visible Brand Monogram & Identity */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-7 mb-7 text-left">
           <div className="flex items-center gap-3.5">
             <button
               type="button"
               onClick={() => scrollTo("home")}
               aria-label="Back to top"
-              className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary/20 via-surface to-surface-sunken border border-primary/50 flex items-center justify-center font-mono text-base font-extrabold text-foreground tracking-tight shadow-[0_0_20px_-6px_color-mix(in_oklch,var(--primary)_60%,transparent)] hover:border-primary transition-colors cursor-pointer shrink-0"
+              className="w-10 h-10 rounded-xl bg-surface-raised border border-border-strong flex items-center justify-center font-mono text-sm font-extrabold text-foreground tracking-tight hover:border-primary hover:-rotate-3 transition-all cursor-pointer shrink-0"
             >
               YG<span className="text-primary">.</span>
             </button>
             <div className="min-w-0">
-              <p className="font-display font-bold text-foreground tracking-tight text-lg leading-tight">
+              <p className="font-display font-bold text-foreground tracking-tight text-base sm:text-lg leading-tight">
                 Yerosan Girma
               </p>
               <p className="font-mono text-xs font-medium text-ink-muted mt-0.5 truncate">
@@ -53,9 +52,8 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Responsive Navigation Grid (2-col on tiny mobile, 3-col on mobile, inline flex on desktop) */}
           <nav aria-label="Footer navigation" className="w-full md:w-auto">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-primary mb-2.5 md:hidden">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-primary mb-2 md:hidden">
               Navigate
             </p>
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-x-6 gap-y-1">
@@ -64,14 +62,14 @@ export function Footer() {
                   key={id}
                   type="button"
                   onClick={() => scrollTo(id)}
-                  className="text-left min-h-[40px] sm:min-h-0 flex items-center text-sm font-semibold text-ink-secondary hover:text-primary transition-colors cursor-pointer"
+                  className="text-left min-h-[40px] sm:min-h-0 flex items-center text-sm font-medium text-ink-secondary hover:text-primary transition-colors cursor-pointer"
                 >
                   {label}
                 </button>
               ))}
               <Link
                 to="/projects"
-                className="text-left min-h-[40px] sm:min-h-0 flex items-center text-sm font-semibold text-ink-secondary hover:text-primary transition-colors"
+                className="text-left min-h-[40px] sm:min-h-0 flex items-center text-sm font-medium text-ink-secondary hover:text-primary transition-colors"
               >
                 More Projects
               </Link>

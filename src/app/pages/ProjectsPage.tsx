@@ -66,113 +66,117 @@ export function ProjectsPage() {
   return (
     <LazyMotion features={domAnimation}>
       <MotionConfig reducedMotion="user">
-      <div className="isolate min-h-screen bg-background text-foreground max-w-full overflow-x-clip relative flex flex-col">
-        <SmoothScroll paused={isResumeOpen || commandOpen || Boolean(selected)} />
-        <AmbientField />
+        <div className="isolate min-h-screen bg-background text-foreground max-w-full overflow-x-clip relative flex flex-col">
+          <SmoothScroll paused={isResumeOpen || commandOpen || Boolean(selected)} />
+          <AmbientField />
 
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-primary focus:text-primary-foreground focus:font-mono focus:text-xs focus:font-bold"
-        >
-          Skip to main content
-        </a>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-primary focus:text-primary-foreground focus:font-mono focus:text-xs focus:font-bold"
+          >
+            Skip to main content
+          </a>
 
-        <div
-          ref={progressRef}
-          aria-hidden="true"
-          style={{ transform: "scaleX(0)" }}
-          className="fixed top-0 left-0 right-0 h-[2px] bg-primary origin-left z-[60] pointer-events-none"
-        />
-
-        <div className="relative z-[2] max-w-full overflow-x-clip flex-1 flex flex-col">
-          <Navbar
-            onOpenResume={() => setIsResumeOpen(true)}
-            onOpenCommand={() => setCommandOpen(true)}
+          <div
+            ref={progressRef}
+            aria-hidden="true"
+            style={{ transform: "scaleX(0)" }}
+            className="fixed top-0 left-0 right-0 h-[2px] bg-primary origin-left z-[60] pointer-events-none"
           />
 
-          <main id="main-content" className="flex-1 pt-24 sm:pt-28">
-            <section className="py-10 sm:py-14 lg:py-16 relative overflow-hidden">
-              <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <Link
-                  to="/#projects"
-                  className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-border bg-surface text-xs sm:text-sm font-mono font-semibold text-foreground hover:border-primary/60 hover:text-primary transition-colors mb-8 group"
-                >
-                  <ArrowLeft
-                    size={14}
-                    className="transition-transform group-hover:-translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                  <span>Back to Featured Projects</span>
-                </Link>
-
-                <SectionHeader
-                  as="h1"
-                  eyebrow="More Projects"
-                  title="Four more products,"
-                  titleAccent="built end-to-end"
-                  align="left"
-                  lead="Additional full-stack applications covering multi-vendor commerce, real-time seminars, digital savings groups, and team collaboration."
-                />
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {moreProjects.map((project, index) => (
-                    <ProjectCard
-                      key={project.id}
-                      project={project}
-                      index={index}
-                      variant="grid"
-                      headingAs="h2"
-                      immediate
-                      onOpen={() => setSelected(project)}
-                    />
-                  ))}
-                </div>
-              </div>
-            </section>
-          </main>
-
-          <Footer />
-        </div>
-
-        {isResumeOpen && (
-          <Suspense fallback={null}>
-            <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
-          </Suspense>
-        )}
-
-        {commandOpen && (
-          <Suspense fallback={null}>
-            <CommandPalette
-              open={commandOpen}
-              onOpenChange={setCommandOpen}
+          <div className="relative z-[2] max-w-full overflow-x-clip flex-1 flex flex-col">
+            <Navbar
               onOpenResume={() => setIsResumeOpen(true)}
-              onSelectProject={(project) => setSelected(project)}
+              onOpenCommand={() => setCommandOpen(true)}
             />
-          </Suspense>
-        )}
 
-        <AnimatePresence>
-          {selected && (
+            <main id="main-content" className="flex-1 pt-24 sm:pt-28 pb-10">
+              <section className="py-4 sm:py-6 relative">
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                  <Link
+                    to="/#projects"
+                    className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-border bg-surface text-xs sm:text-sm font-mono font-semibold text-foreground hover:border-primary/60 hover:text-primary transition-colors mb-6 group"
+                  >
+                    <ArrowLeft
+                      size={14}
+                      className="transition-transform group-hover:-translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>Back to Featured Projects</span>
+                  </Link>
+
+                  <div className="section-frame rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+                    <SectionHeader
+                      as="h1"
+                      eyebrow="More Projects"
+                      title="Four more products,"
+                      titleAccent="built end-to-end"
+                      align="left"
+                      accentTone="violet"
+                      lead="Additional full-stack applications covering multi-vendor commerce, real-time seminars, digital savings groups, and team collaboration."
+                    />
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {moreProjects.map((project, index) => (
+                        <ProjectCard
+                          key={project.id}
+                          project={project}
+                          index={index}
+                          displayNumber={index + 1}
+                          variant="grid"
+                          headingAs="h2"
+                          immediate
+                          onOpen={() => setSelected(project)}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </main>
+
+            <Footer />
+          </div>
+
+          {isResumeOpen && (
             <Suspense fallback={null}>
-              <ProjectModal project={selected} onClose={() => setSelected(null)} />
+              <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
             </Suspense>
           )}
-        </AnimatePresence>
 
-        {showTop && (
-          <button
-            type="button"
-            onClick={() => {
-              const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-              window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-            }}
-            className="fixed bottom-5 right-5 w-11 h-11 md:w-10 md:h-10 rounded-xl bg-primary hover:bg-primary-hover text-primary-foreground flex items-center justify-center transition-all z-40 cursor-pointer shadow-lg hover:scale-105 active:scale-95"
-            aria-label="Back to top"
-          >
-            <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />
-          </button>
-        )}
-      </div>
+          {commandOpen && (
+            <Suspense fallback={null}>
+              <CommandPalette
+                open={commandOpen}
+                onOpenChange={setCommandOpen}
+                onOpenResume={() => setIsResumeOpen(true)}
+                onSelectProject={(project) => setSelected(project)}
+              />
+            </Suspense>
+          )}
+
+          <AnimatePresence>
+            {selected && (
+              <Suspense fallback={null}>
+                <ProjectModal project={selected} onClose={() => setSelected(null)} />
+              </Suspense>
+            )}
+          </AnimatePresence>
+
+          {showTop && (
+            <button
+              type="button"
+              onClick={() => {
+                const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+              }}
+              className="fixed bottom-5 right-5 w-11 h-11 md:w-10 md:h-10 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground flex items-center justify-center transition-all z-40 cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+              aria-label="Back to top"
+            >
+              <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />
+            </button>
+          )}
+        </div>
       </MotionConfig>
     </LazyMotion>
   );

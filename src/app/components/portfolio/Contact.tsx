@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { m, AnimatePresence, useReducedMotion } from "motion/react";
 import {
   Mail,
@@ -9,6 +9,9 @@ import {
   AlertCircle,
   MapPin,
   Loader2,
+  Copy,
+  Check,
+  Clock,
 } from "lucide-react";
 import { toast } from "./Toast";
 import { SectionHeader } from "./SectionHeader";
@@ -101,13 +104,42 @@ const contactChannels = [
 ];
 
 const inputBase =
-  "w-full px-3.5 py-2.5 min-h-[46px] rounded-xl bg-input-background border text-foreground font-medium text-sm sm:text-[15px] outline-none transition-colors duration-200 placeholder:text-ink-muted";
+  "w-full px-3.5 py-2.5 min-h-[46px] rounded-xl bg-input-background border text-foreground font-medium text-sm sm:text-[15px] outline-none transition-all duration-200 placeholder:text-ink-muted";
 
 const inputNormal = `${inputBase} border-border focus:border-primary focus:ring-2 focus:ring-primary/20`;
 const inputError = `${inputBase} border-destructive focus:border-destructive focus:ring-2 focus:ring-destructive/20`;
 
 const labelClass =
   "block font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink-secondary mb-1.5";
+
+function LocalTimeClock() {
+  const [timeStr, setTimeStr] = useState<string>("");
+
+  useEffect(() => {
+    const format = () => {
+      try {
+        return new Intl.DateTimeFormat("en-US", {
+          timeZone: "Africa/Addis_Ababa",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true,
+        }).format(new Date());
+      } catch {
+        return "GMT+3";
+      }
+    };
+    setTimeStr(format());
+    const id = window.setInterval(() => setTimeStr(format()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return (
+    <span className="font-display text-lg font-bold text-primary tabular-nums">
+      {timeStr || "GMT+3"}
+    </span>
+  );
+}
 
 export function Contact() {
   const reducedMotion = useReducedMotion();
@@ -120,6 +152,20 @@ export function Contact() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("yerosang463@gmail.com");
+      setCopied(true);
+      toast.success("Email copied to clipboard", {
+        description: "yerosang463@gmail.com",
+      });
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      toast.error("Copy unavailable — yerosang463@gmail.com");
+    }
+  };
 
   const validate = (): boolean => {
     const errs: FormErrors = {};
@@ -270,166 +316,280 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24 lg:py-28 relative overflow-hidden">
+    <section id="contact" className="py-5 sm:py-7 relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <SectionHeader
-          index="05"
-          eyebrow="Get In Touch"
-          title="Let's build something"
-          titleAccent="together"
-          align="left"
-          lead="Open to full-stack roles, internships, and software collaborations."
-        />
+        <div className="section-frame rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+          <SectionHeader
+            index="05"
+            eyebrow="Get In Touch"
+            title="Let's build something"
+            titleAccent="together"
+            align="left"
+            accentTone="primary"
+            lead="Open to full-stack roles, internships, and software collaborations."
+          />
 
-        {/* Validated inquiry form with inline logo links */}
-        <div className="max-w-3xl p-5 sm:p-8 rounded-2xl bg-surface border border-border shadow-[var(--shadow-card)] text-left">
-          <form onSubmit={handleSubmit} className="space-y-4" aria-busy={status === "loading"} noValidate>
-              <div className="grid sm:grid-cols-2 gap-4">
+          {/* 2-Column Editorial Grid: Validated Form + Structured Contact Aside */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start text-left">
+            {/* Left: Contact Form */}
+            <div className="lg:col-span-7 rounded-2xl border border-border bg-surface-sunken/80 p-5 sm:p-7 shadow-[var(--shadow-card)]">
+              <form
+                onSubmit={handleSubmit}
+                className="space-y-4"
+                aria-busy={status === "loading"}
+                noValidate
+              >
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="contact-name" className={labelClass}>
+                      Name *
+                    </label>
+                    <input
+                      type="text"
+                      id="contact-name"
+                      name="name"
+                      autoComplete="name"
+                      required
+                      minLength={2}
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? "contact-name-error" : undefined}
+                      value={form.name}
+                      onChange={(e) => {
+                        setForm({ ...form, name: e.target.value });
+                        if (errors.name) setErrors({ ...errors, name: undefined });
+                      }}
+                      placeholder="Your name"
+                      className={errors.name ? inputError : inputNormal}
+                    />
+                    {errors.name && (
+                      <p
+                        id="contact-name-error"
+                        role="alert"
+                        className="text-destructive text-xs mt-1.5 flex items-center gap-1 font-medium"
+                      >
+                        <AlertCircle size={12} aria-hidden="true" /> {errors.name}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-email" className={labelClass}>
+                      Email *
+                    </label>
+                    <input
+                      type="email"
+                      id="contact-email"
+                      name="email"
+                      autoComplete="email"
+                      required
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? "contact-email-error" : undefined}
+                      value={form.email}
+                      onChange={(e) => {
+                        setForm({ ...form, email: e.target.value });
+                        if (errors.email) setErrors({ ...errors, email: undefined });
+                      }}
+                      placeholder="you@company.com"
+                      className={errors.email ? inputError : inputNormal}
+                    />
+                    {errors.email && (
+                      <p
+                        id="contact-email-error"
+                        role="alert"
+                        className="text-destructive text-xs mt-1.5 flex items-center gap-1 font-medium"
+                      >
+                        <AlertCircle size={12} aria-hidden="true" /> {errors.email}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
                 <div>
-                  <label htmlFor="contact-name" className={labelClass}>
-                    Name *
+                  <label htmlFor="form-subject" className={labelClass}>
+                    Subject *
                   </label>
                   <input
                     type="text"
-                    id="contact-name"
-                    name="name"
-                    autoComplete="name"
+                    id="form-subject"
+                    name="subject"
                     required
-                    minLength={2}
-                    aria-invalid={Boolean(errors.name)}
-                    aria-describedby={errors.name ? "contact-name-error" : undefined}
-                    value={form.name}
+                    aria-invalid={Boolean(errors.subject)}
+                    aria-describedby={errors.subject ? "form-subject-error" : undefined}
+                    value={form.subject}
                     onChange={(e) => {
-                      setForm({ ...form, name: e.target.value });
-                      if (errors.name) setErrors({ ...errors, name: undefined });
+                      setForm({ ...form, subject: e.target.value });
+                      if (errors.subject) setErrors({ ...errors, subject: undefined });
                     }}
-                    placeholder="Your name"
-                    className={errors.name ? inputError : inputNormal}
+                    placeholder="e.g. Full-stack role / project collaboration"
+                    className={errors.subject ? inputError : inputNormal}
                   />
-                  {errors.name && (
+                  {errors.subject && (
                     <p
-                      id="contact-name-error"
+                      id="form-subject-error"
                       role="alert"
                       className="text-destructive text-xs mt-1.5 flex items-center gap-1 font-medium"
                     >
-                      <AlertCircle size={12} aria-hidden="true" /> {errors.name}
+                      <AlertCircle size={12} aria-hidden="true" /> {errors.subject}
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="contact-email" className={labelClass}>
-                    Email *
+                  <label htmlFor="contact-message" className={labelClass}>
+                    Message *
                   </label>
-                  <input
-                    type="email"
-                    id="contact-email"
-                    name="email"
-                    autoComplete="email"
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={4}
                     required
-                    aria-invalid={Boolean(errors.email)}
-                    aria-describedby={errors.email ? "contact-email-error" : undefined}
-                    value={form.email}
+                    minLength={10}
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? "contact-message-error" : undefined}
+                    value={form.message}
                     onChange={(e) => {
-                      setForm({ ...form, email: e.target.value });
-                      if (errors.email) setErrors({ ...errors, email: undefined });
+                      setForm({ ...form, message: e.target.value });
+                      if (errors.message) setErrors({ ...errors, message: undefined });
                     }}
-                    placeholder="you@company.com"
-                    className={errors.email ? inputError : inputNormal}
+                    placeholder="Describe your project, role, or question…"
+                    className={`${errors.message ? inputError : inputNormal} resize-none`}
                   />
-                  {errors.email && (
+                  {errors.message && (
                     <p
-                      id="contact-email-error"
+                      id="contact-message-error"
                       role="alert"
                       className="text-destructive text-xs mt-1.5 flex items-center gap-1 font-medium"
                     >
-                      <AlertCircle size={12} aria-hidden="true" /> {errors.email}
+                      <AlertCircle size={12} aria-hidden="true" /> {errors.message}
                     </p>
                   )}
                 </div>
-              </div>
 
-              <div>
-                <label htmlFor="form-subject" className={labelClass}>
-                  Subject *
-                </label>
-                <input
-                  type="text"
-                  id="form-subject"
-                  name="subject"
-                  required
-                  aria-invalid={Boolean(errors.subject)}
-                  aria-describedby={errors.subject ? "form-subject-error" : undefined}
-                  value={form.subject}
-                  onChange={(e) => {
-                    setForm({ ...form, subject: e.target.value });
-                    if (errors.subject) setErrors({ ...errors, subject: undefined });
-                  }}
-                  placeholder="e.g. Full-stack role / project collaboration"
-                  className={errors.subject ? inputError : inputNormal}
-                />
-                {errors.subject && (
-                  <p
-                    id="form-subject-error"
-                    role="alert"
-                    className="text-destructive text-xs mt-1.5 flex items-center gap-1 font-medium"
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    disabled={status === "loading"}
+                    className="w-full inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-primary hover:bg-primary-hover disabled:opacity-60 text-primary-foreground font-bold text-sm transition-all cursor-pointer active:scale-[0.98] shadow-[0_10px_28px_-10px_color-mix(in_srgb,var(--primary)_48%,transparent)]"
                   >
-                    <AlertCircle size={12} aria-hidden="true" /> {errors.subject}
-                  </p>
-                )}
-              </div>
+                    {status === "loading" ? (
+                      <>
+                        <Loader2 size={15} className="animate-spin" aria-hidden="true" />
+                        <span>Sending…</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send size={14} aria-hidden="true" />
+                        <span>Send message</span>
+                      </>
+                    )}
+                  </button>
+                </div>
 
-              <div>
-                <label htmlFor="contact-message" className={labelClass}>
-                  Message *
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  rows={4}
-                  required
-                  minLength={10}
-                  aria-invalid={Boolean(errors.message)}
-                  aria-describedby={errors.message ? "contact-message-error" : undefined}
-                  value={form.message}
-                  onChange={(e) => {
-                    setForm({ ...form, message: e.target.value });
-                    if (errors.message) setErrors({ ...errors, message: undefined });
-                  }}
-                  placeholder="Describe your project, role, or question…"
-                  className={`${errors.message ? inputError : inputNormal} resize-none`}
-                />
-                {errors.message && (
-                  <p
-                    id="contact-message-error"
-                    role="alert"
-                    className="text-destructive text-xs mt-1.5 flex items-center gap-1 font-medium"
-                  >
-                    <AlertCircle size={12} aria-hidden="true" /> {errors.message}
-                  </p>
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                <button
-                  type="submit"
-                  disabled={status === "loading"}
-                  className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-60 text-primary-foreground font-bold text-sm transition-colors cursor-pointer active:scale-[0.98]"
-                >
-                  {status === "loading" ? (
-                    <>
-                      <Loader2 size={15} className="animate-spin" aria-hidden="true" />
-                      <span>Sending…</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send size={14} aria-hidden="true" />
-                      <span>Send message</span>
-                    </>
+                <AnimatePresence>
+                  {status === "success" && (
+                    <m.div
+                      initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      role="status"
+                      aria-live="polite"
+                      className="p-3.5 rounded-xl bg-accent-emerald/12 border border-accent-emerald/30 text-accent-emerald text-xs sm:text-sm font-medium flex items-center gap-2.5"
+                    >
+                      <CheckCircle size={16} className="shrink-0" aria-hidden="true" />
+                      <span>
+                        Thank you — your message was sent. I&apos;ll reply by email shortly.
+                      </span>
+                    </m.div>
                   )}
-                </button>
 
-                <div className="flex flex-wrap items-center gap-2">
+                  {status === "error" && (
+                    <m.div
+                      initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      role="alert"
+                      aria-live="assertive"
+                      className="p-4 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-xs sm:text-sm space-y-2.5"
+                    >
+                      <div className="flex items-start gap-2">
+                        <AlertCircle size={15} className="shrink-0 mt-0.5" aria-hidden="true" />
+                        <div>
+                          <p className="font-semibold">Delivery failed.</p>
+                          <p className="mt-0.5 text-ink-secondary">{errorMessage}</p>
+                        </div>
+                      </div>
+                      <div className="pt-2.5 border-t border-destructive/20 flex items-center justify-between gap-2 flex-wrap">
+                        <span className="text-ink-secondary">Send via your email app instead:</span>
+                        <a
+                          href={buildDirectEmailHref()}
+                          className="px-3.5 py-2 min-h-[38px] rounded-full bg-destructive text-white font-semibold text-xs cursor-pointer inline-flex items-center gap-1.5 transition-opacity hover:opacity-90"
+                        >
+                          <Mail size={13} aria-hidden="true" />
+                          <span>Email app</span>
+                        </a>
+                      </div>
+                    </m.div>
+                  )}
+                </AnimatePresence>
+              </form>
+            </div>
+
+            {/* Right: Contact Details Aside */}
+            <aside className="lg:col-span-5 rounded-2xl border border-border bg-surface-sunken/80 p-5 sm:p-7 space-y-6 shadow-[var(--shadow-card)]">
+              <div>
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-1.5">
+                  Email
+                </p>
+                <div className="flex items-center justify-between gap-2">
+                  <a
+                    href="mailto:yerosang463@gmail.com"
+                    className="font-display text-base sm:text-lg font-bold text-primary hover:underline truncate"
+                  >
+                    yerosang463@gmail.com
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-border bg-surface text-[11px] font-mono font-semibold text-ink-secondary hover:text-primary hover:border-primary/50 transition-colors cursor-pointer shrink-0"
+                    aria-label="Copy email address"
+                  >
+                    {copied ? (
+                      <>
+                        <Check size={12} className="text-accent-emerald" aria-hidden="true" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={12} aria-hidden="true" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              <div className="pt-5 border-t border-border-subtle">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-1.5">
+                  Based In
+                </p>
+                <p className="font-display text-base sm:text-lg font-bold text-foreground">
+                  Addis Ababa, Ethiopia
+                </p>
+              </div>
+
+              <div className="pt-5 border-t border-border-subtle">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-1.5 flex items-center gap-1.5">
+                  <Clock size={12} aria-hidden="true" />
+                  <span>Local Time (GMT+3)</span>
+                </p>
+                <LocalTimeClock />
+              </div>
+
+              <div className="pt-5 border-t border-border-subtle">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-3">
+                  Social &amp; Direct Links
+                </p>
+                <div className="flex flex-wrap items-center gap-2.5">
                   {contactChannels.map((item) => {
                     const Icon = item.icon;
                     return (
@@ -438,62 +598,18 @@ export function Contact() {
                         href={item.href}
                         target={item.isExternal ? "_blank" : undefined}
                         rel={item.isExternal ? "noopener noreferrer" : undefined}
-                        title={item.value}
+                        title={`${item.name}: ${item.value}`}
                         aria-label={`${item.name}: ${item.value}`}
-                        className="w-11 h-11 rounded-xl border border-primary/35 bg-primary/[0.1] flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all cursor-pointer shrink-0 shadow-[0_6px_18px_-8px_color-mix(in_oklch,var(--primary)_50%,transparent)]"
+                        className="w-11 h-11 rounded-full border border-border bg-surface flex items-center justify-center text-ink-secondary hover:text-primary hover:border-primary/60 hover:-translate-y-0.5 transition-all cursor-pointer shrink-0"
                       >
-                        <Icon size={18} strokeWidth={2.1} aria-hidden="true" />
+                        <Icon size={17} strokeWidth={2} aria-hidden="true" />
                       </a>
                     );
                   })}
                 </div>
               </div>
-
-              <AnimatePresence>
-                {status === "success" && (
-                  <m.div
-                    initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    role="status"
-                    aria-live="polite"
-                    className="p-3.5 rounded-xl bg-accent-emerald/12 border border-accent-emerald/30 text-accent-emerald text-xs sm:text-sm font-medium flex items-center gap-2.5"
-                  >
-                    <CheckCircle size={16} className="shrink-0" aria-hidden="true" />
-                    <span>Thank you — your message was sent. I'll reply by email shortly.</span>
-                  </m.div>
-                )}
-
-                {status === "error" && (
-                  <m.div
-                    initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    role="alert"
-                    aria-live="assertive"
-                    className="p-4 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-xs sm:text-sm space-y-2.5"
-                  >
-                    <div className="flex items-start gap-2">
-                      <AlertCircle size={15} className="shrink-0 mt-0.5" aria-hidden="true" />
-                      <div>
-                        <p className="font-semibold">Delivery failed.</p>
-                        <p className="mt-0.5 text-ink-secondary">{errorMessage}</p>
-                      </div>
-                    </div>
-                    <div className="pt-2.5 border-t border-destructive/20 flex items-center justify-between gap-2 flex-wrap">
-                      <span className="text-ink-secondary">Send via your email app instead:</span>
-                      <a
-                        href={buildDirectEmailHref()}
-                        className="px-3.5 py-2 min-h-[40px] rounded-lg bg-destructive text-white font-semibold text-xs cursor-pointer inline-flex items-center gap-1.5 transition-opacity hover:opacity-90"
-                      >
-                        <Mail size={13} aria-hidden="true" />
-                        <span>Email app</span>
-                      </a>
-                    </div>
-                  </m.div>
-                )}
-              </AnimatePresence>
-            </form>
+            </aside>
+          </div>
         </div>
       </div>
     </section>

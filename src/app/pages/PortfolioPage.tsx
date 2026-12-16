@@ -20,32 +20,12 @@ const ProjectModal = lazy(() =>
 );
 
 export function PortfolioPage() {
-  const [mountBelowFold, setMountBelowFold] = useState(
-    () => typeof window !== "undefined" && Boolean(window.location.hash)
-  );
   const [showTop, setShowTop] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
   const [quickProject, setQuickProject] = useState<Project | null>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const { hash } = useLocation();
-
-  // Mount below-the-fold sections cleanly on first interaction or brief post-paint idle
-  useEffect(() => {
-    if (mountBelowFold) return;
-    const activate = () => setMountBelowFold(true);
-    const events: (keyof WindowEventMap)[] = ["scroll", "wheel", "pointermove", "pointerdown", "keydown", "touchstart"];
-    events.forEach((ev) => window.addEventListener(ev, activate, { once: true, passive: true }));
-    const timer = window.setTimeout(activate, 750);
-    return () => {
-      window.clearTimeout(timer);
-      events.forEach((ev) => window.removeEventListener(ev, activate));
-    };
-  }, [mountBelowFold]);
-
-  useEffect(() => {
-    if (hash) setMountBelowFold(true);
-  }, [hash]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -77,7 +57,7 @@ export function PortfolioPage() {
     };
     const timer = window.setTimeout(tryScroll, 40);
     return () => window.clearTimeout(timer);
-  }, [hash, mountBelowFold]);
+  }, [hash]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -122,13 +102,9 @@ export function PortfolioPage() {
         <main id="main-content">
           <Hero onOpenResume={() => setIsResumeOpen(true)} />
 
-          {mountBelowFold ? (
-            <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
-              <BelowFoldPortfolio />
-            </Suspense>
-          ) : (
-            <div className="min-h-screen" aria-hidden="true" />
-          )}
+          <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
+            <BelowFoldPortfolio onOpenResume={() => setIsResumeOpen(true)} />
+          </Suspense>
         </main>
       </div>
 
@@ -162,7 +138,7 @@ export function PortfolioPage() {
             const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
           }}
-          className="fixed bottom-5 right-5 w-11 h-11 md:w-10 md:h-10 rounded-xl bg-primary hover:bg-primary-hover text-primary-foreground flex items-center justify-center transition-all z-40 cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+          className="fixed bottom-5 right-5 w-11 h-11 md:w-10 md:h-10 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground flex items-center justify-center transition-all z-40 cursor-pointer shadow-lg hover:scale-105 active:scale-95"
           aria-label="Back to top"
         >
           <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />

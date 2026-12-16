@@ -6,34 +6,22 @@ import { Experience } from "../components/portfolio/Experience";
 import { Contact } from "../components/portfolio/Contact";
 import { Footer } from "../components/portfolio/Footer";
 
-function SectionDivider() {
-  return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pointer-events-none" aria-hidden="true">
-      <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-    </div>
-  );
+interface BelowFoldPortfolioProps {
+  onOpenResume: () => void;
 }
 
-export function BelowFoldPortfolio() {
+export function BelowFoldPortfolio({ onOpenResume }: BelowFoldPortfolioProps) {
   return (
     <LazyMotion features={domMax}>
       <MotionConfig reducedMotion="user">
-        <SectionDivider />
-        <About />
-
-        <SectionDivider />
-        <Skills />
-
-        <SectionDivider />
-        <Projects />
-
-        <SectionDivider />
-        <Experience />
-
-        <SectionDivider />
-        <Contact />
-
-        <Footer />
+        <div className="pt-6 sm:pt-8">
+          <About />
+          <Skills />
+          <Projects />
+          <Experience onOpenResume={onOpenResume} />
+          <Contact />
+          <Footer />
+        </div>
       </MotionConfig>
     </LazyMotion>
   );
