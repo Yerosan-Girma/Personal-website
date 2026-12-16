@@ -91,9 +91,9 @@ h4,
 h5,
 h6 {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.028em;
   text-wrap: balance;
-  line-height: 1.08;
+  line-height: 1.05;
   font-weight: 700;
 }
 
@@ -118,34 +118,34 @@ pre {
   font-family: var(--font-mono);
 }
 
-/* Fluid typographic scale */
+/* Fluid typographic scale calibrated to editorial display proportions */
 .type-display {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.55rem, 5vw + 0.9rem, 5.25rem);
-  line-height: 0.98;
-  letter-spacing: -0.036em;
+  font-size: clamp(2.75rem, 6.2vw + 0.5rem, 5.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.038em;
 }
 
 .type-section {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.95rem, 2.8vw + 0.85rem, 3.1rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.85rem, 3.1vw + 0.65rem, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.032em;
 }
 
 .type-sub {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.2rem, 1.3vw + 0.72rem, 1.65rem);
-  line-height: 1.22;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.18rem, 1.3vw + 0.7rem, 1.55rem);
+  line-height: 1.2;
+  letter-spacing: -0.022em;
 }
 
 .type-body {
-  font-size: clamp(0.95rem, 0.25vw + 0.88rem, 1.0625rem);
-  line-height: 1.7;
+  font-size: clamp(0.96rem, 0.25vw + 0.88rem, 1.0625rem);
+  line-height: 1.68;
 }
 
 .type-micro {

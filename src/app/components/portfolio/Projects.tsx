@@ -14,51 +14,81 @@ export function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
 
   return (
-    <section id="projects" className="py-16 sm:py-24 lg:py-28 relative">
+    <section id="projects" className="py-5 sm:py-7 relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <SectionHeader
-          index="03"
-          eyebrow="Selected Work"
-          title="Seven products,"
-          titleAccent="built end-to-end"
-          align="left"
-          lead="Full-stack applications with live sites and open source — from a real estate marketplace to a real-time collaboration platform."
-        />
+        <div className="section-frame rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+          <SectionHeader
+            index="03"
+            eyebrow="Selected Work"
+            title="Seven products,"
+            titleAccent="built end-to-end"
+            align="left"
+            accentTone="primary"
+            lead="Full-stack applications with live sites and open source — from a real estate marketplace to a real-time collaboration platform."
+          />
 
-        {/* Featured flagship showcase rows — exact order preserved */}
-        <div className="space-y-6 sm:space-y-8">
-          {featuredProjects.map((p, i) => (
-            <ProjectCard
-              key={p.id}
-              project={p}
-              index={i}
-              variant="featured"
-              onOpen={() => setSelected(p)}
-            />
-          ))}
-        </div>
-
-        {/* Direct link banner to remaining 4 projects */}
-        <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl bg-surface border border-border hover:border-primary/45 transition-colors">
-          <div className="text-center sm:text-left">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
-              More Work · {moreProjects.length} Projects
-            </p>
-            <p className="text-sm font-medium text-ink-secondary mt-1">
-              Explore MarketHub, WabiSeminar Live, Digital Equb, and TeamFlow.
-            </p>
+          {/* Flagship featured showcase rows — exact order preserved */}
+          <div className="space-y-6 sm:space-y-7">
+            {featuredProjects.map((p, i) => (
+              <ProjectCard
+                key={p.id}
+                project={p}
+                index={i}
+                displayNumber={i + 1}
+                variant="featured"
+                onOpen={() => setSelected(p)}
+              />
+            ))}
           </div>
-          <Link
-            to="/projects"
-            className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-sm transition-colors cursor-pointer active:scale-[0.98] group shrink-0 w-full sm:w-auto"
-          >
-            <span>View More Projects</span>
-            <ArrowRight
-              size={15}
-              className="transition-transform group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </Link>
+
+          {/* More Work Grid — all 4 remaining full-stack builds showcased directly */}
+          <div className="mt-12 sm:mt-16 pt-10 sm:pt-12 border-t border-border">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 text-left">
+              <div>
+                <div className="flex items-center gap-2.5 mb-2">
+                  <span aria-hidden="true" className="w-5 h-[1.5px] bg-accent-violet" />
+                  <p className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-accent-violet">
+                    More Work · {moreProjects.length} Projects
+                  </p>
+                </div>
+                <h3 className="type-sub text-foreground">
+                  Apps, platforms &amp;{" "}
+                  <span className="font-editorial text-[1.12em] font-normal text-accent-violet">
+                    collaboration systems
+                  </span>
+                </h3>
+                <p className="text-sm text-ink-secondary mt-1.5 max-w-[56ch]">
+                  Additional full-stack applications covering multi-vendor commerce, real-time
+                  seminars, digital savings groups, and team collaboration.
+                </p>
+              </div>
+
+              <Link
+                to="/projects"
+                className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full border border-border-strong bg-surface-sunken/80 hover:border-primary/60 hover:text-primary text-foreground font-mono text-xs font-semibold transition-colors shrink-0 group w-full sm:w-auto"
+              >
+                <span>Dedicated Archive</span>
+                <ArrowRight
+                  size={13}
+                  className="transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+              {moreProjects.map((p, i) => (
+                <ProjectCard
+                  key={p.id}
+                  project={p}
+                  index={i}
+                  displayNumber={featuredProjects.length + i + 1}
+                  variant="grid"
+                  onOpen={() => setSelected(p)}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 

@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Github, Linkedin, Mail, ArrowRight, FileText, MapPin } from "lucide-react";
+import { Github, Linkedin, Mail, ArrowRight, FileText } from "lucide-react";
 import heroImg from "../image/yeroimage1.jpg";
 import { OptimizedPicture } from "./OptimizedPicture";
 import { Magnetic } from "./Magnetic";
@@ -12,6 +12,17 @@ const socials = [
   { icon: Github, href: "https://github.com/Yerosan-Girma", label: "GitHub" },
   { icon: Linkedin, href: "https://www.linkedin.com/in/yerosan-girma-30005b37a", label: "LinkedIn" },
   { icon: Mail, href: "mailto:yerosang463@gmail.com", label: "Email" },
+];
+
+const marqueeItems = [
+  "Interface Systems",
+  "REST & Real-Time APIs",
+  "Structured Data",
+  "React & TypeScript",
+  "Node.js & Express",
+  "PostgreSQL & MongoDB",
+  "WebSockets & Socket.IO",
+  "Full-Stack Engineering",
 ];
 
 export function Hero({ onOpenResume }: HeroProps) {
@@ -32,197 +43,233 @@ export function Hero({ onOpenResume }: HeroProps) {
     const rect = monolithRef.current.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    monolithRef.current.style.transform = `perspective(900px) rotateX(${(-ny * 6).toFixed(2)}deg) rotateY(${(nx * 6).toFixed(2)}deg)`;
+    monolithRef.current.style.transform = `perspective(1000px) rotateX(${(-ny * 5.5).toFixed(2)}deg) rotateY(${(nx * 5.5).toFixed(2)}deg)`;
   };
 
   const resetPortrait = () => {
     if (monolithRef.current) {
-      monolithRef.current.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+      monolithRef.current.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
     }
   };
 
   return (
-    <section
-      id="home"
-      className="relative flex items-center pt-24 pb-16 sm:pt-28 sm:pb-20 lg:py-24 min-h-[100svh] lg:min-h-[92svh] overflow-hidden"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-28 -left-24 w-[480px] h-[480px] rounded-full opacity-25 dark:opacity-20"
-        style={{
-          background:
-            "radial-gradient(circle, color-mix(in oklch, var(--primary) 24%, transparent) 0%, transparent 68%)",
-        }}
-      />
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Editorial copy column — renders immediately at opacity 1 for fast FCP/LCP */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-accent-emerald/[0.08] border border-accent-emerald/25 mb-6">
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-emerald opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-emerald" />
-              </span>
-              <span className="font-mono text-[11px] font-bold tracking-[0.15em] uppercase text-foreground">
-                Open to opportunities
-              </span>
-            </div>
+    <>
+      <section
+        id="home"
+        className="relative flex flex-col justify-center pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 min-h-[100svh] lg:min-h-[92svh] overflow-hidden"
+      >
+        {/* Architectural 3D perspective floor grid inspired by reference */}
+        <div
+          aria-hidden="true"
+          className="hero-floor-grid pointer-events-none absolute inset-x-0 bottom-0 h-[48%] lg:h-[60%] opacity-65 dark:opacity-55"
+        />
 
-            <div className="flex items-center gap-2.5 mb-2.5">
-              <span aria-hidden="true" className="w-5 h-px bg-primary/70" />
-              <p className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-primary">
-                Hello, I'm
-              </p>
-            </div>
-
-            <h1 className="type-display text-foreground mb-5">
-              Yerosan{" "}
-              <span className="font-editorial text-[1.12em] font-normal text-primary">
-                Girma
-              </span>
-            </h1>
-
-            <p className="text-xl sm:text-[26px] font-display font-semibold text-foreground tracking-tight leading-[1.26] mb-4 max-w-[38ch]">
-              Crafting fast, reliable web apps
-              <br className="hidden sm:inline" />{" "}
-              <span className="text-primary sm:whitespace-nowrap">from clean UI to API.</span>
-            </p>
-
-            <p className="type-body text-ink-secondary mb-6 max-w-[50ch]">
-              I focus on responsive user interfaces, predictable backend services, and real-time
-              features built for everyday use.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-2 mb-8">
-              {[
-                { label: "Interface Systems", dot: "bg-primary" },
-                { label: "REST & Real-Time APIs", dot: "bg-accent-emerald" },
-                { label: "Structured Data", dot: "bg-accent-warm" },
-              ].map((pillar) => (
-                <span
-                  key={pillar.label}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface/85 border border-border font-mono text-[11px] font-semibold text-ink-secondary"
-                >
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full ${pillar.dot} shrink-0`}
-                    aria-hidden="true"
-                  />
-                  <span>{pillar.label}</span>
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            {/* Editorial copy column — immediate render at opacity 1 for fast FCP/LCP */}
+            <div className="lg:col-span-7 flex flex-col items-start text-left">
+              {/* Eyebrow row */}
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-5">
+                <span className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-foreground">
+                  Hello, I&apos;m
                 </span>
-              ))}
-            </div>
+                <span aria-hidden="true" className="text-ink-muted">
+                  —
+                </span>
+                <span className="font-mono text-xs font-semibold tracking-[0.15em] uppercase text-primary">
+                  Software Engineering · Full-Stack Developer
+                </span>
+              </div>
 
-            <div className="flex flex-wrap items-center gap-3 mb-8">
-              <Magnetic>
-                <button
-                  type="button"
-                  onClick={() => scrollTo("projects")}
-                  className="inline-flex items-center gap-2.5 h-11 px-6 rounded-xl bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-sm transition-all cursor-pointer active:scale-[0.98] group shrink-0 shadow-[0_10px_28px_-8px_color-mix(in_oklch,var(--primary)_50%,transparent)]"
-                >
-                  <span>View Projects</span>
-                  <ArrowRight
-                    size={16}
-                    className="transition-transform duration-200 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </button>
-              </Magnetic>
+              {/* Monumental stacked name composition */}
+              <h1 className="type-display text-foreground mb-5">
+                <span className="block">Yerosan</span>
+                <span className="block font-editorial text-[1.08em] font-normal text-primary">
+                  Girma
+                </span>
+              </h1>
 
-              <Magnetic strength={0.14}>
-                <button
-                  type="button"
-                  onClick={onOpenResume}
-                  className="inline-flex items-center gap-2 h-11 px-5 rounded-xl border border-border-strong bg-surface hover:bg-surface-raised/60 hover:border-primary/60 text-foreground hover:text-primary font-semibold text-sm transition-colors cursor-pointer active:scale-[0.98] shrink-0"
-                >
-                  <FileText size={15} aria-hidden="true" />
-                  <span>View CV</span>
-                </button>
-              </Magnetic>
-            </div>
+              {/* Headline */}
+              <p className="text-xl sm:text-2xl font-display font-semibold text-foreground tracking-tight leading-[1.3] mb-3.5 max-w-[36ch]">
+                Crafting fast, reliable web apps{" "}
+                <span className="text-ink-secondary">from clean UI to API.</span>
+              </p>
 
-            <div className="flex flex-wrap items-center gap-2.5 pt-5 border-t border-border-subtle w-full max-w-md">
-              {socials.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target={s.href.startsWith("mailto:") ? undefined : "_blank"}
-                  rel={s.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                  className="w-11 h-11 md:w-10 md:h-10 rounded-xl border border-border bg-surface flex items-center justify-center text-ink-secondary hover:text-primary hover:border-primary/50 transition-colors cursor-pointer shrink-0"
-                  aria-label={s.label}
-                >
-                  <s.icon size={16} aria-hidden="true" />
-                </a>
-              ))}
-              <span className="flex items-center gap-1.5 font-mono text-xs font-medium text-ink-muted ml-1 sm:ml-2">
-                <MapPin size={13} className="text-primary shrink-0" aria-hidden="true" />
-                <span>Addis Ababa, Ethiopia</span>
-              </span>
-            </div>
-          </div>
+              {/* Supporting copy */}
+              <p className="type-body text-ink-secondary mb-7 max-w-[50ch]">
+                I focus on responsive user interfaces, predictable backend services, and real-time
+                features built for everyday use.
+              </p>
 
-          {/* Art-directed portrait monolith — immediate render for fast LCP */}
-          <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end lg:pt-2">
-            <div
-              onPointerMove={handlePortraitMove}
-              onPointerLeave={resetPortrait}
-              className="relative w-full max-w-[296px] sm:max-w-[380px] lg:max-w-[400px]"
-            >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-3 rounded-[2.25rem_2.25rem_1.5rem_1.5rem] border border-border-strong/65 translate-x-2.5 translate-y-2.5"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-10 rounded-full opacity-35 dark:opacity-30"
-                style={{
-                  background:
-                    "radial-gradient(circle, color-mix(in oklch, var(--primary) 26%, transparent) 0%, transparent 66%)",
-                }}
-              />
+              {/* CTAs */}
+              <div className="flex flex-wrap items-center gap-3 mb-8 w-full sm:w-auto">
+                <Magnetic className="w-full sm:w-auto">
+                  <button
+                    type="button"
+                    onClick={() => scrollTo("projects")}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-11 px-6 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-sm transition-all cursor-pointer active:scale-[0.97] group shadow-[0_12px_30px_-10px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
+                  >
+                    <span>View Projects</span>
+                    <ArrowRight
+                      size={15}
+                      className="transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </button>
+                </Magnetic>
 
-              <div
-                ref={monolithRef}
-                className="portrait-monolith relative z-10 aspect-[4/5] border border-border-strong transition-transform duration-300 ease-out"
-              >
-                <OptimizedPicture
-                  src={heroImg}
-                  alt="Yerosan Girma"
-                  sizes="(max-width: 640px) 330px, 400px"
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="sync"
-                  width={400}
-                  height={500}
-                  className="w-full h-full object-cover object-[center_14%] select-none brightness-[0.94] contrast-[1.06] saturate-[0.92]"
-                />
-                <div className="pointer-events-none absolute inset-x-3.5 bottom-3.5 z-20 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-surface/90 dark:bg-background/82 backdrop-blur-md border border-border-strong/70 shadow-md">
-                  <div className="text-left min-w-0">
-                    <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
-                      Software Engineering
-                    </p>
-                    <p className="text-xs font-semibold text-foreground truncate">
-                      Product & Systems Builder
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-surface-sunken border border-border font-mono text-[10px] font-bold text-ink-secondary shrink-0 tabular-nums">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald" aria-hidden="true" />
-                    GMT+3
+                <Magnetic strength={0.14} className="w-full sm:w-auto">
+                  <button
+                    type="button"
+                    onClick={onOpenResume}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full border border-border-strong bg-surface/85 hover:bg-surface-raised hover:border-primary/60 text-foreground hover:text-primary font-semibold text-sm transition-colors cursor-pointer active:scale-[0.97]"
+                  >
+                    <FileText size={14} aria-hidden="true" />
+                    <span>View CV</span>
+                  </button>
+                </Magnetic>
+              </div>
+
+              {/* 1px Top-Bordered Factual Metadata Strip (inspired by reference hero facts) */}
+              <dl className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-4 pt-5 border-t border-border w-full max-w-xl mb-6">
+                <div>
+                  <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                    Focus
+                  </dt>
+                  <dd className="font-display text-sm sm:text-base font-bold text-primary mt-0.5">
+                    UI to Live APIs
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                    Education
+                  </dt>
+                  <dd className="font-display text-sm sm:text-base font-bold text-accent-violet mt-0.5">
+                    B.Sc. Software Eng.
+                  </dd>
+                </div>
+                <div className="col-span-2 sm:col-span-1">
+                  <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                    Based In
+                  </dt>
+                  <dd className="font-display text-sm sm:text-base font-bold text-foreground mt-0.5 tabular-nums">
+                    Addis Ababa · GMT+3
+                  </dd>
+                </div>
+              </dl>
+
+              {/* Circular Social Controls + Open to opportunities badge */}
+              <div className="flex flex-wrap items-center gap-2.5">
+                {socials.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target={s.href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel={s.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                    className="w-10 h-10 rounded-full border border-border bg-surface/85 flex items-center justify-center text-ink-secondary hover:text-primary hover:border-primary/60 hover:-translate-y-0.5 transition-all cursor-pointer shrink-0"
+                    aria-label={s.label}
+                  >
+                    <s.icon size={16} aria-hidden="true" />
+                  </a>
+                ))}
+
+                <span className="inline-flex items-center gap-2 px-3.5 h-10 rounded-full bg-surface/85 border border-border font-mono text-[11px] font-medium text-ink-secondary ml-0.5">
+                  <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                    <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-emerald opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-emerald" />
                   </span>
+                  <span>Open to opportunities</span>
+                </span>
+              </div>
+            </div>
+
+            {/* Depth-layered Portrait Panel (reference visual composition adapted to Yerosan's portrait) */}
+            <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end">
+              <div
+                onPointerMove={handlePortraitMove}
+                onPointerLeave={resetPortrait}
+                className="relative w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[390px]"
+              >
+                {/* Architectural offset backplate */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-2xl border border-primary/25 bg-primary/[0.04] translate-x-3 translate-y-3"
+                />
+
+                {/* Top-left floating pillar chip (desktop/tablet) */}
+                <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface/95 border border-border-strong shadow-[var(--shadow-card)] font-mono text-[11px] font-semibold text-foreground absolute -top-3.5 -left-4 z-30">
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent-violet shrink-0" aria-hidden="true" />
+                  <span>Interface Systems</span>
+                </div>
+
+                {/* Bottom-right floating pillar chip (desktop/tablet) */}
+                <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface/95 border border-border-strong shadow-[var(--shadow-card)] font-mono text-[11px] font-semibold text-foreground absolute -bottom-3.5 -right-3 z-30">
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
+                  <span>REST &amp; Real-Time APIs</span>
+                </div>
+
+                {/* Main portrait monolith */}
+                <div
+                  ref={monolithRef}
+                  className="portrait-monolith relative z-10 aspect-[4/5] border border-border-strong transition-transform duration-300 ease-out"
+                >
+                  <OptimizedPicture
+                    src={heroImg}
+                    alt="Yerosan Girma"
+                    sizes="(max-width: 640px) 330px, 400px"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="sync"
+                    width={400}
+                    height={500}
+                    className="w-full h-full object-cover object-[center_14%] select-none brightness-[0.94] contrast-[1.05] saturate-[0.92]"
+                  />
+
+                  <div className="pointer-events-none absolute inset-x-3.5 bottom-4 z-20 flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-surface/92 dark:bg-[#070a12]/85 backdrop-blur-md border border-border-strong/70 shadow-lg">
+                    <div className="text-left min-w-0">
+                      <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
+                        Haramaya University
+                      </p>
+                      <p className="text-xs font-semibold text-foreground truncate">
+                        Product &amp; Systems Builder
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-sunken border border-border font-mono text-[10px] font-semibold text-ink-secondary shrink-0">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald" aria-hidden="true" />
+                      Structured Data
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Scroll indicator shown on desktop lg+ so it never crowds tablet/mobile */}
+      {/* Restrained architectural capabilities marquee divider */}
       <div
-        className="hidden lg:flex absolute bottom-5 left-1/2 -translate-x-1/2 flex-col items-center gap-1.5 text-ink-muted pointer-events-none"
         aria-hidden="true"
+        className="marquee-track border-y border-border bg-surface-sunken/90 py-3.5 overflow-hidden select-none"
       >
-        <span className="font-mono text-[10px] tracking-[0.22em] uppercase">scroll</span>
-        <span className="w-px h-5 bg-gradient-to-b from-primary/60 to-transparent" />
+        <div className="animate-marquee flex items-center gap-8 w-max">
+          {[...marqueeItems, ...marqueeItems].map((item, idx) => (
+            <div key={`${item}-${idx}`} className="flex items-center gap-8 shrink-0">
+              <span className="font-display text-sm sm:text-[15px] font-semibold tracking-tight text-ink-secondary">
+                {item}
+              </span>
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  idx % 3 === 0
+                    ? "bg-primary"
+                    : idx % 3 === 1
+                      ? "bg-accent-violet"
+                      : "bg-accent-emerald"
+                }`}
+              />
+            </div>
+          ))}
+        </div>
       </div>
-    </section>
+    </>
   );
 }
