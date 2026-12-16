@@ -114,11 +114,11 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
   return (
     <>
       <header className="fixed top-0 inset-x-0 z-50 pointer-events-none">
-        <div className="w-full max-w-6xl mx-auto pointer-events-auto">
+        <div className="w-full max-w-7xl mx-auto pointer-events-auto">
           <div
-            className={`h-14 sm:h-[60px] px-4 sm:px-6 lg:px-8 transition-all duration-300 flex items-center justify-between gap-3 ${
+            className={`h-16 sm:h-[68px] px-6 sm:px-8 lg:px-12 transition-all duration-300 flex items-center justify-between gap-3 ${
               scrolled || menuOpen
-                ? "bg-surface/95 border-b border-border-strong backdrop-blur-xl shadow-[var(--shadow-nav)]"
+                ? "bg-surface/98 border-b border-border-strong backdrop-blur-xl shadow-[var(--shadow-nav)]"
                 : "bg-transparent border-b border-transparent backdrop-blur-sm"
             }`}
           >
@@ -131,7 +131,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
               <span className="w-8 h-8 rounded-lg bg-surface-raised border border-border-strong flex items-center justify-center font-mono text-xs font-bold text-foreground tracking-tight group-hover:border-primary group-hover:-rotate-3 group-hover:scale-105 transition-all duration-200">
                 YG<span className="text-primary">.</span>
               </span>
-              <span className="font-display text-[15px] font-bold text-foreground tracking-tight whitespace-nowrap">
+              <span className="font-display text-[17px] font-extrabold text-foreground tracking-tight whitespace-nowrap">
                 Yerosan Girma
               </span>
               <span className="sr-only">Yerosan Girma — back to top</span>

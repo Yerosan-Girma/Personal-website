@@ -71,7 +71,7 @@ export function Hero({ onOpenResume }: HeroProps) {
     <>
       <section
         id="home"
-        className="relative flex flex-col justify-center pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-24 lg:pb-20 min-h-[100svh] overflow-hidden"
+        className="relative flex flex-col justify-center pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-32 lg:pb-24 min-h-[100dvh] overflow-hidden"
       >
         {/* Architectural 3D perspective floor grid + pointer radial spotlight inspired by reference */}
         <div
@@ -80,7 +80,7 @@ export function Hero({ onOpenResume }: HeroProps) {
         />
         <div aria-hidden="true" className="hero__spot" />
 
-        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
           <div className="grid min-w-0 grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-10 items-center">
             {/* Editorial copy column — immediate render at opacity 1 for fast FCP/LCP */}
             <div className="min-w-0 lg:col-span-6 flex flex-col items-start text-left">

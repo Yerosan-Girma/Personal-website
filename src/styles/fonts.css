@@ -54,7 +54,7 @@ pre {
 
 .type-display {
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 8.5vw, 7.5rem);
+  font-size: clamp(4rem, 10vw, 8rem);
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 0.95;
@@ -62,7 +62,7 @@ pre {
 
 .type-section {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-size: clamp(2.6rem, 5.5vw, 4.5rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.05;
@@ -77,8 +77,8 @@ pre {
 }
 
 .type-body {
-  font-size: clamp(0.96rem, 0.25vw + 0.88rem, 1.0625rem);
-  line-height: 1.68;
+  font-size: clamp(1.0625rem, 0.25vw + 0.95rem, 1.125rem);
+  line-height: 1.72;
 }
 
 .type-micro {

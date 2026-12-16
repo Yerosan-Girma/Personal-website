@@ -98,7 +98,7 @@ export function ProjectsPage() {
 
             <main id="main-content" className="flex-1 pt-24 sm:pt-28 pb-10">
               <section className="py-4 sm:py-6 relative">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
                   <Link
                     to="/#projects"
                     className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-border bg-surface text-xs sm:text-sm font-mono font-semibold text-foreground hover:border-primary/60 hover:text-primary active:scale-[0.96] transition-all mb-6 group"

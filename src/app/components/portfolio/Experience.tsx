@@ -125,7 +125,7 @@ function TimelineRow({
   const Icon = kindMeta[item.kind].icon;
 
   return (
-    <Reveal delay={index * 65}>
+    <Reveal delay={index * 80}>
       <article className="group py-7 sm:py-9 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-2xl border-b border-border last:border-b-0 hover:bg-gradient-to-r hover:from-primary/[0.05] hover:to-transparent transition-all duration-300 text-left">
         <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-10">
           {/* Left Metadata Column — Period, Kind & Location (inspired by reference timeline) */}
@@ -321,7 +321,7 @@ export function Experience({ onOpenResume }: ExperienceProps) {
 
   return (
     <section id="experience" className="py-5 sm:py-7 relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
         <div className="section-frame rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden">
           <SectionHeader
             index="04"
@@ -377,7 +377,7 @@ export function Experience({ onOpenResume }: ExperienceProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {certificates.map((cert, idx) => (
-                <Reveal key={cert.filename} delay={idx * 75} className="h-full">
+                <Reveal key={cert.filename} delay={idx * 80} className="h-full">
                   <article
                     data-tilt
                     className="group h-full rounded-2xl p-5 sm:p-6 bg-surface-sunken/75 border border-border hover:bg-surface-raised/65 hover:border-primary/45 hover:shadow-[var(--shadow-elevated)] transition-all duration-300 flex flex-col justify-between text-left shadow-[var(--shadow-card)]"

@@ -49,7 +49,7 @@ export function SectionHeader({
           <div className="flex items-center justify-center gap-3 mb-3.5">
             {eyebrow && (
               <span className="inline-flex items-center gap-2.5">
-                <span aria-hidden="true" className={`w-6 h-[1.5px] ${tone.line}`} />
+                <span aria-hidden="true" className={`w-1 h-5 rounded-full ${tone.line}`} />
                 <span className={`type-micro ${tone.text}`}>{eyebrow}</span>
               </span>
             )}
@@ -78,7 +78,7 @@ export function SectionHeader({
       {index && (
         <span
           aria-hidden="true"
-          className="hidden sm:block absolute -top-2 right-0 font-display font-bold text-5xl lg:text-6xl leading-none tracking-tight text-foreground/[0.045] select-none pointer-events-none tabular-nums"
+          className="hidden sm:block absolute -top-2 right-0 font-display font-bold text-[7rem] lg:text-[9rem] leading-none tracking-tight text-foreground/[0.055] select-none pointer-events-none tabular-nums"
         >
           {index}
         </span>
@@ -86,7 +86,7 @@ export function SectionHeader({
 
       {(eyebrow || index) && (
         <div className="flex items-center gap-3 mb-3.5 pr-16">
-          <span aria-hidden="true" className={`w-6 h-[1.5px] ${tone.line} shrink-0`} />
+          <span aria-hidden="true" className={`w-1 h-5 rounded-full ${tone.line} shrink-0`} />
           {index && (
             <span className="font-mono text-xs font-semibold text-ink-muted tabular-nums">
               {index}

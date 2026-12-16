@@ -104,7 +104,7 @@ export function Skills() {
 
   return (
     <section id="skills" className="py-5 sm:py-7 relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
         <div className="section-frame rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden">
           <SectionHeader
             index="02"
@@ -127,7 +127,7 @@ export function Skills() {
               role="tab"
               aria-selected={filter === "all"}
               onClick={() => setFilter("all")}
-              className={`h-9 px-4 rounded-full text-xs font-mono font-semibold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-2 border ${
+              className={`h-10 px-4 rounded-full text-[13px] font-mono font-semibold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-2 border ${
                 filter === "all"
                   ? "bg-primary text-primary-foreground border-primary shadow-[0_6px_18px_-6px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
                   : "bg-surface-sunken/80 text-ink-secondary border-border hover:border-border-strong hover:text-foreground"
@@ -146,7 +146,7 @@ export function Skills() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setFilter(cat.id)}
-                  className={`h-9 px-4 rounded-full text-xs font-mono font-semibold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-2 border ${
+                  className={`h-10 px-4 rounded-full text-[13px] font-mono font-semibold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-2 border ${
                     isSelected
                       ? "bg-primary text-primary-foreground border-primary shadow-[0_6px_18px_-6px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
                       : "bg-surface-sunken/80 text-ink-secondary border-border hover:border-border-strong hover:text-foreground"
@@ -166,12 +166,12 @@ export function Skills() {
               return (
                 <Reveal
                   key={category.id}
-                  delay={catIdx * 65}
+                  delay={catIdx * 80}
                   className={
                     catIdx > 0 ? "pt-8 sm:pt-9 border-t border-border-subtle" : ""
                   }
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4 text-left">
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b-2 border-primary/60 text-left">
                     <div className="flex items-center gap-3 min-w-0">
                       <span
                         className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${category.iconSurface}`}

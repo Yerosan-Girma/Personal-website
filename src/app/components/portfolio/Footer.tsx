@@ -29,7 +29,7 @@ export function Footer() {
 
   return (
     <footer className="mt-8 border-t border-border py-10 sm:py-12 pb-20 sm:pb-12 relative overflow-hidden bg-surface-sunken/70">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-7 mb-7 text-left">
           <div className="flex items-center gap-3.5">
             <Magnetic strength={0.26}>

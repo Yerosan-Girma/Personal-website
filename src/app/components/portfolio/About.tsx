@@ -109,7 +109,7 @@ export function About() {
 
   return (
     <section id="about" className="py-5 sm:py-7 relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
         <div className="section-frame rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden">
           <SectionHeader
             index="01"
@@ -135,6 +135,7 @@ export function About() {
                   {paragraph}
                 </p>
               ))}
+
             </Reveal>
 
             <Reveal
@@ -212,7 +213,7 @@ export function About() {
               {pillars.map((p, i) => {
                 const Icon = p.icon;
                 return (
-                  <Reveal key={p.title} delay={i * 70}>
+                  <Reveal key={p.title} delay={i * 80}>
                     <article
                       data-tilt
                       className="group h-full rounded-2xl border border-border bg-surface-sunken/75 hover:bg-surface-raised/65 hover:border-primary/40 hover:shadow-[var(--shadow-elevated)] p-5 sm:p-6 transition-all duration-200 flex flex-col justify-between"
