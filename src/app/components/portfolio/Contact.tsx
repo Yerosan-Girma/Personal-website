@@ -106,7 +106,7 @@ const contactChannels = [
 ];
 
 const inputBase =
-  "w-full px-3.5 py-2.5 min-h-[46px] rounded-xl bg-input-background border text-foreground font-medium text-sm sm:text-[15px] outline-none transition-all duration-200 placeholder:text-ink-muted";
+  "w-full px-3.5 py-2.5 min-h-[52px] rounded-xl bg-input-background border text-foreground font-medium text-sm sm:text-[15px] outline-none transition-all duration-200 placeholder:text-ink-muted";
 
 const inputNormal = `${inputBase} border-border focus:border-primary focus:ring-2 focus:ring-primary/20`;
 const inputError = `${inputBase} border-destructive focus:border-destructive focus:ring-2 focus:ring-destructive/20`;
@@ -473,7 +473,7 @@ export function Contact() {
                     <button
                       type="submit"
                       disabled={status === "loading"}
-                      className="w-full inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-primary hover:bg-primary-hover disabled:opacity-60 text-primary-foreground font-bold text-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.96] cursor-pointer shadow-[0_10px_28px_-10px_color-mix(in_srgb,var(--primary)_48%,transparent)]"
+                      className="btn-primary w-full h-12"
                     >
                       {status === "loading" ? (
                         <>
@@ -544,7 +544,7 @@ export function Contact() {
             <Reveal variant="slideInRight" delay={80} className="lg:col-span-5">
               <aside
                 data-tilt
-                className="rounded-2xl border border-border hover:border-primary/40 hover:shadow-[var(--shadow-elevated)] bg-surface-sunken/80 p-5 sm:p-7 space-y-6 shadow-[var(--shadow-card)] transition-all duration-300"
+                className="card-base border-l-4 border-l-primary p-6 sm:p-7 space-y-6"
               >
                 <div>
                   <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-1.5">

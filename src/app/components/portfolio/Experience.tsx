@@ -380,7 +380,7 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                 <Reveal key={cert.filename} delay={idx * 80} className="h-full">
                   <article
                     data-tilt
-                    className="group h-full rounded-2xl p-5 sm:p-6 bg-surface-sunken/75 border border-border hover:bg-surface-raised/65 hover:border-primary/45 hover:shadow-[var(--shadow-elevated)] transition-all duration-300 flex flex-col justify-between text-left shadow-[var(--shadow-card)]"
+                    className="group card-base h-full p-6 sm:p-7 flex flex-col justify-between text-left"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3 mb-4">

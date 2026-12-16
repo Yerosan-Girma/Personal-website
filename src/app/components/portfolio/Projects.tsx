@@ -29,7 +29,7 @@ export function Projects() {
           />
 
           {/* Flagship featured showcase rows — exact order preserved */}
-          <div className="pt-4 border-t-2 border-foreground/75 space-y-5 sm:space-y-6">
+          <div className="space-y-6 sm:space-y-8">
             {featuredProjects.map((p, i) => (
               <ProjectCard
                 key={p.id}

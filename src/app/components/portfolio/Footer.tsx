@@ -28,7 +28,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="mt-8 border-t border-border py-10 sm:py-12 pb-20 sm:pb-12 relative overflow-hidden bg-surface-sunken/70">
+    <footer className="mt-8 border-t-2 border-primary/40 py-10 sm:py-12 pb-20 sm:pb-12 relative overflow-hidden bg-surface-sunken/70">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-7 mb-7 text-left">
           <div className="flex items-center gap-3.5">
@@ -43,7 +43,7 @@ export function Footer() {
               </button>
             </Magnetic>
             <div className="min-w-0">
-              <p className="font-display font-bold text-foreground tracking-tight text-base sm:text-lg leading-tight">
+              <p className="font-display font-extrabold text-foreground tracking-tight text-[18px] sm:text-xl leading-tight">
                 Yerosan Girma
               </p>
               <p className="font-mono text-xs font-medium text-ink-muted mt-0.5 truncate">

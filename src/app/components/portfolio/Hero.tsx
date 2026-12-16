@@ -83,7 +83,7 @@ export function Hero({ onOpenResume }: HeroProps) {
         <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
           <div className="grid min-w-0 grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-10 items-center">
             {/* Editorial copy column — immediate render at opacity 1 for fast FCP/LCP */}
-            <div className="min-w-0 lg:col-span-6 flex flex-col items-start text-left">
+            <div className="min-w-0 lg:col-span-7 flex flex-col items-start text-left">
               {/* Animated Greeting + Role Eyebrow */}
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-5">
                 <GreetingCycle />
@@ -141,7 +141,7 @@ export function Hero({ onOpenResume }: HeroProps) {
                   <button
                     type="button"
                     onClick={() => scrollToSection("projects")}
-                    className="relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-11 px-6 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.96] cursor-pointer group shadow-[0_12px_30px_-10px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
+                    className="btn-primary relative overflow-hidden w-full sm:w-auto group"
                   >
                     <BeamBorder
                       colorFrom="#fff0e8"
@@ -165,7 +165,7 @@ export function Hero({ onOpenResume }: HeroProps) {
                   <button
                     type="button"
                     onClick={onOpenResume}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full border border-border-strong bg-surface/85 hover:bg-surface-raised hover:border-primary/60 text-foreground hover:text-primary font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.96] cursor-pointer"
+                    className="btn-secondary w-full sm:w-auto"
                   >
                     <FileText size={14} aria-hidden="true" />
                     <span>View CV</span>
@@ -220,10 +220,10 @@ export function Hero({ onOpenResume }: HeroProps) {
             </div>
 
             {/* Clean full-height Profile Portrait Panel — zero overlay text/chips */}
-            <div className="min-w-0 lg:col-span-6 relative flex items-stretch justify-center lg:justify-end">
+            <div className="min-w-0 lg:col-span-5 relative flex items-stretch justify-center lg:justify-end">
               <div
                 data-tilt
-                className="portrait-monolith relative z-10 w-full aspect-[4/5] sm:aspect-[4/4.4] lg:aspect-auto lg:h-[calc(100svh-8.5rem)] lg:min-h-[500px] lg:max-h-[780px] border border-border-strong"
+                className="portrait-monolith relative z-10 w-full aspect-[4/5] sm:aspect-[4/4.4] lg:aspect-auto lg:h-[calc(100svh-8.5rem)] lg:min-h-[500px] lg:max-h-[760px] border border-border-strong"
               >
                 <BeamBorder
                   colorFrom="var(--primary)"

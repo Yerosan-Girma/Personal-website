@@ -197,16 +197,16 @@ export function Skills() {
                   </div>
 
                   {/* Clean horizontal logo + label tiles inspired by reference site */}
-                  <ul className="grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3">
+                  <ul className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                     {category.items.map((skill) => (
                       <li
                         key={skill.iconName}
-                        className="group flex items-center gap-2 sm:gap-3 px-2.5 sm:px-3.5 py-2.5 sm:py-3 min-h-[48px] sm:min-h-[50px] rounded-xl border border-border bg-surface-sunken/85 hover:bg-surface-raised/85 hover:border-primary/45 hover:-translate-y-0.5 hover:shadow-[var(--shadow-elevated)] transition-all duration-200 shadow-[var(--shadow-card)]"
+                        className="group card-base flex items-center gap-3 px-4 py-3.5 min-h-[64px]"
                       >
-                        <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-surface border border-border-subtle flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110">
-                          <TechIcon name={skill.iconName} className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                        <span className="w-9 h-9 rounded-lg bg-surface border border-border-subtle flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110">
+                          <TechIcon name={skill.iconName} className="w-4.5 h-4.5" />
                         </span>
-                        <span className="text-xs sm:text-sm font-semibold text-foreground truncate group-hover:text-primary transition-colors">
+                        <span className="text-sm sm:text-[15px] font-semibold text-foreground truncate group-hover:text-primary transition-colors">
                           {skill.label}
                         </span>
                       </li>

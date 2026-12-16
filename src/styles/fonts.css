@@ -54,10 +54,10 @@ pre {
 
 .type-display {
   font-family: var(--font-display);
-  font-size: clamp(4rem, 10vw, 8rem);
+  font-size: clamp(2.75rem, 5.2vw + 1.45rem, 6.15rem);
   font-weight: 800;
   letter-spacing: -0.04em;
-  line-height: 0.95;
+  line-height: 0.96;
 }
 
 .type-section {

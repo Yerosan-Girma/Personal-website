@@ -140,7 +140,7 @@ export function About() {
 
             <Reveal
               variant="slideInRight"
-              delay={70}
+              delay={80}
               className="lg:col-span-4 flex flex-col justify-between gap-5"
             >
               {/* Compact factual stats cards — full labels visible on all screens */}
@@ -178,7 +178,7 @@ export function About() {
                   <button
                     type="button"
                     onClick={() => scrollToSection("projects")}
-                    className="w-full inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-sm transition-all hover:-translate-y-0.5 cursor-pointer active:scale-[0.96] whitespace-nowrap"
+                    className="btn-primary w-full whitespace-nowrap"
                   >
                     <span>See my projects</span>
                     <ArrowUpRight size={15} aria-hidden="true" />
@@ -187,7 +187,7 @@ export function About() {
                 <button
                   type="button"
                   onClick={() => scrollToSection("contact")}
-                  className="sm:flex-1 lg:flex-none inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full border border-border-strong bg-surface-sunken/70 hover:bg-surface-raised hover:border-primary/60 text-foreground hover:text-primary font-semibold text-sm transition-all hover:-translate-y-0.5 cursor-pointer active:scale-[0.96] whitespace-nowrap"
+                  className="btn-secondary sm:flex-1 lg:flex-none whitespace-nowrap"
                 >
                   Get in touch
                 </button>
@@ -216,7 +216,7 @@ export function About() {
                   <Reveal key={p.title} delay={i * 80}>
                     <article
                       data-tilt
-                      className="group h-full rounded-2xl border border-border bg-surface-sunken/75 hover:bg-surface-raised/65 hover:border-primary/40 hover:shadow-[var(--shadow-elevated)] p-5 sm:p-6 transition-all duration-200 flex flex-col justify-between"
+                      className="group card-base h-full p-6 sm:p-7 flex flex-col justify-between"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-3 mb-4">

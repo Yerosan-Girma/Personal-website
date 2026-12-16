@@ -30,7 +30,7 @@ export function ProjectCard({
   const displayIndex = num < 10 ? `0${num}` : `${num}`;
   const CardHeading = headingAs;
   const isContain = project.imageFit === "contain";
-  const revealDelay = Math.min(index * 65, 220);
+  const revealDelay = (index % 4) * 80;
 
   const mediaFrame = (
     <div
@@ -57,7 +57,7 @@ export function ProjectCard({
         aria-label={`Inspect ${project.title} case study`}
       >
         <div
-          className={`relative aspect-[16/10] w-full overflow-hidden ${
+          className={`relative aspect-video w-full overflow-hidden ${
             isContain ? "bg-surface-raised dark:bg-[#0b101e]" : "bg-surface-sunken"
           }`}
         >
@@ -119,7 +119,7 @@ export function ProjectCard({
     const isFlipped = index % 2 === 1;
 
     const rowContent = (
-      <article className="project-row group rounded-2xl border border-transparent border-b-border bg-surface-sunken/45 hover:bg-primary/[0.045] hover:border-primary/35 hover:shadow-[var(--shadow-elevated)] p-5 sm:p-7 transition-all duration-300 text-left">
+      <article className="project-row group rounded-2xl border border-transparent border-t-2 border-t-primary/60 border-b-border bg-surface-sunken/45 hover:bg-primary/[0.06] hover:border-primary/40 hover:shadow-[var(--shadow-elevated)] p-6 sm:p-8 transition-all duration-300 text-left">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
           <div className={`lg:col-span-7 ${isFlipped ? "lg:order-2" : ""}`}>{mediaFrame}</div>
 
@@ -138,7 +138,7 @@ export function ProjectCard({
               </span>
             </div>
 
-            <CardHeading className="text-2xl sm:text-[27px] font-display font-bold text-foreground leading-tight transition-all duration-300 group-hover:text-primary group-hover:translate-x-1">
+            <CardHeading className="text-3xl sm:text-[32px] lg:text-[36px] font-display font-bold text-foreground leading-tight transition-all duration-300 group-hover:text-primary group-hover:translate-x-1">
               {project.title}
             </CardHeading>
             <p className="font-mono text-xs font-medium text-ink-muted mt-1.5 mb-4">
@@ -153,9 +153,9 @@ export function ProjectCard({
               {project.tech.map((t) => (
                 <span
                   key={t}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium border border-border bg-surface/90 text-ink-secondary group-hover:border-border-strong transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium border border-border bg-surface/90 text-ink-secondary group-hover:border-border-strong transition-colors"
                 >
-                  <TechIcon name={t} className="w-3 h-3" />
+                  <TechIcon name={t} className="w-3.5 h-3.5" />
                   <span>{t}</span>
                 </span>
               ))}
@@ -168,7 +168,7 @@ export function ProjectCard({
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs transition-all hover:-translate-y-0.5 active:scale-[0.96] whitespace-nowrap shrink-0"
+                    className="btn-primary h-10 px-5 text-xs whitespace-nowrap shrink-0"
                   >
                     <span>Live Demo</span>
                     <ExternalLink size={12} aria-hidden="true" />
@@ -178,7 +178,7 @@ export function ProjectCard({
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border border-border-strong bg-surface text-foreground text-xs font-semibold hover:border-primary/60 hover:text-primary hover:-translate-y-0.5 active:scale-[0.96] transition-all whitespace-nowrap shrink-0"
+                  className="btn-secondary h-10 px-4 text-xs whitespace-nowrap shrink-0"
                 >
                   <Github size={13} aria-hidden="true" />
                   <span>Code</span>
@@ -209,7 +209,7 @@ export function ProjectCard({
   const gridCard = (
     <article
       data-tilt
-      className="group rounded-2xl border border-border bg-surface-sunken/70 hover:bg-surface-raised/65 hover:border-primary/45 hover:shadow-[var(--shadow-elevated)] transition-all duration-300 text-left flex flex-col h-full p-4 sm:p-5 shadow-[var(--shadow-card)]"
+      className="group card-base text-left flex flex-col h-full p-5 sm:p-6"
     >
       {mediaFrame}
 
@@ -238,14 +238,14 @@ export function ProjectCard({
           {project.tech.slice(0, 6).map((t) => (
             <span
               key={t}
-              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium border border-border bg-surface/90 text-ink-secondary"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium border border-border bg-surface/90 text-ink-secondary"
             >
-              <TechIcon name={t} className="w-3 h-3" />
+              <TechIcon name={t} className="w-3.5 h-3.5" />
               <span>{t}</span>
             </span>
           ))}
           {project.tech.length > 6 && (
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium text-ink-muted border border-border">
+            <span className="px-3 py-1.5 rounded-full text-xs font-mono font-medium text-ink-muted border border-border">
               +{project.tech.length - 6}
             </span>
           )}
@@ -258,7 +258,7 @@ export function ProjectCard({
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs transition-all hover:-translate-y-0.5 active:scale-[0.96] whitespace-nowrap"
+                className="btn-primary h-10 px-5 text-xs whitespace-nowrap"
               >
                 <span>Live</span>
                 <ExternalLink size={11} aria-hidden="true" />
@@ -268,7 +268,7 @@ export function ProjectCard({
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-border-strong bg-surface text-foreground text-xs font-semibold hover:border-primary/60 hover:text-primary hover:-translate-y-0.5 active:scale-[0.96] transition-all whitespace-nowrap"
+              className="btn-secondary h-10 px-4 text-xs whitespace-nowrap"
             >
               <Github size={12} aria-hidden="true" />
               <span>Code</span>
