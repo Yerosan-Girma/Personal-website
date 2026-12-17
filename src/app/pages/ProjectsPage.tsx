@@ -88,7 +88,7 @@ export function ProjectsPage() {
 
             <main id="main-content" className="flex-1 pt-24 sm:pt-28 pb-10">
               <section className="py-4 sm:py-6 relative">
-                <div className="max-w-[1216px] mx-auto px-2 sm:px-3 lg:px-4 relative z-10">
+                <div className="w-full mx-auto px-2.5 sm:px-4 lg:px-6 relative z-10">
                   <FadeIn immediate className="px-2 sm:px-0">
                     <Link
                       to="/#projects"

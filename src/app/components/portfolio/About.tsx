@@ -53,32 +53,32 @@ const pillars = [
 const bioParagraphs = [
   <>
     I&apos;m a Software Engineering student completing my{" "}
-    <strong className="font-semibold text-foreground">B.Sc. in Software Engineering</strong> at{" "}
-    <strong className="font-semibold text-primary sm:whitespace-nowrap">
+    <strong className="font-bold text-foreground">B.Sc. in Software Engineering</strong> at{" "}
+    <strong className="font-bold text-primary sm:whitespace-nowrap">
       Haramaya University
     </strong>
     , Ethiopia, based in{" "}
-    <strong className="font-semibold text-foreground">Addis Ababa</strong>. My path into
+    <strong className="font-bold text-foreground">Addis Ababa</strong>. My path into
     engineering began with genuine curiosity about how the digital products people rely on every
     day are designed and built beneath the surface.
   </>,
   <>
     I build full-stack products with{" "}
-    <strong className="font-semibold text-foreground">React and TypeScript</strong> on the
+    <strong className="font-bold text-foreground">React and TypeScript</strong> on the
     frontend,{" "}
-    <strong className="font-semibold text-primary">Node.js and Express</strong> for REST APIs and
+    <strong className="font-bold text-primary">Node.js and Express</strong> for REST APIs and
     real-time WebSocket workflows, and{" "}
-    <strong className="font-semibold text-foreground">PostgreSQL and MongoDB</strong> for reliable
+    <strong className="font-bold text-foreground">PostgreSQL and MongoDB</strong> for reliable
     data modeling across applications like{" "}
-    <strong className="font-semibold text-foreground">TeamFlow</strong>,{" "}
-    <strong className="font-semibold text-foreground">Kiray Bet</strong>, and{" "}
-    <strong className="font-semibold text-foreground">Digital Equb</strong>.
+    <strong className="font-bold text-foreground">TeamFlow</strong>,{" "}
+    <strong className="font-bold text-foreground">Kiray Bet</strong>, and{" "}
+    <strong className="font-bold text-foreground">Digital Equb</strong>.
   </>,
   <>
     Between builds, I study software architecture, refine existing systems for clarity and
     performance, and turn practical everyday problems into dependable software. I&apos;m currently
     open to{" "}
-    <strong className="font-semibold text-primary">full-stack engineering roles</strong>,
+    <strong className="font-bold text-primary">full-stack engineering roles</strong>,
     internships, and collaborative projects.
   </>,
 ];
@@ -110,7 +110,7 @@ export function About() {
 
   return (
     <section id="about" className="relative">
-      <div className="max-w-[1216px] mx-auto px-2 sm:px-3 lg:px-4 relative z-10">
+      <div className="w-full mx-auto px-2.5 sm:px-4 lg:px-6 relative z-10">
         <div className="section-frame">
           <SectionHeader
             index="01"
@@ -132,7 +132,7 @@ export function About() {
               <StaggerContainer className="space-y-5" delayChildren={0.05} staggerChildren={0.09}>
                 {bioParagraphs.map((paragraph, idx) => (
                   <StaggerItem key={idx} variant="slideInUp">
-                    <p className="font-sans text-[15.5px] sm:text-[17px] font-normal text-ink-secondary leading-[1.78]">
+                    <p className="font-sans text-[16px] sm:text-[17.5px] font-medium text-ink-secondary leading-[1.78]">
                       {paragraph}
                     </p>
                   </StaggerItem>
@@ -168,11 +168,11 @@ export function About() {
                             className={`${stat.iconClass} shrink-0`}
                             aria-hidden="true"
                           />
-                          <span className="text-xs sm:text-sm font-medium text-ink-secondary group-hover:text-foreground transition-colors whitespace-nowrap">
+                          <span className="text-xs sm:text-sm font-semibold text-ink-secondary group-hover:text-foreground transition-colors whitespace-nowrap">
                             {stat.label}
                           </span>
                         </div>
-                        <span className="font-display text-base sm:text-lg font-bold text-foreground tabular-nums shrink-0">
+                        <span className="font-display text-lg sm:text-xl font-bold text-foreground tabular-nums shrink-0">
                           <CountUp value={stat.value} />
                         </span>
                       </button>
@@ -248,7 +248,7 @@ export function About() {
                           </span>
                         </div>
 
-                        <h4 className="font-display text-lg sm:text-xl font-extrabold text-foreground mb-2 group-hover:text-primary transition-colors">
+                        <h4 className="font-display text-lg sm:text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
                           {p.title}
                         </h4>
                         <p className="text-sm text-ink-secondary leading-relaxed">{p.desc}</p>

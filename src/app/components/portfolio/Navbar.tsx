@@ -113,8 +113,8 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-2.5 sm:top-3 inset-x-2 sm:inset-x-4 z-50 pointer-events-none">
-        <div className="w-full max-w-[1216px] mx-auto pointer-events-auto">
+      <header className="fixed top-2.5 sm:top-3 inset-x-2.5 sm:inset-x-4 lg:inset-x-6 z-50 pointer-events-none">
+        <div className="w-full mx-auto pointer-events-auto">
           <div
             className={`h-14 sm:h-[60px] px-4 sm:px-6 rounded-[18px] border transition-all duration-300 flex items-center justify-between gap-3 ${
               scrolled || menuOpen
@@ -131,7 +131,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
               <span className="w-8 h-8 rounded-lg bg-surface-raised border border-border-strong flex items-center justify-center font-mono text-xs font-bold text-foreground tracking-tight group-hover:border-primary group-hover:-rotate-3 group-hover:scale-105 transition-all duration-200">
                 YG<span className="text-primary">.</span>
               </span>
-              <span className="font-display text-[17px] font-extrabold text-foreground tracking-tight whitespace-nowrap">
+              <span className="font-display text-[17px] font-bold text-foreground tracking-tight whitespace-nowrap">
                 Yerosan Girma
               </span>
               <span className="sr-only">Yerosan Girma — back to top</span>
@@ -149,10 +149,10 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
                     key={link.id}
                     type="button"
                     onClick={() => scrollTo(link.id)}
-                    className={`nav-link-line py-1 text-[13.5px] tracking-tight transition-colors duration-200 cursor-pointer whitespace-nowrap ${
+                    className={`nav-link-line py-1 text-[14px] tracking-tight transition-colors duration-200 cursor-pointer whitespace-nowrap ${
                       isCurrent
                         ? "font-bold text-foreground"
-                        : "font-medium text-ink-secondary hover:text-foreground"
+                        : "font-semibold text-ink-secondary hover:text-foreground"
                     }`}
                     aria-current={isCurrent ? "true" : undefined}
                   >
@@ -191,7 +191,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
                 <button
                   type="button"
                   onClick={onOpenResume}
-                  className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-border-strong bg-surface-raised/80 text-foreground text-xs font-mono font-semibold tracking-wide hover:border-primary hover:text-primary active:scale-[0.96] transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-border-strong bg-surface-raised/80 text-foreground text-xs font-mono font-bold tracking-wide hover:border-primary hover:text-primary active:scale-[0.96] transition-all cursor-pointer"
                 >
                   <FileText size={13} aria-hidden="true" />
                   <span>CV</span>

@@ -66,7 +66,7 @@ export function SectionHeader({
             {titleAccent && (
               <>
                 {" "}
-                <span className={`font-editorial text-[1.12em] font-normal ${tone.text}`}>
+                <span className={`font-bold ${tone.text}`}>
                   {titleAccent}
                 </span>
               </>
@@ -75,7 +75,7 @@ export function SectionHeader({
         </TextReveal>
         {lead && (
           <SlideUp delay={120} immediate={immediate}>
-            <p className="mt-3.5 type-body text-ink-secondary max-w-2xl mx-auto">{lead}</p>
+            <p className="mt-3.5 type-body text-foreground/80 max-w-2xl mx-auto">{lead}</p>
           </SlideUp>
         )}
       </div>
@@ -92,7 +92,7 @@ export function SectionHeader({
           <FadeIn delay={60} immediate={immediate}>
             <span
               aria-hidden="true"
-              className="block font-display font-extrabold text-[5.5rem] lg:text-[7.5rem] leading-none tracking-[-0.05em] text-foreground/[0.065] tabular-nums"
+              className="block font-display font-extrabold text-[5.5rem] lg:text-[7.5rem] leading-none tracking-[-0.05em] text-foreground/[0.085] tabular-nums"
             >
               {index}
             </span>
@@ -125,7 +125,7 @@ export function SectionHeader({
               {titleAccent && (
                 <>
                   {" "}
-                  <span className={`font-editorial text-[1.12em] font-normal ${tone.text}`}>
+                  <span className={`font-bold ${tone.text}`}>
                     {titleAccent}
                   </span>
                 </>
@@ -138,7 +138,7 @@ export function SectionHeader({
           <div className="lg:col-span-5 flex flex-col items-start lg:items-end lg:text-right gap-3">
             {lead && (
               <SlideUp delay={130} immediate={immediate}>
-                <p className="type-body text-ink-secondary max-w-[44ch]">{lead}</p>
+                <p className="type-body text-foreground/80 max-w-[48ch]">{lead}</p>
               </SlideUp>
             )}
             {action && (

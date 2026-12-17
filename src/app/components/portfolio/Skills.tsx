@@ -104,7 +104,7 @@ export function Skills() {
 
   return (
     <section id="skills" className="relative">
-      <div className="max-w-[1216px] mx-auto px-2 sm:px-3 lg:px-4 relative z-10">
+      <div className="w-full mx-auto px-2.5 sm:px-4 lg:px-6 relative z-10">
         <div className="section-frame">
           <SectionHeader
             index="02"
@@ -133,7 +133,7 @@ export function Skills() {
                 role="tab"
                 aria-selected={filter === "all"}
                 onClick={() => setFilter("all")}
-                className={`h-10 px-4 rounded-full text-[13px] font-mono font-semibold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-2 border ${
+                className={`h-10 px-4 rounded-full text-[13px] font-mono font-bold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-2 border ${
                   filter === "all"
                     ? "bg-primary text-primary-foreground border-primary shadow-[0_6px_18px_-6px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
                     : "bg-surface-sunken/80 text-ink-secondary border-border hover:border-border-strong hover:text-foreground"
@@ -152,7 +152,7 @@ export function Skills() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setFilter(cat.id)}
-                    className={`h-10 px-4 rounded-full text-[13px] font-mono font-semibold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-2 border ${
+                    className={`h-10 px-4 rounded-full text-[13px] font-mono font-bold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-2 border ${
                       isSelected
                         ? "bg-primary text-primary-foreground border-primary shadow-[0_6px_18px_-6px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
                         : "bg-surface-sunken/80 text-ink-secondary border-border hover:border-border-strong hover:text-foreground"
@@ -190,7 +190,7 @@ export function Skills() {
                             <span className="font-mono text-[11px] font-semibold text-ink-muted tabular-nums">
                               {category.step}
                             </span>
-                            <h3 className="font-display text-base sm:text-lg font-bold text-foreground">
+                            <h3 className="font-display text-lg sm:text-xl font-bold text-foreground">
                               {category.label}
                             </h3>
                           </div>

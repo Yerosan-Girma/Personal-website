@@ -141,7 +141,7 @@ export function ProjectCard({
               </span>
             </div>
 
-            <CardHeading className="text-3xl sm:text-[32px] lg:text-[36px] font-display font-extrabold tracking-tight text-foreground leading-tight transition-all duration-300 group-hover:text-primary group-hover:translate-x-1">
+            <CardHeading className="text-3xl sm:text-[34px] lg:text-[40px] font-display font-bold tracking-[-0.025em] text-foreground leading-tight transition-all duration-300 group-hover:text-primary group-hover:translate-x-1">
               {project.title}
             </CardHeading>
             <p className="font-mono text-xs font-medium text-ink-muted mt-1.5 mb-4">
@@ -235,7 +235,7 @@ export function ProjectCard({
           </span>
         </div>
 
-        <CardHeading className="text-lg sm:text-xl font-display font-extrabold tracking-tight text-foreground group-hover:text-primary transition-colors">
+        <CardHeading className="text-xl sm:text-[22px] font-display font-bold tracking-[-0.02em] text-foreground group-hover:text-primary transition-colors">
           {project.title}
         </CardHeading>
         <p className="font-mono text-[11px] text-ink-muted mt-0.5 mb-3">{project.subtitle}</p>

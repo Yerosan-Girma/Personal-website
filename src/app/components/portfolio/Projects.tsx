@@ -18,7 +18,7 @@ export function Projects() {
 
   return (
     <section id="projects" className="relative">
-      <div className="max-w-[1216px] mx-auto px-2 sm:px-3 lg:px-4 relative z-10">
+      <div className="w-full mx-auto px-2.5 sm:px-4 lg:px-6 relative z-10">
         <div className="section-frame">
           <SectionHeader
             index="03"
@@ -61,7 +61,7 @@ export function Projects() {
                 <TextReveal mode="blur" delay={70}>
                   <h3 className="type-sub text-foreground">
                     Apps, platforms &amp;{" "}
-                    <span className="font-editorial text-[1.12em] font-normal text-accent-violet">
+                    <span className="font-bold text-accent-violet">
                       collaboration systems
                     </span>
                   </h3>
@@ -78,7 +78,7 @@ export function Projects() {
                 <Magnetic strength={0.22} className="w-full sm:w-auto shrink-0">
                   <Link
                     to="/projects"
-                    className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full border border-border-strong bg-surface-sunken/80 hover:border-primary/60 hover:text-primary text-foreground font-mono text-xs font-semibold transition-all hover:-translate-y-0.5 active:scale-[0.96] shrink-0 group w-full sm:w-auto"
+                    className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full border border-border-strong bg-surface-sunken/80 hover:border-primary/60 hover:text-primary text-foreground font-mono text-xs font-bold transition-all hover:-translate-y-0.5 active:scale-[0.96] shrink-0 group w-full sm:w-auto"
                   >
                     <span>Dedicated Archive</span>
                     <ArrowRight

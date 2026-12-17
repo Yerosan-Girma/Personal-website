@@ -112,7 +112,7 @@ const inputNormal = `${inputBase} border-border focus:border-primary focus:ring-
 const inputError = `${inputBase} border-destructive focus:border-destructive focus:ring-2 focus:ring-destructive/20`;
 
 const labelClass =
-  "block font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink-secondary mb-1.5";
+  "block font-sans text-sm font-semibold text-foreground/90 mb-2";
 
 function LocalTimeClock() {
   const [timeStr, setTimeStr] = useState<string>("");
@@ -319,7 +319,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative">
-      <div className="max-w-[1216px] mx-auto px-2 sm:px-3 lg:px-4 relative z-10">
+      <div className="w-full mx-auto px-2.5 sm:px-4 lg:px-6 relative z-10">
         <div className="section-frame">
           <SectionHeader
             index="05"
@@ -556,9 +556,9 @@ export function Contact() {
                 className="card-base border-l-4 border-l-primary p-6 sm:p-7 space-y-6"
               >
                 <div>
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-1.5">
+                  <h3 className="font-display text-base sm:text-lg font-bold text-foreground mb-1.5">
                     Email
-                  </p>
+                  </h3>
                   <div className="flex items-center justify-between gap-2">
                     <a
                       href="mailto:yerosang463@gmail.com"
@@ -588,26 +588,26 @@ export function Contact() {
                 </div>
 
                 <div className="pt-5 border-t border-border-subtle">
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-1.5">
+                  <h3 className="font-display text-base sm:text-lg font-bold text-foreground mb-1.5">
                     Based In
-                  </p>
-                  <p className="font-display text-base sm:text-lg font-bold text-foreground">
+                  </h3>
+                  <p className="font-sans text-base font-semibold text-ink-secondary">
                     Addis Ababa, Ethiopia
                   </p>
                 </div>
 
                 <div className="pt-5 border-t border-border-subtle">
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-1.5 flex items-center gap-1.5">
-                    <Clock size={12} aria-hidden="true" />
+                  <h3 className="font-display text-base sm:text-lg font-bold text-foreground mb-1.5 flex items-center gap-1.5">
+                    <Clock size={14} className="text-primary" aria-hidden="true" />
                     <span>Local Time (GMT+3)</span>
-                  </p>
+                  </h3>
                   <LocalTimeClock />
                 </div>
 
                 <div className="pt-5 border-t border-border-subtle">
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-3">
+                  <h3 className="font-display text-base sm:text-lg font-bold text-foreground mb-3">
                     Social &amp; Direct Links
-                  </p>
+                  </h3>
                   <StaggerContainer
                     className="flex flex-wrap items-center gap-2.5"
                     delayChildren={0.14}

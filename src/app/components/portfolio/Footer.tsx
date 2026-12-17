@@ -30,7 +30,7 @@ export function Footer() {
 
   return (
     <footer className="mt-8 border-t border-border py-10 sm:py-12 pb-20 lg:pb-12 relative overflow-hidden bg-surface-sunken/85">
-      <div className="max-w-[1216px] mx-auto px-5 sm:px-7 lg:px-10 relative z-10">
+      <div className="w-full mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         <SlideUp className="flex flex-col md:flex-row md:items-center justify-between gap-7 mb-7 text-left">
           <div className="flex items-center gap-3.5">
             <Magnetic strength={0.26}>
@@ -38,13 +38,13 @@ export function Footer() {
                 type="button"
                 onClick={() => scrollTo("home")}
                 aria-label="Back to top"
-                className="w-10 h-10 rounded-xl bg-surface-raised border border-border-strong flex items-center justify-center font-mono text-sm font-extrabold text-foreground tracking-tight hover:border-primary hover:-rotate-3 active:scale-[0.95] transition-all cursor-pointer shrink-0"
+                className="w-10 h-10 rounded-xl bg-surface-raised border border-border-strong flex items-center justify-center font-mono text-sm font-bold text-foreground tracking-tight hover:border-primary hover:-rotate-3 active:scale-[0.95] transition-all cursor-pointer shrink-0"
               >
                 YG<span className="text-primary">.</span>
               </button>
             </Magnetic>
             <div className="min-w-0">
-              <p className="font-display font-extrabold text-foreground tracking-tight text-[18px] sm:text-xl leading-tight">
+              <p className="font-display font-bold text-foreground tracking-tight text-lg sm:text-xl leading-tight">
                 Yerosan Girma
               </p>
               <p className="font-mono text-xs font-medium text-ink-muted mt-0.5 truncate">
@@ -80,7 +80,7 @@ export function Footer() {
 
         <FadeIn
           delay={100}
-          className="pt-6 border-t border-border-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:pr-14 xl:pr-0 text-xs font-mono font-medium text-ink-muted"
+          className="pt-6 border-t border-border-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:pr-16 text-xs font-mono font-medium text-ink-muted"
         >
           <p>© {new Date().getFullYear()} Yerosan Girma. All rights reserved.</p>
           <p>Built with React · TypeScript · Tailwind CSS · Vite</p>

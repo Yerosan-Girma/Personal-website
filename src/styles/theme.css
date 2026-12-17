@@ -343,14 +343,14 @@
 .hero-name-outline,
 .hero-name-outline .split-text__unit {
   color: transparent;
-  -webkit-text-stroke: 1.8px var(--primary);
-  text-shadow: 0 0 40px color-mix(in srgb, var(--primary) 22%, transparent);
+  -webkit-text-stroke: 2px var(--primary);
+  text-shadow: 0 0 40px color-mix(in srgb, var(--primary) 24%, transparent);
 }
 
 @media (max-width: 639px) {
   .hero-name-outline,
   .hero-name-outline .split-text__unit {
-    -webkit-text-stroke-width: 1.2px;
+    -webkit-text-stroke-width: 1.35px;
   }
 }
 
@@ -524,14 +524,15 @@
   width: 1px;
 }
 
-/* Spatial floating architectural slab container (from portfolio_website-master spatial.css) */
+/* Spatial floating architectural slab container (full-window width with sleek outer breathing room) */
 .section-frame {
   position: relative;
+  width: 100%;
   border-radius: 34px;
   border: 1px solid var(--border-strong);
   background-color: color-mix(in srgb, var(--surface) 60%, var(--surface-sunken));
   box-shadow: var(--lift-2), var(--edge-light);
-  padding: clamp(1.75rem, 4vw, 3.5rem);
+  padding: clamp(1.85rem, 3.8vw, 3.85rem);
   overflow: hidden;
 }
 
@@ -774,7 +775,7 @@
     background: var(--surface-sunken);
     border: 1.5px solid var(--border-strong);
     color: var(--foreground);
-    font-weight: 600;
+    font-weight: 700;
     font-size: 0.875rem;
     cursor: pointer;
     box-shadow: var(--edge-light), var(--lift-1);

@@ -145,10 +145,10 @@ function TimelineRow({
 
           {/* Right Detail Column — Title, Organization, Description & Bullet Highlights */}
           <div className="flex-1 min-w-0">
-            <h3 className="text-lg sm:text-xl lg:text-[22px] font-display font-extrabold tracking-tight text-foreground leading-snug transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
+            <h3 className="text-lg sm:text-xl lg:text-[22px] font-display font-bold tracking-tight text-foreground leading-snug transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
               {item.title}{" "}
               <span className="text-ink-muted font-normal">·</span>{" "}
-              <span className="text-primary font-semibold">{item.org}</span>
+              <span className="text-primary font-bold">{item.org}</span>
             </h3>
 
             <p className="text-sm sm:text-[15px] text-ink-secondary leading-relaxed mt-2.5 max-w-[65ch]">
@@ -323,7 +323,7 @@ export function Experience({ onOpenResume }: ExperienceProps) {
 
   return (
     <section id="experience" className="relative">
-      <div className="max-w-[1216px] mx-auto px-2 sm:px-3 lg:px-4 relative z-10">
+      <div className="w-full mx-auto px-2.5 sm:px-4 lg:px-6 relative z-10">
         <div className="section-frame">
           <SectionHeader
             index="04"
@@ -399,7 +399,7 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                         </div>
                       </div>
 
-                      <h3 className="text-base sm:text-lg font-display font-extrabold tracking-tight text-foreground leading-snug group-hover:text-primary transition-colors">
+                      <h3 className="text-lg sm:text-xl font-display font-bold tracking-tight text-foreground leading-snug group-hover:text-primary transition-colors">
                         {cert.title}
                       </h3>
                       <p className="text-xs sm:text-sm font-semibold text-primary mt-1">
@@ -483,7 +483,7 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                   <button
                     type="button"
                     onClick={onOpenResume}
-                    className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full border border-border-strong bg-surface-sunken text-foreground text-xs sm:text-sm font-semibold hover:border-primary/60 hover:text-primary hover:-translate-y-0.5 active:scale-[0.96] transition-all cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full border border-border-strong bg-surface-sunken text-foreground text-xs sm:text-sm font-bold hover:border-primary/60 hover:text-primary hover:-translate-y-0.5 active:scale-[0.96] transition-all cursor-pointer"
                   >
                     <FileText size={14} aria-hidden="true" />
                     <span>View &amp; Print CV</span>

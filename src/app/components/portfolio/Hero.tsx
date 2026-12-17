@@ -99,8 +99,8 @@ export function Hero({ onOpenResume }: HeroProps) {
         <div className="hero__orb hero__orb--two" aria-hidden="true" />
         <div aria-hidden="true" className="hero__spot" />
 
-        <div className="w-full max-w-[1216px] mx-auto px-5 sm:px-7 lg:px-10 relative z-10">
-          <div className="grid min-w-0 grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-10 items-center">
+        <div className="w-full mx-auto px-4 sm:px-7 lg:px-10 xl:px-14 relative z-10">
+          <div className="grid min-w-0 grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
             {/* Editorial copy column with a coordinated entrance */}
             <div className="min-w-0 lg:col-span-7 flex flex-col items-start text-left">
               {/* Animated Greeting + Role Eyebrow */}
@@ -122,7 +122,7 @@ export function Hero({ onOpenResume }: HeroProps) {
                     mode="chars"
                     as="span"
                     immediate
-                    className="block font-extrabold"
+                    className="block font-bold"
                   />
                 </span>
                 <span className="block pb-1.5">
@@ -132,28 +132,28 @@ export function Hero({ onOpenResume }: HeroProps) {
                     as="span"
                     delay={140}
                     immediate
-                    className="hero-name-outline block font-extrabold"
+                    className="hero-name-outline block font-bold"
                   />
                 </span>
               </h1>
 
               {/* Sharpened engineering headline */}
               <SlideUp immediate delay={180} distance={16}>
-                <p className="text-xl sm:text-2xl font-display font-bold text-foreground tracking-tight leading-[1.3] mb-3.5 max-w-[34ch]">
+                <p className="text-xl sm:text-2xl lg:text-[26px] font-display font-bold text-foreground tracking-tight leading-[1.28] mb-3.5 max-w-[36ch]">
                   I build full-stack web products engineered for{" "}
-                  <span className="text-ink-secondary font-semibold">speed, clarity, and real-world use.</span>
+                  <span className="text-foreground/80 font-semibold">speed, clarity, and real-world use.</span>
                 </p>
               </SlideUp>
 
               {/* Concise factual portfolio introduction */}
               <SlideUp immediate delay={220} distance={16}>
-                <p className="type-body text-ink-secondary mb-7 max-w-[52ch]">
+                <p className="type-body text-ink-secondary mb-7 max-w-[58ch]">
                   B.Sc. Software Engineering student in Addis Ababa shipping React, TypeScript, Node.js,
                   and PostgreSQL/MongoDB platforms across{" "}
-                  <strong className="font-semibold text-foreground">Kiray Bet</strong>,{" "}
-                  <strong className="font-semibold text-foreground">TeamFlow</strong>,{" "}
-                  <strong className="font-semibold text-foreground">Digital Equb</strong>, and{" "}
-                  <strong className="font-semibold text-foreground">WabiSeminar Live</strong>.
+                  <strong className="font-bold text-foreground">Kiray Bet</strong>,{" "}
+                  <strong className="font-bold text-foreground">TeamFlow</strong>,{" "}
+                  <strong className="font-bold text-foreground">Digital Equb</strong>, and{" "}
+                  <strong className="font-bold text-foreground">WabiSeminar Live</strong>.
                 </p>
               </SlideUp>
 
@@ -203,29 +203,29 @@ export function Hero({ onOpenResume }: HeroProps) {
                 immediate
                 delayChildren={0.32}
                 staggerChildren={0.07}
-                className="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-start gap-x-7 gap-y-4 pt-5 border-t border-border w-full max-w-xl mb-6"
+                className="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-start gap-x-8 gap-y-4 pt-5 border-t border-border w-full max-w-2xl mb-6"
               >
                 <StaggerItem>
-                  <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                  <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">
                     Projects
                   </dt>
-                  <dd className="font-display text-sm sm:text-base font-bold text-primary mt-0.5 tabular-nums">
+                  <dd className="font-display text-base sm:text-lg font-bold text-primary mt-0.5 tabular-nums">
                     <CountUp value={projects.length} suffix=" shipped" immediate />
                   </dd>
                 </StaggerItem>
                 <StaggerItem>
-                  <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                  <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">
                     Education
                   </dt>
-                  <dd className="font-display text-sm sm:text-base font-bold text-accent-violet mt-0.5">
+                  <dd className="font-display text-base sm:text-lg font-bold text-accent-violet mt-0.5">
                     B.Sc. Software Eng.
                   </dd>
                 </StaggerItem>
                 <StaggerItem className="col-span-2 sm:col-span-1">
-                  <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                  <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">
                     Based In
                   </dt>
-                  <dd className="font-display text-sm sm:text-base font-bold text-foreground mt-0.5 tabular-nums">
+                  <dd className="font-display text-base sm:text-lg font-bold text-foreground mt-0.5 tabular-nums">
                     Addis Ababa · GMT+3
                   </dd>
                 </StaggerItem>
@@ -266,7 +266,7 @@ export function Hero({ onOpenResume }: HeroProps) {
               >
                 <div
                   data-tilt
-                  className="portrait-monolith relative z-10 w-full aspect-[4/5] sm:aspect-[4/4.4] lg:aspect-auto lg:h-[calc(100svh-8.5rem)] lg:min-h-[500px] lg:max-h-[760px] border border-border-strong"
+                  className="portrait-monolith relative z-10 w-full aspect-[4/5] sm:aspect-[4/4.4] lg:aspect-auto lg:h-[calc(100svh-8.5rem)] lg:min-h-[520px] lg:max-h-[820px] border border-border-strong"
                 >
                   <BeamBorder
                     colorFrom="var(--primary)"
@@ -318,7 +318,7 @@ export function Hero({ onOpenResume }: HeroProps) {
           <div className="animate-marquee flex items-center gap-10 w-max">
             {[...marqueeItems, ...marqueeItems].map((item, idx) => (
               <div key={`${item}-${idx}`} className="flex items-center gap-10 shrink-0">
-                <span className="font-display text-base sm:text-[18px] font-bold tracking-tight text-foreground/85">
+                <span className="font-display text-base sm:text-[19px] font-bold tracking-tight text-foreground/90">
                   {item}
                 </span>
                 <span
