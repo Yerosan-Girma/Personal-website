@@ -103,9 +103,9 @@ export function Skills() {
     filter === "all" ? skillCategories : skillCategories.filter((c) => c.id === filter);
 
   return (
-    <section id="skills" className="py-5 sm:py-7 relative">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        <div className="section-frame rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+    <section id="skills" className="relative">
+      <div className="max-w-[1216px] mx-auto px-2 sm:px-3 lg:px-4 relative z-10">
+        <div className="section-frame">
           <SectionHeader
             index="02"
             eyebrow="Skills"
@@ -218,10 +218,10 @@ export function Skills() {
                         variant="scale"
                         className="group card-base flex items-center gap-3 px-4 py-3.5 min-h-[64px]"
                       >
-                        <span className="w-9 h-9 rounded-lg bg-surface border border-border-subtle flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110">
+                        <span className="w-9 h-9 rounded-xl bg-surface-sunken border border-border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3">
                           <TechIcon name={skill.iconName} className="w-4.5 h-4.5" />
                         </span>
-                        <span className="text-sm sm:text-[15px] font-semibold text-foreground truncate group-hover:text-primary transition-colors">
+                        <span className="text-sm sm:text-[15px] font-bold text-foreground truncate group-hover:text-primary transition-colors">
                           {skill.label}
                         </span>
                       </StaggerItem>

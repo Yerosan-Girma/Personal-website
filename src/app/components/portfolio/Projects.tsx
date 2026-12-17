@@ -17,9 +17,9 @@ export function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
 
   return (
-    <section id="projects" className="py-5 sm:py-7 relative">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        <div className="section-frame rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+    <section id="projects" className="relative">
+      <div className="max-w-[1216px] mx-auto px-2 sm:px-3 lg:px-4 relative z-10">
+        <div className="section-frame">
           <SectionHeader
             index="03"
             eyebrow="Selected Work"

@@ -11,7 +11,7 @@ interface BelowFoldPortfolioProps {
 
 export function BelowFoldPortfolio({ onOpenResume }: BelowFoldPortfolioProps) {
   return (
-    <div className="pt-6 sm:pt-8">
+    <div className="pt-5 sm:pt-7 space-y-2 sm:space-y-3">
       <About />
       <Skills />
       <Projects />

@@ -44,6 +44,16 @@
   --shadow-nav: 0 2px 6px rgba(15, 20, 32, 0.04), 0 14px 32px -12px rgba(15, 20, 32, 0.1);
   --shadow-card: 0 1px 2px rgba(15, 20, 32, 0.04), 0 12px 30px -16px rgba(15, 20, 32, 0.1);
   --shadow-elevated: 0 4px 10px rgba(15, 20, 32, 0.06), 0 24px 52px -20px rgba(15, 20, 32, 0.16);
+
+  --lift-1: 0 1px 1px rgba(16, 18, 23, 0.04),
+    0 4px 10px -4px rgba(16, 18, 23, 0.1),
+    0 16px 32px -20px rgba(16, 18, 23, 0.18);
+  --lift-2: 0 2px 4px rgba(16, 18, 23, 0.05),
+    0 10px 22px -8px rgba(16, 18, 23, 0.14),
+    0 34px 60px -34px rgba(16, 18, 23, 0.26);
+  --lift-3: 0 4px 8px -2px rgba(16, 18, 23, 0.06),
+    0 20px 40px -14px rgba(16, 18, 23, 0.2),
+    0 64px 100px -54px rgba(16, 18, 23, 0.32);
 }
 
 .dark {
@@ -82,6 +92,10 @@
   --shadow-nav: 0 1px 0 rgba(255,255,255,0.05) inset, 0 8px 28px -8px rgba(0,0,0,0.80);
   --shadow-card: 0 1px 0 rgba(255,255,255,0.04) inset, 0 16px 40px -22px rgba(0,0,0,0.80);
   --shadow-elevated: 0 1px 0 rgba(255,255,255,0.07) inset, 0 28px 68px -24px rgba(0,0,0,0.90);
+
+  --lift-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 18px -8px rgba(0, 0, 0, 0.6);
+  --lift-2: 0 4px 10px rgba(0, 0, 0, 0.4), 0 22px 44px -18px rgba(0, 0, 0, 0.7);
+  --lift-3: 0 8px 18px rgba(0, 0, 0, 0.45), 0 44px 80px -34px rgba(0, 0, 0, 0.8);
 }
 
 @theme inline {
@@ -326,10 +340,161 @@
   z-index: 1;
 }
 
-.hero-name-outline {
+.hero-name-outline,
+.hero-name-outline .split-text__unit {
   color: transparent;
-  -webkit-text-stroke: 2px var(--primary);
-  text-shadow: 0 0 40px color-mix(in srgb, var(--primary) 20%, transparent);
+  -webkit-text-stroke: 1.8px var(--primary);
+  text-shadow: 0 0 40px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+@media (max-width: 639px) {
+  .hero-name-outline,
+  .hero-name-outline .split-text__unit {
+    -webkit-text-stroke-width: 1.2px;
+  }
+}
+
+/* SplitText masked character / word reveal (from portfolio_website-master) */
+.split-text {
+  display: inline;
+}
+
+.split-text--chars,
+.split-text__word {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.split-text__mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.split-text__unit {
+  display: inline-block;
+}
+
+/* Nav animated active / hover underline */
+.nav-link-line {
+  position: relative;
+}
+
+.nav-link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-line:hover::after,
+.nav-link-line[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Soft radial ambient orbs in Hero (no GPU blur cost) */
+@keyframes floatOrb {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-18px);
+  }
+}
+
+.hero__orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.55;
+  animation: floatOrb 10s ease-in-out infinite;
+}
+
+.hero__orb--one {
+  width: 440px;
+  height: 440px;
+  top: 4%;
+  right: 2%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--primary) 16%, transparent) 0%, transparent 62%);
+}
+
+.hero__orb--two {
+  width: 380px;
+  height: 380px;
+  bottom: 4%;
+  left: 1%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent-violet) 15%, transparent) 0%, transparent 62%);
+  animation-delay: -4s;
+}
+
+@media (max-width: 720px) {
+  .hero__orb--one,
+  .hero__orb--two {
+    width: 180px;
+    height: 180px;
+    opacity: 0.28;
+  }
+}
+
+/* Hero portrait spatial offset backing plane + gentle rest tilt */
+.hero-portrait-stage {
+  position: relative;
+  perspective: 1400px;
+}
+
+.hero-portrait-stage::before {
+  content: "";
+  position: absolute;
+  inset: 18px -10px -14px 20px;
+  border-radius: 28px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--primary) 20%, var(--surface-raised)),
+    color-mix(in srgb, var(--accent-violet) 12%, var(--surface))
+  );
+  border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+  box-shadow: var(--lift-2);
+  z-index: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .hero-portrait-stage::before {
+    inset: 12px -6px -8px 14px;
+    border-radius: 22px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-portrait-stage .portrait-monolith {
+    transform: rotateX(2.5deg) rotateY(-4deg);
+  }
+}
+
+/* Process-style bottom accent sweep line inside cards */
+.process-line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, var(--primary), transparent);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.group:hover .process-line {
+  width: 100%;
 }
 
 /* Hero scroll hint */
@@ -359,56 +524,54 @@
   width: 1px;
 }
 
-/* Sections are full-width bands — no border, background, shadow, or padding. All spacing comes from section padding-block and child containers. */
+/* Spatial floating architectural slab container (from portfolio_website-master spatial.css) */
 .section-frame {
-  border: 0;
-  border-radius: 0 !important;
-  background-color: transparent;
-  box-shadow: none;
-  padding: 0 !important;
+  position: relative;
+  border-radius: 34px;
+  border: 1px solid var(--border-strong);
+  background-color: color-mix(in srgb, var(--surface) 60%, var(--surface-sunken));
+  box-shadow: var(--lift-2), var(--edge-light);
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+  overflow: hidden;
+}
+
+#projects .section-frame,
+#contact .section-frame {
+  background-color: var(--surface-sunken);
+}
+
+@media (max-width: 1023px) {
+  .section-frame {
+    border-radius: 26px;
+  }
+}
+
+@media (max-width: 639px) {
+  .section-frame {
+    border-radius: 22px;
+    padding: 1.35rem;
+  }
 }
 
 .min-h-screen.bg-background {
   background-image:
-    radial-gradient(ellipse 600px 480px at 8% 5%, color-mix(in srgb, var(--accent-violet) 5%, transparent), transparent 70%),
-    radial-gradient(ellipse 560px 460px at 96% 10%, color-mix(in srgb, var(--primary) 6%, transparent), transparent 70%),
-    linear-gradient(180deg, var(--background), var(--surface-sunken) 48%, var(--background));
+    radial-gradient(900px 600px at 12% -6%, color-mix(in srgb, var(--accent-violet) 7%, transparent), transparent 60%),
+    radial-gradient(760px 520px at 96% 8%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 62%),
+    radial-gradient(1100px 700px at 50% 104%, color-mix(in srgb, var(--primary) 5%, transparent), transparent 66%);
 }
 
 .dark .min-h-screen.bg-background {
   background-image:
-    radial-gradient(ellipse 700px 500px at 10% 0%, rgba(232,98,42,0.04), transparent 70%),
-    radial-gradient(ellipse 600px 400px at 95% 5%, rgba(232,98,42,0.03), transparent 70%);
+    radial-gradient(900px 580px at 10% -4%, rgba(232, 98, 42, 0.07), transparent 60%),
+    radial-gradient(720px 520px at 94% 8%, rgba(183, 148, 246, 0.06), transparent 62%);
 }
 
-/* Contrast audit (dark mode base #050505, primary text #f2f5fa ≈ 18:1 — passes WCAG AA).
-   #about / #skills / #experience / #contact carry no explicit background; they inherit
-   the page background via the cascade, which is correct. Card/frame descendants use
-   --surface and --surface-raised as local backgrounds. No hardcoded value is present
-   that could break contrast, so no background override is required here. */
 #about,
 #skills,
 #projects,
 #experience,
 #contact {
-  padding-block: clamp(5rem, 9vw, 8rem);
-}
-
-#skills {
-  border-top: 1px solid var(--border);
-}
-
-#projects {
-  background: var(--surface-sunken);
-  border-top: 1px solid var(--border);
-}
-
-#experience {
-  border-top: 1px solid var(--border);
-}
-
-#contact {
-  border-top: 1px solid var(--border);
+  padding-block: clamp(0.9rem, 1.8vw, 1.5rem);
 }
 
 /* Hero subtle 3D perspective floor grid inspired by reference aesthetic */
@@ -498,6 +661,7 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .hero__scroll-line,
+  .hero__orb,
   .beam::before {
     animation: none !important;
   }
@@ -508,6 +672,7 @@
     display: none !important;
   }
   [data-tilt],
+  .hero-portrait-stage .portrait-monolith,
   .reveal-item {
     transition: none !important;
     transform: none !important;
@@ -536,35 +701,33 @@
 
 @layer components {
   /* ============================================================================
-     SHARED CARD BASE — bold surface lift with warm-orange hover glow
+     SHARED CARD BASE — spatial elevated card with 4px primary left accent
      ============================================================================ */
   .card-base {
+    position: relative;
     background: var(--surface);
     border: 1px solid var(--border-strong);
     border-left: 4px solid var(--primary);
-    border-radius: 1rem;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 8px 24px -8px rgba(0, 0, 0, 0.18);
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                box-shadow 0.22s ease,
+    border-radius: 1.25rem;
+    box-shadow: var(--lift-1), var(--edge-light);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s ease,
                 border-color 0.22s ease;
   }
   .card-base:hover {
-    transform: translateY(-6px);
-    border-color: rgba(212, 82, 31, 0.5);
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--primary) 50%, var(--border-strong));
     border-left-color: var(--primary);
-    box-shadow: 0 20px 60px -15px rgba(212, 82, 31, 0.2), 0 8px 24px -8px rgba(0, 0, 0, 0.22);
+    box-shadow: var(--lift-3), var(--edge-light);
   }
-  .dark .card-base {
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6), 0 8px 24px -8px rgba(0, 0, 0, 0.8);
-  }
-  .dark .card-base:hover {
-    border-color: rgba(232, 98, 42, 0.5);
-    border-left-color: var(--primary);
-    box-shadow: 0 20px 60px -15px rgba(232, 98, 42, 0.28), 0 8px 24px -8px rgba(0, 0, 0, 0.9);
+  @media (hover: none) and (pointer: coarse) {
+    .card-base:hover {
+      transform: none;
+    }
   }
 
   /* ============================================================================
-     SHARED BUTTON BASE — primary filled & secondary outlined
+     SHARED BUTTON BASE — lit primary filled & crisp secondary outlined
      ============================================================================ */
   .btn-primary {
     display: inline-flex;
@@ -574,23 +737,27 @@
     height: 48px;
     padding: 0 1.75rem;
     border-radius: 9999px;
-    background: var(--primary);
+    background-image: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary) 100%);
     color: var(--primary-foreground);
     font-weight: 700;
     font-size: 0.9375rem;
     border: none;
     cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32),
+                0 10px 26px -8px color-mix(in srgb, var(--primary) 52%, transparent);
     transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                background 0.2s ease,
+                filter 0.2s ease,
                 box-shadow 0.2s ease;
   }
   .btn-primary:hover {
-    transform: translateY(-3px);
-    background: var(--primary-hover);
-    box-shadow: 0 12px 32px -8px rgba(232, 98, 42, 0.5);
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36),
+                0 14px 34px -8px color-mix(in srgb, var(--primary) 62%, transparent);
   }
   .btn-primary:active {
-    transform: scale(0.95);
+    transform: scale(0.96);
+    transition-duration: 90ms;
   }
   .btn-primary:disabled {
     opacity: 0.6;
@@ -604,25 +771,27 @@
     height: 46px;
     padding: 0 1.5rem;
     border-radius: 9999px;
-    background: transparent;
+    background: var(--surface-sunken);
     border: 1.5px solid var(--border-strong);
     color: var(--foreground);
     font-weight: 600;
     font-size: 0.875rem;
     cursor: pointer;
+    box-shadow: var(--edge-light), var(--lift-1);
     transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 0.2s ease,
                 color 0.2s ease,
                 box-shadow 0.2s ease;
   }
   .btn-secondary:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     border-color: var(--primary);
     color: var(--primary);
-    box-shadow: 0 8px 24px -8px rgba(232, 98, 42, 0.25);
+    box-shadow: var(--edge-light), var(--lift-2);
   }
   .btn-secondary:active {
-    transform: scale(0.95);
+    transform: scale(0.96);
+    transition-duration: 90ms;
   }
 }
 

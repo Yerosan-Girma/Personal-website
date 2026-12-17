@@ -113,13 +113,13 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-50 pointer-events-none">
-        <div className="w-full max-w-7xl mx-auto pointer-events-auto">
+      <header className="fixed top-2.5 sm:top-3 inset-x-2 sm:inset-x-4 z-50 pointer-events-none">
+        <div className="w-full max-w-[1216px] mx-auto pointer-events-auto">
           <div
-            className={`h-16 sm:h-[68px] px-6 sm:px-8 lg:px-12 transition-all duration-300 flex items-center justify-between gap-3 ${
+            className={`h-14 sm:h-[60px] px-4 sm:px-6 rounded-[18px] border transition-all duration-300 flex items-center justify-between gap-3 ${
               scrolled || menuOpen
-                ? "bg-surface/98 border-b border-border-strong backdrop-blur-xl shadow-[var(--shadow-nav)]"
-                : "bg-transparent border-b border-transparent backdrop-blur-sm"
+                ? "bg-surface border-border-strong shadow-[var(--lift-3),var(--edge-light)]"
+                : "bg-surface/92 border-border shadow-[var(--lift-2),var(--edge-light)]"
             }`}
           >
             {/* Brand Mark */}
@@ -149,10 +149,10 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
                     key={link.id}
                     type="button"
                     onClick={() => scrollTo(link.id)}
-                    className={`py-1.5 text-[13.5px] tracking-tight transition-colors duration-200 cursor-pointer whitespace-nowrap ${
+                    className={`nav-link-line py-1 text-[13.5px] tracking-tight transition-colors duration-200 cursor-pointer whitespace-nowrap ${
                       isCurrent
-                        ? "font-semibold text-primary"
-                        : "font-medium text-ink-secondary hover:text-primary"
+                        ? "font-bold text-foreground"
+                        : "font-medium text-ink-secondary hover:text-foreground"
                     }`}
                     aria-current={isCurrent ? "true" : undefined}
                   >
@@ -228,7 +228,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="md:hidden pointer-events-auto mt-2 mx-auto max-w-md rounded-2xl border border-border-strong bg-surface/98 backdrop-blur-2xl shadow-[var(--shadow-elevated)] p-4 flex flex-col gap-3 max-h-[calc(100dvh-5.5rem)] overflow-y-auto"
+              className="md:hidden pointer-events-auto mt-2.5 mx-auto max-w-md rounded-[18px] border border-border-strong bg-surface shadow-[var(--lift-3),var(--edge-light)] p-4 flex flex-col gap-3 max-h-[calc(100dvh-5.5rem)] overflow-y-auto"
               role="dialog"
               aria-modal="true"
               aria-label="Navigation menu"

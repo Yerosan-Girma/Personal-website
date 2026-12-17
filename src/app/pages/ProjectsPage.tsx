@@ -88,11 +88,11 @@ export function ProjectsPage() {
 
             <main id="main-content" className="flex-1 pt-24 sm:pt-28 pb-10">
               <section className="py-4 sm:py-6 relative">
-                <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-                  <FadeIn immediate>
+                <div className="max-w-[1216px] mx-auto px-2 sm:px-3 lg:px-4 relative z-10">
+                  <FadeIn immediate className="px-2 sm:px-0">
                     <Link
                       to="/#projects"
-                      className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-border bg-surface text-xs sm:text-sm font-mono font-semibold text-foreground hover:border-primary/60 hover:text-primary active:scale-[0.96] transition-all mb-6 group"
+                      className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-border-strong bg-surface shadow-[var(--lift-1),var(--edge-light)] text-xs sm:text-sm font-mono font-semibold text-foreground hover:border-primary/60 hover:text-primary active:scale-[0.96] transition-all mb-6 group"
                     >
                       <ArrowLeft
                         size={14}
@@ -103,7 +103,7 @@ export function ProjectsPage() {
                     </Link>
                   </FadeIn>
 
-                  <div className="section-frame rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+                  <div className="section-frame">
                     <SectionHeader
                       as="h1"
                       eyebrow="More Projects"

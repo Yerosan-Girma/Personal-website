@@ -87,12 +87,12 @@ export function SectionHeader({
       {index && (
         <ParallaxSection
           distance={24}
-          className="hidden sm:block absolute -top-2 right-0 pointer-events-none select-none"
+          className="hidden sm:block absolute -top-3 right-0 pointer-events-none select-none"
         >
           <FadeIn delay={60} immediate={immediate}>
             <span
               aria-hidden="true"
-              className="block font-display font-bold text-[7rem] lg:text-[9rem] leading-none tracking-tight text-foreground/[0.055] tabular-nums"
+              className="block font-display font-extrabold text-[5.5rem] lg:text-[7.5rem] leading-none tracking-[-0.05em] text-foreground/[0.065] tabular-nums"
             >
               {index}
             </span>
@@ -101,10 +101,10 @@ export function SectionHeader({
       )}
 
       {(eyebrow || index) && (
-        <FadeIn immediate={immediate} className="flex items-center gap-3 mb-3.5 pr-16">
-          <span aria-hidden="true" className={`w-1 h-5 rounded-full ${tone.line} shrink-0`} />
+        <FadeIn immediate={immediate} className="flex items-center gap-2.5 mb-3.5 pr-16">
+          <span aria-hidden="true" className={`w-6 h-[2px] rounded-full ${tone.line} opacity-80 shrink-0`} />
           {index && (
-            <span className="font-mono text-xs font-semibold text-ink-muted tabular-nums">
+            <span className="font-mono text-xs font-bold text-ink-muted tabular-nums">
               {index}
             </span>
           )}

@@ -145,7 +145,7 @@ function TimelineRow({
 
           {/* Right Detail Column — Title, Organization, Description & Bullet Highlights */}
           <div className="flex-1 min-w-0">
-            <h3 className="text-lg sm:text-xl lg:text-[22px] font-display font-bold text-foreground leading-snug transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
+            <h3 className="text-lg sm:text-xl lg:text-[22px] font-display font-extrabold tracking-tight text-foreground leading-snug transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
               {item.title}{" "}
               <span className="text-ink-muted font-normal">·</span>{" "}
               <span className="text-primary font-semibold">{item.org}</span>
@@ -322,9 +322,9 @@ export function Experience({ onOpenResume }: ExperienceProps) {
   const [activeCert, setActiveCert] = useState<CertificateItem | null>(null);
 
   return (
-    <section id="experience" className="py-5 sm:py-7 relative">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        <div className="section-frame rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+    <section id="experience" className="relative">
+      <div className="max-w-[1216px] mx-auto px-2 sm:px-3 lg:px-4 relative z-10">
+        <div className="section-frame">
           <SectionHeader
             index="04"
             eyebrow="Background"
@@ -382,7 +382,7 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                 <StaggerItem key={cert.filename} variant="slideInUp" className="h-full">
                   <article
                     data-tilt
-                    className="group card-base h-full p-6 sm:p-7 flex flex-col justify-between text-left"
+                    className="group card-base overflow-hidden h-full p-6 sm:p-7 flex flex-col justify-between text-left"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3 mb-4">
@@ -399,7 +399,7 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                         </div>
                       </div>
 
-                      <h3 className="text-base sm:text-lg font-display font-bold text-foreground leading-snug group-hover:text-primary transition-colors">
+                      <h3 className="text-base sm:text-lg font-display font-extrabold tracking-tight text-foreground leading-snug group-hover:text-primary transition-colors">
                         {cert.title}
                       </h3>
                       <p className="text-xs sm:text-sm font-semibold text-primary mt-1">
@@ -465,6 +465,7 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                         </a>
                       )}
                     </div>
+                    <i className="process-line" aria-hidden="true" />
                   </article>
                 </StaggerItem>
               ))}

@@ -54,37 +54,37 @@ pre {
 
 .type-display {
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 5.2vw + 1.45rem, 6.15rem);
+  font-size: clamp(2.75rem, 5.4vw + 1.4rem, 6.15rem);
   font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 0.96;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
 }
 
 .type-section {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 5.5vw, 4.5rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  font-size: clamp(2.1rem, 4.4vw, 3.55rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.03;
 }
 
 .type-sub {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.18rem, 1.3vw + 0.7rem, 1.55rem);
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  font-weight: 800;
+  font-size: clamp(1.22rem, 1.4vw + 0.7rem, 1.65rem);
+  line-height: 1.18;
+  letter-spacing: -0.028em;
 }
 
 .type-body {
-  font-size: clamp(1.0625rem, 0.25vw + 0.95rem, 1.125rem);
-  line-height: 1.72;
+  font-size: clamp(1.02rem, 0.25vw + 0.95rem, 1.1rem);
+  line-height: 1.68;
 }
 
 .type-micro {
   font-family: var(--font-display);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }

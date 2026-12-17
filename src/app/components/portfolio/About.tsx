@@ -109,9 +109,9 @@ export function About() {
   ];
 
   return (
-    <section id="about" className="py-5 sm:py-7 relative">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        <div className="section-frame rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+    <section id="about" className="relative">
+      <div className="max-w-[1216px] mx-auto px-2 sm:px-3 lg:px-4 relative z-10">
+        <div className="section-frame">
           <SectionHeader
             index="01"
             eyebrow="About Me"
@@ -159,7 +159,8 @@ export function About() {
                       <button
                         type="button"
                         onClick={stat.onClick}
-                        className="group w-full flex items-center justify-between gap-2.5 px-3.5 sm:px-4 py-3 rounded-xl border border-border-strong border-l-4 border-l-primary bg-surface-sunken/80 hover:bg-surface-raised/70 hover:border-primary/50 hover:border-l-primary hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer text-left"
+                        data-tilt
+                        className="group w-full flex items-center justify-between gap-2.5 px-3.5 sm:px-4 py-3.5 rounded-2xl border border-border-strong border-l-4 border-l-primary bg-surface-sunken/90 shadow-[var(--lift-1),var(--edge-light)] hover:bg-surface-raised/80 hover:border-primary/50 hover:border-l-primary hover:shadow-[var(--lift-2),var(--edge-light)] hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer text-left"
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           <StatIcon
@@ -233,7 +234,7 @@ export function About() {
                   <StaggerItem key={p.title} variant="slideInUp" className="h-full">
                     <article
                       data-tilt
-                      className="group card-base h-full p-6 sm:p-7 flex flex-col justify-between"
+                      className="group card-base overflow-hidden h-full p-6 sm:p-7 flex flex-col justify-between"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-3 mb-4">
@@ -242,12 +243,12 @@ export function About() {
                           >
                             <Icon size={18} strokeWidth={2} aria-hidden="true" />
                           </span>
-                          <span className="font-mono text-xs font-semibold text-ink-muted tabular-nums">
+                          <span className="font-mono text-xs font-bold text-ink-muted tabular-nums">
                             0{i + 1}
                           </span>
                         </div>
 
-                        <h4 className="font-display text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                        <h4 className="font-display text-lg sm:text-xl font-extrabold text-foreground mb-2 group-hover:text-primary transition-colors">
                           {p.title}
                         </h4>
                         <p className="text-sm text-ink-secondary leading-relaxed">{p.desc}</p>
@@ -257,12 +258,13 @@ export function About() {
                         {p.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="px-2.5 py-0.5 rounded-full border border-border bg-surface/80 font-mono text-[11px] font-medium text-ink-muted"
+                            className="px-2.5 py-0.5 rounded-full border border-border bg-surface-sunken font-mono text-[11px] font-medium text-ink-muted"
                           >
                             {tag}
                           </span>
                         ))}
                       </div>
+                      <i className="process-line" aria-hidden="true" />
                     </article>
                   </StaggerItem>
                 );

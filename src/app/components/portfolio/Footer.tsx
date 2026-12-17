@@ -29,8 +29,8 @@ export function Footer() {
   };
 
   return (
-    <footer className="mt-8 border-t-2 border-primary/40 py-10 sm:py-12 pb-20 lg:pb-12 relative overflow-hidden bg-surface-sunken/70">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
+    <footer className="mt-8 border-t border-border py-10 sm:py-12 pb-20 lg:pb-12 relative overflow-hidden bg-surface-sunken/85">
+      <div className="max-w-[1216px] mx-auto px-5 sm:px-7 lg:px-10 relative z-10">
         <SlideUp className="flex flex-col md:flex-row md:items-center justify-between gap-7 mb-7 text-left">
           <div className="flex items-center gap-3.5">
             <Magnetic strength={0.26}>

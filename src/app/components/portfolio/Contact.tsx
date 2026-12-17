@@ -318,9 +318,9 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-5 sm:py-7 relative">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        <div className="section-frame rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+    <section id="contact" className="relative">
+      <div className="max-w-[1216px] mx-auto px-2 sm:px-3 lg:px-4 relative z-10">
+        <div className="section-frame">
           <SectionHeader
             index="05"
             eyebrow="Get In Touch"
@@ -339,7 +339,7 @@ export function Contact() {
               mobileVariant="slideInUp"
               className="lg:col-span-7"
             >
-              <div className="rounded-2xl border border-border-strong border-l-4 border-l-primary bg-surface-sunken/80 p-5 sm:p-7 shadow-[var(--shadow-card)]">
+              <div className="rounded-[22px] border border-border-strong border-l-4 border-l-primary bg-surface p-5 sm:p-7 shadow-[var(--lift-2),var(--edge-light)]">
               <form
                 onSubmit={handleSubmit}
                 className="space-y-4"

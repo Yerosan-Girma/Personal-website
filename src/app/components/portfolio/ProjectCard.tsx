@@ -37,7 +37,7 @@ export function ProjectCard({
   const mediaFrame = (
     <div
       {...(variant === "featured" ? { "data-tilt": "" } : {})}
-      className="rounded-xl sm:rounded-2xl border border-border bg-surface-sunken overflow-hidden group/frame transition-all duration-300 group-hover:border-primary/40 hover:shadow-[var(--shadow-elevated)]"
+      className="rounded-xl sm:rounded-2xl border border-border bg-surface-sunken overflow-hidden group/frame shadow-[var(--lift-1)] transition-all duration-300 group-hover:border-primary/40 group-hover:shadow-[var(--lift-2)]"
     >
       {/* Minimal Domain & Year Caption Strip */}
       <div className="flex items-center justify-between gap-2 px-3.5 py-2 border-b border-border bg-surface/90">
@@ -122,7 +122,7 @@ export function ProjectCard({
 
   if (variant === "featured") {
     const rowContent = (
-      <article className="project-row group rounded-2xl border border-border-strong border-l-4 border-l-primary bg-surface-sunken/45 hover:bg-primary/[0.06] hover:border-primary/50 hover:border-l-primary hover:shadow-[var(--shadow-elevated)] p-6 sm:p-8 transition-all duration-300 text-left">
+      <article className="project-row group rounded-[20px] border border-border-strong border-l-4 border-l-primary bg-surface shadow-[var(--lift-1),var(--edge-light)] hover:bg-surface hover:border-primary/50 hover:border-l-primary hover:-translate-y-1 hover:shadow-[var(--lift-3),var(--edge-light)] p-6 sm:p-8 transition-all duration-300 text-left">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
           <div className={`lg:col-span-7 ${isFlipped ? "lg:order-2" : ""}`}>{mediaFrame}</div>
 
@@ -141,7 +141,7 @@ export function ProjectCard({
               </span>
             </div>
 
-            <CardHeading className="text-3xl sm:text-[32px] lg:text-[36px] font-display font-bold text-foreground leading-tight transition-all duration-300 group-hover:text-primary group-hover:translate-x-1">
+            <CardHeading className="text-3xl sm:text-[32px] lg:text-[36px] font-display font-extrabold tracking-tight text-foreground leading-tight transition-all duration-300 group-hover:text-primary group-hover:translate-x-1">
               {project.title}
             </CardHeading>
             <p className="font-mono text-xs font-medium text-ink-muted mt-1.5 mb-4">
@@ -235,7 +235,7 @@ export function ProjectCard({
           </span>
         </div>
 
-        <CardHeading className="text-lg sm:text-xl font-display font-bold text-foreground group-hover:text-primary transition-colors">
+        <CardHeading className="text-lg sm:text-xl font-display font-extrabold tracking-tight text-foreground group-hover:text-primary transition-colors">
           {project.title}
         </CardHeading>
         <p className="font-mono text-[11px] text-ink-muted mt-0.5 mb-3">{project.subtitle}</p>

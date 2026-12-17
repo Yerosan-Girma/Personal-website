@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { m, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { Github, Linkedin, Mail, ArrowRight, FileText } from "lucide-react";
 import heroImg from "../image/yeroimage1.jpg";
 import { OptimizedPicture } from "./OptimizedPicture";
@@ -7,13 +7,13 @@ import { ParallaxMedia } from "./ParallaxMedia";
 import { ParallaxSection } from "./ParallaxSection";
 import { ImageReveal } from "./ImageReveal";
 import {
-  EASE_OUT_EXPO,
   FadeIn,
   ScrollReveal,
   SlideUp,
   StaggerContainer,
   StaggerItem,
 } from "./Reveal";
+import { TextReveal } from "./TextReveal";
 import { CountUp } from "./CountUp";
 import { Magnetic } from "./Magnetic";
 import { BeamBorder } from "./BeamBorder";
@@ -77,15 +77,13 @@ const marqueeItems = [
 ];
 
 export function Hero({ onOpenResume }: HeroProps) {
-  const reducedMotion = useReducedMotion();
-
   return (
     <>
       <section
         id="home"
         className="relative flex flex-col justify-center pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-32 lg:pb-24 min-h-[100dvh] overflow-hidden"
       >
-        {/* Architectural 3D perspective floor grid + pointer radial spotlight inspired by reference */}
+        {/* Architectural 3D perspective floor grid + ambient orbs + pointer radial spotlight */}
         <ParallaxSection
           distance={16}
           offset={["start start", "end start"]}
@@ -94,12 +92,14 @@ export function Hero({ onOpenResume }: HeroProps) {
         >
           <div
             aria-hidden="true"
-            className="hero-floor-grid w-full h-full opacity-65 dark:opacity-55"
+            className="hero-floor-grid w-full h-full opacity-75 dark:opacity-65"
           />
         </ParallaxSection>
+        <div className="hero__orb hero__orb--one" aria-hidden="true" />
+        <div className="hero__orb hero__orb--two" aria-hidden="true" />
         <div aria-hidden="true" className="hero__spot" />
 
-        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
+        <div className="w-full max-w-[1216px] mx-auto px-5 sm:px-7 lg:px-10 relative z-10">
           <div className="grid min-w-0 grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-10 items-center">
             {/* Editorial copy column with a coordinated entrance */}
             <div className="min-w-0 lg:col-span-7 flex flex-col items-start text-left">
@@ -109,44 +109,39 @@ export function Hero({ onOpenResume }: HeroProps) {
                 <span aria-hidden="true" className="text-ink-muted">
                   —
                 </span>
-                <span className="min-w-0 max-w-full font-mono text-xs font-semibold tracking-[0.15em] uppercase text-primary">
+                <span className="min-w-0 max-w-full font-mono text-xs font-bold tracking-[0.16em] uppercase text-primary">
                   Full-Stack Developer · Software Engineering
                 </span>
               </FadeIn>
 
-              {/* Monumental unified geometric display name */}
+              {/* Monumental unified geometric display name with per-character SplitText reveal */}
               <h1 className="type-display text-foreground mb-5">
-                <span className="block overflow-hidden pb-0.5">
-                  <m.span
-                    initial={reducedMotion ? false : { y: "100%", opacity: 0.001 }}
-                    animate={{ y: "0%", opacity: 1 }}
-                    transition={{ duration: reducedMotion ? 0 : 0.78, ease: EASE_OUT_EXPO }}
+                <span className="block pb-0.5">
+                  <TextReveal
+                    text="Yerosan"
+                    mode="chars"
+                    as="span"
+                    immediate
                     className="block font-extrabold"
-                  >
-                    Yerosan
-                  </m.span>
+                  />
                 </span>
-                <span className="block overflow-hidden pb-1.5">
-                  <m.span
-                    initial={reducedMotion ? false : { y: "100%", opacity: 0.001 }}
-                    animate={{ y: "0%", opacity: 1 }}
-                    transition={{
-                      duration: reducedMotion ? 0 : 0.82,
-                      delay: reducedMotion ? 0 : 0.09,
-                      ease: EASE_OUT_EXPO,
-                    }}
+                <span className="block pb-1.5">
+                  <TextReveal
+                    text="Girma"
+                    mode="chars"
+                    as="span"
+                    delay={140}
+                    immediate
                     className="hero-name-outline block font-extrabold"
-                  >
-                    Girma
-                  </m.span>
+                  />
                 </span>
               </h1>
 
               {/* Sharpened engineering headline */}
-              <SlideUp immediate delay={150} distance={16}>
-                <p className="text-xl sm:text-2xl font-display font-semibold text-foreground tracking-tight leading-[1.3] mb-3.5 max-w-[34ch]">
+              <SlideUp immediate delay={180} distance={16}>
+                <p className="text-xl sm:text-2xl font-display font-bold text-foreground tracking-tight leading-[1.3] mb-3.5 max-w-[34ch]">
                   I build full-stack web products engineered for{" "}
-                  <span className="text-ink-secondary">speed, clarity, and real-world use.</span>
+                  <span className="text-ink-secondary font-semibold">speed, clarity, and real-world use.</span>
                 </p>
               </SlideUp>
 
@@ -261,13 +256,13 @@ export function Hero({ onOpenResume }: HeroProps) {
               </StaggerContainer>
             </div>
 
-            {/* Clean full-height Profile Portrait Panel — zero overlay text/chips */}
+            {/* Clean full-height Profile Portrait Panel — spatial offset backing + 3D tilt */}
             <div className="min-w-0 lg:col-span-5 relative flex items-stretch justify-center lg:justify-end">
               <ScrollReveal
                 immediate
                 variant="scale"
                 delay={100}
-                className="w-full flex items-stretch justify-center lg:justify-end"
+                className="hero-portrait-stage w-full flex items-stretch justify-center lg:justify-end"
               >
                 <div
                   data-tilt
@@ -318,16 +313,16 @@ export function Hero({ onOpenResume }: HeroProps) {
       <FadeIn delay={60}>
         <div
           aria-hidden="true"
-          className="marquee-track border-y border-border bg-surface-sunken/90 py-3.5 overflow-hidden select-none"
+          className="marquee-track border-y border-border bg-surface py-4 overflow-hidden select-none"
         >
-          <div className="animate-marquee flex items-center gap-8 w-max">
+          <div className="animate-marquee flex items-center gap-10 w-max">
             {[...marqueeItems, ...marqueeItems].map((item, idx) => (
-              <div key={`${item}-${idx}`} className="flex items-center gap-8 shrink-0">
-                <span className="font-display text-sm sm:text-[15px] font-semibold tracking-tight text-ink-secondary">
+              <div key={`${item}-${idx}`} className="flex items-center gap-10 shrink-0">
+                <span className="font-display text-base sm:text-[18px] font-bold tracking-tight text-foreground/85">
                   {item}
                 </span>
                 <span
-                  className={`w-1.5 h-1.5 rounded-full ${
+                  className={`w-2 h-2 rounded-full ${
                     idx % 3 === 0
                       ? "bg-primary"
                       : idx % 3 === 1
