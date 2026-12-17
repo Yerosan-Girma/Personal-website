@@ -58,3 +58,6 @@ test-*.html
 
 # Tailwind config (project uses .mjs)
 tailwind.config.js
+
+# Extracted repo copy
+portfolio_website-master/
