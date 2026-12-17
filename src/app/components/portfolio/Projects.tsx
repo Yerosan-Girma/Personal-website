@@ -4,6 +4,8 @@ import { AnimatePresence } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 import { ProjectCard } from "./ProjectCard";
+import { FadeIn, ScrollReveal, SlideUp } from "./Reveal";
+import { TextReveal } from "./TextReveal";
 import { Magnetic } from "./Magnetic";
 import { featuredProjects, moreProjects, type Project } from "../../data/projects";
 
@@ -47,36 +49,46 @@ export function Projects() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 text-left">
               <div>
                 <div className="flex items-center gap-2.5 mb-2">
-                  <span aria-hidden="true" className="w-5 h-[1.5px] bg-accent-violet" />
-                  <p className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-accent-violet">
-                    More Work · {moreProjects.length} Projects
-                  </p>
+                  <ScrollReveal variant="widthExpand" delay={20}>
+                    <span aria-hidden="true" className="block w-5 h-[1.5px] bg-accent-violet" />
+                  </ScrollReveal>
+                  <FadeIn delay={50}>
+                    <p className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-accent-violet">
+                      More Work · {moreProjects.length} Projects
+                    </p>
+                  </FadeIn>
                 </div>
-                <h3 className="type-sub text-foreground">
-                  Apps, platforms &amp;{" "}
-                  <span className="font-editorial text-[1.12em] font-normal text-accent-violet">
-                    collaboration systems
-                  </span>
-                </h3>
-                <p className="text-sm text-ink-secondary mt-1.5 max-w-[56ch]">
-                  Additional full-stack applications covering multi-vendor commerce, real-time
-                  seminars, digital savings groups, and team collaboration.
-                </p>
+                <TextReveal mode="blur" delay={70}>
+                  <h3 className="type-sub text-foreground">
+                    Apps, platforms &amp;{" "}
+                    <span className="font-editorial text-[1.12em] font-normal text-accent-violet">
+                      collaboration systems
+                    </span>
+                  </h3>
+                </TextReveal>
+                <SlideUp delay={130}>
+                  <p className="text-sm text-ink-secondary mt-1.5 max-w-[56ch]">
+                    Additional full-stack applications covering multi-vendor commerce, real-time
+                    seminars, digital savings groups, and team collaboration.
+                  </p>
+                </SlideUp>
               </div>
 
-              <Magnetic strength={0.22} className="w-full sm:w-auto shrink-0">
-                <Link
-                  to="/projects"
-                  className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full border border-border-strong bg-surface-sunken/80 hover:border-primary/60 hover:text-primary text-foreground font-mono text-xs font-semibold transition-all hover:-translate-y-0.5 active:scale-[0.96] shrink-0 group w-full sm:w-auto"
-                >
-                  <span>Dedicated Archive</span>
-                  <ArrowRight
-                    size={13}
-                    className="transition-transform group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </Magnetic>
+              <FadeIn delay={150} className="w-full sm:w-auto shrink-0">
+                <Magnetic strength={0.22} className="w-full sm:w-auto shrink-0">
+                  <Link
+                    to="/projects"
+                    className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full border border-border-strong bg-surface-sunken/80 hover:border-primary/60 hover:text-primary text-foreground font-mono text-xs font-semibold transition-all hover:-translate-y-0.5 active:scale-[0.96] shrink-0 group w-full sm:w-auto"
+                  >
+                    <span>Dedicated Archive</span>
+                    <ArrowRight
+                      size={13}
+                      className="transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </Magnetic>
+              </FadeIn>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">

@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef, lazy, Suspense } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { Link } from "react-router";
-import { LazyMotion, domMax, MotionConfig, AnimatePresence } from "motion/react";
+import { LazyMotion, domMax, MotionConfig, AnimatePresence, m } from "motion/react";
 import { ArrowLeft, ArrowUp } from "lucide-react";
 
 import { Navbar } from "../components/portfolio/Navbar";
@@ -8,6 +8,8 @@ import { AmbientField } from "../components/portfolio/AmbientField";
 import { SmoothScroll } from "../components/portfolio/SmoothScroll";
 import { CustomCursor } from "../components/portfolio/CustomCursor";
 import { InteractiveEffects } from "../components/portfolio/InteractiveEffects";
+import { ScrollProgress } from "../components/portfolio/ScrollProgress";
+import { FadeIn } from "../components/portfolio/Reveal";
 import { Magnetic } from "../components/portfolio/Magnetic";
 import { SectionHeader } from "../components/portfolio/SectionHeader";
 import { ProjectCard } from "../components/portfolio/ProjectCard";
@@ -30,7 +32,6 @@ export function ProjectsPage() {
   const [showTop, setShowTop] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
-  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -54,13 +55,7 @@ export function ProjectsPage() {
 
   useEffect(() => {
     const onScroll = () => {
-      const y = window.scrollY;
-      setShowTop(y > 520);
-      if (progressRef.current) {
-        const doc = document.documentElement;
-        const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
-        progressRef.current.style.transform = `scaleX(${Math.min(1, y / max)})`;
-      }
+      setShowTop(window.scrollY > 520);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -83,12 +78,7 @@ export function ProjectsPage() {
             Skip to main content
           </a>
 
-          <div
-            ref={progressRef}
-            aria-hidden="true"
-            style={{ transform: "scaleX(0)" }}
-            className="fixed top-0 left-0 right-0 h-[2px] bg-primary origin-left z-[60] pointer-events-none"
-          />
+          <ScrollProgress />
 
           <div className="relative z-[2] max-w-full overflow-x-clip flex-1 flex flex-col">
             <Navbar
@@ -99,17 +89,19 @@ export function ProjectsPage() {
             <main id="main-content" className="flex-1 pt-24 sm:pt-28 pb-10">
               <section className="py-4 sm:py-6 relative">
                 <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-                  <Link
-                    to="/#projects"
-                    className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-border bg-surface text-xs sm:text-sm font-mono font-semibold text-foreground hover:border-primary/60 hover:text-primary active:scale-[0.96] transition-all mb-6 group"
-                  >
-                    <ArrowLeft
-                      size={14}
-                      className="transition-transform group-hover:-translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                    <span>Back to Featured Projects</span>
-                  </Link>
+                  <FadeIn immediate>
+                    <Link
+                      to="/#projects"
+                      className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-border bg-surface text-xs sm:text-sm font-mono font-semibold text-foreground hover:border-primary/60 hover:text-primary active:scale-[0.96] transition-all mb-6 group"
+                    >
+                      <ArrowLeft
+                        size={14}
+                        className="transition-transform group-hover:-translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                      <span>Back to Featured Projects</span>
+                    </Link>
+                  </FadeIn>
 
                   <div className="section-frame rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden">
                     <SectionHeader
@@ -120,6 +112,7 @@ export function ProjectsPage() {
                       align="left"
                       accentTone="violet"
                       lead="Additional full-stack applications covering multi-vendor commerce, real-time seminars, digital savings groups, and team collaboration."
+                      immediate
                     />
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -131,7 +124,7 @@ export function ProjectsPage() {
                           displayNumber={index + 1}
                           variant="grid"
                           headingAs="h2"
-                          immediate
+                          eager
                           onOpen={() => setSelected(project)}
                         />
                       ))}
@@ -169,18 +162,28 @@ export function ProjectsPage() {
             )}
           </AnimatePresence>
 
-          {showTop && (
-            <Magnetic strength={0.26} className="fixed bottom-5 right-5 z-40">
-              <button
-                type="button"
-                onClick={scrollToTopSmooth}
-                className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
-                aria-label="Back to top"
+          <AnimatePresence>
+            {showTop && (
+              <m.div
+                initial={{ opacity: 0, y: 12, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 12, scale: 0.9 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="fixed bottom-5 right-5 z-40"
               >
-                <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />
-              </button>
-            </Magnetic>
-          )}
+                <Magnetic strength={0.26}>
+                  <button
+                    type="button"
+                    onClick={scrollToTopSmooth}
+                    className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+                    aria-label="Back to top"
+                  >
+                    <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />
+                  </button>
+                </Magnetic>
+              </m.div>
+            )}
+          </AnimatePresence>
         </div>
       </MotionConfig>
     </LazyMotion>

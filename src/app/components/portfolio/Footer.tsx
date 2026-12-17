@@ -1,5 +1,6 @@
 import { Link, useLocation, useNavigate } from "react-router";
 import { Magnetic } from "./Magnetic";
+import { FadeIn, SlideUp } from "./Reveal";
 import { scrollToSection } from "../../utils/springPhysics";
 
 const footerLinks = [
@@ -28,9 +29,9 @@ export function Footer() {
   };
 
   return (
-    <footer className="mt-8 border-t-2 border-primary/40 py-10 sm:py-12 pb-20 sm:pb-12 relative overflow-hidden bg-surface-sunken/70">
+    <footer className="mt-8 border-t-2 border-primary/40 py-10 sm:py-12 pb-20 lg:pb-12 relative overflow-hidden bg-surface-sunken/70">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-7 mb-7 text-left">
+        <SlideUp className="flex flex-col md:flex-row md:items-center justify-between gap-7 mb-7 text-left">
           <div className="flex items-center gap-3.5">
             <Magnetic strength={0.26}>
               <button
@@ -75,12 +76,15 @@ export function Footer() {
               </Link>
             </div>
           </nav>
-        </div>
+        </SlideUp>
 
-        <div className="pt-6 border-t border-border-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs font-mono font-medium text-ink-muted">
+        <FadeIn
+          delay={100}
+          className="pt-6 border-t border-border-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:pr-14 xl:pr-0 text-xs font-mono font-medium text-ink-muted"
+        >
           <p>© {new Date().getFullYear()} Yerosan Girma. All rights reserved.</p>
           <p>Built with React · TypeScript · Tailwind CSS · Vite</p>
-        </div>
+        </FadeIn>
       </div>
     </footer>
   );

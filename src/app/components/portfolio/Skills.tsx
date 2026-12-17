@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Code2, Server, Database, Wrench } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 import { TechIcon } from "./TechIcon";
-import { Reveal } from "./Reveal";
+import { ScrollReveal, SlideUp, StaggerContainer, StaggerItem } from "./Reveal";
 
 interface SkillLogo {
   iconName: string;
@@ -117,90 +117,105 @@ export function Skills() {
           />
 
           {/* Clean Category Filter Strip */}
-          <div
-            className="flex flex-wrap items-center gap-2 pb-7 mb-8 border-b border-border"
-            role="tablist"
-            aria-label="Filter technical skills by layer"
+          <ScrollReveal
+            variant="slideInDown"
+            mobileVariant="fade"
+            delay={60}
+            className="mb-8"
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={filter === "all"}
-              onClick={() => setFilter("all")}
-              className={`h-10 px-4 rounded-full text-[13px] font-mono font-semibold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-2 border ${
-                filter === "all"
-                  ? "bg-primary text-primary-foreground border-primary shadow-[0_6px_18px_-6px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
-                  : "bg-surface-sunken/80 text-ink-secondary border-border hover:border-border-strong hover:text-foreground"
-              }`}
+            <div
+              className="flex flex-wrap items-center gap-2 pb-7 border-b border-border"
+              role="tablist"
+              aria-label="Filter technical skills by layer"
             >
-              <span>All Layers</span>
-              <span className="opacity-75 tabular-nums">{totalSkills}</span>
-            </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={filter === "all"}
+                onClick={() => setFilter("all")}
+                className={`h-10 px-4 rounded-full text-[13px] font-mono font-semibold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-2 border ${
+                  filter === "all"
+                    ? "bg-primary text-primary-foreground border-primary shadow-[0_6px_18px_-6px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
+                    : "bg-surface-sunken/80 text-ink-secondary border-border hover:border-border-strong hover:text-foreground"
+                }`}
+              >
+                <span>All Layers</span>
+                <span className="opacity-75 tabular-nums">{totalSkills}</span>
+              </button>
 
-            {skillCategories.map((cat) => {
-              const isSelected = filter === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setFilter(cat.id)}
-                  className={`h-10 px-4 rounded-full text-[13px] font-mono font-semibold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-2 border ${
-                    isSelected
-                      ? "bg-primary text-primary-foreground border-primary shadow-[0_6px_18px_-6px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
-                      : "bg-surface-sunken/80 text-ink-secondary border-border hover:border-border-strong hover:text-foreground"
-                  }`}
-                >
-                  <span>{cat.label}</span>
-                  <span className="opacity-75 tabular-nums">{cat.items.length}</span>
-                </button>
-              );
-            })}
-          </div>
+              {skillCategories.map((cat) => {
+                const isSelected = filter === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setFilter(cat.id)}
+                    className={`h-10 px-4 rounded-full text-[13px] font-mono font-semibold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-2 border ${
+                      isSelected
+                        ? "bg-primary text-primary-foreground border-primary shadow-[0_6px_18px_-6px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
+                        : "bg-surface-sunken/80 text-ink-secondary border-border hover:border-border-strong hover:text-foreground"
+                    }`}
+                  >
+                    <span>{cat.label}</span>
+                    <span className="opacity-75 tabular-nums">{cat.items.length}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </ScrollReveal>
 
-          {/* Categorized Architectural Technology Grid */}
+          {/* Categorized Architectural Technology Grid — each category observes viewport independently */}
           <div className="space-y-8 sm:space-y-10">
             {visibleCategories.map((category, catIdx) => {
               const CategoryIcon = category.icon;
               return (
-                <Reveal
-                  key={category.id}
-                  delay={catIdx * 80}
+                <div
+                  key={`${filter}-${category.id}`}
                   className={
                     catIdx > 0 ? "pt-8 sm:pt-9 border-t border-border-subtle" : ""
                   }
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b-2 border-primary/60 text-left">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span
-                        className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${category.iconSurface}`}
-                      >
-                        <CategoryIcon size={16} aria-hidden="true" />
-                      </span>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-[11px] font-semibold text-ink-muted tabular-nums">
-                            {category.step}
-                          </span>
-                          <h3 className="font-display text-base sm:text-lg font-bold text-foreground">
-                            {category.label}
-                          </h3>
+                  <SlideUp delay={catIdx === 0 ? 40 : 0}>
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b-2 border-primary/60 text-left">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span
+                          className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${category.iconSurface}`}
+                        >
+                          <CategoryIcon size={16} aria-hidden="true" />
+                        </span>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="font-mono text-[11px] font-semibold text-ink-muted tabular-nums">
+                              {category.step}
+                            </span>
+                            <h3 className="font-display text-base sm:text-lg font-bold text-foreground">
+                              {category.label}
+                            </h3>
+                          </div>
+                          <p className="text-xs text-ink-muted truncate">{category.subtitle}</p>
                         </div>
-                        <p className="text-xs text-ink-muted truncate">{category.subtitle}</p>
                       </div>
-                    </div>
 
-                    <span className="font-mono text-[11px] font-medium text-ink-muted tabular-nums">
-                      0{category.items.length} technologies
-                    </span>
-                  </div>
+                      <span className="font-mono text-[11px] font-medium text-ink-muted tabular-nums">
+                        0{category.items.length} technologies
+                      </span>
+                    </div>
+                  </SlideUp>
 
                   {/* Clean horizontal logo + label tiles inspired by reference site */}
-                  <ul className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                  <StaggerContainer
+                    as="ul"
+                    delayChildren={0.04}
+                    staggerChildren={0.045}
+                    className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"
+                  >
                     {category.items.map((skill) => (
-                      <li
+                      <StaggerItem
                         key={skill.iconName}
+                        as="li"
+                        variant="scale"
                         className="group card-base flex items-center gap-3 px-4 py-3.5 min-h-[64px]"
                       >
                         <span className="w-9 h-9 rounded-lg bg-surface border border-border-subtle flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110">
@@ -209,10 +224,10 @@ export function Skills() {
                         <span className="text-sm sm:text-[15px] font-semibold text-foreground truncate group-hover:text-primary transition-colors">
                           {skill.label}
                         </span>
-                      </li>
+                      </StaggerItem>
                     ))}
-                  </ul>
-                </Reveal>
+                  </StaggerContainer>
+                </div>
               );
             })}
           </div>

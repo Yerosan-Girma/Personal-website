@@ -9,7 +9,8 @@ import {
   Award,
 } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
-import { Reveal } from "./Reveal";
+import { FadeIn, ScrollReveal, SlideUp, StaggerContainer, StaggerItem } from "./Reveal";
+import { CountUp } from "./CountUp";
 import { Magnetic } from "./Magnetic";
 import { projects } from "../../data/projects";
 import { scrollToSection } from "../../utils/springPhysics";
@@ -123,57 +124,64 @@ export function About() {
 
           {/* Editorial Bio + Summary Strip */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pb-10 sm:pb-12 border-b border-border">
-            <Reveal
+            <ScrollReveal
               variant="slideInLeft"
-              className="lg:col-span-8 max-w-[64ch] space-y-5 border-l-2 border-primary/40 pl-5 sm:pl-7 text-left"
+              mobileVariant="slideInUp"
+              className="lg:col-span-8 max-w-[64ch] border-l-2 border-primary/40 pl-5 sm:pl-7 text-left"
             >
-              {bioParagraphs.map((paragraph, idx) => (
-                <p
-                  key={idx}
-                  className="font-sans text-[15.5px] sm:text-[17px] font-normal text-ink-secondary leading-[1.78]"
-                >
-                  {paragraph}
-                </p>
-              ))}
+              <StaggerContainer className="space-y-5" delayChildren={0.05} staggerChildren={0.09}>
+                {bioParagraphs.map((paragraph, idx) => (
+                  <StaggerItem key={idx} variant="slideInUp">
+                    <p className="font-sans text-[15.5px] sm:text-[17px] font-normal text-ink-secondary leading-[1.78]">
+                      {paragraph}
+                    </p>
+                  </StaggerItem>
+                ))}
+              </StaggerContainer>
+            </ScrollReveal>
 
-            </Reveal>
-
-            <Reveal
+            <ScrollReveal
               variant="slideInRight"
+              mobileVariant="slideInUp"
               delay={80}
               className="lg:col-span-4 flex flex-col justify-between gap-5"
             >
               {/* Compact factual stats cards — full labels visible on all screens */}
-              <div className="flex flex-wrap lg:flex-col gap-2.5">
+              <StaggerContainer
+                className="flex flex-wrap lg:flex-col gap-2.5"
+                delayChildren={0.08}
+                staggerChildren={0.065}
+              >
                 {summaryItems.map((stat) => {
                   const StatIcon = stat.icon;
                   return (
-                    <button
-                      key={stat.label}
-                      type="button"
-                      onClick={stat.onClick}
-                      className="group flex-1 min-w-[118px] lg:flex-none flex items-center justify-between gap-2.5 px-3.5 sm:px-4 py-3 rounded-xl border border-border bg-surface-sunken/80 hover:bg-surface-raised/70 hover:border-border-strong hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer text-left"
-                    >
-                      <div className="flex items-center gap-2 min-w-0">
-                        <StatIcon
-                          size={15}
-                          className={`${stat.iconClass} shrink-0`}
-                          aria-hidden="true"
-                        />
-                        <span className="text-xs sm:text-sm font-medium text-ink-secondary group-hover:text-foreground transition-colors whitespace-nowrap">
-                          {stat.label}
+                    <StaggerItem key={stat.label} variant="scale" className="flex-1 min-w-[118px] lg:flex-none">
+                      <button
+                        type="button"
+                        onClick={stat.onClick}
+                        className="group w-full flex items-center justify-between gap-2.5 px-3.5 sm:px-4 py-3 rounded-xl border border-border-strong border-l-4 border-l-primary bg-surface-sunken/80 hover:bg-surface-raised/70 hover:border-primary/50 hover:border-l-primary hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer text-left"
+                      >
+                        <div className="flex items-center gap-2 min-w-0">
+                          <StatIcon
+                            size={15}
+                            className={`${stat.iconClass} shrink-0`}
+                            aria-hidden="true"
+                          />
+                          <span className="text-xs sm:text-sm font-medium text-ink-secondary group-hover:text-foreground transition-colors whitespace-nowrap">
+                            {stat.label}
+                          </span>
+                        </div>
+                        <span className="font-display text-base sm:text-lg font-bold text-foreground tabular-nums shrink-0">
+                          <CountUp value={stat.value} />
                         </span>
-                      </div>
-                      <span className="font-display text-base sm:text-lg font-bold text-foreground tabular-nums shrink-0">
-                        {stat.value}
-                      </span>
-                    </button>
+                      </button>
+                    </StaggerItem>
                   );
                 })}
-              </div>
+              </StaggerContainer>
 
               {/* Action buttons */}
-              <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5">
+              <SlideUp delay={160} className="flex flex-col sm:flex-row lg:flex-col gap-2.5">
                 <Magnetic strength={0.22} className="sm:flex-1 lg:flex-none">
                   <button
                     type="button"
@@ -191,29 +199,38 @@ export function About() {
                 >
                   Get in touch
                 </button>
-              </div>
-            </Reveal>
+              </SlideUp>
+            </ScrollReveal>
           </div>
 
           {/* What I focus on — Clean Architectural Working Approach Grid */}
           <div id="about-focus" className="pt-10 sm:pt-12 text-left">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
               <div className="flex items-center gap-2.5">
-                <span aria-hidden="true" className="w-5 h-[1.5px] bg-primary" />
-                <h3 className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-primary">
-                  What I focus on
-                </h3>
+                <ScrollReveal variant="widthExpand" delay={20}>
+                  <span aria-hidden="true" className="block w-5 h-[1.5px] bg-primary" />
+                </ScrollReveal>
+                <FadeIn delay={60}>
+                  <h3 className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-primary">
+                    What I focus on
+                  </h3>
+                </FadeIn>
               </div>
-              <span className="font-mono text-xs text-ink-muted tabular-nums">
-                0{pillars.length} Engineering Pillars
-              </span>
+              <FadeIn delay={100}>
+                <span className="font-mono text-xs text-ink-muted tabular-nums">
+                  0{pillars.length} Engineering Pillars
+                </span>
+              </FadeIn>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            <StaggerContainer
+              className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"
+              staggerChildren={0.08}
+            >
               {pillars.map((p, i) => {
                 const Icon = p.icon;
                 return (
-                  <Reveal key={p.title} delay={i * 80}>
+                  <StaggerItem key={p.title} variant="slideInUp" className="h-full">
                     <article
                       data-tilt
                       className="group card-base h-full p-6 sm:p-7 flex flex-col justify-between"
@@ -247,10 +264,10 @@ export function About() {
                         ))}
                       </div>
                     </article>
-                  </Reveal>
+                  </StaggerItem>
                 );
               })}
-            </div>
+            </StaggerContainer>
           </div>
         </div>
       </div>

@@ -13,7 +13,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
-import { Reveal } from "./Reveal";
+import { FadeIn, ScrollReveal, SlideUp, StaggerContainer, StaggerItem } from "./Reveal";
 import { Magnetic } from "./Magnetic";
 
 import udacityCertPdf from "../../../certificate/Udacity certificate.pdf";
@@ -125,7 +125,7 @@ function TimelineRow({
   const Icon = kindMeta[item.kind].icon;
 
   return (
-    <Reveal delay={index * 80}>
+    <ScrollReveal delay={index * 70} variant="slideInUp">
       <article className="group py-7 sm:py-9 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-2xl border-b border-border last:border-b-0 hover:bg-gradient-to-r hover:from-primary/[0.05] hover:to-transparent transition-all duration-300 text-left">
         <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-10">
           {/* Left Metadata Column — Period, Kind & Location (inspired by reference timeline) */}
@@ -155,10 +155,12 @@ function TimelineRow({
               {item.desc}
             </p>
 
-            <ul className="mt-4 space-y-2">
+            <StaggerContainer as="ul" delayChildren={0.1} staggerChildren={0.05} className="mt-4 space-y-2">
               {item.highlights.map((h, i) => (
-                <li
+                <StaggerItem
                   key={i}
+                  as="li"
+                  variant="fade"
                   className="flex items-start gap-3 text-xs sm:text-sm text-ink-secondary leading-relaxed"
                 >
                   <span
@@ -166,13 +168,13 @@ function TimelineRow({
                     className="w-1.5 h-1.5 rounded-full border border-accent-emerald mt-2 shrink-0"
                   />
                   <span>{h}</span>
-                </li>
+                </StaggerItem>
               ))}
-            </ul>
+            </StaggerContainer>
           </div>
         </div>
       </article>
-    </Reveal>
+    </ScrollReveal>
   );
 }
 
@@ -356,7 +358,7 @@ export function Experience({ onOpenResume }: ExperienceProps) {
 
           {/* Verified Certificates Archive */}
           <div className="mt-10 sm:mt-12 pt-10 border-t border-border">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <FadeIn className="flex flex-wrap items-center justify-between gap-3 mb-6">
               <div className="flex items-center gap-3">
                 <span className="w-9 h-9 rounded-xl bg-accent-emerald/12 border border-accent-emerald/30 text-accent-emerald flex items-center justify-center shrink-0">
                   <ShieldCheck size={17} strokeWidth={2.1} aria-hidden="true" />
@@ -373,11 +375,11 @@ export function Experience({ onOpenResume }: ExperienceProps) {
               <span className="px-3 py-1 rounded-full bg-surface-sunken border border-border font-mono text-[11px] font-semibold text-foreground tabular-nums">
                 {certificates.length} PDFs
               </span>
-            </div>
+            </FadeIn>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {certificates.map((cert, idx) => (
-                <Reveal key={cert.filename} delay={idx * 80} className="h-full">
+            <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-5" staggerChildren={0.09}>
+              {certificates.map((cert) => (
+                <StaggerItem key={cert.filename} variant="slideInUp" className="h-full">
                   <article
                     data-tilt
                     className="group card-base h-full p-6 sm:p-7 flex flex-col justify-between text-left"
@@ -464,28 +466,30 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                       )}
                     </div>
                   </article>
-                </Reveal>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </div>
 
           {onOpenResume && (
-            <div className="mt-8 pt-6 border-t border-border-subtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <p className="flex items-center gap-2 text-sm font-medium text-ink-secondary">
-                <FileText size={15} className="text-primary" aria-hidden="true" />
-                <span>Need a printable copy?</span>
-              </p>
-              <Magnetic strength={0.2}>
-                <button
-                  type="button"
-                  onClick={onOpenResume}
-                  className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full border border-border-strong bg-surface-sunken text-foreground text-xs sm:text-sm font-semibold hover:border-primary/60 hover:text-primary hover:-translate-y-0.5 active:scale-[0.96] transition-all cursor-pointer"
-                >
-                  <FileText size={14} aria-hidden="true" />
-                  <span>View &amp; Print CV</span>
-                </button>
-              </Magnetic>
-            </div>
+            <SlideUp delay={60}>
+              <div className="mt-8 pt-6 border-t border-border-subtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <p className="flex items-center gap-2 text-sm font-medium text-ink-secondary">
+                  <FileText size={15} className="text-primary" aria-hidden="true" />
+                  <span>Need a printable copy?</span>
+                </p>
+                <Magnetic strength={0.2}>
+                  <button
+                    type="button"
+                    onClick={onOpenResume}
+                    className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full border border-border-strong bg-surface-sunken text-foreground text-xs sm:text-sm font-semibold hover:border-primary/60 hover:text-primary hover:-translate-y-0.5 active:scale-[0.96] transition-all cursor-pointer"
+                  >
+                    <FileText size={14} aria-hidden="true" />
+                    <span>View &amp; Print CV</span>
+                  </button>
+                </Magnetic>
+              </div>
+            </SlideUp>
           )}
         </div>
       </div>

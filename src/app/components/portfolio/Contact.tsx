@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { toast } from "./Toast";
 import { SectionHeader } from "./SectionHeader";
-import { Reveal } from "./Reveal";
+import { ScrollReveal, StaggerContainer, StaggerItem } from "./Reveal";
 import { Magnetic } from "./Magnetic";
 
 function TelegramIcon({
@@ -334,8 +334,12 @@ export function Contact() {
           {/* 2-Column Editorial Grid: Validated Form + Structured Contact Aside */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start text-left">
             {/* Left: Contact Form */}
-            <Reveal variant="slideInLeft" className="lg:col-span-7">
-              <div className="rounded-2xl border border-border bg-surface-sunken/80 p-5 sm:p-7 shadow-[var(--shadow-card)]">
+            <ScrollReveal
+              variant="slideInLeft"
+              mobileVariant="slideInUp"
+              className="lg:col-span-7"
+            >
+              <div className="rounded-2xl border border-border-strong border-l-4 border-l-primary bg-surface-sunken/80 p-5 sm:p-7 shadow-[var(--shadow-card)]">
               <form
                 onSubmit={handleSubmit}
                 className="space-y-4"
@@ -538,10 +542,15 @@ export function Contact() {
                 </AnimatePresence>
               </form>
               </div>
-            </Reveal>
+            </ScrollReveal>
 
             {/* Right: Contact Details Aside */}
-            <Reveal variant="slideInRight" delay={80} className="lg:col-span-5">
+            <ScrollReveal
+              variant="slideInRight"
+              mobileVariant="slideInUp"
+              delay={80}
+              className="lg:col-span-5"
+            >
               <aside
                 data-tilt
                 className="card-base border-l-4 border-l-primary p-6 sm:p-7 space-y-6"
@@ -599,28 +608,34 @@ export function Contact() {
                   <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-3">
                     Social &amp; Direct Links
                   </p>
-                  <div className="flex flex-wrap items-center gap-2.5">
+                  <StaggerContainer
+                    className="flex flex-wrap items-center gap-2.5"
+                    delayChildren={0.14}
+                    staggerChildren={0.055}
+                  >
                     {contactChannels.map((item) => {
                       const Icon = item.icon;
                       return (
-                        <Magnetic key={item.name} strength={0.28}>
-                          <a
-                            href={item.href}
-                            target={item.isExternal ? "_blank" : undefined}
-                            rel={item.isExternal ? "noopener noreferrer" : undefined}
-                            title={`${item.name}: ${item.value}`}
-                            aria-label={`${item.name}: ${item.value}`}
-                            className="w-11 h-11 rounded-full border border-border bg-surface flex items-center justify-center text-ink-secondary hover:text-primary hover:border-primary/60 hover:-translate-y-0.5 active:scale-[0.95] transition-all cursor-pointer shrink-0"
-                          >
-                            <Icon size={17} strokeWidth={2} aria-hidden="true" />
-                          </a>
-                        </Magnetic>
+                        <StaggerItem key={item.name} variant="scale">
+                          <Magnetic strength={0.28}>
+                            <a
+                              href={item.href}
+                              target={item.isExternal ? "_blank" : undefined}
+                              rel={item.isExternal ? "noopener noreferrer" : undefined}
+                              title={`${item.name}: ${item.value}`}
+                              aria-label={`${item.name}: ${item.value}`}
+                              className="w-11 h-11 rounded-full border border-border bg-surface flex items-center justify-center text-ink-secondary hover:text-primary hover:border-primary/60 hover:-translate-y-0.5 active:scale-[0.95] transition-all cursor-pointer shrink-0"
+                            >
+                              <Icon size={17} strokeWidth={2} aria-hidden="true" />
+                            </a>
+                          </Magnetic>
+                        </StaggerItem>
                       );
                     })}
-                  </div>
+                  </StaggerContainer>
                 </div>
               </aside>
-            </Reveal>
+            </ScrollReveal>
           </div>
         </div>
       </div>

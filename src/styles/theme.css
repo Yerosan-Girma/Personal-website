@@ -332,43 +332,7 @@
   text-shadow: 0 0 40px color-mix(in srgb, var(--primary) 20%, transparent);
 }
 
-/* ============================================================================
-   SCROLL REVEAL & HERO SCROLL HINT
-   ============================================================================ */
-.reveal-item {
-  transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal-item[data-shown="false"] {
-  opacity: 0;
-  filter: blur(6px);
-}
-
-.reveal-item[data-reveal="slideInUp"][data-shown="false"] {
-  transform: translate3d(0, 40px, 0);
-}
-
-.reveal-item[data-reveal="slideInLeft"][data-shown="false"] {
-  transform: translate3d(-40px, 0, 0);
-}
-
-.reveal-item[data-reveal="slideInRight"][data-shown="false"] {
-  transform: translate3d(40px, 0, 0);
-}
-
-.reveal-item[data-reveal="fade"][data-shown="false"] {
-  transform: none;
-}
-
-.reveal-item[data-shown="true"] {
-  opacity: 1;
-  filter: blur(0px);
-  transform: translate3d(0, 0, 0);
-}
-
+/* Hero scroll hint */
 @keyframes scrollLine {
   0% {
     transform: scaleY(0);
@@ -547,8 +511,9 @@
   .reveal-item {
     transition: none !important;
     transform: none !important;
-    filter: none !important;
     opacity: 1 !important;
+    filter: none !important;
+    clip-path: none !important;
   }
   html.has-custom-cursor,
   html.has-custom-cursor * {
@@ -576,6 +541,7 @@
   .card-base {
     background: var(--surface);
     border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--primary);
     border-radius: 1rem;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 8px 24px -8px rgba(0, 0, 0, 0.18);
     transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
@@ -585,6 +551,7 @@
   .card-base:hover {
     transform: translateY(-6px);
     border-color: rgba(212, 82, 31, 0.5);
+    border-left-color: var(--primary);
     box-shadow: 0 20px 60px -15px rgba(212, 82, 31, 0.2), 0 8px 24px -8px rgba(0, 0, 0, 0.22);
   }
   .dark .card-base {
@@ -592,6 +559,7 @@
   }
   .dark .card-base:hover {
     border-color: rgba(232, 98, 42, 0.5);
+    border-left-color: var(--primary);
     box-shadow: 0 20px 60px -15px rgba(232, 98, 42, 0.28), 0 8px 24px -8px rgba(0, 0, 0, 0.9);
   }
 

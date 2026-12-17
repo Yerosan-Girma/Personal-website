@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef, lazy, Suspense } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { useLocation } from "react-router";
-import { LazyMotion, domMax, MotionConfig } from "motion/react";
+import { LazyMotion, domMax, MotionConfig, AnimatePresence, m } from "motion/react";
 import { ArrowUp } from "lucide-react";
 
 import { Navbar } from "../components/portfolio/Navbar";
@@ -8,6 +8,7 @@ import { AmbientField } from "../components/portfolio/AmbientField";
 import { SmoothScroll } from "../components/portfolio/SmoothScroll";
 import { CustomCursor } from "../components/portfolio/CustomCursor";
 import { InteractiveEffects } from "../components/portfolio/InteractiveEffects";
+import { ScrollProgress } from "../components/portfolio/ScrollProgress";
 import { Magnetic } from "../components/portfolio/Magnetic";
 import { Hero } from "../components/portfolio/Hero";
 import { scrollToSection, scrollToTopSmooth } from "../utils/springPhysics";
@@ -29,7 +30,6 @@ export function PortfolioPage() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
   const [quickProject, setQuickProject] = useState<Project | null>(null);
-  const progressRef = useRef<HTMLDivElement>(null);
   const { hash } = useLocation();
 
   useEffect(() => {
@@ -66,13 +66,7 @@ export function PortfolioPage() {
 
   useEffect(() => {
     const onScroll = () => {
-      const y = window.scrollY;
-      setShowTop(y > 520);
-      if (progressRef.current) {
-        const doc = document.documentElement;
-        const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
-        progressRef.current.style.transform = `scaleX(${Math.min(1, y / max)})`;
-      }
+      setShowTop(window.scrollY > 520);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -95,12 +89,7 @@ export function PortfolioPage() {
         Skip to main content
       </a>
 
-      <div
-        ref={progressRef}
-        aria-hidden="true"
-        style={{ transform: "scaleX(0)" }}
-        className="fixed top-0 left-0 right-0 h-[2px] bg-primary origin-left z-[60] pointer-events-none"
-      />
+      <ScrollProgress />
 
       <div className="relative z-[2] max-w-full overflow-x-clip">
         <Navbar
@@ -140,18 +129,28 @@ export function PortfolioPage() {
         </Suspense>
       )}
 
-          {showTop && (
-            <Magnetic strength={0.26} className="fixed bottom-5 right-5 z-40">
-              <button
-                type="button"
-                onClick={scrollToTopSmooth}
-                className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
-                aria-label="Back to top"
+          <AnimatePresence>
+            {showTop && (
+              <m.div
+                initial={{ opacity: 0, y: 12, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 12, scale: 0.9 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="fixed bottom-5 right-5 z-40"
               >
-                <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />
-              </button>
-            </Magnetic>
-          )}
+                <Magnetic strength={0.26}>
+                  <button
+                    type="button"
+                    onClick={scrollToTopSmooth}
+                    className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+                    aria-label="Back to top"
+                  >
+                    <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />
+                  </button>
+                </Magnetic>
+              </m.div>
+            )}
+          </AnimatePresence>
         </div>
       </MotionConfig>
     </LazyMotion>

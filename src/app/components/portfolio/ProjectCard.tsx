@@ -1,16 +1,17 @@
-import { Fragment, useState } from "react";
+import { useState } from "react";
 import { ExternalLink, Github, ArrowUpRight, Globe } from "lucide-react";
 import type { Project } from "../../data/projects";
 import { OptimizedPicture } from "./OptimizedPicture";
 import { TechIcon } from "./TechIcon";
-import { Reveal } from "./Reveal";
+import { ScrollReveal, SlideUp } from "./Reveal";
+import { ImageReveal } from "./ImageReveal";
 
 export function ProjectCard({
   project,
   index,
   onOpen,
   variant = "grid",
-  immediate = false,
+  eager = false,
   headingAs = "h3",
   displayNumber,
 }: {
@@ -18,7 +19,7 @@ export function ProjectCard({
   index: number;
   onOpen: () => void;
   variant?: "featured" | "grid";
-  immediate?: boolean;
+  eager?: boolean;
   headingAs?: "h2" | "h3";
   displayNumber?: number;
 }) {
@@ -30,7 +31,8 @@ export function ProjectCard({
   const displayIndex = num < 10 ? `0${num}` : `${num}`;
   const CardHeading = headingAs;
   const isContain = project.imageFit === "contain";
-  const revealDelay = (index % 4) * 80;
+  const isFlipped = variant === "featured" && index % 2 === 1;
+  const revealDelay = variant === "featured" ? (index % 3) * 70 : (index % 2) * 90;
 
   const mediaFrame = (
     <div
@@ -56,28 +58,31 @@ export function ProjectCard({
         className="block w-full relative overflow-hidden bg-surface-sunken cursor-pointer focus-visible:outline-offset-[-2px]"
         aria-label={`Inspect ${project.title} case study`}
       >
-        <div
-          className={`relative aspect-video w-full overflow-hidden ${
-            isContain ? "bg-surface-raised dark:bg-[#0b101e]" : "bg-surface-sunken"
-          }`}
-        >
-          <OptimizedPicture
-            src={activeImage}
-            alt={`${project.title} — ${labels[activeShot] ?? project.subtitle}`}
-            sizes={
-              variant === "featured"
-                ? "(max-width: 1024px) 100vw, 620px"
-                : "(max-width: 768px) 100vw, 540px"
-            }
-            loading={immediate ? "eager" : "lazy"}
-            decoding={immediate ? "sync" : "async"}
-            className={`w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              isContain
-                ? "object-contain p-2 md:group-hover/frame:scale-[1.035]"
-                : "object-cover object-top md:group-hover/frame:scale-[1.07]"
+          <ImageReveal
+            direction={variant === "featured" ? (isFlipped ? "right" : "left") : "up"}
+            delay={revealDelay + 50}
+            immediate={eager}
+            className={`relative aspect-video w-full overflow-hidden ${
+              isContain ? "bg-surface-raised dark:bg-[#0b101e]" : "bg-surface-sunken"
             }`}
-          />
-        </div>
+          >
+            <OptimizedPicture
+              src={activeImage}
+              alt={`${project.title} — ${labels[activeShot] ?? project.subtitle}`}
+              sizes={
+                variant === "featured"
+                  ? "(max-width: 1024px) 100vw, 620px"
+                  : "(max-width: 768px) 100vw, 540px"
+              }
+              loading={eager ? "eager" : "lazy"}
+              decoding={eager ? "sync" : "async"}
+              className={`w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isContain
+                  ? "object-contain p-2 md:group-hover/frame:scale-[1.035]"
+                  : "object-cover object-top md:group-hover/frame:scale-[1.07]"
+              }`}
+            />
+          </ImageReveal>
       </button>
 
       {shots.length > 1 && (
@@ -116,10 +121,8 @@ export function ProjectCard({
   );
 
   if (variant === "featured") {
-    const isFlipped = index % 2 === 1;
-
     const rowContent = (
-      <article className="project-row group rounded-2xl border border-transparent border-t-2 border-t-primary/60 border-b-border bg-surface-sunken/45 hover:bg-primary/[0.06] hover:border-primary/40 hover:shadow-[var(--shadow-elevated)] p-6 sm:p-8 transition-all duration-300 text-left">
+      <article className="project-row group rounded-2xl border border-border-strong border-l-4 border-l-primary bg-surface-sunken/45 hover:bg-primary/[0.06] hover:border-primary/50 hover:border-l-primary hover:shadow-[var(--shadow-elevated)] p-6 sm:p-8 transition-all duration-300 text-left">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
           <div className={`lg:col-span-7 ${isFlipped ? "lg:order-2" : ""}`}>{mediaFrame}</div>
 
@@ -202,8 +205,15 @@ export function ProjectCard({
       </article>
     );
 
-    if (immediate) return <Fragment>{rowContent}</Fragment>;
-    return <Reveal delay={revealDelay}>{rowContent}</Reveal>;
+    return (
+      <ScrollReveal
+        delay={revealDelay}
+        variant={isFlipped ? "slideInRight" : "slideInLeft"}
+        mobileVariant="slideInUp"
+      >
+        {rowContent}
+      </ScrollReveal>
+    );
   }
 
   const gridCard = (
@@ -291,10 +301,9 @@ export function ProjectCard({
     </article>
   );
 
-  if (immediate) return gridCard;
   return (
-    <Reveal delay={revealDelay} className="h-full">
+    <SlideUp delay={revealDelay} className="h-full">
       {gridCard}
-    </Reveal>
+    </SlideUp>
   );
 }
