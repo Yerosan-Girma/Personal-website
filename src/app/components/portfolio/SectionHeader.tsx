@@ -60,7 +60,7 @@ export function SectionHeader({
             )}
           </FadeIn>
         )}
-        <TextReveal mode="blur" delay={50} immediate={immediate}>
+        <TextReveal mode="block" delay={50} immediate={immediate}>
           <Heading className="type-section text-foreground">
             {title}
             {titleAccent && (
@@ -74,8 +74,8 @@ export function SectionHeader({
           </Heading>
         </TextReveal>
         {lead && (
-          <SlideUp delay={120} immediate={immediate}>
-            <p className="mt-3.5 type-body text-foreground/80 max-w-2xl mx-auto">{lead}</p>
+          <SlideUp delay={100} immediate={immediate}>
+            <p className="mt-3.5 type-body text-ink-secondary max-w-2xl mx-auto">{lead}</p>
           </SlideUp>
         )}
       </div>
@@ -101,7 +101,7 @@ export function SectionHeader({
       )}
 
       {(eyebrow || index) && (
-        <FadeIn immediate={immediate} className="flex items-center gap-2.5 mb-3.5 pr-16">
+        <SlideUp immediate={immediate} className="flex items-center gap-2.5 mb-3.5 pr-2 sm:pr-16">
           <span aria-hidden="true" className={`w-6 h-[2px] rounded-full ${tone.line} opacity-80 shrink-0`} />
           {index && (
             <span className="font-mono text-xs font-bold text-ink-muted tabular-nums">
@@ -114,12 +114,12 @@ export function SectionHeader({
             </span>
           )}
           {eyebrow && <span className={`type-micro ${tone.text}`}>{eyebrow}</span>}
-        </FadeIn>
+        </SlideUp>
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 lg:items-end">
         <div className={lead || action ? "lg:col-span-7" : "lg:col-span-12"}>
-          <TextReveal mode="blur" delay={60} immediate={immediate}>
+          <TextReveal mode="block" delay={60} immediate={immediate}>
             <Heading className="type-section text-foreground">
               {title}
               {titleAccent && (
@@ -137,14 +137,14 @@ export function SectionHeader({
         {(lead || action) && (
           <div className="lg:col-span-5 flex flex-col items-start lg:items-end lg:text-right gap-3">
             {lead && (
-              <SlideUp delay={130} immediate={immediate}>
-                <p className="type-body text-foreground/80 max-w-[48ch]">{lead}</p>
+              <SlideUp delay={110} immediate={immediate}>
+                <p className="type-body text-ink-secondary max-w-[48ch]">{lead}</p>
               </SlideUp>
             )}
             {action && (
-              <FadeIn delay={180} immediate={immediate}>
+              <SlideUp delay={160} immediate={immediate}>
                 {action}
-              </FadeIn>
+              </SlideUp>
             )}
           </div>
         )}

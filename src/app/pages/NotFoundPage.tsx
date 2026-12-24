@@ -26,7 +26,7 @@ export function NotFoundPage() {
 
           <Link
             to="/"
-            className="w-full h-11 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer transition-colors active:scale-[0.98]"
+            className="btn-primary w-full"
           >
             <ArrowLeft size={15} aria-hidden="true" />
             <span>Return to portfolio</span>

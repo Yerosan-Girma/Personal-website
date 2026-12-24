@@ -5,6 +5,7 @@ import { Menu, X, FileText, Command } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import { Magnetic } from "./Magnetic";
 import { scrollToSection } from "../../utils/springPhysics";
+import { acquireModalLock } from "../../utils/modalLock";
 
 interface NavbarProps {
   onOpenResume: () => void;
@@ -93,12 +94,12 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
       }
     };
     window.addEventListener("keydown", handleKeyDown);
-    document.body.style.overflow = "hidden";
+    const releaseLock = acquireModalLock();
     const firstBtn = sheetRef.current?.querySelector<HTMLElement>("button");
     firstBtn?.focus();
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
+      releaseLock();
     };
   }, [menuOpen]);
 
@@ -113,25 +114,25 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-2.5 sm:top-3 inset-x-2.5 sm:inset-x-4 lg:inset-x-6 z-50 pointer-events-none">
+      <header className="fixed top-2.5 sm:top-3 inset-x-2 sm:inset-x-4 lg:inset-x-6 z-50 pointer-events-none">
         <div className="w-full mx-auto pointer-events-auto">
           <div
-            className={`h-14 sm:h-[60px] px-4 sm:px-6 rounded-[18px] border transition-all duration-300 flex items-center justify-between gap-3 ${
+            className={`h-14 sm:h-[60px] px-3 sm:px-6 rounded-[18px] border transition-all duration-300 flex items-center justify-between gap-2 sm:gap-3 backdrop-blur-xl ${
               scrolled || menuOpen
                 ? "bg-surface border-border-strong shadow-[var(--lift-3),var(--edge-light)]"
-                : "bg-surface/92 border-border shadow-[var(--lift-2),var(--edge-light)]"
+                : "bg-surface/96 border-border shadow-[var(--lift-2),var(--edge-light)]"
             }`}
           >
             {/* Brand Mark */}
             <button
               type="button"
               onClick={() => scrollTo("home")}
-              className="inline-flex items-center gap-2.5 min-h-[44px] md:min-h-0 px-1 py-1 rounded-xl cursor-pointer group shrink-0"
+              className="inline-flex items-center gap-2 sm:gap-2.5 min-h-[44px] md:min-h-0 px-1 py-1 rounded-xl cursor-pointer group shrink-0"
             >
               <span className="w-8 h-8 rounded-lg bg-surface-raised border border-border-strong flex items-center justify-center font-mono text-xs font-bold text-foreground tracking-tight group-hover:border-primary group-hover:-rotate-3 group-hover:scale-105 transition-all duration-200">
                 YG<span className="text-primary">.</span>
               </span>
-              <span className="font-display text-[17px] font-bold text-foreground tracking-tight whitespace-nowrap">
+              <span className="font-display text-[15px] sm:text-[17px] font-bold text-foreground tracking-tight whitespace-nowrap">
                 Yerosan Girma
               </span>
               <span className="sr-only">Yerosan Girma — back to top</span>
@@ -176,7 +177,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
                 <button
                   type="button"
                   onClick={onOpenCommand}
-                  className="hidden lg:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl border border-border bg-surface-sunken/70 text-[11px] font-mono text-ink-muted hover:text-foreground hover:border-border-strong active:scale-[0.96] transition-all cursor-pointer"
+                  className="hidden lg:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl border border-border-strong bg-surface-sunken text-[11px] font-mono font-semibold text-ink-secondary hover:text-foreground hover:border-primary/50 active:scale-[0.96] transition-all cursor-pointer"
                   aria-label="Open command palette"
                   title="Command palette (Ctrl+K / Cmd+K)"
                 >
@@ -191,6 +192,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
                 <button
                   type="button"
                   onClick={onOpenResume}
+                  aria-label="View CV"
                   className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-border-strong bg-surface-raised/80 text-foreground text-xs font-mono font-bold tracking-wide hover:border-primary hover:text-primary active:scale-[0.96] transition-all cursor-pointer"
                 >
                   <FileText size={13} aria-hidden="true" />
@@ -200,7 +202,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
             </div>
 
             {/* Mobile Controls */}
-            <div className="flex md:hidden items-center gap-1.5">
+            <div className="flex md:hidden items-center gap-1.5 shrink-0">
               <ThemeToggle className="!rounded-full !w-10 !h-10" />
               <button
                 ref={toggleBtnRef}
@@ -222,17 +224,17 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
           {menuOpen && (
             <m.div
               key="mobile-menu"
-              ref={sheetRef}
               id="mobile-menu"
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="md:hidden pointer-events-auto mt-2.5 mx-auto max-w-md rounded-[18px] border border-border-strong bg-surface shadow-[var(--lift-3),var(--edge-light)] p-4 flex flex-col gap-3 max-h-[calc(100dvh-5.5rem)] overflow-y-auto"
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="md:hidden pointer-events-auto mt-2.5 mx-auto max-w-md rounded-[18px] border border-border-strong bg-surface shadow-[var(--lift-3),var(--edge-light)] p-4 max-h-[calc(100dvh-5.5rem)] overflow-y-auto"
               role="dialog"
               aria-modal="true"
               aria-label="Navigation menu"
             >
+              <div ref={sheetRef} className="flex flex-col gap-3">
               <div className="flex flex-col gap-1">
                 <button
                   type="button"
@@ -272,7 +274,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
                     setMenuOpen(false);
                     onOpenResume();
                   }}
-                  className="w-full min-h-[46px] rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-sm flex items-center justify-center gap-2 cursor-pointer active:scale-[0.97] transition-all"
+                  className="btn-primary w-full min-h-[46px] text-sm"
                 >
                   <FileText size={15} aria-hidden="true" />
                   <span>View CV</span>
@@ -297,6 +299,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
                   <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald inline-block" />
                   <span>Open to opportunities</span>
                 </div>
+              </div>
               </div>
             </m.div>
           )}

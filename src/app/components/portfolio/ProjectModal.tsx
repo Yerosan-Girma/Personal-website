@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
 import {
   ExternalLink,
@@ -12,6 +13,7 @@ import {
 import type { Project } from "../../data/projects";
 import { OptimizedPicture } from "./OptimizedPicture";
 import { TechIcon } from "./TechIcon";
+import { acquireModalLock } from "../../utils/modalLock";
 
 export function ProjectModal({
   project,
@@ -31,7 +33,7 @@ export function ProjectModal({
 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
-    document.body.style.overflow = "hidden";
+    const releaseLock = acquireModalLock();
     closeBtnRef.current?.focus();
 
     const onKey = (e: KeyboardEvent) => {
@@ -66,25 +68,25 @@ export function ProjectModal({
 
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      releaseLock();
       window.removeEventListener("keydown", onKey);
       previouslyFocused?.focus?.();
     };
   }, [onClose, images.length]);
 
-  return (
+  return createPortal(
     <LazyMotion features={domAnimation}>
       <div
-        className="fixed inset-0 z-[80] flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto"
+        className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center p-2.5 sm:p-6 overflow-y-auto"
         onClick={onClose}
       >
         <div className="fixed inset-0 bg-black/80 backdrop-blur-md" aria-hidden="true" />
         <m.div
         ref={modalRef}
-        initial={reducedMotion ? false : { opacity: 0, scale: 0.97, y: 14 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 14 }}
-        transition={{ type: "spring", stiffness: 320, damping: 28 }}
+        initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
         className="relative max-w-4xl w-full bg-surface border border-border-strong rounded-2xl overflow-hidden z-10 max-h-[92dvh] flex flex-col my-auto shadow-2xl"
         role="dialog"
         aria-modal="true"
@@ -179,7 +181,7 @@ export function ProjectModal({
             )}
           </div>
 
-          <div className="p-5 sm:p-7 space-y-6 text-left">
+          <div className="p-4 sm:p-7 space-y-5 sm:space-y-6 text-left">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-1.5">
                 <span className="font-mono text-[11px] font-bold tracking-[0.14em] uppercase text-primary">
@@ -259,13 +261,13 @@ export function ProjectModal({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-4 border-t border-border">
               {project.demo && (
                 <a
                   href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs sm:text-sm transition-colors"
+                  className="inline-flex items-center gap-2 h-10 px-4 sm:px-5 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold text-xs sm:text-sm transition-colors"
                 >
                   <span>Live Demo</span>
                   <ExternalLink size={13} aria-hidden="true" />
@@ -283,7 +285,7 @@ export function ProjectModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="ml-auto h-10 px-4 rounded-full text-ink-muted hover:text-foreground text-xs sm:text-sm font-medium cursor-pointer transition-colors"
+                className="ml-auto h-10 px-4 rounded-full text-ink-secondary hover:text-foreground text-xs sm:text-sm font-medium cursor-pointer transition-colors"
               >
                 Close
               </button>
@@ -292,6 +294,7 @@ export function ProjectModal({
         </div>
         </m.div>
       </div>
-    </LazyMotion>
+    </LazyMotion>,
+    document.body
   );
 }

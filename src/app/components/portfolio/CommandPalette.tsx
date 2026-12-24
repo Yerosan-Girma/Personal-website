@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { Command } from "cmdk";
 import { useNavigate, useLocation } from "react-router";
 import {
@@ -19,6 +20,7 @@ import { toast } from "./Toast";
 import { projects, type Project } from "../../data/projects";
 import { useTheme } from "../../context/ThemeContext";
 import { scrollToSection } from "../../utils/springPhysics";
+import { acquireModalLock } from "../../utils/modalLock";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -50,6 +52,11 @@ export function CommandPalette({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, onOpenChange]);
 
+  useEffect(() => {
+    if (!open) return;
+    return acquireModalLock();
+  }, [open]);
+
   if (!open) return null;
 
   const isHome =
@@ -78,9 +85,9 @@ export function CommandPalette({
     }
   };
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[90] flex items-start justify-center pt-[12vh] px-4"
+      className="fixed inset-0 z-[100] flex items-start justify-center pt-[10vh] sm:pt-[12vh] px-3 sm:px-4"
       onClick={() => onOpenChange(false)}
     >
       <div className="fixed inset-0 bg-black/70 backdrop-blur-sm" aria-hidden="true" />
@@ -220,6 +227,7 @@ export function CommandPalette({
           </Command.List>
         </Command>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { toast } from "./Toast";
 import { SectionHeader } from "./SectionHeader";
-import { ScrollReveal, StaggerContainer, StaggerItem } from "./Reveal";
+import { SlideUp, StaggerContainer, StaggerItem } from "./Reveal";
 import { Magnetic } from "./Magnetic";
 
 function TelegramIcon({
@@ -106,7 +106,7 @@ const contactChannels = [
 ];
 
 const inputBase =
-  "w-full px-3.5 py-2.5 min-h-[52px] rounded-xl bg-input-background border text-foreground font-medium text-sm sm:text-[15px] outline-none transition-all duration-200 placeholder:text-ink-muted";
+  "w-full px-3 sm:px-3.5 py-2.5 min-h-[48px] sm:min-h-[52px] rounded-xl bg-input-background border text-foreground font-medium text-sm sm:text-[15px] outline-none transition-all duration-200 placeholder:text-ink-muted";
 
 const inputNormal = `${inputBase} border-border focus:border-primary focus:ring-2 focus:ring-primary/20`;
 const inputError = `${inputBase} border-destructive focus:border-destructive focus:ring-2 focus:ring-destructive/20`;
@@ -319,7 +319,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative">
-      <div className="w-full mx-auto px-2.5 sm:px-4 lg:px-6 relative z-10">
+      <div className="w-full mx-auto px-2 sm:px-4 lg:px-6 relative z-10">
         <div className="section-frame">
           <SectionHeader
             index="05"
@@ -334,12 +334,8 @@ export function Contact() {
           {/* 2-Column Editorial Grid: Validated Form + Structured Contact Aside */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start text-left">
             {/* Left: Contact Form */}
-            <ScrollReveal
-              variant="slideInLeft"
-              mobileVariant="slideInUp"
-              className="lg:col-span-7"
-            >
-              <div className="rounded-[22px] border border-border-strong border-l-4 border-l-primary bg-surface p-5 sm:p-7 shadow-[var(--lift-2),var(--edge-light)]">
+            <SlideUp className="lg:col-span-7">
+              <div className="rounded-[20px] sm:rounded-[22px] border border-border-strong border-l-4 border-l-primary bg-surface p-4 sm:p-7 shadow-[var(--lift-2),var(--edge-light)]">
               <form
                 onSubmit={handleSubmit}
                 className="space-y-4"
@@ -427,7 +423,7 @@ export function Contact() {
                       setForm({ ...form, subject: e.target.value });
                       if (errors.subject) setErrors({ ...errors, subject: undefined });
                     }}
-                    placeholder="e.g. Full-stack role / project collaboration"
+                    placeholder="Role, project, or collaboration"
                     className={errors.subject ? inputError : inputNormal}
                   />
                   {errors.subject && (
@@ -542,27 +538,22 @@ export function Contact() {
                 </AnimatePresence>
               </form>
               </div>
-            </ScrollReveal>
+            </SlideUp>
 
             {/* Right: Contact Details Aside */}
-            <ScrollReveal
-              variant="slideInRight"
-              mobileVariant="slideInUp"
-              delay={80}
-              className="lg:col-span-5"
-            >
+            <SlideUp delay={80} className="lg:col-span-5">
               <aside
                 data-tilt
-                className="card-base border-l-4 border-l-primary p-6 sm:p-7 space-y-6"
+                className="card-base @container border-l-4 border-l-primary p-4 sm:p-7 space-y-5 sm:space-y-6"
               >
                 <div>
                   <h3 className="font-display text-base sm:text-lg font-bold text-foreground mb-1.5">
                     Email
                   </h3>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <a
                       href="mailto:yerosang463@gmail.com"
-                      className="font-display text-base sm:text-lg font-bold text-primary hover:underline truncate"
+                      className="font-display text-[15px] sm:text-lg font-bold text-primary hover:underline break-all"
                     >
                       yerosang463@gmail.com
                     </a>
@@ -610,13 +601,12 @@ export function Contact() {
                   </h3>
                   <StaggerContainer
                     className="flex flex-wrap items-center gap-2.5"
-                    delayChildren={0.14}
-                    staggerChildren={0.055}
+                    delayChildren={0.1}
                   >
                     {contactChannels.map((item) => {
                       const Icon = item.icon;
                       return (
-                        <StaggerItem key={item.name} variant="scale">
+                        <StaggerItem key={item.name}>
                           <Magnetic strength={0.28}>
                             <a
                               href={item.href}
@@ -635,7 +625,7 @@ export function Contact() {
                   </StaggerContainer>
                 </div>
               </aside>
-            </ScrollReveal>
+            </SlideUp>
           </div>
         </div>
       </div>

@@ -29,8 +29,8 @@ export function Footer() {
   };
 
   return (
-    <footer className="mt-8 border-t border-border py-10 sm:py-12 pb-20 lg:pb-12 relative overflow-hidden bg-surface-sunken/85">
-      <div className="w-full mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+    <footer className="mt-8 border-t border-border py-10 sm:py-12 pb-24 sm:pb-20 lg:pb-12 relative overflow-hidden bg-surface-sunken/85">
+      <div className="w-full mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
         <SlideUp className="flex flex-col md:flex-row md:items-center justify-between gap-7 mb-7 text-left">
           <div className="flex items-center gap-3.5">
             <Magnetic strength={0.26}>
@@ -47,7 +47,7 @@ export function Footer() {
               <p className="font-display font-bold text-foreground tracking-tight text-lg sm:text-xl leading-tight">
                 Yerosan Girma
               </p>
-              <p className="font-mono text-xs font-medium text-ink-muted mt-0.5 truncate">
+              <p className="font-mono text-xs font-medium text-ink-secondary mt-0.5">
                 Full-Stack Developer · Addis Ababa, Ethiopia
               </p>
             </div>
@@ -79,8 +79,8 @@ export function Footer() {
         </SlideUp>
 
         <FadeIn
-          delay={100}
-          className="pt-6 border-t border-border-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:pr-16 text-xs font-mono font-medium text-ink-muted"
+          delay={80}
+          className="pt-6 border-t border-border-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:pr-16 text-xs font-mono font-medium text-ink-secondary"
         >
           <p>© {new Date().getFullYear()} Yerosan Girma. All rights reserved.</p>
           <p>Built with React · TypeScript · Tailwind CSS · Vite</p>

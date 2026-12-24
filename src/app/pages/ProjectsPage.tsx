@@ -15,6 +15,7 @@ import { SectionHeader } from "../components/portfolio/SectionHeader";
 import { ProjectCard } from "../components/portfolio/ProjectCard";
 import { Footer } from "../components/portfolio/Footer";
 import { scrollToTopSmooth } from "../utils/springPhysics";
+import { useAnyModalOpen } from "../utils/modalLock";
 import { moreProjects, type Project } from "../data/projects";
 
 const ProjectModal = lazy(() =>
@@ -32,6 +33,7 @@ export function ProjectsPage() {
   const [showTop, setShowTop] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
+  const anyModalOpen = useAnyModalOpen();
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -66,7 +68,7 @@ export function ProjectsPage() {
     <LazyMotion features={domMax}>
       <MotionConfig reducedMotion="user">
         <div className="isolate min-h-screen bg-background text-foreground max-w-full overflow-x-clip relative flex flex-col">
-          <SmoothScroll paused={isResumeOpen || commandOpen || Boolean(selected)} />
+          <SmoothScroll paused={anyModalOpen} />
           <CustomCursor />
           <InteractiveEffects />
           <AmbientField />
@@ -88,8 +90,8 @@ export function ProjectsPage() {
 
             <main id="main-content" className="flex-1 pt-24 sm:pt-28 pb-10">
               <section className="py-4 sm:py-6 relative">
-                <div className="w-full mx-auto px-2.5 sm:px-4 lg:px-6 relative z-10">
-                  <FadeIn immediate className="px-2 sm:px-0">
+                <div className="w-full mx-auto px-2 sm:px-4 lg:px-6 relative z-10">
+                  <FadeIn immediate className="px-1 sm:px-0">
                     <Link
                       to="/#projects"
                       className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-border-strong bg-surface shadow-[var(--lift-1),var(--edge-light)] text-xs sm:text-sm font-mono font-semibold text-foreground hover:border-primary/60 hover:text-primary active:scale-[0.96] transition-all mb-6 group"
@@ -115,7 +117,7 @@ export function ProjectsPage() {
                       immediate
                     />
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                       {moreProjects.map((project, index) => (
                         <ProjectCard
                           key={project.id}
@@ -154,28 +156,26 @@ export function ProjectsPage() {
             </Suspense>
           )}
 
-          <AnimatePresence>
-            {selected && (
-              <Suspense fallback={null}>
-                <ProjectModal project={selected} onClose={() => setSelected(null)} />
-              </Suspense>
-            )}
-          </AnimatePresence>
+          {selected && (
+            <Suspense fallback={null}>
+              <ProjectModal project={selected} onClose={() => setSelected(null)} />
+            </Suspense>
+          )}
 
           <AnimatePresence>
-            {showTop && (
+            {showTop && !anyModalOpen && (
               <m.div
-                initial={{ opacity: 0, y: 12, scale: 0.9 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 12, scale: 0.9 }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 12 }}
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="fixed bottom-5 right-5 z-40"
+                className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40"
               >
                 <Magnetic strength={0.26}>
                   <button
                     type="button"
                     onClick={scrollToTopSmooth}
-                    className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+                    className="w-10 h-10 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
                     aria-label="Back to top"
                   >
                     <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />

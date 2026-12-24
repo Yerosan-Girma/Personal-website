@@ -31,6 +31,8 @@ const ACTIVE_IMAGES = [
   { key: "teamflowMyTasks", file: "teamflow-mytasks.png", widths: [480, 960] },
   { key: "teamflowCalendar", file: "teamflow-calendar.png", widths: [480, 960] },
   { key: "teamflowTeam", file: "teamflow-team.png", widths: [480, 960] },
+  { key: "certUdacity", file: "cert-udacity.jpg", widths: [480, 960] },
+  { key: "certWabiskills", file: "cert-wabiskills.jpg", widths: [480, 960] },
 ];
 
 const imports = [];

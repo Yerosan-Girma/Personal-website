@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { m } from "motion/react";
 import {
-  EASE_OUT_EXPO,
+  EASE_SMOOTH,
   Reveal,
   useAnimationProfile,
   useOnceVisible,
@@ -20,8 +20,8 @@ interface TextRevealProps {
 }
 
 /**
- * Progressive text reveal supporting coordinated block/blur entrances as well as
- * masked character-by-character and word-by-word SplitText reveals.
+ * Progressive text reveal supporting GPU-composited slide-up entrances as well as
+ * masked character and word reveals calibrated for mobile and desktop.
  */
 export function TextReveal({
   children,
@@ -42,8 +42,8 @@ export function TextReveal({
   if (mode === "chars" && typeof text === "string") {
     const chars = Array.from(text);
     const charStep = profile.reducedMotion ? 0 : profile.isMobile ? 0.02 : 0.03;
-    const baseDelay = profile.reducedMotion ? 0 : delay / 1000;
-    const duration = profile.reducedMotion ? 0 : profile.isMobile ? 0.58 : 0.85;
+    const baseDelay = profile.reducedMotion ? 0 : (profile.isMobile ? delay * 0.6 : delay) / 1000;
+    const duration = profile.duration;
     const Tag = as;
 
     return (
@@ -59,12 +59,12 @@ export function TextReveal({
               className="split-text__mask pb-[0.06em] -mb-[0.06em]"
             >
               <m.span
-                initial={profile.reducedMotion ? false : { y: "100%", opacity: 0.001 }}
-                animate={visible ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0.001 }}
+                initial={profile.reducedMotion ? false : { y: profile.yOffset, opacity: 0 }}
+                animate={visible ? { y: 0, opacity: 1 } : { y: profile.yOffset, opacity: 0 }}
                 transition={{
                   duration,
                   delay: baseDelay + idx * charStep,
-                  ease: EASE_OUT_EXPO,
+                  ease: EASE_SMOOTH,
                 }}
                 className="split-text__unit"
               >
@@ -79,9 +79,9 @@ export function TextReveal({
 
   if (mode === "words" && typeof text === "string") {
     const words = text.trim().split(/\s+/);
-    const wordStep = profile.reducedMotion ? 0 : profile.isMobile ? 0.035 : 0.055;
-    const baseDelay = profile.reducedMotion ? 0 : delay / 1000;
-    const duration = profile.reducedMotion ? 0 : profile.isMobile ? 0.58 : 0.85;
+    const wordStep = profile.reducedMotion ? 0 : profile.isMobile ? 0.04 : 0.06;
+    const baseDelay = profile.reducedMotion ? 0 : (profile.isMobile ? delay * 0.6 : delay) / 1000;
+    const duration = profile.duration;
     const Tag = as;
 
     return (
@@ -93,12 +93,12 @@ export function TextReveal({
             className="split-text__mask pb-[0.06em] -mb-[0.06em]"
           >
             <m.span
-              initial={profile.reducedMotion ? false : { y: "100%", opacity: 0.001 }}
-              animate={visible ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0.001 }}
+              initial={profile.reducedMotion ? false : { y: profile.yOffset, opacity: 0 }}
+              animate={visible ? { y: 0, opacity: 1 } : { y: profile.yOffset, opacity: 0 }}
               transition={{
                 duration,
                 delay: baseDelay + idx * wordStep,
-                ease: EASE_OUT_EXPO,
+                ease: EASE_SMOOTH,
               }}
               className="split-text__unit"
             >
@@ -111,7 +111,7 @@ export function TextReveal({
     );
   }
 
-  const effectiveVariant: RevealVariant = mode === "blur" ? "blurScaleIn" : variant;
+  const effectiveVariant: RevealVariant = mode === "blur" ? "slideInUp" : variant;
 
   return (
     <Reveal

@@ -1,10 +1,9 @@
 import { useState, lazy, Suspense } from "react";
 import { Link } from "react-router";
-import { AnimatePresence } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 import { ProjectCard } from "./ProjectCard";
-import { FadeIn, ScrollReveal, SlideUp } from "./Reveal";
+import { SlideUp } from "./Reveal";
 import { TextReveal } from "./TextReveal";
 import { Magnetic } from "./Magnetic";
 import { featuredProjects, moreProjects, type Project } from "../../data/projects";
@@ -18,7 +17,7 @@ export function Projects() {
 
   return (
     <section id="projects" className="relative">
-      <div className="w-full mx-auto px-2.5 sm:px-4 lg:px-6 relative z-10">
+      <div className="w-full mx-auto px-2 sm:px-4 lg:px-6 relative z-10">
         <div className="section-frame">
           <SectionHeader
             index="03"
@@ -31,7 +30,7 @@ export function Projects() {
           />
 
           {/* Flagship featured showcase rows — exact order preserved */}
-          <div className="space-y-6 sm:space-y-8">
+          <div className="space-y-5 sm:space-y-8">
             {featuredProjects.map((p, i) => (
               <ProjectCard
                 key={p.id}
@@ -45,20 +44,16 @@ export function Projects() {
           </div>
 
           {/* More Work Grid — all 4 remaining full-stack builds showcased directly */}
-          <div className="mt-12 sm:mt-16 pt-10 sm:pt-12 border-t border-border">
+          <div className="mt-10 sm:mt-16 pt-8 sm:pt-12 border-t border-border">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 text-left">
               <div>
-                <div className="flex items-center gap-2.5 mb-2">
-                  <ScrollReveal variant="widthExpand" delay={20}>
-                    <span aria-hidden="true" className="block w-5 h-[1.5px] bg-accent-violet" />
-                  </ScrollReveal>
-                  <FadeIn delay={50}>
-                    <p className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-accent-violet">
-                      More Work · {moreProjects.length} Projects
-                    </p>
-                  </FadeIn>
-                </div>
-                <TextReveal mode="blur" delay={70}>
+                <SlideUp delay={20} className="flex items-center gap-2.5 mb-2">
+                  <span aria-hidden="true" className="block w-5 h-[1.5px] bg-accent-violet" />
+                  <p className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-accent-violet">
+                    More Work · {moreProjects.length} Projects
+                  </p>
+                </SlideUp>
+                <TextReveal mode="block" delay={70}>
                   <h3 className="type-sub text-foreground">
                     Apps, platforms &amp;{" "}
                     <span className="font-bold text-accent-violet">
@@ -74,7 +69,7 @@ export function Projects() {
                 </SlideUp>
               </div>
 
-              <FadeIn delay={150} className="w-full sm:w-auto shrink-0">
+              <SlideUp delay={150} className="w-full sm:w-auto shrink-0">
                 <Magnetic strength={0.22} className="w-full sm:w-auto shrink-0">
                   <Link
                     to="/projects"
@@ -88,10 +83,10 @@ export function Projects() {
                     />
                   </Link>
                 </Magnetic>
-              </FadeIn>
+              </SlideUp>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
               {moreProjects.map((p, i) => (
                 <ProjectCard
                   key={p.id}
@@ -107,13 +102,11 @@ export function Projects() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {selected && (
-          <Suspense fallback={null}>
-            <ProjectModal project={selected} onClose={() => setSelected(null)} />
-          </Suspense>
-        )}
-      </AnimatePresence>
+      {selected && (
+        <Suspense fallback={null}>
+          <ProjectModal project={selected} onClose={() => setSelected(null)} />
+        </Suspense>
+      )}
     </section>
   );
 }

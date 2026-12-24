@@ -104,6 +104,16 @@ import teamflowTeam_webp_480 from "../../assets/optimized/teamflow-team-480w.web
 import teamflowTeam_avif_960 from "../../assets/optimized/teamflow-team-960w.avif";
 import teamflowTeam_webp_960 from "../../assets/optimized/teamflow-team-960w.webp";
 import teamflowTeam_orig from "../components/image/teamflow-team.png";
+import certUdacity_avif_480 from "../../assets/optimized/cert-udacity-480w.avif";
+import certUdacity_webp_480 from "../../assets/optimized/cert-udacity-480w.webp";
+import certUdacity_avif_960 from "../../assets/optimized/cert-udacity-960w.avif";
+import certUdacity_webp_960 from "../../assets/optimized/cert-udacity-960w.webp";
+import certUdacity_orig from "../components/image/cert-udacity.jpg";
+import certWabiskills_avif_480 from "../../assets/optimized/cert-wabiskills-480w.avif";
+import certWabiskills_webp_480 from "../../assets/optimized/cert-wabiskills-480w.webp";
+import certWabiskills_avif_960 from "../../assets/optimized/cert-wabiskills-960w.avif";
+import certWabiskills_webp_960 from "../../assets/optimized/cert-wabiskills-960w.webp";
+import certWabiskills_orig from "../components/image/cert-wabiskills.jpg";
 
 export interface OptimizedImageAsset {
   src: string;
@@ -282,6 +292,22 @@ export const optimizedImages = {
     width: 758,
     height: 369,
     blurDataUrl: "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoUAAoAPu1iqk2ppaQiMAgBMB2JZQCdACIj+Gz0aLvA/4AA/uwAOiblN+Nktyg9tAYVnkMUwpJeprfN1o+QVK0DKZFrXCwAAAA=",
+  },
+  "cert-udacity.jpg": {
+    src: certUdacity_orig,
+    avifSrcSet: `${certUdacity_avif_480} 480w, ${certUdacity_avif_960} 960w`,
+    webpSrcSet: `${certUdacity_webp_480} 480w, ${certUdacity_webp_960} 960w`,
+    width: 2100,
+    height: 1623,
+    blurDataUrl: "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoUAA8APu1kq04ppaQiMAgBMB2JZwAAXg7AZzLvTTm+wAD+4mqwi/qSDVMpZZY4iExxBynTZH/5h2GnPCuzgKsIp/v1OtHttYfeLgAA",
+  },
+  "cert-wabiskills.jpg": {
+    src: certWabiskills_orig,
+    avifSrcSet: `${certWabiskills_avif_480} 480w, ${certWabiskills_avif_960} 960w`,
+    webpSrcSet: `${certWabiskills_webp_480} 480w, ${certWabiskills_webp_960} 960w`,
+    width: 2100,
+    height: 1485,
+    blurDataUrl: "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwAwCdASoUAA4APu1Ct1apoqakGAEwHYlkAL9GIAB7ue3+3/aMeqwAAP7YbkbprhZlHDE+7qUph+9bsz8Cu1ZfgGBRXYM2nBXeenw5eXp0VQBkYZc0kgbW8C2D2xH1+rLiigWX/PXiAqOW9GsWsrnJMHDEIOyGehbwnJ0Lnqe2KoAA",
   }
 } as const satisfies Record<string, OptimizedImageAsset>;
 

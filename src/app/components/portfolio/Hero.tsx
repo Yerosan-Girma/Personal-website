@@ -81,7 +81,7 @@ export function Hero({ onOpenResume }: HeroProps) {
     <>
       <section
         id="home"
-        className="relative flex flex-col justify-center pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-32 lg:pb-24 min-h-[100dvh] overflow-hidden"
+        className="relative flex flex-col justify-center pt-22 pb-10 sm:pt-32 sm:pb-20 lg:pt-32 lg:pb-24 min-h-[100dvh] overflow-hidden"
       >
         {/* Architectural 3D perspective floor grid + ambient orbs + pointer radial spotlight */}
         <ParallaxSection
@@ -104,18 +104,21 @@ export function Hero({ onOpenResume }: HeroProps) {
             {/* Editorial copy column with a coordinated entrance */}
             <div className="min-w-0 lg:col-span-7 flex flex-col items-start text-left">
               {/* Animated Greeting + Role Eyebrow */}
-              <FadeIn immediate delay={20} className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-5">
+              <SlideUp immediate delay={20} className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-4 sm:mb-5">
                 <GreetingCycle />
                 <span aria-hidden="true" className="text-ink-muted">
                   —
                 </span>
-                <span className="min-w-0 max-w-full font-mono text-xs font-bold tracking-[0.16em] uppercase text-primary">
+                <span className="min-w-0 max-w-full font-mono text-[11px] sm:text-xs font-bold tracking-[0.14em] sm:tracking-[0.16em] uppercase text-primary">
                   Full-Stack Developer · Software Engineering
                 </span>
-              </FadeIn>
+              </SlideUp>
 
-              {/* Monumental unified geometric display name with per-character SplitText reveal */}
-              <h1 className="type-display text-foreground mb-5">
+              {/* Monumental unified geometric display name with crisp staggered reveal */}
+              <h1
+                aria-label="Yerosan Girma"
+                className="type-display text-foreground mb-4 sm:mb-5"
+              >
                 <span className="block pb-0.5">
                   <TextReveal
                     text="Yerosan"
@@ -130,7 +133,7 @@ export function Hero({ onOpenResume }: HeroProps) {
                     text="Girma"
                     mode="chars"
                     as="span"
-                    delay={140}
+                    delay={100}
                     immediate
                     className="hero-name-outline block font-bold"
                   />
@@ -138,16 +141,16 @@ export function Hero({ onOpenResume }: HeroProps) {
               </h1>
 
               {/* Sharpened engineering headline */}
-              <SlideUp immediate delay={180} distance={16}>
-                <p className="text-xl sm:text-2xl lg:text-[26px] font-display font-bold text-foreground tracking-tight leading-[1.28] mb-3.5 max-w-[36ch]">
+              <SlideUp immediate delay={140}>
+                <p className="text-lg sm:text-2xl lg:text-[26px] font-display font-bold text-foreground tracking-tight leading-[1.28] mb-3 max-w-[36ch]">
                   I build full-stack web products engineered for{" "}
-                  <span className="text-foreground/80 font-semibold">speed, clarity, and real-world use.</span>
+                  <span className="text-ink-secondary font-semibold">speed, clarity, and real-world use.</span>
                 </p>
               </SlideUp>
 
               {/* Concise factual portfolio introduction */}
-              <SlideUp immediate delay={220} distance={16}>
-                <p className="type-body text-ink-secondary mb-7 max-w-[58ch]">
+              <SlideUp immediate delay={200}>
+                <p className="type-body text-ink-secondary mb-6 sm:mb-7 max-w-[58ch]">
                   B.Sc. Software Engineering student in Addis Ababa shipping React, TypeScript, Node.js,
                   and PostgreSQL/MongoDB platforms across{" "}
                   <strong className="font-bold text-foreground">Kiray Bet</strong>,{" "}
@@ -158,8 +161,8 @@ export function Hero({ onOpenResume }: HeroProps) {
               </SlideUp>
 
               {/* Primary & Secondary CTAs */}
-              <SlideUp immediate delay={280} distance={14} className="w-full sm:w-auto">
-                <div className="flex flex-wrap items-center gap-3 mb-7 w-full sm:w-auto">
+              <SlideUp immediate delay={260} className="w-full sm:w-auto">
+                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-6 sm:mb-7 w-full sm:w-auto">
                   <Magnetic strength={0.26} className="w-full sm:w-auto">
                     <button
                       type="button"
@@ -201,9 +204,8 @@ export function Hero({ onOpenResume }: HeroProps) {
               <StaggerContainer
                 as="dl"
                 immediate
-                delayChildren={0.32}
-                staggerChildren={0.07}
-                className="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-start gap-x-8 gap-y-4 pt-5 border-t border-border w-full max-w-2xl mb-6"
+                delayChildren={0.28}
+                className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-start gap-x-4 sm:gap-x-8 gap-y-3 sm:gap-y-4 pt-4 sm:pt-5 border-t border-border w-full max-w-2xl mb-5 sm:mb-6"
               >
                 <StaggerItem>
                   <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">
@@ -234,18 +236,17 @@ export function Hero({ onOpenResume }: HeroProps) {
               {/* Circular Social Controls */}
               <StaggerContainer
                 immediate
-                delayChildren={0.38}
-                staggerChildren={0.055}
+                delayChildren={0.34}
                 className="flex flex-wrap items-center gap-2.5"
               >
                 {socials.map((s) => (
-                  <StaggerItem key={s.label} variant="scale">
+                  <StaggerItem key={s.label}>
                     <Magnetic strength={0.28}>
                       <a
                         href={s.href}
                         target={s.href.startsWith("mailto:") ? undefined : "_blank"}
                         rel={s.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                        className="w-10 h-10 rounded-full border border-border bg-surface/85 flex items-center justify-center text-ink-secondary hover:text-primary hover:border-primary/60 hover:-translate-y-0.5 active:scale-[0.95] transition-all cursor-pointer shrink-0"
+                        className="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-border bg-surface/85 flex items-center justify-center text-ink-secondary hover:text-primary hover:border-primary/60 hover:-translate-y-0.5 active:scale-[0.95] transition-all cursor-pointer shrink-0"
                         aria-label={s.label}
                       >
                         <s.icon size={16} aria-hidden="true" />
@@ -256,17 +257,16 @@ export function Hero({ onOpenResume }: HeroProps) {
               </StaggerContainer>
             </div>
 
-            {/* Clean full-height Profile Portrait Panel — spatial offset backing + 3D tilt */}
+            {/* Clean full-height Profile Portrait Panel — spatial offset backing + subtle reveal */}
             <div className="min-w-0 lg:col-span-5 relative flex items-stretch justify-center lg:justify-end">
               <ScrollReveal
                 immediate
-                variant="scale"
                 delay={100}
                 className="hero-portrait-stage w-full flex items-stretch justify-center lg:justify-end"
               >
                 <div
                   data-tilt
-                  className="portrait-monolith relative z-10 w-full aspect-[4/5] sm:aspect-[4/4.4] lg:aspect-auto lg:h-[calc(100svh-8.5rem)] lg:min-h-[520px] lg:max-h-[820px] border border-border-strong"
+                  className="portrait-monolith relative z-10 w-full aspect-[4/4.2] sm:aspect-[4/4.4] lg:aspect-auto lg:h-[calc(100svh-8.5rem)] lg:min-h-[520px] lg:max-h-[820px] border border-border-strong"
                 >
                   <BeamBorder
                     colorFrom="var(--primary)"
@@ -313,12 +313,12 @@ export function Hero({ onOpenResume }: HeroProps) {
       <FadeIn delay={60}>
         <div
           aria-hidden="true"
-          className="marquee-track border-y border-border bg-surface py-4 overflow-hidden select-none"
+          className="marquee-track border-y border-border bg-surface py-3 sm:py-4 overflow-hidden select-none"
         >
-          <div className="animate-marquee flex items-center gap-10 w-max">
+          <div className="animate-marquee flex items-center gap-8 sm:gap-10 w-max">
             {[...marqueeItems, ...marqueeItems].map((item, idx) => (
-              <div key={`${item}-${idx}`} className="flex items-center gap-10 shrink-0">
-                <span className="font-display text-base sm:text-[19px] font-bold tracking-tight text-foreground/90">
+              <div key={`${item}-${idx}`} className="flex items-center gap-8 sm:gap-10 shrink-0">
+                <span className="font-display text-sm sm:text-[19px] font-bold tracking-tight text-foreground">
                   {item}
                 </span>
                 <span

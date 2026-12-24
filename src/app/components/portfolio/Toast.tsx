@@ -49,7 +49,7 @@ export function ToastViewport() {
 
   return (
     <div
-      className="fixed bottom-5 right-5 z-[110] flex flex-col gap-2 max-w-xs w-full pointer-events-none"
+      className="fixed bottom-4 inset-x-3 sm:inset-x-auto sm:bottom-5 sm:right-5 z-[110] flex flex-col gap-2 sm:max-w-xs sm:w-full pointer-events-none"
       aria-live="polite"
       role="status"
     >

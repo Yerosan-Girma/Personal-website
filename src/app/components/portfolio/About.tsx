@@ -9,7 +9,7 @@ import {
   Award,
 } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
-import { FadeIn, ScrollReveal, SlideUp, StaggerContainer, StaggerItem } from "./Reveal";
+import { SlideUp, StaggerContainer, StaggerItem } from "./Reveal";
 import { CountUp } from "./CountUp";
 import { Magnetic } from "./Magnetic";
 import { projects } from "../../data/projects";
@@ -110,7 +110,7 @@ export function About() {
 
   return (
     <section id="about" className="relative">
-      <div className="w-full mx-auto px-2.5 sm:px-4 lg:px-6 relative z-10">
+      <div className="w-full mx-auto px-2 sm:px-4 lg:px-6 relative z-10">
         <div className="section-frame">
           <SectionHeader
             index="01"
@@ -123,52 +123,47 @@ export function About() {
           />
 
           {/* Editorial Bio + Summary Strip */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pb-10 sm:pb-12 border-b border-border">
-            <ScrollReveal
-              variant="slideInLeft"
-              mobileVariant="slideInUp"
-              className="lg:col-span-8 max-w-[64ch] border-l-2 border-primary/40 pl-5 sm:pl-7 text-left"
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 pb-8 sm:pb-12 border-b border-border">
+            <SlideUp
+              className="lg:col-span-8 max-w-[64ch] border-l-2 border-primary/40 pl-4 sm:pl-7 text-left"
             >
-              <StaggerContainer className="space-y-5" delayChildren={0.05} staggerChildren={0.09}>
+              <StaggerContainer className="space-y-4 sm:space-y-5" delayChildren={0.04}>
                 {bioParagraphs.map((paragraph, idx) => (
-                  <StaggerItem key={idx} variant="slideInUp">
-                    <p className="font-sans text-[16px] sm:text-[17.5px] font-medium text-ink-secondary leading-[1.78]">
+                  <StaggerItem key={idx}>
+                    <p className="font-sans text-[15.5px] sm:text-[17.5px] font-medium text-ink-secondary leading-[1.74] sm:leading-[1.78]">
                       {paragraph}
                     </p>
                   </StaggerItem>
                 ))}
               </StaggerContainer>
-            </ScrollReveal>
+            </SlideUp>
 
-            <ScrollReveal
-              variant="slideInRight"
-              mobileVariant="slideInUp"
+            <SlideUp
               delay={80}
               className="lg:col-span-4 flex flex-col justify-between gap-5"
             >
               {/* Compact factual stats cards — full labels visible on all screens */}
               <StaggerContainer
-                className="flex flex-wrap lg:flex-col gap-2.5"
-                delayChildren={0.08}
-                staggerChildren={0.065}
+                className="grid grid-cols-3 lg:flex lg:flex-col gap-2 sm:gap-2.5"
+                delayChildren={0.06}
               >
                 {summaryItems.map((stat) => {
                   const StatIcon = stat.icon;
                   return (
-                    <StaggerItem key={stat.label} variant="scale" className="flex-1 min-w-[118px] lg:flex-none">
+                    <StaggerItem key={stat.label} className="@container min-w-0 lg:flex-none">
                       <button
                         type="button"
                         onClick={stat.onClick}
                         data-tilt
-                        className="group w-full flex items-center justify-between gap-2.5 px-3.5 sm:px-4 py-3.5 rounded-2xl border border-border-strong border-l-4 border-l-primary bg-surface-sunken/90 shadow-[var(--lift-1),var(--edge-light)] hover:bg-surface-raised/80 hover:border-primary/50 hover:border-l-primary hover:shadow-[var(--lift-2),var(--edge-light)] hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer text-left"
+                        className="group w-full flex flex-col @xs:flex-row sm:flex-row items-start @xs:items-center sm:items-center justify-between gap-1 sm:gap-2.5 px-2.5 py-2.5 sm:px-4 sm:py-3.5 rounded-2xl border border-border-strong border-l-4 border-l-primary bg-surface-sunken/90 shadow-[var(--lift-1),var(--edge-light)] hover:bg-surface-raised/80 hover:border-primary/50 hover:border-l-primary hover:shadow-[var(--lift-2),var(--edge-light)] hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer text-left h-full"
                       >
-                        <div className="flex items-center gap-2 min-w-0">
+                        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                           <StatIcon
-                            size={15}
+                            size={14}
                             className={`${stat.iconClass} shrink-0`}
                             aria-hidden="true"
                           />
-                          <span className="text-xs sm:text-sm font-semibold text-ink-secondary group-hover:text-foreground transition-colors whitespace-nowrap">
+                          <span className="text-[10.5px] sm:text-sm font-semibold text-ink-secondary group-hover:text-foreground transition-colors whitespace-nowrap">
                             {stat.label}
                           </span>
                         </div>
@@ -182,7 +177,7 @@ export function About() {
               </StaggerContainer>
 
               {/* Action buttons */}
-              <SlideUp delay={160} className="flex flex-col sm:flex-row lg:flex-col gap-2.5">
+              <SlideUp delay={140} className="flex flex-col sm:flex-row lg:flex-col gap-2.5">
                 <Magnetic strength={0.22} className="sm:flex-1 lg:flex-none">
                   <button
                     type="button"
@@ -201,40 +196,33 @@ export function About() {
                   Get in touch
                 </button>
               </SlideUp>
-            </ScrollReveal>
+            </SlideUp>
           </div>
 
           {/* What I focus on — Clean Architectural Working Approach Grid */}
-          <div id="about-focus" className="pt-10 sm:pt-12 text-left">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div id="about-focus" className="pt-8 sm:pt-12 text-left">
+            <SlideUp className="flex flex-wrap items-center justify-between gap-3 mb-6">
               <div className="flex items-center gap-2.5">
-                <ScrollReveal variant="widthExpand" delay={20}>
-                  <span aria-hidden="true" className="block w-5 h-[1.5px] bg-primary" />
-                </ScrollReveal>
-                <FadeIn delay={60}>
-                  <h3 className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-primary">
-                    What I focus on
-                  </h3>
-                </FadeIn>
+                <span aria-hidden="true" className="block w-5 h-[1.5px] bg-primary" />
+                <h3 className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-primary">
+                  What I focus on
+                </h3>
               </div>
-              <FadeIn delay={100}>
-                <span className="font-mono text-xs text-ink-muted tabular-nums">
-                  0{pillars.length} Engineering Pillars
-                </span>
-              </FadeIn>
-            </div>
+              <span className="font-mono text-xs text-ink-muted tabular-nums">
+                0{pillars.length} Engineering Pillars
+              </span>
+            </SlideUp>
 
             <StaggerContainer
               className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"
-              staggerChildren={0.08}
             >
               {pillars.map((p, i) => {
                 const Icon = p.icon;
                 return (
-                  <StaggerItem key={p.title} variant="slideInUp" className="h-full">
+                  <StaggerItem key={p.title} className="h-full">
                     <article
                       data-tilt
-                      className="group card-base overflow-hidden h-full p-6 sm:p-7 flex flex-col justify-between"
+                      className="group @container card-base overflow-hidden h-full p-4 sm:p-6 lg:p-7 flex flex-col justify-between"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-3 mb-4">
@@ -254,11 +242,11 @@ export function About() {
                         <p className="text-sm text-ink-secondary leading-relaxed">{p.desc}</p>
                       </div>
 
-                      <div className="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-border-subtle">
+                      <div className="flex flex-wrap gap-1.5 mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-border-subtle">
                         {p.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="px-2.5 py-0.5 rounded-full border border-border bg-surface-sunken font-mono text-[11px] font-medium text-ink-muted"
+                            className="px-2.5 py-0.5 rounded-full border border-border bg-surface-sunken font-mono text-[11px] font-medium text-ink-secondary"
                           >
                             {tag}
                           </span>

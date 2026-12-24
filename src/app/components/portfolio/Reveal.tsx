@@ -1,8 +1,26 @@
 import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
 import { m, useReducedMotion, type TargetAndTransition } from "motion/react";
 
-export const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
+export const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
 export const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
+
+export const ANIMATION_SETTINGS = {
+  mobile: {
+    yOffset: 12,
+    duration: 0.35,
+    staggerDelay: 0.06,
+  },
+  tablet: {
+    yOffset: 18,
+    duration: 0.42,
+    staggerDelay: 0.08,
+  },
+  desktop: {
+    yOffset: 24,
+    duration: 0.5,
+    staggerDelay: 0.1,
+  },
+} as const;
 
 export type RevealVariant =
   | "slideInUp"
@@ -45,7 +63,7 @@ function readViewportMatches() {
   };
 }
 
-/** Reactive viewport & motion profile so animations adapt cleanly across desktop, tablet, and mobile. */
+/** Reactive viewport & motion profile calibrated for mobile (12px/350ms/60ms) and desktop (24px/500ms/100ms). */
 export function useAnimationProfile(): AnimationProfile {
   const reducedMotion = useReducedMotion() ?? false;
   const [vp, setVp] = useState(readViewportMatches);
@@ -66,11 +84,18 @@ export function useAnimationProfile(): AnimationProfile {
     return () => queries.forEach((mq) => mq.removeEventListener("change", sync));
   }, []);
 
-  const yOffset = reducedMotion ? 0 : vp.isMobile ? 14 : vp.isTablet ? 18 : 24;
-  const xOffset = reducedMotion ? 0 : vp.isMobile ? 12 : vp.isTablet ? 20 : 28;
-  const duration = reducedMotion ? 0 : vp.isMobile ? 0.46 : vp.isTablet ? 0.56 : 0.66;
-  const staggerDelay = reducedMotion ? 0 : vp.isMobile ? 0.045 : vp.isTablet ? 0.06 : 0.08;
-  const allowBlur = !reducedMotion && !vp.isMobile && !vp.isTouch;
+  const tier =
+    vp.isMobile || vp.isTouch
+      ? ANIMATION_SETTINGS.mobile
+      : vp.isTablet
+        ? ANIMATION_SETTINGS.tablet
+        : ANIMATION_SETTINGS.desktop;
+
+  const yOffset = reducedMotion ? 0 : tier.yOffset;
+  const xOffset = 0;
+  const duration = reducedMotion ? 0 : tier.duration;
+  const staggerDelay = reducedMotion ? 0 : tier.staggerDelay;
+  const allowBlur = false;
   const allowParallax = !reducedMotion && !vp.isMobile && !vp.isTouch && !vp.isShortViewport;
 
   return {
@@ -139,8 +164,8 @@ export interface UseOnceVisibleOptions {
 }
 
 /**
- * Reusable viewport detection hook built on IntersectionObserver with a shared
- * rAF scroll/resize/orientationchange fallback so elements never remain hidden.
+ * Viewport detection hook using IntersectionObserver + rAF scroll fallback + safety timeout
+ * so scroll-triggered elements animate once and never remain stuck invisible.
  */
 export function useOnceVisible<T extends HTMLElement = HTMLDivElement>({
   reducedMotion = false,
@@ -155,18 +180,24 @@ export function useOnceVisible<T extends HTMLElement = HTMLDivElement>({
     const element = ref.current;
     if (!element) return;
 
-    if (reducedMotion || immediate || typeof window === "undefined" || !("IntersectionObserver" in window)) {
+    if (
+      reducedMotion ||
+      immediate ||
+      typeof window === "undefined" ||
+      !("IntersectionObserver" in window)
+    ) {
       setVisible(true);
       return;
     }
-
-    const isShort = window.innerHeight <= 520 || window.innerWidth < 640;
 
     const isWithinOrAboveViewport = () => {
       const rect = element.getBoundingClientRect();
       if (rect.width === 0 && rect.height === 0) return false;
       const vh = window.innerHeight || document.documentElement.clientHeight;
-      return rect.top <= vh * 0.96;
+      const atBottom =
+        window.scrollY + vh >= (document.documentElement.scrollHeight || 0) - 40;
+      if (atBottom && rect.top <= vh + 240) return true;
+      return rect.top <= vh * 1.08 && rect.bottom >= -40;
     };
 
     if (isWithinOrAboveViewport()) {
@@ -188,13 +219,16 @@ export function useOnceVisible<T extends HTMLElement = HTMLDivElement>({
 
     observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting || entry.boundingClientRect.top <= (window.innerHeight || 0) * 0.96) {
+        if (
+          entry.isIntersecting ||
+          entry.boundingClientRect.top <= (window.innerHeight || 0) * 1.08
+        ) {
           reveal();
         }
       },
       {
-        threshold: threshold ?? (isShort ? 0.01 : 0.05),
-        rootMargin: rootMargin ?? (isShort ? "0px 0px -1% 0px" : "0px 0px -5% 0px"),
+        threshold: threshold ?? 0.01,
+        rootMargin: rootMargin ?? "80px 0px 80px 0px",
       }
     );
 
@@ -205,7 +239,14 @@ export function useOnceVisible<T extends HTMLElement = HTMLDivElement>({
       return true;
     });
 
+    const safetyTimer = window.setTimeout(() => {
+      if (!revealed && isWithinOrAboveViewport()) {
+        reveal();
+      }
+    }, 650);
+
     return () => {
+      window.clearTimeout(safetyTimer);
       observer?.disconnect();
       unregisterScrollCheck();
     };
@@ -219,57 +260,36 @@ function getVariantStates(
   profile: AnimationProfile,
   customDistance?: number
 ): { hidden: TargetAndTransition; shown: TargetAndTransition } {
-  const yDist = customDistance ?? profile.yOffset;
-  const xDist = customDistance ?? profile.xOffset;
-
-  switch (variant) {
-    case "slideInUp":
-      return {
-        hidden: { opacity: 0, y: yDist },
-        shown: { opacity: 1, y: 0 },
-      };
-    case "slideInDown":
-      return {
-        hidden: { opacity: 0, y: -yDist },
-        shown: { opacity: 1, y: 0 },
-      };
-    case "slideInLeft":
-      return {
-        hidden: { opacity: 0, x: -xDist },
-        shown: { opacity: 1, x: 0 },
-      };
-    case "slideInRight":
-      return {
-        hidden: { opacity: 0, x: xDist },
-        shown: { opacity: 1, x: 0 },
-      };
-    case "fade":
-      return {
-        hidden: { opacity: 0 },
-        shown: { opacity: 1 },
-      };
-    case "scale":
-      return {
-        hidden: { opacity: 0, scale: profile.isMobile ? 0.98 : 0.96, y: profile.isMobile ? 10 : 12 },
-        shown: { opacity: 1, scale: 1, y: 0 },
-      };
-    case "blurScaleIn":
-      if (profile.allowBlur) {
-        return {
-          hidden: { opacity: 0, scale: 0.96, y: 14, filter: "blur(8px)" },
-          shown: { opacity: 1, scale: 1, y: 0, filter: "blur(0px)" },
-        };
-      }
-      return {
-        hidden: { opacity: 0, scale: 0.98, y: 12 },
-        shown: { opacity: 1, scale: 1, y: 0 },
-      };
-    case "widthExpand":
-      return {
-        hidden: { opacity: 0, clipPath: "inset(0 100% 0 0)" },
-        shown: { opacity: 1, clipPath: "inset(0 0% 0 0)" },
-      };
+  if (profile.reducedMotion) {
+    return {
+      hidden: { opacity: 1, y: 0 },
+      shown: { opacity: 1, y: 0 },
+    };
   }
+
+  const yDist =
+    customDistance != null
+      ? Math.min(customDistance, profile.yOffset)
+      : profile.yOffset;
+
+  if (variant === "fade") {
+    return {
+      hidden: { opacity: 0 },
+      shown: { opacity: 1 },
+    };
+  }
+
+  if (variant === "slideInDown") {
+    return {
+      hidden: { opacity: 0, y: -Math.min(yDist, 12) },
+      shown: { opacity: 1, y: 0 },
+    };
+  }
+
+  return {
+    hidden: { opacity: 0, y: yDist },
+    shown: { opacity: 1, y: 0 },
+  };
 }
 
 export interface RevealProps {
@@ -294,7 +314,7 @@ const motionElements: Record<NonNullable<RevealProps["as"]>, ElementType> = {
   aside: m.aside,
 };
 
-/** Reveals an element once as it enters the viewport, adapting distance and timing by device. */
+/** GPU-composited Fade-In & Slide-Up reveal calibrated per device tier and executed once. */
 export function ScrollReveal({
   children,
   className = "",
@@ -320,10 +340,11 @@ export function ScrollReveal({
   const effectiveDuration = profile.reducedMotion ? 0 : (duration ?? profile.duration);
   const effectiveDelay = profile.reducedMotion
     ? 0
-    : (profile.isMobile ? Math.min(delay, 180) * 0.75 : delay) / 1000;
+    : (profile.isMobile || profile.isTouch
+        ? Math.min(delay * 0.6, 220)
+        : Math.min(delay, 360)) / 1000;
 
   const MotionTag = motionElements[as];
-  const originClass = activeVariant === "widthExpand" ? "origin-left" : "";
 
   return (
     <MotionTag
@@ -335,12 +356,12 @@ export function ScrollReveal({
       transition={{
         duration: effectiveDuration,
         delay: effectiveDelay,
-        ease: activeVariant === "blurScaleIn" || activeVariant === "widthExpand" ? EASE_OUT_EXPO : EASE_SMOOTH,
+        ease: EASE_SMOOTH,
       }}
       onAnimationComplete={() => {
         if (visible && !settled) setSettled(true);
       }}
-      className={`reveal-item ${originClass} ${className}`.trim()}
+      className={`reveal-item ${className}`.trim()}
       style={!settled && !profile.reducedMotion ? { willChange: "transform, opacity" } : undefined}
     >
       {children}
@@ -373,7 +394,7 @@ export function FadeIn({
   );
 }
 
-/** Subtle upward translation and fade reveal. */
+/** Subtle upward translation and fade reveal (12px mobile / 24px desktop). */
 export function SlideUp({
   children,
   className = "",
@@ -419,7 +440,7 @@ const staggerItemMotionElements: Record<NonNullable<StaggerItemProps["as"]>, Ele
   li: m.li,
 };
 
-/** Shares one viewport trigger across a list and reveals its items sequentially. */
+/** Shares one viewport trigger across related items and staggers them (60ms mobile / 100ms desktop). */
 export function StaggerContainer({
   children,
   className = "",
@@ -437,10 +458,16 @@ export function StaggerContainer({
   const step = profile.reducedMotion
     ? 0
     : staggerChildren != null
-      ? profile.isMobile
-        ? Math.min(staggerChildren, 0.055)
-        : staggerChildren
+      ? profile.isMobile || profile.isTouch
+        ? Math.min(staggerChildren, ANIMATION_SETTINGS.mobile.staggerDelay)
+        : Math.min(staggerChildren, ANIMATION_SETTINGS.desktop.staggerDelay)
       : profile.staggerDelay;
+
+  const initialDelay = profile.reducedMotion
+    ? 0
+    : profile.isMobile || profile.isTouch
+      ? Math.min(delayChildren * 0.7, 0.22)
+      : Math.min(delayChildren, 0.35);
 
   const MotionTag = staggerMotionElements[as];
 
@@ -454,7 +481,7 @@ export function StaggerContainer({
         visible: {
           opacity: 1,
           transition: {
-            delayChildren: profile.reducedMotion ? 0 : delayChildren,
+            delayChildren: initialDelay,
             staggerChildren: step,
           },
         },
@@ -480,27 +507,17 @@ export function StaggerItem({
   as = "div",
 }: StaggerItemProps) {
   const profile = useAnimationProfile();
-  const y = profile.reducedMotion ? 0 : profile.isMobile ? 12 : 18;
-  const x = profile.reducedMotion ? 0 : profile.isMobile ? 10 : 18;
 
   const hiddenState: TargetAndTransition =
     profile.reducedMotion
-      ? { opacity: 1, x: 0, y: 0, scale: 1 }
+      ? { opacity: 1, y: 0 }
       : variant === "fade"
         ? { opacity: 0 }
-        : variant === "scale"
-          ? { opacity: 0, y: y * 0.6, scale: 0.96 }
-          : variant === "slideInLeft"
-            ? { opacity: 0, x: -x }
-            : variant === "slideInRight"
-              ? { opacity: 0, x }
-              : { opacity: 0, y };
+        : { opacity: 0, y: profile.yOffset };
 
   const visibleState: TargetAndTransition = {
     opacity: 1,
-    x: 0,
     y: 0,
-    scale: 1,
   };
 
   const MotionTag = staggerItemMotionElements[as];
@@ -511,7 +528,7 @@ export function StaggerItem({
         hidden: hiddenState,
         visible: visibleState,
       }}
-      transition={{ duration: profile.reducedMotion ? 0 : profile.duration * 0.85, ease: EASE_SMOOTH }}
+      transition={{ duration: profile.duration, ease: EASE_SMOOTH }}
       className={className}
     >
       {children}

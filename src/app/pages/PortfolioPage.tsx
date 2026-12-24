@@ -12,6 +12,7 @@ import { ScrollProgress } from "../components/portfolio/ScrollProgress";
 import { Magnetic } from "../components/portfolio/Magnetic";
 import { Hero } from "../components/portfolio/Hero";
 import { scrollToSection, scrollToTopSmooth } from "../utils/springPhysics";
+import { useAnyModalOpen } from "../utils/modalLock";
 import type { Project } from "../data/projects";
 
 const BelowFoldPortfolio = lazy(() => import("./BelowFoldPortfolio"));
@@ -30,6 +31,7 @@ export function PortfolioPage() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
   const [quickProject, setQuickProject] = useState<Project | null>(null);
+  const anyModalOpen = useAnyModalOpen();
   const { hash } = useLocation();
 
   useEffect(() => {
@@ -77,7 +79,7 @@ export function PortfolioPage() {
     <LazyMotion features={domMax}>
       <MotionConfig reducedMotion="user">
         <div className="isolate min-h-screen bg-background text-foreground max-w-full overflow-x-clip relative">
-          <SmoothScroll paused={isResumeOpen || commandOpen || Boolean(quickProject)} />
+          <SmoothScroll paused={anyModalOpen} />
           <CustomCursor />
           <InteractiveEffects />
           <AmbientField />
@@ -130,19 +132,19 @@ export function PortfolioPage() {
       )}
 
           <AnimatePresence>
-            {showTop && (
+            {showTop && !anyModalOpen && (
               <m.div
-                initial={{ opacity: 0, y: 12, scale: 0.9 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 12, scale: 0.9 }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 12 }}
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="fixed bottom-5 right-5 z-40"
+                className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40"
               >
                 <Magnetic strength={0.26}>
                   <button
                     type="button"
                     onClick={scrollToTopSmooth}
-                    className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+                    className="w-10 h-10 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
                     aria-label="Back to top"
                   >
                     <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />

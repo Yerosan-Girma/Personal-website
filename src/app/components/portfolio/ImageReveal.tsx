@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { m } from "motion/react";
-import { EASE_OUT_EXPO, useAnimationProfile, useOnceVisible } from "./Reveal";
+import { EASE_SMOOTH, useAnimationProfile, useOnceVisible } from "./Reveal";
 
 export type ImageRevealDirection = "up" | "left" | "right" | "scale";
 
@@ -12,23 +12,13 @@ interface ImageRevealProps {
   immediate?: boolean;
 }
 
-const CLIP_HIDDEN: Record<ImageRevealDirection, string> = {
-  up: "inset(10% 0% 0% 0%)",
-  left: "inset(0% 10% 0% 0%)",
-  right: "inset(0% 0% 0% 10%)",
-  scale: "inset(0% 0% 0% 0%)",
-};
-
-const CLIP_SHOWN = "inset(0% 0% 0% 0%)";
-
 /**
- * Progressive image reveal combining a crisp mask & subtle settle on desktop
- * with lightweight GPU transform + opacity on mobile/touch viewports.
+ * Progressive GPU-composited image fade-in and subtle slide-up reveal.
+ * Preserves immediate readability and never clips or blurs thumbnails.
  */
 export function ImageReveal({
   children,
   className = "",
-  direction = "up",
   delay = 0,
   immediate = false,
 }: ImageRevealProps) {
@@ -39,10 +29,11 @@ export function ImageReveal({
   });
   const [settled, setSettled] = useState(profile.reducedMotion);
 
-  const useClip = !profile.reducedMotion && !profile.isMobile && !profile.isTouch && direction !== "scale";
-  const initialScale = profile.reducedMotion ? 1 : profile.isMobile ? 1.03 : 1.06;
-  const duration = profile.reducedMotion ? 0 : profile.isMobile ? 0.5 : 0.76;
-  const effectiveDelay = profile.reducedMotion ? 0 : delay / 1000;
+  const yStart = profile.reducedMotion ? 0 : Math.min(profile.yOffset, 16);
+  const initialOpacity = profile.reducedMotion ? 1 : immediate ? 0.65 : 0;
+  const effectiveDelay = profile.reducedMotion
+    ? 0
+    : (profile.isMobile || profile.isTouch ? Math.min(delay * 0.6, 160) : Math.min(delay, 240)) / 1000;
 
   return (
     <div ref={ref} className={`overflow-hidden ${className}`.trim()}>
@@ -51,28 +42,25 @@ export function ImageReveal({
           profile.reducedMotion
             ? false
             : {
-                opacity: 0.15,
-                scale: initialScale,
-                ...(useClip ? { clipPath: CLIP_HIDDEN[direction] } : {}),
+                opacity: initialOpacity,
+                y: yStart,
               }
         }
         animate={
           visible
             ? {
                 opacity: 1,
-                scale: 1,
-                ...(useClip ? { clipPath: CLIP_SHOWN } : {}),
+                y: 0,
               }
             : {
-                opacity: 0.15,
-                scale: initialScale,
-                ...(useClip ? { clipPath: CLIP_HIDDEN[direction] } : {}),
+                opacity: initialOpacity,
+                y: yStart,
               }
         }
         transition={{
-          duration,
+          duration: profile.duration,
           delay: effectiveDelay,
-          ease: EASE_OUT_EXPO,
+          ease: EASE_SMOOTH,
         }}
         onAnimationComplete={() => {
           if (visible && !settled) setSettled(true);

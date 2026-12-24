@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { m, AnimatePresence, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import {
   GraduationCap,
   Award,
@@ -13,11 +13,15 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
-import { FadeIn, ScrollReveal, SlideUp, StaggerContainer, StaggerItem } from "./Reveal";
+import { OptimizedPicture } from "./OptimizedPicture";
+import { SlideUp, StaggerContainer, StaggerItem } from "./Reveal";
 import { Magnetic } from "./Magnetic";
+import { acquireModalLock } from "../../utils/modalLock";
 
 import udacityCertPdf from "../../../certificate/Udacity certificate.pdf";
 import wabiskillsCertPdf from "../../../certificate/wabiskills.pdf";
+import udacityCertPreview from "../image/cert-udacity.jpg";
+import wabiskillsCertPreview from "../image/cert-wabiskills.jpg";
 
 interface TimelineItem {
   kind: "education" | "training";
@@ -33,6 +37,7 @@ interface CertificateItem {
   title: string;
   filename: string;
   fileUrl: string;
+  previewImage: string;
   credentialType: string;
   program: string;
   issuer: string;
@@ -91,6 +96,7 @@ const certificates: CertificateItem[] = [
     title: "Programming Fundamentals Nanodegree",
     filename: "Udacity certificate.pdf",
     fileUrl: udacityCertPdf,
+    previewImage: udacityCertPreview,
     credentialType: "Verified Certificate of Nanodegree Program Completion",
     program: "Programming Fundamentals",
     issuer: "Udacity (Part of Accenture)",
@@ -102,6 +108,7 @@ const certificates: CertificateItem[] = [
     title: "Full-Stack Development Program",
     filename: "wabiskills.pdf",
     fileUrl: wabiskillsCertPdf,
+    previewImage: wabiskillsCertPreview,
     credentialType: "Certificate of Achievement",
     program: "Full-Stack Development (6-month training program)",
     issuer: "Wabiskills · Yomtech Global's Educational Platform",
@@ -125,11 +132,11 @@ function TimelineRow({
   const Icon = kindMeta[item.kind].icon;
 
   return (
-    <ScrollReveal delay={index * 70} variant="slideInUp">
-      <article className="group py-7 sm:py-9 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-2xl border-b border-border last:border-b-0 hover:bg-gradient-to-r hover:from-primary/[0.05] hover:to-transparent transition-all duration-300 text-left">
-        <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-10">
-          {/* Left Metadata Column — Period, Kind & Location (inspired by reference timeline) */}
-          <div className="md:w-52 lg:w-60 shrink-0 flex flex-row md:flex-col items-center md:items-start justify-between md:justify-start gap-2">
+    <SlideUp delay={index * 60}>
+      <article className="group py-6 sm:py-8 px-2.5 sm:px-4 -mx-2.5 sm:-mx-4 rounded-2xl border-b border-border last:border-b-0 hover:bg-gradient-to-r hover:from-primary/[0.05] hover:to-transparent transition-all duration-300 text-left">
+        <div className="flex flex-col md:flex-row md:items-start gap-3.5 sm:gap-4 md:gap-10">
+          {/* Left Metadata Column — Period, Kind & Location */}
+          <div className="md:w-52 lg:w-60 shrink-0 flex flex-row flex-wrap md:flex-col items-center md:items-start justify-between md:justify-start gap-2">
             <div className="inline-flex items-center gap-2">
               <span className="w-7 h-7 rounded-lg border border-accent-emerald/30 bg-accent-emerald/10 text-accent-emerald flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
                 <Icon size={14} strokeWidth={2} aria-hidden="true" />
@@ -155,12 +162,11 @@ function TimelineRow({
               {item.desc}
             </p>
 
-            <StaggerContainer as="ul" delayChildren={0.1} staggerChildren={0.05} className="mt-4 space-y-2">
+            <StaggerContainer as="ul" delayChildren={0.06} className="mt-4 space-y-2">
               {item.highlights.map((h, i) => (
                 <StaggerItem
                   key={i}
                   as="li"
-                  variant="fade"
                   className="flex items-start gap-3 text-xs sm:text-sm text-ink-secondary leading-relaxed"
                 >
                   <span
@@ -174,7 +180,7 @@ function TimelineRow({
           </div>
         </div>
       </article>
-    </ScrollReveal>
+    </SlideUp>
   );
 }
 
@@ -191,7 +197,7 @@ function CertificateModal({
 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
-    document.body.style.overflow = "hidden";
+    const releaseLock = acquireModalLock();
     closeBtnRef.current?.focus();
 
     const onKey = (e: KeyboardEvent) => {
@@ -218,7 +224,7 @@ function CertificateModal({
 
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      releaseLock();
       window.removeEventListener("keydown", onKey);
       previouslyFocused?.focus?.();
     };
@@ -226,35 +232,35 @@ function CertificateModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto"
       onClick={onClose}
     >
       <div className="fixed inset-0 bg-black/85" aria-hidden="true" />
       <m.div
         ref={modalRef}
-        initial={reducedMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
+        initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 0.18 }}
+        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 w-full max-w-4xl rounded-2xl bg-surface border border-border-strong shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]"
         role="dialog"
         aria-modal="true"
         aria-labelledby="certificate-modal-title"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-border bg-surface-sunken">
-          <div className="flex items-center gap-2.5 min-w-0">
+        <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 px-3.5 sm:px-6 py-3 border-b border-border bg-surface-sunken shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1 pr-11 sm:pr-0">
             <span className="w-8 h-8 rounded-lg bg-accent-emerald/15 border border-accent-emerald/25 text-accent-emerald flex items-center justify-center shrink-0">
               <FileCheck2 size={16} aria-hidden="true" />
             </span>
             <div className="min-w-0 text-left">
               <h3
                 id="certificate-modal-title"
-                className="text-sm sm:text-base font-display font-bold text-foreground truncate"
+                className="text-sm sm:text-base font-display font-bold text-foreground leading-snug break-words"
               >
                 {cert.title}
               </h3>
-              <p className="font-mono text-[11px] font-medium text-ink-muted truncate">
+              <p className="font-mono text-[11px] font-medium text-ink-secondary truncate mt-0.5">
                 {cert.filename} · {cert.date}
               </p>
             </div>
@@ -265,7 +271,7 @@ function CertificateModal({
               href={cert.fileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs transition-colors"
+              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold text-xs transition-colors"
             >
               <ExternalLink size={13} aria-hidden="true" />
               <span>Open PDF</span>
@@ -274,15 +280,16 @@ function CertificateModal({
               href={cert.fileUrl}
               download={cert.filename}
               className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-border bg-surface text-foreground font-semibold text-xs hover:border-primary/60 transition-colors"
+              aria-label={`Download ${cert.filename}`}
             >
               <Download size={13} aria-hidden="true" />
-              <span className="hidden sm:inline">Download</span>
+              <span>Download</span>
             </a>
             <button
               ref={closeBtnRef}
               type="button"
               onClick={onClose}
-              className="w-9 h-9 rounded-full border border-border bg-surface text-ink-secondary hover:text-foreground flex items-center justify-center cursor-pointer"
+              className="absolute top-3 right-3 sm:static w-9 h-9 rounded-full border border-border bg-surface text-ink-secondary hover:text-foreground flex items-center justify-center cursor-pointer"
               aria-label="Close certificate preview"
             >
               <X size={16} />
@@ -290,23 +297,40 @@ function CertificateModal({
           </div>
         </div>
 
-        <div className="flex-1 min-h-[60vh] bg-surface-sunken flex flex-col">
-          <div className="sm:hidden px-4 py-2.5 bg-primary/10 border-b border-primary/25 flex items-center justify-between gap-2 text-xs text-foreground">
-            <span>If inline preview doesn&apos;t load on mobile:</span>
+        <div className="px-3.5 sm:px-6 py-2.5 border-b border-border bg-surface flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-ink-secondary text-left shrink-0">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>
+              <strong className="text-foreground font-semibold">Issued by:</strong> {cert.issuer}
+            </span>
+            <span aria-hidden="true" className="text-ink-muted">·</span>
+            <span>
+              <strong className="text-foreground font-semibold">Recipient:</strong> {cert.recipient}
+            </span>
+          </div>
+          {cert.verifyUrl && (
             <a
-              href={cert.fileUrl}
+              href={cert.verifyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-primary underline shrink-0"
+              className="inline-flex items-center gap-1 font-mono font-bold text-primary hover:underline shrink-0"
             >
-              Tap to open PDF
+              <span>Verify online</span>
+              <ExternalLink size={11} aria-hidden="true" />
             </a>
+          )}
+        </div>
+
+        <div className="flex-1 bg-surface-sunken overflow-y-auto p-3 sm:p-6 flex items-start justify-center">
+          <div className="w-full max-w-3xl rounded-xl overflow-hidden border border-border shadow-lg bg-white">
+            <OptimizedPicture
+              src={cert.previewImage}
+              alt={`${cert.title} — ${cert.recipient}`}
+              sizes="(max-width: 768px) 100vw, 860px"
+              loading="eager"
+              decoding="sync"
+              className="w-full h-auto block select-none"
+            />
           </div>
-          <iframe
-            src={cert.fileUrl}
-            title={cert.filename}
-            className="w-full flex-1 min-h-[62vh] border-0 bg-white"
-          />
         </div>
       </m.div>
     </div>,
@@ -323,7 +347,7 @@ export function Experience({ onOpenResume }: ExperienceProps) {
 
   return (
     <section id="experience" className="relative">
-      <div className="w-full mx-auto px-2.5 sm:px-4 lg:px-6 relative z-10">
+      <div className="w-full mx-auto px-2 sm:px-4 lg:px-6 relative z-10">
         <div className="section-frame">
           <SectionHeader
             index="04"
@@ -357,8 +381,8 @@ export function Experience({ onOpenResume }: ExperienceProps) {
           </div>
 
           {/* Verified Certificates Archive */}
-          <div className="mt-10 sm:mt-12 pt-10 border-t border-border">
-            <FadeIn className="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div className="mt-10 sm:mt-12 pt-8 sm:pt-10 border-t border-border">
+            <SlideUp className="flex flex-wrap items-center justify-between gap-3 mb-6">
               <div className="flex items-center gap-3">
                 <span className="w-9 h-9 rounded-xl bg-accent-emerald/12 border border-accent-emerald/30 text-accent-emerald flex items-center justify-center shrink-0">
                   <ShieldCheck size={17} strokeWidth={2.1} aria-hidden="true" />
@@ -367,22 +391,22 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                   <p className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-accent-emerald">
                     Verified Certificates
                   </p>
-                  <p className="text-xs sm:text-sm font-medium text-ink-muted">
-                    Original certificate PDFs — view inline or open directly
+                  <p className="text-xs sm:text-sm font-medium text-ink-secondary">
+                    Original certificate PDFs — preview inline or open directly
                   </p>
                 </div>
               </div>
               <span className="px-3 py-1 rounded-full bg-surface-sunken border border-border font-mono text-[11px] font-semibold text-foreground tabular-nums">
                 {certificates.length} PDFs
               </span>
-            </FadeIn>
+            </SlideUp>
 
-            <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-5" staggerChildren={0.09}>
+            <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
               {certificates.map((cert) => (
-                <StaggerItem key={cert.filename} variant="slideInUp" className="h-full">
+                <StaggerItem key={cert.filename} className="h-full">
                   <article
                     data-tilt
-                    className="group card-base overflow-hidden h-full p-6 sm:p-7 flex flex-col justify-between text-left"
+                    className="group @container card-base overflow-hidden h-full p-4 sm:p-6 lg:p-7 flex flex-col justify-between text-left"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3 mb-4">
@@ -405,7 +429,7 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                       <p className="text-xs sm:text-sm font-semibold text-primary mt-1">
                         {cert.program}
                       </p>
-                      <p className="text-xs font-medium text-ink-muted mt-0.5">
+                      <p className="text-xs font-medium text-ink-secondary mt-0.5">
                         {cert.credentialType}
                       </p>
 
@@ -426,7 +450,7 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                           <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted mr-1.5">
                             File:
                           </span>
-                          <span className="font-mono text-[11px] text-ink-muted">
+                          <span className="font-mono text-[11px] text-ink-secondary">
                             {cert.filename}
                           </span>
                         </p>
@@ -437,7 +461,7 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                       <button
                         type="button"
                         onClick={() => setActiveCert(cert)}
-                        className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs transition-all hover:-translate-y-0.5 active:scale-[0.96] cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold text-xs transition-all hover:-translate-y-0.5 active:scale-[0.96] cursor-pointer"
                       >
                         <Eye size={13} aria-hidden="true" />
                         <span>View Certificate</span>
@@ -458,7 +482,7 @@ export function Experience({ onOpenResume }: ExperienceProps) {
                           href={cert.verifyUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="ml-auto inline-flex items-center gap-1 min-h-[36px] px-2 text-xs font-mono font-bold text-primary hover:underline"
+                          className="sm:ml-auto inline-flex items-center gap-1 min-h-[36px] px-2 text-xs font-mono font-bold text-primary hover:underline"
                         >
                           <span>Verify</span>
                           <ExternalLink size={11} aria-hidden="true" />
@@ -495,11 +519,9 @@ export function Experience({ onOpenResume }: ExperienceProps) {
         </div>
       </div>
 
-      <AnimatePresence>
-        {activeCert && (
-          <CertificateModal cert={activeCert} onClose={() => setActiveCert(null)} />
-        )}
-      </AnimatePresence>
+      {activeCert && (
+        <CertificateModal cert={activeCert} onClose={() => setActiveCert(null)} />
+      )}
     </section>
   );
 }

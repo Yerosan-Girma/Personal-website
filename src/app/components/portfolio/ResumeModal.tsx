@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
-import { LazyMotion, domAnimation, m, AnimatePresence, useReducedMotion } from "motion/react";
+import { createPortal } from "react-dom";
+import { LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
+import { acquireModalLock } from "../../utils/modalLock";
 import {
   X,
   Printer,
@@ -24,7 +26,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   useEffect(() => {
     if (!isOpen) return;
     const previouslyFocused = document.activeElement as HTMLElement | null;
-    document.body.style.overflow = "hidden";
+    const releaseLock = acquireModalLock();
     closeBtnRef.current?.focus();
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -51,7 +53,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = "";
+      releaseLock();
       window.removeEventListener("keydown", handleKeyDown);
       previouslyFocused?.focus?.();
     };
@@ -63,27 +65,24 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
     window.print();
   };
 
-  return (
+  return createPortal(
     <LazyMotion features={domAnimation}>
-      <AnimatePresence>
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
-          onClick={onClose}
-        >
-          <m.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/80 backdrop-blur-md"
-            aria-hidden="true"
-          />
+      <div
+        className="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto"
+        onClick={onClose}
+      >
+        <m.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="fixed inset-0 bg-black/80 backdrop-blur-md"
+          aria-hidden="true"
+        />
 
-          <m.div
+        <m.div
           ref={modalRef}
-          initial={reducedMotion ? false : { opacity: 0, scale: 0.96, y: 16 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 16 }}
-          transition={{ type: "spring", stiffness: 300, damping: 28 }}
+          initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           className="relative w-full max-w-4xl bg-surface border border-border-strong rounded-2xl shadow-2xl overflow-hidden z-10 max-h-[92dvh] flex flex-col"
           role="dialog"
           aria-modal="true"
@@ -91,23 +90,24 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           onClick={(e) => e.stopPropagation()}
         >
           {/* Sticky Action Bar (No-Print) */}
-          <div className="no-print flex items-center justify-between px-4 sm:px-6 py-3 bg-surface-sunken border-b border-border shrink-0">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-accent-emerald" />
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted">
+          <div className="no-print flex items-center justify-between gap-2 px-3.5 sm:px-6 py-3 bg-surface-sunken border-b border-border shrink-0">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="w-2 h-2 rounded-full bg-accent-emerald shrink-0" />
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-secondary truncate">
                 Curriculum Vitae
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={handlePrint}
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 sm:px-4 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-bold transition-colors cursor-pointer"
                 title="Print or Save as PDF"
               >
                 <Printer size={13} aria-hidden="true" />
-                <span>Print / Save PDF</span>
+                <span className="sm:hidden">Print / PDF</span>
+                <span className="hidden sm:inline">Print / Save PDF</span>
               </button>
 
               <button
@@ -123,7 +123,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           </div>
 
           {/* Printable CV Content */}
-          <div className="overflow-y-auto p-5 sm:p-10 text-foreground font-sans leading-relaxed space-y-7 text-left">
+          <div className="overflow-y-auto p-4 sm:p-10 text-foreground font-sans leading-relaxed space-y-6 sm:space-y-7 text-left">
             {/* Top Identity */}
             <div className="border-b border-border pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
@@ -133,7 +133,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 <p className="text-base sm:text-lg font-semibold text-primary mt-1">
                   Software Engineering Student · Full-Stack Developer
                 </p>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-xs sm:text-sm text-ink-muted">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-xs sm:text-sm text-ink-secondary">
                   <span className="flex items-center gap-1">
                     <MapPin size={13} aria-hidden="true" /> Addis Ababa, Ethiopia
                   </span>
@@ -167,7 +167,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
             {/* Professional Summary */}
             <div>
-              <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-ink-muted mb-2">
+              <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-ink-secondary mb-2">
                 // Professional Summary
               </h2>
               <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
@@ -177,7 +177,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
             {/* Core Competencies */}
             <div>
-              <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-ink-muted mb-3">
+              <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-ink-secondary mb-3">
                 // Technical Competencies
               </h2>
               <div className="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
@@ -225,18 +225,18 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
             {/* Selected Projects */}
             <div>
-              <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-ink-muted mb-3">
+              <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-ink-secondary mb-3">
                 // Selected Projects
               </h2>
               <div className="space-y-4 text-xs sm:text-sm">
                 <div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                     <h3 className="font-bold text-foreground">
                       Kiray Bet (ኪራይ ቤት) — Home Rental Marketplace
                     </h3>
-                    <span className="font-mono text-xs text-ink-muted">2024</span>
+                    <span className="font-mono text-xs text-ink-muted shrink-0">2024</span>
                   </div>
-                  <p className="text-xs text-ink-muted font-mono">
+                  <p className="text-xs text-ink-muted font-mono mt-0.5">
                     React, TypeScript, Node.js, Express, MongoDB, WebSockets, Tailwind CSS
                   </p>
                   <p className="text-ink-secondary mt-1">
@@ -245,13 +245,13 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                     <h3 className="font-bold text-foreground">
                       E-Learning Platform — Course & Certification Management
                     </h3>
-                    <span className="font-mono text-xs text-ink-muted">2024</span>
+                    <span className="font-mono text-xs text-ink-muted shrink-0">2024</span>
                   </div>
-                  <p className="text-xs text-ink-muted font-mono">
+                  <p className="text-xs text-ink-muted font-mono mt-0.5">
                     React, Node.js, Express, PostgreSQL, HTML/CSS
                   </p>
                   <p className="text-ink-secondary mt-1">
@@ -260,13 +260,13 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                     <h3 className="font-bold text-foreground">
                       MarketHub — Multi-Vendor E-Commerce Platform
                     </h3>
-                    <span className="font-mono text-xs text-ink-muted">2023</span>
+                    <span className="font-mono text-xs text-ink-muted shrink-0">2023</span>
                   </div>
-                  <p className="text-xs text-ink-muted font-mono">
+                  <p className="text-xs text-ink-muted font-mono mt-0.5">
                     React, Node.js, Express, MongoDB, Stripe
                   </p>
                   <p className="text-ink-secondary mt-1">
@@ -275,13 +275,13 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                     <h3 className="font-bold text-foreground">
                       TeamFlow — Team Collaboration Platform
                     </h3>
-                    <span className="font-mono text-xs text-ink-muted">2026</span>
+                    <span className="font-mono text-xs text-ink-muted shrink-0">2026</span>
                   </div>
-                  <p className="text-xs text-ink-muted font-mono">
+                  <p className="text-xs text-ink-muted font-mono mt-0.5">
                     React, TypeScript, Node.js, Express, PostgreSQL, Prisma, Socket.IO
                   </p>
                   <p className="text-ink-secondary mt-1">
@@ -293,46 +293,46 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
             {/* Education & Certifications */}
             <div>
-              <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-ink-muted mb-3">
+              <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-ink-secondary mb-3">
                 // Education & Certifications
               </h2>
               <div className="space-y-3 text-xs sm:text-sm">
                 <div>
-                  <div className="flex items-center justify-between font-semibold text-foreground">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 font-semibold text-foreground">
                     <span>B.Sc. in Software Engineering — Haramaya University</span>
-                    <span className="font-mono text-xs text-ink-muted">2021 – Present</span>
+                    <span className="font-mono text-xs text-ink-muted shrink-0">2021 – Present</span>
                   </div>
-                  <p className="text-ink-secondary text-xs">
+                  <p className="text-ink-secondary text-xs mt-0.5">
                     Curriculum focus: Data Structures, Algorithms, Software Architecture, Database Systems, Computer Networks.
                   </p>
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between font-semibold text-foreground">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 font-semibold text-foreground">
                     <span>Programming Fundamentals Nanodegree — Udacity</span>
-                    <span className="font-mono text-xs text-ink-muted">August 11, 2025</span>
+                    <span className="font-mono text-xs text-ink-muted shrink-0">August 11, 2025</span>
                   </div>
-                  <p className="text-ink-secondary text-xs">
+                  <p className="text-ink-secondary text-xs mt-0.5">
                     Verified Certificate of Nanodegree Program Completion (Udacity certificate.pdf).
                   </p>
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between font-semibold text-foreground">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 font-semibold text-foreground">
                     <span>Full-Stack Development Program — Wabiskills</span>
-                    <span className="font-mono text-xs text-ink-muted">May, 2026</span>
+                    <span className="font-mono text-xs text-ink-muted shrink-0">May, 2026</span>
                   </div>
-                  <p className="text-ink-secondary text-xs">
+                  <p className="text-ink-secondary text-xs mt-0.5">
                     Certificate of Achievement — 6-month training program in Full-Stack Development (wabiskills.pdf).
                   </p>
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between font-semibold text-foreground">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 font-semibold text-foreground">
                     <span>The Complete Web Developer Bootcamp — Udemy</span>
-                    <span className="font-mono text-xs text-ink-muted">2023</span>
+                    <span className="font-mono text-xs text-ink-muted shrink-0">2023</span>
                   </div>
-                  <p className="text-ink-secondary text-xs">
+                  <p className="text-ink-secondary text-xs mt-0.5">
                     Comprehensive full-stack foundations, asynchronous programming, modern component lifecycles.
                   </p>
                 </div>
@@ -341,7 +341,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           </div>
         </m.div>
       </div>
-      </AnimatePresence>
-    </LazyMotion>
+    </LazyMotion>,
+    document.body
   );
 }

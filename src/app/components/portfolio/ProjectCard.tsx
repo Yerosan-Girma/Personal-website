@@ -3,7 +3,7 @@ import { ExternalLink, Github, ArrowUpRight, Globe } from "lucide-react";
 import type { Project } from "../../data/projects";
 import { OptimizedPicture } from "./OptimizedPicture";
 import { TechIcon } from "./TechIcon";
-import { ScrollReveal, SlideUp } from "./Reveal";
+import { SlideUp } from "./Reveal";
 import { ImageReveal } from "./ImageReveal";
 
 export function ProjectCard({
@@ -32,7 +32,7 @@ export function ProjectCard({
   const CardHeading = headingAs;
   const isContain = project.imageFit === "contain";
   const isFlipped = variant === "featured" && index % 2 === 1;
-  const revealDelay = variant === "featured" ? (index % 3) * 70 : (index % 2) * 90;
+  const revealDelay = variant === "featured" ? (index % 3) * 60 : (index % 2) * 80;
 
   const mediaFrame = (
     <div
@@ -122,8 +122,8 @@ export function ProjectCard({
 
   if (variant === "featured") {
     const rowContent = (
-      <article className="project-row group rounded-[20px] border border-border-strong border-l-4 border-l-primary bg-surface shadow-[var(--lift-1),var(--edge-light)] hover:bg-surface hover:border-primary/50 hover:border-l-primary hover:-translate-y-1 hover:shadow-[var(--lift-3),var(--edge-light)] p-6 sm:p-8 transition-all duration-300 text-left">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+      <article className="project-row group @container rounded-[20px] border border-border-strong border-l-4 border-l-primary bg-surface shadow-[var(--lift-1),var(--edge-light)] hover:bg-surface hover:border-primary/50 hover:border-l-primary hover:-translate-y-1 hover:shadow-[var(--lift-3),var(--edge-light)] p-4 sm:p-6 lg:p-8 transition-all duration-300 text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-10 items-center">
           <div className={`lg:col-span-7 ${isFlipped ? "lg:order-2" : ""}`}>{mediaFrame}</div>
 
           <div
@@ -131,7 +131,7 @@ export function ProjectCard({
               isFlipped ? "lg:order-1" : ""
             }`}
           >
-            <div className="flex items-center gap-3 mb-3">
+            <div className="flex items-center gap-3 mb-2.5 sm:mb-3">
               <span className="font-mono text-xs font-bold text-primary tabular-nums">
                 {displayIndex}
               </span>
@@ -141,22 +141,22 @@ export function ProjectCard({
               </span>
             </div>
 
-            <CardHeading className="text-3xl sm:text-[34px] lg:text-[40px] font-display font-bold tracking-[-0.025em] text-foreground leading-tight transition-all duration-300 group-hover:text-primary group-hover:translate-x-1">
+            <CardHeading className="text-2xl sm:text-[32px] lg:text-[40px] font-display font-bold tracking-[-0.025em] text-foreground leading-tight transition-all duration-300 group-hover:text-primary group-hover:translate-x-1">
               {project.title}
             </CardHeading>
-            <p className="font-mono text-xs font-medium text-ink-muted mt-1.5 mb-4">
+            <p className="font-mono text-xs font-medium text-ink-secondary mt-1.5 mb-3.5 sm:mb-4">
               {project.subtitle}
             </p>
 
-            <p className="text-sm sm:text-[15px] text-ink-secondary leading-relaxed mb-5">
+            <p className="text-sm sm:text-[15px] text-ink-secondary leading-relaxed mb-4 sm:mb-5">
               {project.description}
             </p>
 
-            <div className="flex flex-wrap gap-1.5 mb-6">
+            <div className="flex flex-wrap gap-1.5 mb-5 sm:mb-6">
               {project.tech.map((t) => (
                 <span
                   key={t}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium border border-border bg-surface/90 text-ink-secondary group-hover:border-border-strong transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-xs font-mono font-medium border border-border bg-surface/90 text-ink-secondary group-hover:border-border-strong transition-colors"
                 >
                   <TechIcon name={t} className="w-3.5 h-3.5" />
                   <span>{t}</span>
@@ -165,13 +165,13 @@ export function ProjectCard({
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t border-border-subtle">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {project.demo && (
                   <a
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-primary h-10 px-5 text-xs whitespace-nowrap shrink-0"
+                    className="btn-primary h-10 px-4 sm:px-5 text-xs whitespace-nowrap shrink-0"
                   >
                     <span>Live Demo</span>
                     <ExternalLink size={12} aria-hidden="true" />
@@ -206,24 +206,20 @@ export function ProjectCard({
     );
 
     return (
-      <ScrollReveal
-        delay={revealDelay}
-        variant={isFlipped ? "slideInRight" : "slideInLeft"}
-        mobileVariant="slideInUp"
-      >
+      <SlideUp delay={revealDelay} immediate={eager}>
         {rowContent}
-      </ScrollReveal>
+      </SlideUp>
     );
   }
 
   const gridCard = (
     <article
       data-tilt
-      className="group card-base text-left flex flex-col h-full p-5 sm:p-6"
+      className="group @container card-base text-left flex flex-col h-full p-4 sm:p-6"
     >
       {mediaFrame}
 
-      <div className="pt-5 flex-1 flex flex-col">
+      <div className="pt-4 @sm:pt-5 flex-1 flex flex-col">
         <div className="flex items-center justify-between gap-2 mb-2">
           <span className="inline-flex items-center gap-2">
             <span className="font-mono text-xs font-bold text-primary tabular-nums">
@@ -238,7 +234,7 @@ export function ProjectCard({
         <CardHeading className="text-xl sm:text-[22px] font-display font-bold tracking-[-0.02em] text-foreground group-hover:text-primary transition-colors">
           {project.title}
         </CardHeading>
-        <p className="font-mono text-[11px] text-ink-muted mt-0.5 mb-3">{project.subtitle}</p>
+        <p className="font-mono text-xs text-ink-secondary mt-1 mb-3">{project.subtitle}</p>
 
         <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed mb-4">
           {project.description}
@@ -248,27 +244,27 @@ export function ProjectCard({
           {project.tech.slice(0, 6).map((t) => (
             <span
               key={t}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium border border-border bg-surface/90 text-ink-secondary"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-xs font-mono font-medium border border-border bg-surface/90 text-ink-secondary"
             >
               <TechIcon name={t} className="w-3.5 h-3.5" />
               <span>{t}</span>
             </span>
           ))}
           {project.tech.length > 6 && (
-            <span className="px-3 py-1.5 rounded-full text-xs font-mono font-medium text-ink-muted border border-border">
+            <span className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-xs font-mono font-medium text-ink-muted border border-border">
               +{project.tech.length - 6}
             </span>
           )}
         </div>
 
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-2.5 pt-3.5 border-t border-border-subtle">
-          <div className="flex items-center gap-2">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3.5 border-t border-border-subtle">
+          <div className="flex flex-wrap items-center gap-2">
             {project.demo && (
               <a
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary h-10 px-5 text-xs whitespace-nowrap"
+                className="btn-primary h-10 px-4 sm:px-5 text-xs whitespace-nowrap"
               >
                 <span>Live</span>
                 <ExternalLink size={11} aria-hidden="true" />
@@ -302,7 +298,7 @@ export function ProjectCard({
   );
 
   return (
-    <SlideUp delay={revealDelay} className="h-full">
+    <SlideUp delay={revealDelay} immediate={eager} className="h-full">
       {gridCard}
     </SlideUp>
   );
