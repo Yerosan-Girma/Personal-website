@@ -1,6 +1,5 @@
-import { useEffect, useState, lazy, Suspense } from "react";
+import { useState, lazy, Suspense } from "react";
 import { useNavigate } from "react-router";
-import { useReducedMotion } from "motion/react";
 import { Github, Linkedin, Mail, ArrowRight, FileText, Download } from "lucide-react";
 import heroImg from "../image/yeroimage1.jpg";
 import { OptimizedPicture } from "./OptimizedPicture";
@@ -22,41 +21,6 @@ import { resumeData } from "../../../data/resumeData";
 const PDFDownloader = lazy(() =>
   import("./PDFDownloader").then((m) => ({ default: m.PDFDownloader }))
 );
-
-const greetings = ["Hello", "Selam", "Akkam", "Bonjour", "Ciao", "Hola"];
-
-function GreetingCycle() {
-  const reducedMotion = useReducedMotion();
-  const [index, setIndex] = useState(0);
-  const [fadingOut, setFadingOut] = useState(false);
-
-  useEffect(() => {
-    if (reducedMotion) return;
-    let swapTimer = 0;
-    const interval = window.setInterval(() => {
-      setFadingOut(true);
-      swapTimer = window.setTimeout(() => {
-        setIndex((prev) => (prev + 1) % greetings.length);
-        setFadingOut(false);
-      }, 260);
-    }, 2400);
-    return () => {
-      window.clearInterval(interval);
-      window.clearTimeout(swapTimer);
-    };
-  }, [reducedMotion]);
-
-  return (
-    <span
-      aria-live="polite"
-      className={`inline-block min-w-[6.8ch] font-mono text-xs font-bold tracking-[0.16em] uppercase text-foreground transition-all duration-300 ${
-        fadingOut ? "opacity-0 -translate-y-2" : "opacity-100 translate-y-0"
-      }`}
-    >
-      {greetings[index]}
-    </span>
-  );
-}
 
 const socials = [
   { icon: Github, href: "https://github.com/Yerosan-Girma", label: "GitHub" },
@@ -114,16 +78,18 @@ export function Hero() {
               staggerChildren={0.07}
               className="min-w-0 lg:col-span-7 flex flex-col items-start text-left"
             >
-              {/* Animated Greeting + Role Eyebrow */}
-              <StaggerItem className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-4 sm:mb-5">
-                <GreetingCycle />
+              {/* Greeting + Role Eyebrow */}
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-4 sm:mb-5">
+                <span className="inline-block font-mono text-xs font-bold tracking-[0.16em] uppercase text-foreground">
+                  Hello
+                </span>
                 <span aria-hidden="true" className="text-ink-muted">
                   —
                 </span>
                 <span className="min-w-0 max-w-full font-mono text-xs font-bold tracking-[0.14em] sm:tracking-[0.16em] uppercase text-primary">
                   Full-Stack Developer · Software Engineering
                 </span>
-              </StaggerItem>
+              </div>
 
               {/* Monumental unified geometric display name */}
               <h1
