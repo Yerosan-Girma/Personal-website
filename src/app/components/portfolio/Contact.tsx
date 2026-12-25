@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { toast } from "./Toast";
 import { SectionHeader } from "./SectionHeader";
-import { SlideUp, StaggerContainer, StaggerItem } from "./Reveal";
+import { SlideUp } from "./Reveal";
 import { Magnetic } from "./Magnetic";
 
 function TelegramIcon({
@@ -106,7 +106,7 @@ const contactChannels = [
 ];
 
 const inputBase =
-  "w-full px-3 sm:px-3.5 py-2.5 min-h-[48px] sm:min-h-[52px] rounded-xl bg-input-background border text-foreground font-medium text-sm sm:text-[15px] outline-none transition-all duration-200 placeholder:text-ink-muted";
+  "w-full px-3.5 py-2.5 min-h-[48px] sm:min-h-[52px] rounded-xl bg-input-background border text-foreground font-medium text-base sm:text-[15px] outline-none transition-all duration-200 placeholder:text-ink-muted";
 
 const inputNormal = `${inputBase} border-border focus:border-primary focus:ring-2 focus:ring-primary/20`;
 const inputError = `${inputBase} border-destructive focus:border-destructive focus:ring-2 focus:ring-destructive/20`;
@@ -368,9 +368,9 @@ export function Contact() {
                       <p
                         id="contact-name-error"
                         role="alert"
-                        className="text-destructive text-xs mt-1.5 flex items-center gap-1 font-medium"
+                        className="text-destructive text-[13px] mt-1.5 flex items-center gap-1 font-medium"
                       >
-                        <AlertCircle size={12} aria-hidden="true" /> {errors.name}
+                        <AlertCircle size={13} aria-hidden="true" /> {errors.name}
                       </p>
                     )}
                   </div>
@@ -399,9 +399,9 @@ export function Contact() {
                       <p
                         id="contact-email-error"
                         role="alert"
-                        className="text-destructive text-xs mt-1.5 flex items-center gap-1 font-medium"
+                        className="text-destructive text-[13px] mt-1.5 flex items-center gap-1 font-medium"
                       >
-                        <AlertCircle size={12} aria-hidden="true" /> {errors.email}
+                        <AlertCircle size={13} aria-hidden="true" /> {errors.email}
                       </p>
                     )}
                   </div>
@@ -423,16 +423,16 @@ export function Contact() {
                       setForm({ ...form, subject: e.target.value });
                       if (errors.subject) setErrors({ ...errors, subject: undefined });
                     }}
-                    placeholder="Role, project, or collaboration"
+                    placeholder="Role or project inquiry"
                     className={errors.subject ? inputError : inputNormal}
                   />
                   {errors.subject && (
                     <p
                       id="form-subject-error"
                       role="alert"
-                      className="text-destructive text-xs mt-1.5 flex items-center gap-1 font-medium"
+                      className="text-destructive text-[13px] mt-1.5 flex items-center gap-1 font-medium"
                     >
-                      <AlertCircle size={12} aria-hidden="true" /> {errors.subject}
+                      <AlertCircle size={13} aria-hidden="true" /> {errors.subject}
                     </p>
                   )}
                 </div>
@@ -461,9 +461,9 @@ export function Contact() {
                     <p
                       id="contact-message-error"
                       role="alert"
-                      className="text-destructive text-xs mt-1.5 flex items-center gap-1 font-medium"
+                      className="text-destructive text-[13px] mt-1.5 flex items-center gap-1 font-medium"
                     >
-                      <AlertCircle size={12} aria-hidden="true" /> {errors.message}
+                      <AlertCircle size={13} aria-hidden="true" /> {errors.message}
                     </p>
                   )}
                 </div>
@@ -547,20 +547,14 @@ export function Contact() {
                 className="card-base @container border-l-4 border-l-primary p-4 sm:p-7 space-y-5 sm:space-y-6"
               >
                 <div>
-                  <h3 className="font-display text-base sm:text-lg font-bold text-foreground mb-1.5">
-                    Email
-                  </h3>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <a
-                      href="mailto:yerosang463@gmail.com"
-                      className="font-display text-[15px] sm:text-lg font-bold text-primary hover:underline break-all"
-                    >
-                      yerosang463@gmail.com
-                    </a>
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <h3 className="font-display text-lg font-bold text-foreground">
+                      Email
+                    </h3>
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-border bg-surface text-[11px] font-mono font-semibold text-ink-secondary hover:text-primary hover:border-primary/50 active:scale-[0.95] transition-all cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-full border border-border bg-surface text-xs font-mono font-semibold text-ink-secondary hover:text-primary hover:border-primary/50 active:scale-[0.95] transition-all cursor-pointer shrink-0"
                       aria-label="Copy email address"
                     >
                       {copied ? (
@@ -576,19 +570,25 @@ export function Contact() {
                       )}
                     </button>
                   </div>
+                  <a
+                    href="mailto:yerosang463@gmail.com"
+                    className="inline-block font-display text-[15px] sm:text-lg font-bold text-primary hover:underline break-all"
+                  >
+                    yerosang463@gmail.com
+                  </a>
                 </div>
 
                 <div className="pt-5 border-t border-border-subtle">
-                  <h3 className="font-display text-base sm:text-lg font-bold text-foreground mb-1.5">
+                  <h3 className="font-display text-lg font-bold text-foreground mb-1.5">
                     Based In
                   </h3>
-                  <p className="font-sans text-base font-semibold text-ink-secondary">
+                  <p className="font-sans text-[15px] sm:text-base font-semibold text-ink-secondary">
                     Addis Ababa, Ethiopia
                   </p>
                 </div>
 
                 <div className="pt-5 border-t border-border-subtle">
-                  <h3 className="font-display text-base sm:text-lg font-bold text-foreground mb-1.5 flex items-center gap-1.5">
+                  <h3 className="font-display text-lg font-bold text-foreground mb-1.5 flex items-center gap-1.5">
                     <Clock size={14} className="text-primary" aria-hidden="true" />
                     <span>Local Time (GMT+3)</span>
                   </h3>
@@ -596,33 +596,28 @@ export function Contact() {
                 </div>
 
                 <div className="pt-5 border-t border-border-subtle">
-                  <h3 className="font-display text-base sm:text-lg font-bold text-foreground mb-3">
+                  <h3 className="font-display text-lg font-bold text-foreground mb-3">
                     Social &amp; Direct Links
                   </h3>
-                  <StaggerContainer
-                    className="flex flex-wrap items-center gap-2.5"
-                    delayChildren={0.1}
-                  >
+                  <div className="flex flex-wrap items-center gap-2.5">
                     {contactChannels.map((item) => {
                       const Icon = item.icon;
                       return (
-                        <StaggerItem key={item.name}>
-                          <Magnetic strength={0.28}>
-                            <a
-                              href={item.href}
-                              target={item.isExternal ? "_blank" : undefined}
-                              rel={item.isExternal ? "noopener noreferrer" : undefined}
-                              title={`${item.name}: ${item.value}`}
-                              aria-label={`${item.name}: ${item.value}`}
-                              className="w-11 h-11 rounded-full border border-border bg-surface flex items-center justify-center text-ink-secondary hover:text-primary hover:border-primary/60 hover:-translate-y-0.5 active:scale-[0.95] transition-all cursor-pointer shrink-0"
-                            >
-                              <Icon size={17} strokeWidth={2} aria-hidden="true" />
-                            </a>
-                          </Magnetic>
-                        </StaggerItem>
+                        <Magnetic key={item.name} strength={0.28}>
+                          <a
+                            href={item.href}
+                            target={item.isExternal ? "_blank" : undefined}
+                            rel={item.isExternal ? "noopener noreferrer" : undefined}
+                            title={`${item.name}: ${item.value}`}
+                            aria-label={`${item.name}: ${item.value}`}
+                            className="w-11 h-11 rounded-full border border-border bg-surface flex items-center justify-center text-ink-secondary hover:text-primary hover:border-primary/60 hover:-translate-y-0.5 active:scale-[0.95] transition-all cursor-pointer shrink-0"
+                          >
+                            <Icon size={17} strokeWidth={2} aria-hidden="true" />
+                          </a>
+                        </Magnetic>
                       );
                     })}
-                  </StaggerContainer>
+                  </div>
                 </div>
               </aside>
             </SlideUp>

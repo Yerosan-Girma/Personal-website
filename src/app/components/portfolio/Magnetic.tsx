@@ -17,7 +17,7 @@ export function Magnetic({ children, strength = 0.28, className = "" }: Magnetic
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (!window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)").matches) return;
 
     const sx = createSpring(0, "follow");
     const sy = createSpring(0, "follow");

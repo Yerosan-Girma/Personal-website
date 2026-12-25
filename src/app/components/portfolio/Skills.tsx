@@ -131,7 +131,7 @@ export function Skills() {
                 role="tab"
                 aria-selected={filter === "all"}
                 onClick={() => setFilter("all")}
-                className={`h-9 sm:h-10 px-3 sm:px-4 rounded-full text-xs sm:text-[13px] font-mono font-bold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-1.5 sm:gap-2 border ${
+                className={`min-h-[40px] px-3.5 sm:px-4 rounded-full text-[13px] font-mono font-bold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-1.5 sm:gap-2 border ${
                   filter === "all"
                     ? "bg-[#c2410c] text-white border-[#c2410c] shadow-[0_6px_18px_-6px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
                     : "bg-surface-sunken/80 text-ink-secondary border-border hover:border-border-strong hover:text-foreground"
@@ -150,7 +150,7 @@ export function Skills() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setFilter(cat.id)}
-                    className={`h-9 sm:h-10 px-3 sm:px-4 rounded-full text-xs sm:text-[13px] font-mono font-bold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-1.5 sm:gap-2 border ${
+                    className={`min-h-[40px] px-3.5 sm:px-4 rounded-full text-[13px] font-mono font-bold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-1.5 sm:gap-2 border ${
                       isSelected
                         ? "bg-[#c2410c] text-white border-[#c2410c] shadow-[0_6px_18px_-6px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
                         : "bg-surface-sunken/80 text-ink-secondary border-border hover:border-border-strong hover:text-foreground"
@@ -185,18 +185,20 @@ export function Skills() {
                         </span>
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="font-mono text-[11px] font-semibold text-ink-muted tabular-nums">
+                            <span className="font-mono text-xs font-semibold text-ink-muted tabular-nums">
                               {category.step}
                             </span>
-                            <h3 className="font-display text-lg sm:text-xl font-bold text-foreground">
+                            <h3 className="font-display text-[19px] sm:text-xl font-bold text-foreground">
                               {category.label}
                             </h3>
                           </div>
-                          <p className="text-xs text-ink-secondary truncate">{category.subtitle}</p>
+                          <p className="text-[13px] sm:text-sm text-ink-secondary leading-relaxed mt-0.5">
+                            {category.subtitle}
+                          </p>
                         </div>
                       </div>
 
-                      <span className="font-mono text-[11px] font-medium text-ink-muted tabular-nums">
+                      <span className="font-mono text-xs font-medium text-ink-muted tabular-nums">
                         0{category.items.length} technologies
                       </span>
                     </div>
@@ -205,18 +207,18 @@ export function Skills() {
                   <StaggerContainer
                     as="ul"
                     delayChildren={0.04}
-                    className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3"
+                    className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3"
                   >
                     {category.items.map((skill) => (
                       <StaggerItem
                         key={skill.iconName}
                         as="li"
-                        className="group card-base flex items-center gap-2 sm:gap-3 px-2.5 py-2.5 sm:px-4 sm:py-3.5 min-h-[54px] sm:min-h-[64px]"
+                        className="group card-base min-w-0 overflow-hidden flex items-center gap-2 min-[360px]:gap-2.5 sm:gap-3 px-2.5 min-[360px]:px-3 py-2.5 sm:px-4 sm:py-3.5 min-h-[58px] sm:min-h-[64px]"
                       >
-                        <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-surface-sunken border border-border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3">
+                        <span className="w-7 h-7 min-[360px]:w-8 min-[360px]:h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-surface-sunken border border-border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3">
                           <TechIcon name={skill.iconName} className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                         </span>
-                        <span className="text-xs sm:text-[15px] font-bold text-foreground truncate group-hover:text-primary transition-colors">
+                        <span className="min-w-0 flex-1 text-[12px] min-[360px]:text-[13px] sm:text-[15px] font-bold text-foreground leading-snug break-words group-hover:text-primary transition-colors">
                           {skill.label}
                         </span>
                       </StaggerItem>

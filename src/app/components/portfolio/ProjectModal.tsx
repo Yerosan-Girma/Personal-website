@@ -211,10 +211,10 @@ export function ProjectModal({
                   key={label}
                   className="p-4 rounded-xl bg-surface-sunken border border-border"
                 >
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-accent-warm mb-1.5">
+                  <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-accent-warm mb-1.5">
                     {label}
                   </p>
-                  <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">{text}</p>
+                  <p className="text-[14px] sm:text-sm text-ink-secondary leading-relaxed">{text}</p>
                 </div>
               ))}
             </div>
@@ -227,7 +227,7 @@ export function ProjectModal({
                 {project.features.map((f, i) => (
                   <li
                     key={i}
-                    className="flex items-start gap-2.5 text-xs sm:text-sm text-ink-secondary p-3 rounded-xl bg-surface-sunken border border-border-subtle"
+                    className="flex items-start gap-2.5 text-[14px] sm:text-sm text-ink-secondary p-3 rounded-xl bg-surface-sunken border border-border-subtle"
                   >
                     <CheckCircle2
                       size={15}
@@ -241,10 +241,10 @@ export function ProjectModal({
             </div>
 
             <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-2">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-ink-muted mb-2">
                 Architecture
               </p>
-              <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed p-3.5 rounded-xl bg-surface-sunken border border-border font-mono">
+              <p className="text-[13.5px] sm:text-sm text-ink-secondary leading-relaxed p-3.5 rounded-xl bg-surface-sunken border border-border font-mono">
                 {project.architectureNotes}
               </p>
             </div>

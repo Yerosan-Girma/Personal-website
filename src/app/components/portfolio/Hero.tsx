@@ -8,12 +8,9 @@ import { ParallaxSection } from "./ParallaxSection";
 import { ImageReveal } from "./ImageReveal";
 import {
   FadeIn,
-  ScrollReveal,
-  SlideUp,
   StaggerContainer,
   StaggerItem,
 } from "./Reveal";
-import { TextReveal } from "./TextReveal";
 import { CountUp } from "./CountUp";
 import { Magnetic } from "./Magnetic";
 import { BeamBorder } from "./BeamBorder";
@@ -81,7 +78,7 @@ export function Hero({ onOpenResume }: HeroProps) {
     <>
       <section
         id="home"
-        className="relative flex flex-col justify-center pt-22 pb-10 sm:pt-32 sm:pb-20 lg:pt-32 lg:pb-24 min-h-[100dvh] overflow-hidden"
+        className="relative flex flex-col justify-center pt-24 pb-12 sm:pt-32 sm:pb-20 lg:pt-32 lg:pb-24 min-h-[100dvh] overflow-hidden"
       >
         {/* Architectural 3D perspective floor grid + ambient orbs + pointer radial spotlight */}
         <ParallaxSection
@@ -100,69 +97,62 @@ export function Hero({ onOpenResume }: HeroProps) {
         <div aria-hidden="true" className="hero__spot" />
 
         <div className="w-full mx-auto px-4 sm:px-7 lg:px-10 xl:px-14 relative z-10">
-          <div className="grid min-w-0 grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
-            {/* Editorial copy column with a coordinated entrance */}
-            <div className="min-w-0 lg:col-span-7 flex flex-col items-start text-left">
+          <div className="grid min-w-0 grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
+            {/* Editorial copy column with Haven Café-inspired sequential entrance */}
+            <StaggerContainer
+              immediate
+              delayChildren={0.04}
+              staggerChildren={0.07}
+              className="min-w-0 lg:col-span-7 flex flex-col items-start text-left"
+            >
               {/* Animated Greeting + Role Eyebrow */}
-              <SlideUp immediate delay={20} className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-4 sm:mb-5">
+              <StaggerItem className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-4 sm:mb-5">
                 <GreetingCycle />
                 <span aria-hidden="true" className="text-ink-muted">
                   —
                 </span>
-                <span className="min-w-0 max-w-full font-mono text-[11px] sm:text-xs font-bold tracking-[0.14em] sm:tracking-[0.16em] uppercase text-primary">
+                <span className="min-w-0 max-w-full font-mono text-xs font-bold tracking-[0.14em] sm:tracking-[0.16em] uppercase text-primary">
                   Full-Stack Developer · Software Engineering
                 </span>
-              </SlideUp>
+              </StaggerItem>
 
-              {/* Monumental unified geometric display name with crisp staggered reveal */}
+              {/* Monumental unified geometric display name */}
               <h1
                 aria-label="Yerosan Girma"
                 className="type-display text-foreground mb-4 sm:mb-5"
               >
-                <span className="block pb-0.5">
-                  <TextReveal
-                    text="Yerosan"
-                    mode="chars"
-                    as="span"
-                    immediate
-                    className="block font-bold"
-                  />
-                </span>
-                <span className="block pb-1.5">
-                  <TextReveal
-                    text="Girma"
-                    mode="chars"
-                    as="span"
-                    delay={100}
-                    immediate
-                    className="hero-name-outline block font-bold"
-                  />
-                </span>
+                <StaggerItem as="span" className="block pb-0.5 font-bold">
+                  Yerosan
+                </StaggerItem>
+                <StaggerItem as="span" className="hero-name-outline block pb-1.5 font-bold">
+                  Girma
+                </StaggerItem>
               </h1>
 
               {/* Sharpened engineering headline */}
-              <SlideUp immediate delay={140}>
-                <p className="text-lg sm:text-2xl lg:text-[26px] font-display font-bold text-foreground tracking-tight leading-[1.28] mb-3 max-w-[36ch]">
+              <StaggerItem>
+                <p className="text-[17px] sm:text-2xl lg:text-[26px] font-display font-bold text-foreground tracking-tight leading-[1.3] sm:leading-[1.28] mb-3 max-w-[36ch]">
                   I build full-stack web products engineered for{" "}
                   <span className="text-ink-secondary font-semibold">speed, clarity, and real-world use.</span>
                 </p>
-              </SlideUp>
+              </StaggerItem>
 
               {/* Concise factual portfolio introduction */}
-              <SlideUp immediate delay={200}>
+              <StaggerItem>
                 <p className="type-body text-ink-secondary mb-6 sm:mb-7 max-w-[58ch]">
-                  B.Sc. Software Engineering student in Addis Ababa shipping React, TypeScript, Node.js,
-                  and PostgreSQL/MongoDB platforms across{" "}
+                  Software Engineering student at{" "}
+                  <strong className="font-bold text-foreground">Haramaya University</strong>{" "}
+                  shipping{" "}
                   <strong className="font-bold text-foreground">Kiray Bet</strong>,{" "}
                   <strong className="font-bold text-foreground">TeamFlow</strong>,{" "}
                   <strong className="font-bold text-foreground">Digital Equb</strong>, and{" "}
                   <strong className="font-bold text-foreground">WabiSeminar Live</strong>.
                 </p>
-              </SlideUp>
+              </StaggerItem>
 
               {/* Primary & Secondary CTAs */}
-              <SlideUp immediate delay={260} className="w-full sm:w-auto">
-                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-6 sm:mb-7 w-full sm:w-auto">
+              <StaggerItem className="w-full sm:w-auto">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 mb-6 sm:mb-7 w-full sm:w-auto">
                   <Magnetic strength={0.26} className="w-full sm:w-auto">
                     <button
                       type="button"
@@ -198,50 +188,43 @@ export function Hero({ onOpenResume }: HeroProps) {
                     </button>
                   </Magnetic>
                 </div>
-              </SlideUp>
+              </StaggerItem>
 
               {/* 1px Top-Bordered Factual Metadata Strip */}
-              <StaggerContainer
-                as="dl"
-                immediate
-                delayChildren={0.28}
-                className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-start gap-x-4 sm:gap-x-8 gap-y-3 sm:gap-y-4 pt-4 sm:pt-5 border-t border-border w-full max-w-2xl mb-5 sm:mb-6"
-              >
-                <StaggerItem>
-                  <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">
-                    Projects
-                  </dt>
-                  <dd className="font-display text-base sm:text-lg font-bold text-primary mt-0.5 tabular-nums">
-                    <CountUp value={projects.length} suffix=" shipped" immediate />
-                  </dd>
-                </StaggerItem>
-                <StaggerItem>
-                  <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">
-                    Education
-                  </dt>
-                  <dd className="font-display text-base sm:text-lg font-bold text-accent-violet mt-0.5">
-                    B.Sc. Software Eng.
-                  </dd>
-                </StaggerItem>
-                <StaggerItem className="col-span-2 sm:col-span-1">
-                  <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">
-                    Based In
-                  </dt>
-                  <dd className="font-display text-base sm:text-lg font-bold text-foreground mt-0.5 tabular-nums">
-                    Addis Ababa · GMT+3
-                  </dd>
-                </StaggerItem>
-              </StaggerContainer>
+              <StaggerItem className="w-full max-w-2xl">
+                <dl className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-start gap-x-4 sm:gap-x-8 gap-y-3 sm:gap-y-4 pt-4 sm:pt-5 border-t border-border w-full mb-5 sm:mb-6">
+                  <div>
+                    <dt className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">
+                      Projects
+                    </dt>
+                    <dd className="font-display text-base sm:text-lg font-bold text-primary mt-0.5 tabular-nums">
+                      <CountUp value={projects.length} suffix=" shipped" immediate />
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">
+                      Education
+                    </dt>
+                    <dd className="font-display text-base sm:text-lg font-bold text-accent-violet mt-0.5">
+                      B.Sc. Software Eng.
+                    </dd>
+                  </div>
+                  <div className="col-span-2 sm:col-span-1">
+                    <dt className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">
+                      Based In
+                    </dt>
+                    <dd className="font-display text-base sm:text-lg font-bold text-foreground mt-0.5 tabular-nums">
+                      Ethiopia · GMT+3
+                    </dd>
+                  </div>
+                </dl>
+              </StaggerItem>
 
               {/* Circular Social Controls */}
-              <StaggerContainer
-                immediate
-                delayChildren={0.34}
-                className="flex flex-wrap items-center gap-2.5"
-              >
-                {socials.map((s) => (
-                  <StaggerItem key={s.label}>
-                    <Magnetic strength={0.28}>
+              <StaggerItem>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {socials.map((s) => (
+                    <Magnetic key={s.label} strength={0.28}>
                       <a
                         href={s.href}
                         target={s.href.startsWith("mailto:") ? undefined : "_blank"}
@@ -252,18 +235,14 @@ export function Hero({ onOpenResume }: HeroProps) {
                         <s.icon size={16} aria-hidden="true" />
                       </a>
                     </Magnetic>
-                  </StaggerItem>
-                ))}
-              </StaggerContainer>
-            </div>
+                  ))}
+                </div>
+              </StaggerItem>
+            </StaggerContainer>
 
-            {/* Clean full-height Profile Portrait Panel — spatial offset backing + subtle reveal */}
+            {/* Clean full-height Profile Portrait Panel — single ImageReveal, zero double nesting */}
             <div className="min-w-0 lg:col-span-5 relative flex items-stretch justify-center lg:justify-end">
-              <ScrollReveal
-                immediate
-                delay={100}
-                className="hero-portrait-stage w-full flex items-stretch justify-center lg:justify-end"
-              >
+              <div className="hero-portrait-stage w-full flex items-stretch justify-center lg:justify-end">
                 <div
                   data-tilt
                   className="portrait-monolith relative z-10 w-full aspect-[4/4.2] sm:aspect-[4/4.4] lg:aspect-auto lg:h-[calc(100svh-8.5rem)] lg:min-h-[520px] lg:max-h-[820px] border border-border-strong"
@@ -278,7 +257,7 @@ export function Hero({ onOpenResume }: HeroProps) {
                     className="z-[25]"
                   />
                   <ParallaxMedia className="absolute -inset-y-[18px] inset-x-0" distance={14}>
-                    <ImageReveal immediate direction="up" delay={120} className="w-full h-full">
+                    <ImageReveal immediate direction="up" delay={100} className="w-full h-full">
                       <OptimizedPicture
                         src={heroImg}
                         alt="Yerosan Girma"
@@ -291,7 +270,7 @@ export function Hero({ onOpenResume }: HeroProps) {
                     </ImageReveal>
                   </ParallaxMedia>
                 </div>
-              </ScrollReveal>
+              </div>
             </div>
           </div>
         </div>

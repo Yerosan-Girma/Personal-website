@@ -57,8 +57,7 @@ const bioParagraphs = [
     <strong className="font-bold text-primary sm:whitespace-nowrap">
       Haramaya University
     </strong>
-    , Ethiopia, based in{" "}
-    <strong className="font-bold text-foreground">Addis Ababa</strong>. My path into
+    , Ethiopia. My path into
     engineering began with genuine curiosity about how the digital products people rely on every
     day are designed and built beneath the surface.
   </>,
@@ -69,10 +68,7 @@ const bioParagraphs = [
     <strong className="font-bold text-primary">Node.js and Express</strong> for REST APIs and
     real-time WebSocket workflows, and{" "}
     <strong className="font-bold text-foreground">PostgreSQL and MongoDB</strong> for reliable
-    data modeling across applications like{" "}
-    <strong className="font-bold text-foreground">TeamFlow</strong>,{" "}
-    <strong className="font-bold text-foreground">Kiray Bet</strong>, and{" "}
-    <strong className="font-bold text-foreground">Digital Equb</strong>.
+    data modeling across my shipped portfolio projects.
   </>,
   <>
     Between builds, I study software architecture, refine existing systems for clarity and
@@ -117,35 +113,31 @@ export function About() {
             eyebrow="About Me"
             title="Who I am &"
             titleAccent="how I work"
-            lead="Software Engineering student in Addis Ababa building dependable interfaces, REST APIs, and database-backed products."
+            lead="Building dependable interfaces, REST APIs, and database-backed products that hold up in real use."
             align="left"
             accentTone="primary"
           />
 
           {/* Editorial Bio + Summary Strip */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 pb-8 sm:pb-12 border-b border-border">
-            <SlideUp
-              className="lg:col-span-8 max-w-[64ch] border-l-2 border-primary/40 pl-4 sm:pl-7 text-left"
+            <StaggerContainer
+              className="lg:col-span-8 max-w-[64ch] border-l-2 border-primary/40 pl-4 sm:pl-7 text-left space-y-4 sm:space-y-5"
+              delayChildren={0.04}
             >
-              <StaggerContainer className="space-y-4 sm:space-y-5" delayChildren={0.04}>
-                {bioParagraphs.map((paragraph, idx) => (
-                  <StaggerItem key={idx}>
-                    <p className="font-sans text-[15.5px] sm:text-[17.5px] font-medium text-ink-secondary leading-[1.74] sm:leading-[1.78]">
-                      {paragraph}
-                    </p>
-                  </StaggerItem>
-                ))}
-              </StaggerContainer>
-            </SlideUp>
+              {bioParagraphs.map((paragraph, idx) => (
+                <StaggerItem key={idx}>
+                  <p className="font-sans text-[15.5px] sm:text-[17.5px] font-medium text-ink-secondary leading-[1.74] sm:leading-[1.78]">
+                    {paragraph}
+                  </p>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
 
-            <SlideUp
-              delay={80}
-              className="lg:col-span-4 flex flex-col justify-between gap-5"
-            >
+            <div className="lg:col-span-4 flex flex-col justify-between gap-5">
               {/* Compact factual stats cards — full labels visible on all screens */}
               <StaggerContainer
                 className="grid grid-cols-3 lg:flex lg:flex-col gap-2 sm:gap-2.5"
-                delayChildren={0.06}
+                delayChildren={0.04}
               >
                 {summaryItems.map((stat) => {
                   const StatIcon = stat.icon;
@@ -155,15 +147,15 @@ export function About() {
                         type="button"
                         onClick={stat.onClick}
                         data-tilt
-                        className="group w-full flex flex-col @xs:flex-row sm:flex-row items-start @xs:items-center sm:items-center justify-between gap-1 sm:gap-2.5 px-2.5 py-2.5 sm:px-4 sm:py-3.5 rounded-2xl border border-border-strong border-l-4 border-l-primary bg-surface-sunken/90 shadow-[var(--lift-1),var(--edge-light)] hover:bg-surface-raised/80 hover:border-primary/50 hover:border-l-primary hover:shadow-[var(--lift-2),var(--edge-light)] hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer text-left h-full"
+                        className="group w-full flex flex-col @xs:flex-row sm:flex-row items-start @xs:items-center sm:items-center justify-between gap-1.5 sm:gap-2.5 px-2.5 py-3 sm:px-4 sm:py-3.5 rounded-2xl border border-border-strong border-l-4 border-l-primary bg-surface-sunken/90 shadow-[var(--lift-1),var(--edge-light)] hover:bg-surface-raised/80 hover:border-primary/50 hover:border-l-primary hover:shadow-[var(--lift-2),var(--edge-light)] hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer text-left h-full"
                       >
                         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                           <StatIcon
-                            size={14}
+                            size={15}
                             className={`${stat.iconClass} shrink-0`}
                             aria-hidden="true"
                           />
-                          <span className="text-[10.5px] sm:text-sm font-semibold text-ink-secondary group-hover:text-foreground transition-colors whitespace-nowrap">
+                          <span className="text-[13px] sm:text-sm font-semibold text-ink-secondary group-hover:text-foreground transition-colors leading-tight">
                             {stat.label}
                           </span>
                         </div>
@@ -177,7 +169,7 @@ export function About() {
               </StaggerContainer>
 
               {/* Action buttons */}
-              <SlideUp delay={140} className="flex flex-col sm:flex-row lg:flex-col gap-2.5">
+              <SlideUp delay={80} className="flex flex-col sm:flex-row lg:flex-col gap-2.5">
                 <Magnetic strength={0.22} className="sm:flex-1 lg:flex-none">
                   <button
                     type="button"
@@ -196,7 +188,7 @@ export function About() {
                   Get in touch
                 </button>
               </SlideUp>
-            </SlideUp>
+            </div>
           </div>
 
           {/* What I focus on — Clean Architectural Working Approach Grid */}
@@ -236,17 +228,17 @@ export function About() {
                           </span>
                         </div>
 
-                        <h4 className="font-display text-lg sm:text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                        <h4 className="font-display text-[19px] sm:text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
                           {p.title}
                         </h4>
-                        <p className="text-sm text-ink-secondary leading-relaxed">{p.desc}</p>
+                        <p className="text-[15px] text-ink-secondary leading-[1.68]">{p.desc}</p>
                       </div>
 
                       <div className="flex flex-wrap gap-1.5 mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-border-subtle">
                         {p.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="px-2.5 py-0.5 rounded-full border border-border bg-surface-sunken font-mono text-[11px] font-medium text-ink-secondary"
+                            className="px-2.5 py-0.5 rounded-full border border-border bg-surface-sunken font-mono text-xs font-medium text-ink-secondary"
                           >
                             {tag}
                           </span>

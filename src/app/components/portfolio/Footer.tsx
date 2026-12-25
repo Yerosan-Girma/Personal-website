@@ -47,14 +47,14 @@ export function Footer() {
               <p className="font-display font-bold text-foreground tracking-tight text-lg sm:text-xl leading-tight">
                 Yerosan Girma
               </p>
-              <p className="font-mono text-xs font-medium text-ink-secondary mt-0.5">
+              <p className="font-mono text-[13px] sm:text-xs font-medium text-ink-secondary mt-0.5">
                 Full-Stack Developer · Addis Ababa, Ethiopia
               </p>
             </div>
           </div>
 
           <nav aria-label="Footer navigation" className="w-full md:w-auto">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-primary mb-2 md:hidden">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-primary mb-2 md:hidden">
               Navigate
             </p>
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-x-6 gap-y-1">
@@ -63,14 +63,14 @@ export function Footer() {
                   key={id}
                   type="button"
                   onClick={() => scrollTo(id)}
-                  className="text-left min-h-[40px] sm:min-h-0 flex items-center text-sm font-medium text-ink-secondary hover:text-primary active:scale-[0.97] transition-all cursor-pointer"
+                  className="text-left min-h-[44px] sm:min-h-0 flex items-center text-[15px] sm:text-sm font-medium text-ink-secondary hover:text-primary active:scale-[0.97] transition-all cursor-pointer"
                 >
                   {label}
                 </button>
               ))}
               <Link
                 to="/projects"
-                className="text-left min-h-[40px] sm:min-h-0 flex items-center text-sm font-medium text-ink-secondary hover:text-primary active:scale-[0.97] transition-all"
+                className="text-left min-h-[44px] sm:min-h-0 flex items-center text-[15px] sm:text-sm font-medium text-ink-secondary hover:text-primary active:scale-[0.97] transition-all"
               >
                 More Projects
               </Link>
@@ -80,7 +80,7 @@ export function Footer() {
 
         <FadeIn
           delay={80}
-          className="pt-6 border-t border-border-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:pr-16 text-xs font-mono font-medium text-ink-secondary"
+          className="pt-6 border-t border-border-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:pr-16 text-[13px] sm:text-xs font-mono font-medium text-ink-secondary"
         >
           <p>© {new Date().getFullYear()} Yerosan Girma. All rights reserved.</p>
           <p>Built with React · TypeScript · Tailwind CSS · Vite</p>

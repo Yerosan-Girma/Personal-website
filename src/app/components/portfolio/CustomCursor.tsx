@@ -17,9 +17,12 @@ export function CustomCursor() {
 
   useEffect(() => {
     if (!mounted) return;
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const fine = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)").matches;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!fine || reduced) return;
+    if (!fine || reduced) {
+      document.documentElement.classList.remove("has-custom-cursor");
+      return;
+    }
 
     const dot = dotRef.current;
     const lead = leadRef.current;

@@ -16,11 +16,11 @@ export function NotFoundPage() {
 
       <SlideUp immediate className="max-w-sm w-full relative z-10">
         <div className="text-center w-full p-8 rounded-2xl bg-surface border border-border-strong border-l-4 border-l-primary shadow-[var(--shadow-card)]">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
             Error 404
           </p>
           <h1 className="type-display font-display text-foreground mt-3">404</h1>
-          <p className="text-sm text-ink-secondary mt-3 mb-7 leading-relaxed">
+          <p className="text-[15px] text-ink-secondary mt-3 mb-7 leading-relaxed">
             The page you requested could not be located. It might have been moved or removed.
           </p>
 

@@ -7,12 +7,12 @@ export const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 export const ANIMATION_SETTINGS = {
   mobile: {
     yOffset: 12,
-    duration: 0.35,
+    duration: 0.34,
     staggerDelay: 0.06,
   },
   tablet: {
     yOffset: 18,
-    duration: 0.42,
+    duration: 0.4,
     staggerDelay: 0.08,
   },
   desktop: {
@@ -85,9 +85,9 @@ export function useAnimationProfile(): AnimationProfile {
   }, []);
 
   const tier =
-    vp.isMobile || vp.isTouch
+    vp.isMobile
       ? ANIMATION_SETTINGS.mobile
-      : vp.isTablet
+      : vp.isTablet || vp.isTouch
         ? ANIMATION_SETTINGS.tablet
         : ANIMATION_SETTINGS.desktop;
 
@@ -96,7 +96,8 @@ export function useAnimationProfile(): AnimationProfile {
   const duration = reducedMotion ? 0 : tier.duration;
   const staggerDelay = reducedMotion ? 0 : tier.staggerDelay;
   const allowBlur = false;
-  const allowParallax = !reducedMotion && !vp.isMobile && !vp.isTouch && !vp.isShortViewport;
+  const allowParallax =
+    !reducedMotion && !vp.isMobile && !vp.isTablet && !vp.isTouch && !vp.isShortViewport;
 
   return {
     reducedMotion,
@@ -197,7 +198,7 @@ export function useOnceVisible<T extends HTMLElement = HTMLDivElement>({
       const atBottom =
         window.scrollY + vh >= (document.documentElement.scrollHeight || 0) - 40;
       if (atBottom && rect.top <= vh + 240) return true;
-      return rect.top <= vh * 1.08 && rect.bottom >= -40;
+      return rect.top <= vh * 1.08;
     };
 
     if (isWithinOrAboveViewport()) {
@@ -438,6 +439,7 @@ const staggerMotionElements: Record<NonNullable<StaggerProps["as"]>, ElementType
 const staggerItemMotionElements: Record<NonNullable<StaggerItemProps["as"]>, ElementType> = {
   div: m.div,
   li: m.li,
+  span: m.span,
 };
 
 /** Shares one viewport trigger across related items and staggers them (60ms mobile / 100ms desktop). */
@@ -458,16 +460,20 @@ export function StaggerContainer({
   const step = profile.reducedMotion
     ? 0
     : staggerChildren != null
-      ? profile.isMobile || profile.isTouch
+      ? profile.isMobile
         ? Math.min(staggerChildren, ANIMATION_SETTINGS.mobile.staggerDelay)
-        : Math.min(staggerChildren, ANIMATION_SETTINGS.desktop.staggerDelay)
+        : profile.isTablet || profile.isTouch
+          ? Math.min(staggerChildren, ANIMATION_SETTINGS.tablet.staggerDelay)
+          : Math.min(staggerChildren, ANIMATION_SETTINGS.desktop.staggerDelay)
       : profile.staggerDelay;
 
   const initialDelay = profile.reducedMotion
     ? 0
-    : profile.isMobile || profile.isTouch
-      ? Math.min(delayChildren * 0.7, 0.22)
-      : Math.min(delayChildren, 0.35);
+    : profile.isMobile
+      ? Math.min(delayChildren * 0.65, 0.18)
+      : profile.isTablet || profile.isTouch
+        ? Math.min(delayChildren * 0.8, 0.24)
+        : Math.min(delayChildren, 0.35);
 
   const MotionTag = staggerMotionElements[as];
 
@@ -497,7 +503,7 @@ export interface StaggerItemProps {
   children: ReactNode;
   className?: string;
   variant?: "slideInUp" | "fade" | "scale" | "slideInLeft" | "slideInRight";
-  as?: "div" | "li";
+  as?: "div" | "li" | "span";
 }
 
 export function StaggerItem({

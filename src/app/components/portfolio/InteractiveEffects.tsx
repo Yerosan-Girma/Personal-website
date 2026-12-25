@@ -7,7 +7,7 @@ import { createSpring, isSpringSettled, stepSpring } from "../../utils/springPhy
  */
 export function InteractiveEffects() {
   useEffect(() => {
-    const fineHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const fineHover = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)").matches;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!fineHover || reduced) return;
 

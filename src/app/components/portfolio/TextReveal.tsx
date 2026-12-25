@@ -39,10 +39,10 @@ export function TextReveal({
     immediate,
   });
 
-  if (mode === "chars" && typeof text === "string") {
+  if (mode === "chars" && typeof text === "string" && !profile.isMobile && !profile.isTouch && !profile.reducedMotion) {
     const chars = Array.from(text);
-    const charStep = profile.reducedMotion ? 0 : profile.isMobile ? 0.02 : 0.03;
-    const baseDelay = profile.reducedMotion ? 0 : (profile.isMobile ? delay * 0.6 : delay) / 1000;
+    const charStep = profile.isTablet ? 0.024 : 0.03;
+    const baseDelay = (profile.isTablet ? delay * 0.8 : delay) / 1000;
     const duration = profile.duration;
     const Tag = as;
 
@@ -77,10 +77,10 @@ export function TextReveal({
     );
   }
 
-  if (mode === "words" && typeof text === "string") {
+  if (mode === "words" && typeof text === "string" && !profile.isMobile && !profile.isTouch && !profile.reducedMotion) {
     const words = text.trim().split(/\s+/);
-    const wordStep = profile.reducedMotion ? 0 : profile.isMobile ? 0.04 : 0.06;
-    const baseDelay = profile.reducedMotion ? 0 : (profile.isMobile ? delay * 0.6 : delay) / 1000;
+    const wordStep = profile.isTablet ? 0.045 : 0.06;
+    const baseDelay = (profile.isTablet ? delay * 0.8 : delay) / 1000;
     const duration = profile.duration;
     const Tag = as;
 

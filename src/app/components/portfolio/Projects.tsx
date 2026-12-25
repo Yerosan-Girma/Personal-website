@@ -3,8 +3,7 @@ import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 import { ProjectCard } from "./ProjectCard";
-import { SlideUp } from "./Reveal";
-import { TextReveal } from "./TextReveal";
+import { StaggerContainer, StaggerItem } from "./Reveal";
 import { Magnetic } from "./Magnetic";
 import { featuredProjects, moreProjects, type Project } from "../../data/projects";
 
@@ -45,35 +44,35 @@ export function Projects() {
 
           {/* More Work Grid — all 4 remaining full-stack builds showcased directly */}
           <div className="mt-10 sm:mt-16 pt-8 sm:pt-12 border-t border-border">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 text-left">
+            <StaggerContainer className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 text-left">
               <div>
-                <SlideUp delay={20} className="flex items-center gap-2.5 mb-2">
+                <StaggerItem className="flex items-center gap-2.5 mb-2">
                   <span aria-hidden="true" className="block w-5 h-[1.5px] bg-accent-violet" />
                   <p className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-accent-violet">
                     More Work · {moreProjects.length} Projects
                   </p>
-                </SlideUp>
-                <TextReveal mode="block" delay={70}>
+                </StaggerItem>
+                <StaggerItem>
                   <h3 className="type-sub text-foreground">
                     Apps, platforms &amp;{" "}
                     <span className="font-bold text-accent-violet">
                       collaboration systems
                     </span>
                   </h3>
-                </TextReveal>
-                <SlideUp delay={130}>
-                  <p className="text-sm text-ink-secondary mt-1.5 max-w-[56ch]">
+                </StaggerItem>
+                <StaggerItem>
+                  <p className="text-[15px] text-ink-secondary leading-[1.68] mt-1.5 max-w-[56ch]">
                     Additional full-stack applications covering multi-vendor commerce, real-time
                     seminars, digital savings groups, and team collaboration.
                   </p>
-                </SlideUp>
+                </StaggerItem>
               </div>
 
-              <SlideUp delay={150} className="w-full sm:w-auto shrink-0">
+              <StaggerItem className="w-full sm:w-auto shrink-0">
                 <Magnetic strength={0.22} className="w-full sm:w-auto shrink-0">
                   <Link
                     to="/projects"
-                    className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full border border-border-strong bg-surface-sunken/80 hover:border-primary/60 hover:text-primary text-foreground font-mono text-xs font-bold transition-all hover:-translate-y-0.5 active:scale-[0.96] shrink-0 group w-full sm:w-auto"
+                    className="inline-flex items-center justify-center gap-2 h-11 sm:h-10 px-5 rounded-full border border-border-strong bg-surface-sunken/80 hover:border-primary/60 hover:text-primary text-foreground font-mono text-[13px] sm:text-xs font-bold transition-all hover:-translate-y-0.5 active:scale-[0.96] shrink-0 group w-full sm:w-auto"
                   >
                     <span>Dedicated Archive</span>
                     <ArrowRight
@@ -83,8 +82,8 @@ export function Projects() {
                     />
                   </Link>
                 </Magnetic>
-              </SlideUp>
-            </div>
+              </StaggerItem>
+            </StaggerContainer>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
               {moreProjects.map((p, i) => (

@@ -4,7 +4,6 @@ import type { Project } from "../../data/projects";
 import { OptimizedPicture } from "./OptimizedPicture";
 import { TechIcon } from "./TechIcon";
 import { SlideUp } from "./Reveal";
-import { ImageReveal } from "./ImageReveal";
 
 export function ProjectCard({
   project,
@@ -58,31 +57,28 @@ export function ProjectCard({
         className="block w-full relative overflow-hidden bg-surface-sunken cursor-pointer focus-visible:outline-offset-[-2px]"
         aria-label={`Inspect ${project.title} case study`}
       >
-          <ImageReveal
-            direction={variant === "featured" ? (isFlipped ? "right" : "left") : "up"}
-            delay={revealDelay + 50}
-            immediate={eager}
-            className={`relative aspect-video w-full overflow-hidden ${
-              isContain ? "bg-surface-raised dark:bg-[#0b101e]" : "bg-surface-sunken"
+        <div
+          className={`relative aspect-video w-full overflow-hidden ${
+            isContain ? "bg-surface-raised dark:bg-[#0b101e]" : "bg-surface-sunken"
+          }`}
+        >
+          <OptimizedPicture
+            src={activeImage}
+            alt={`${project.title} — ${labels[activeShot] ?? project.subtitle}`}
+            sizes={
+              variant === "featured"
+                ? "(max-width: 1024px) 100vw, 620px"
+                : "(max-width: 768px) 100vw, 540px"
+            }
+            loading={eager ? "eager" : "lazy"}
+            decoding={eager ? "sync" : "async"}
+            className={`w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              isContain
+                ? "object-contain p-2 md:group-hover/frame:scale-[1.035]"
+                : "object-cover object-top md:group-hover/frame:scale-[1.07]"
             }`}
-          >
-            <OptimizedPicture
-              src={activeImage}
-              alt={`${project.title} — ${labels[activeShot] ?? project.subtitle}`}
-              sizes={
-                variant === "featured"
-                  ? "(max-width: 1024px) 100vw, 620px"
-                  : "(max-width: 768px) 100vw, 540px"
-              }
-              loading={eager ? "eager" : "lazy"}
-              decoding={eager ? "sync" : "async"}
-              className={`w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                isContain
-                  ? "object-contain p-2 md:group-hover/frame:scale-[1.035]"
-                  : "object-cover object-top md:group-hover/frame:scale-[1.07]"
-              }`}
-            />
-          </ImageReveal>
+          />
+        </div>
       </button>
 
       {shots.length > 1 && (
@@ -141,14 +137,14 @@ export function ProjectCard({
               </span>
             </div>
 
-            <CardHeading className="text-2xl sm:text-[32px] lg:text-[40px] font-display font-bold tracking-[-0.025em] text-foreground leading-tight transition-all duration-300 group-hover:text-primary group-hover:translate-x-1">
+            <CardHeading className="text-[22px] sm:text-[32px] lg:text-[40px] font-display font-bold tracking-[-0.025em] text-foreground leading-tight transition-all duration-300 group-hover:text-primary group-hover:translate-x-1">
               {project.title}
             </CardHeading>
-            <p className="font-mono text-xs font-medium text-ink-secondary mt-1.5 mb-3.5 sm:mb-4">
+            <p className="font-mono text-[13px] font-medium text-ink-secondary mt-1.5 mb-3.5 sm:mb-4">
               {project.subtitle}
             </p>
 
-            <p className="text-sm sm:text-[15px] text-ink-secondary leading-relaxed mb-4 sm:mb-5">
+            <p className="text-[15px] text-ink-secondary leading-[1.68] mb-4 sm:mb-5">
               {project.description}
             </p>
 
@@ -171,7 +167,7 @@ export function ProjectCard({
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-primary h-10 px-4 sm:px-5 text-xs whitespace-nowrap shrink-0"
+                    className="btn-primary h-11 sm:h-10 px-4 sm:px-5 text-[13px] sm:text-xs whitespace-nowrap shrink-0"
                   >
                     <span>Live Demo</span>
                     <ExternalLink size={12} aria-hidden="true" />
@@ -181,7 +177,7 @@ export function ProjectCard({
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary h-10 px-4 text-xs whitespace-nowrap shrink-0"
+                  className="btn-secondary h-11 sm:h-10 px-4 text-[13px] sm:text-xs whitespace-nowrap shrink-0"
                 >
                   <Github size={13} aria-hidden="true" />
                   <span>Code</span>
@@ -190,7 +186,7 @@ export function ProjectCard({
               <button
                 type="button"
                 onClick={onOpen}
-                className="inline-flex items-center gap-1 h-10 px-3 rounded-full text-xs font-mono font-semibold text-primary hover:bg-primary/10 active:scale-[0.96] transition-all cursor-pointer whitespace-nowrap shrink-0 group/btn"
+                className="inline-flex items-center gap-1 h-11 sm:h-10 px-3 rounded-full text-[13px] sm:text-xs font-mono font-semibold text-primary hover:bg-primary/10 active:scale-[0.96] transition-all cursor-pointer whitespace-nowrap shrink-0 group/btn"
               >
                 <span>Case Study</span>
                 <ArrowUpRight
@@ -231,12 +227,12 @@ export function ProjectCard({
           </span>
         </div>
 
-        <CardHeading className="text-xl sm:text-[22px] font-display font-bold tracking-[-0.02em] text-foreground group-hover:text-primary transition-colors">
+        <CardHeading className="text-[19px] sm:text-[22px] font-display font-bold tracking-[-0.02em] text-foreground group-hover:text-primary transition-colors">
           {project.title}
         </CardHeading>
-        <p className="font-mono text-xs text-ink-secondary mt-1 mb-3">{project.subtitle}</p>
+        <p className="font-mono text-[13px] text-ink-secondary mt-1 mb-3">{project.subtitle}</p>
 
-        <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed mb-4">
+        <p className="text-[15px] text-ink-secondary leading-[1.66] mb-4">
           {project.description}
         </p>
 
@@ -264,7 +260,7 @@ export function ProjectCard({
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary h-10 px-4 sm:px-5 text-xs whitespace-nowrap"
+                className="btn-primary h-11 sm:h-10 px-4 sm:px-5 text-[13px] sm:text-xs whitespace-nowrap"
               >
                 <span>Live</span>
                 <ExternalLink size={11} aria-hidden="true" />
@@ -274,7 +270,7 @@ export function ProjectCard({
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary h-10 px-4 text-xs whitespace-nowrap"
+              className="btn-secondary h-11 sm:h-10 px-4 text-[13px] sm:text-xs whitespace-nowrap"
             >
               <Github size={12} aria-hidden="true" />
               <span>Code</span>
@@ -283,7 +279,7 @@ export function ProjectCard({
           <button
             type="button"
             onClick={onOpen}
-            className="inline-flex items-center gap-1 h-9 px-3 rounded-full text-xs font-mono font-semibold text-primary hover:bg-primary/10 active:scale-[0.96] transition-all cursor-pointer whitespace-nowrap group/btn"
+            className="inline-flex items-center gap-1 h-11 sm:h-9 px-3 rounded-full text-[13px] sm:text-xs font-mono font-semibold text-primary hover:bg-primary/10 active:scale-[0.96] transition-all cursor-pointer whitespace-nowrap group/btn"
           >
             <span>Case Study</span>
             <ArrowUpRight

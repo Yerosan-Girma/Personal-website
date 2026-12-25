@@ -6,6 +6,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import { Magnetic } from "./Magnetic";
 import { scrollToSection } from "../../utils/springPhysics";
 import { acquireModalLock } from "../../utils/modalLock";
+import { EASE_SMOOTH, useAnimationProfile } from "./Reveal";
 
 interface NavbarProps {
   onOpenResume: () => void;
@@ -24,9 +25,11 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("home");
+  const { reducedMotion } = useAnimationProfile();
 
   const sheetRef = useRef<HTMLDivElement>(null);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
+  const pendingScrollRef = useRef<string | null>(null);
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -69,7 +72,17 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
   }, [isHomePage, location.pathname]);
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen) {
+      if (pendingScrollRef.current) {
+        const targetId = pendingScrollRef.current;
+        pendingScrollRef.current = null;
+        const rafId = requestAnimationFrame(() => {
+          scrollToSection(targetId);
+        });
+        return () => cancelAnimationFrame(rafId);
+      }
+      return;
+    }
     const prevBtn = toggleBtnRef.current;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -104,7 +117,16 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
   }, [menuOpen]);
 
   const scrollTo = (id: string) => {
-    setMenuOpen(false);
+    if (menuOpen) {
+      if (isHomePage) {
+        pendingScrollRef.current = id;
+        setMenuOpen(false);
+        return;
+      }
+      setMenuOpen(false);
+      navigate(id === "home" ? "/" : `/#${id}`);
+      return;
+    }
     if (!isHomePage) {
       navigate(id === "home" ? "/" : `/#${id}`);
       return;
@@ -235,11 +257,26 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
               aria-label="Navigation menu"
             >
               <div ref={sheetRef} className="flex flex-col gap-3">
-              <div className="flex flex-col gap-1">
-                <button
+              <m.div
+                initial={reducedMotion ? false : { opacity: 1 }}
+                animate={{
+                  opacity: 1,
+                  transition: { staggerChildren: reducedMotion ? 0 : 0.035, delayChildren: 0.02 },
+                }}
+                className="flex flex-col gap-1"
+              >
+                <m.button
+                  variants={
+                    reducedMotion
+                      ? undefined
+                      : { hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0 } }
+                  }
+                  initial={reducedMotion ? false : "hidden"}
+                  animate="visible"
+                  transition={{ duration: 0.22, ease: EASE_SMOOTH }}
                   type="button"
                   onClick={() => scrollTo("home")}
-                  className={`text-left min-h-[46px] px-3.5 rounded-xl flex items-center justify-between text-base font-display font-bold tracking-tight transition-colors cursor-pointer active:scale-[0.98] ${
+                  className={`text-left min-h-[48px] px-3.5 rounded-xl flex items-center justify-between text-base font-display font-bold tracking-tight transition-colors cursor-pointer active:scale-[0.98] ${
                     active === "home"
                       ? "bg-surface-raised text-primary border border-border"
                       : "text-foreground hover:bg-surface-raised/50 hover:text-primary"
@@ -247,13 +284,25 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
                 >
                   <span>Home</span>
                   <span className="font-mono text-xs text-ink-muted tabular-nums">00</span>
-                </button>
+                </m.button>
                 {navLinks.map((link, idx) => (
-                  <button
+                  <m.button
                     key={link.id}
+                    variants={
+                      reducedMotion
+                        ? undefined
+                        : { hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0 } }
+                    }
+                    initial={reducedMotion ? false : "hidden"}
+                    animate="visible"
+                    transition={{
+                      duration: 0.22,
+                      delay: reducedMotion ? 0 : (idx + 1) * 0.035,
+                      ease: EASE_SMOOTH,
+                    }}
                     type="button"
                     onClick={() => scrollTo(link.id)}
-                    className={`text-left min-h-[46px] px-3.5 rounded-xl flex items-center justify-between text-base font-display font-bold tracking-tight transition-colors cursor-pointer active:scale-[0.98] ${
+                    className={`text-left min-h-[48px] px-3.5 rounded-xl flex items-center justify-between text-base font-display font-bold tracking-tight transition-colors cursor-pointer active:scale-[0.98] ${
                       active === link.id
                         ? "bg-surface-raised text-primary border border-border"
                         : "text-foreground hover:bg-surface-raised/50 hover:text-primary"
@@ -263,9 +312,9 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
                     <span className="font-mono text-xs text-ink-muted tabular-nums">
                       0{idx + 1}
                     </span>
-                  </button>
+                  </m.button>
                 ))}
-              </div>
+              </m.div>
 
               <div className="pt-3 border-t border-border flex flex-col gap-2.5">
                 <button
@@ -274,7 +323,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
                     setMenuOpen(false);
                     onOpenResume();
                   }}
-                  className="btn-primary w-full min-h-[46px] text-sm"
+                  className="btn-primary w-full min-h-[48px] text-sm"
                 >
                   <FileText size={15} aria-hidden="true" />
                   <span>View CV</span>
@@ -287,14 +336,14 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
                       setMenuOpen(false);
                       onOpenCommand();
                     }}
-                    className="w-full min-h-[44px] rounded-full border border-border bg-surface-sunken text-ink-secondary hover:text-foreground font-mono text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition-all"
+                    className="w-full min-h-[46px] rounded-full border border-border bg-surface-sunken text-ink-secondary hover:text-foreground font-mono text-[13px] font-semibold flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition-all"
                   >
                     <Command size={13} aria-hidden="true" />
                     <span>Quick Search</span>
                   </button>
                 )}
 
-                <div className="flex items-center justify-center gap-2 pt-1 text-[11px] font-mono text-ink-muted">
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs font-mono text-ink-muted">
                   <span>Addis Ababa, Ethiopia</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald inline-block" />
                   <span>Open to opportunities</span>

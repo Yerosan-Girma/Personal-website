@@ -170,7 +170,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-ink-secondary mb-2">
                 // Professional Summary
               </h2>
-              <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+              <p className="text-[15px] sm:text-base text-ink-secondary leading-relaxed">
                 Software Engineering student at Haramaya University focused on full-stack web development. Builds responsive interfaces with React and TypeScript, APIs with Node.js and Express, and data-backed applications with PostgreSQL, MongoDB, and MySQL. Current projects explore authentication, real-time features, and practical product workflows.
               </p>
             </div>
@@ -180,7 +180,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-ink-secondary mb-3">
                 // Technical Competencies
               </h2>
-              <div className="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div className="grid sm:grid-cols-2 gap-3 text-[13.5px] sm:text-sm">
                 <div className="p-3.5 rounded-xl bg-surface-sunken border border-border">
                   <div className="font-semibold text-foreground flex items-center gap-1.5 mb-1">
                     <Code2 size={14} className="text-primary" aria-hidden="true" />
