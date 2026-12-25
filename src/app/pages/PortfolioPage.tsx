@@ -16,9 +16,6 @@ import { useAnyModalOpen } from "../utils/modalLock";
 import type { Project } from "../data/projects";
 
 const BelowFoldPortfolio = lazy(() => import("./BelowFoldPortfolio"));
-const ResumeModal = lazy(() =>
-  import("../components/portfolio/ResumeModal").then((m) => ({ default: m.ResumeModal }))
-);
 const CommandPalette = lazy(() =>
   import("../components/portfolio/CommandPalette").then((m) => ({ default: m.CommandPalette }))
 );
@@ -28,7 +25,6 @@ const ProjectModal = lazy(() =>
 
 export function PortfolioPage() {
   const [showTop, setShowTop] = useState(false);
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
   const [quickProject, setQuickProject] = useState<Project | null>(null);
   const anyModalOpen = useAnyModalOpen();
@@ -95,31 +91,23 @@ export function PortfolioPage() {
 
       <div className="relative z-[2] max-w-full overflow-x-clip">
         <Navbar
-          onOpenResume={() => setIsResumeOpen(true)}
           onOpenCommand={() => setCommandOpen(true)}
         />
 
         <main id="main-content">
-          <Hero onOpenResume={() => setIsResumeOpen(true)} />
+          <Hero />
 
           <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
-            <BelowFoldPortfolio onOpenResume={() => setIsResumeOpen(true)} />
+            <BelowFoldPortfolio />
           </Suspense>
         </main>
       </div>
-
-      {isResumeOpen && (
-        <Suspense fallback={null}>
-          <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
-        </Suspense>
-      )}
 
       {commandOpen && (
         <Suspense fallback={null}>
           <CommandPalette
             open={commandOpen}
             onOpenChange={setCommandOpen}
-            onOpenResume={() => setIsResumeOpen(true)}
             onSelectProject={(project) => setQuickProject(project)}
           />
         </Suspense>

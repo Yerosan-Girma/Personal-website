@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, lazy, Suspense } from "react";
+import { useNavigate } from "react-router";
 import { useReducedMotion } from "motion/react";
-import { Github, Linkedin, Mail, ArrowRight, FileText } from "lucide-react";
+import { Github, Linkedin, Mail, ArrowRight, FileText, Download } from "lucide-react";
 import heroImg from "../image/yeroimage1.jpg";
 import { OptimizedPicture } from "./OptimizedPicture";
 import { ParallaxMedia } from "./ParallaxMedia";
@@ -16,10 +17,11 @@ import { Magnetic } from "./Magnetic";
 import { BeamBorder } from "./BeamBorder";
 import { scrollToSection } from "../../utils/springPhysics";
 import { projects } from "../../data/projects";
+import { resumeData } from "../../../data/resumeData";
 
-interface HeroProps {
-  onOpenResume: () => void;
-}
+const PDFDownloader = lazy(() =>
+  import("./PDFDownloader").then((m) => ({ default: m.PDFDownloader }))
+);
 
 const greetings = ["Hello", "Selam", "Akkam", "Bonjour", "Ciao", "Hola"];
 
@@ -73,7 +75,14 @@ const marqueeItems = [
   "Full-Stack Engineering",
 ];
 
-export function Hero({ onOpenResume }: HeroProps) {
+export function Hero() {
+  const navigate = useNavigate();
+  const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
+
+  const handleDownloadPDF = () => {
+    setIsGeneratingPDF(true);
+    // This will be handled by the PDFDownloader component
+  };
   return (
     <>
       <section
@@ -180,15 +189,36 @@ export function Hero({ onOpenResume }: HeroProps) {
                   <Magnetic strength={0.2} className="w-full sm:w-auto">
                     <button
                       type="button"
-                      onClick={onOpenResume}
+                      onClick={() => navigate("/resume")}
                       className="btn-secondary w-full sm:w-auto"
                     >
                       <FileText size={14} aria-hidden="true" />
                       <span>View CV</span>
                     </button>
                   </Magnetic>
+
+                  <Magnetic strength={0.2} className="w-full sm:w-auto">
+                    <button
+                      type="button"
+                      onClick={handleDownloadPDF}
+                      disabled={isGeneratingPDF}
+                      className="btn-secondary w-full sm:w-auto"
+                    >
+                      <Download size={14} aria-hidden="true" />
+                      <span>{isGeneratingPDF ? "Generating..." : "Download CV"}</span>
+                    </button>
+                  </Magnetic>
                 </div>
               </StaggerItem>
+
+              {isGeneratingPDF && (
+                <Suspense fallback={null}>
+                  <PDFDownloader
+                    data={resumeData}
+                    onComplete={() => setIsGeneratingPDF(false)}
+                  />
+                </Suspense>
+              )}
 
               {/* 1px Top-Bordered Factual Metadata Strip */}
               <StaggerItem className="w-full max-w-2xl">

@@ -4,7 +4,6 @@ import { m, useReducedMotion } from "motion/react";
 import {
   GraduationCap,
   Award,
-  FileText,
   FileCheck2,
   ExternalLink,
   Download,
@@ -15,7 +14,6 @@ import {
 import { SectionHeader } from "./SectionHeader";
 import { OptimizedPicture } from "./OptimizedPicture";
 import { SlideUp, StaggerContainer, StaggerItem } from "./Reveal";
-import { Magnetic } from "./Magnetic";
 import { acquireModalLock } from "../../utils/modalLock";
 
 import udacityCertPdf from "../../../certificate/Udacity certificate.pdf";
@@ -337,11 +335,7 @@ function CertificateModal({
   );
 }
 
-interface ExperienceProps {
-  onOpenResume?: () => void;
-}
-
-export function Experience({ onOpenResume }: ExperienceProps) {
+export function Experience() {
   const [activeCert, setActiveCert] = useState<CertificateItem | null>(null);
 
   return (
@@ -356,20 +350,6 @@ export function Experience({ onOpenResume }: ExperienceProps) {
             align="left"
             accentTone="emerald"
             lead="Academic foundation in Software Engineering, intensive full-stack training, and verified certificates."
-            action={
-              onOpenResume ? (
-                <Magnetic strength={0.2}>
-                  <button
-                    type="button"
-                    onClick={onOpenResume}
-                    className="inline-flex items-center gap-2 h-10 px-5 rounded-full border border-border-strong bg-surface-sunken/80 hover:border-primary hover:text-primary hover:-translate-y-0.5 active:scale-[0.96] text-foreground text-xs font-mono font-semibold transition-all cursor-pointer"
-                  >
-                    <FileText size={13} aria-hidden="true" />
-                    <span>View &amp; Print CV</span>
-                  </button>
-                </Magnetic>
-              ) : undefined
-            }
           />
 
           {/* Clean Horizontal Education & Training Timeline */}
@@ -495,26 +475,6 @@ export function Experience({ onOpenResume }: ExperienceProps) {
             </StaggerContainer>
           </div>
 
-          {onOpenResume && (
-            <SlideUp delay={60}>
-              <div className="mt-8 pt-6 border-t border-border-subtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <p className="flex items-center gap-2 text-sm font-medium text-ink-secondary">
-                  <FileText size={15} className="text-primary" aria-hidden="true" />
-                  <span>Need a printable copy?</span>
-                </p>
-                <Magnetic strength={0.2}>
-                  <button
-                    type="button"
-                    onClick={onOpenResume}
-                    className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full border border-border-strong bg-surface-sunken text-foreground text-xs sm:text-sm font-bold hover:border-primary/60 hover:text-primary hover:-translate-y-0.5 active:scale-[0.96] transition-all cursor-pointer"
-                  >
-                    <FileText size={14} aria-hidden="true" />
-                    <span>View &amp; Print CV</span>
-                  </button>
-                </Magnetic>
-              </div>
-            </SlideUp>
-          )}
         </div>
       </div>
 

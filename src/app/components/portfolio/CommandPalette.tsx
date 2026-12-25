@@ -25,14 +25,12 @@ import { acquireModalLock } from "../../utils/modalLock";
 interface CommandPaletteProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onOpenResume: () => void;
   onSelectProject?: (project: Project) => void;
 }
 
 export function CommandPalette({
   open,
   onOpenChange,
-  onOpenResume,
   onSelectProject,
 }: CommandPaletteProps) {
   const navigate = useNavigate();
@@ -193,7 +191,7 @@ export function CommandPalette({
                 value="View Curriculum Vitae CV Resume"
                 onSelect={() => {
                   onOpenChange(false);
-                  onOpenResume();
+                  navigate("/resume");
                 }}
                 className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-foreground aria-selected:bg-surface-raised aria-selected:text-primary cursor-pointer"
               >

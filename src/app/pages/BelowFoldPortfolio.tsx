@@ -5,17 +5,13 @@ import { Experience } from "../components/portfolio/Experience";
 import { Contact } from "../components/portfolio/Contact";
 import { Footer } from "../components/portfolio/Footer";
 
-interface BelowFoldPortfolioProps {
-  onOpenResume: () => void;
-}
-
-export function BelowFoldPortfolio({ onOpenResume }: BelowFoldPortfolioProps) {
+export function BelowFoldPortfolio() {
   return (
     <div className="pt-5 sm:pt-7 space-y-2 sm:space-y-3">
       <About />
       <Skills />
       <Projects />
-      <Experience onOpenResume={onOpenResume} />
+      <Experience />
       <Contact />
       <Footer />
     </div>

@@ -21,9 +21,6 @@ import { moreProjects, type Project } from "../data/projects";
 const ProjectModal = lazy(() =>
   import("../components/portfolio/ProjectModal").then((m) => ({ default: m.ProjectModal }))
 );
-const ResumeModal = lazy(() =>
-  import("../components/portfolio/ResumeModal").then((m) => ({ default: m.ResumeModal }))
-);
 const CommandPalette = lazy(() =>
   import("../components/portfolio/CommandPalette").then((m) => ({ default: m.CommandPalette }))
 );
@@ -31,7 +28,6 @@ const CommandPalette = lazy(() =>
 export function ProjectsPage() {
   const [selected, setSelected] = useState<Project | null>(null);
   const [showTop, setShowTop] = useState(false);
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
   const anyModalOpen = useAnyModalOpen();
 
@@ -84,7 +80,6 @@ export function ProjectsPage() {
 
           <div className="relative z-[2] max-w-full overflow-x-clip flex-1 flex flex-col">
             <Navbar
-              onOpenResume={() => setIsResumeOpen(true)}
               onOpenCommand={() => setCommandOpen(true)}
             />
 
@@ -139,18 +134,11 @@ export function ProjectsPage() {
             <Footer />
           </div>
 
-          {isResumeOpen && (
-            <Suspense fallback={null}>
-              <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
-            </Suspense>
-          )}
-
           {commandOpen && (
             <Suspense fallback={null}>
               <CommandPalette
                 open={commandOpen}
                 onOpenChange={setCommandOpen}
-                onOpenResume={() => setIsResumeOpen(true)}
                 onSelectProject={(project) => setSelected(project)}
               />
             </Suspense>

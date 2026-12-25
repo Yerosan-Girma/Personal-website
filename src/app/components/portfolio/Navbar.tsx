@@ -9,7 +9,7 @@ import { acquireModalLock } from "../../utils/modalLock";
 import { EASE_SMOOTH, useAnimationProfile } from "./Reveal";
 
 interface NavbarProps {
-  onOpenResume: () => void;
+  // onOpenResume?: () => void;
   onOpenCommand?: () => void;
 }
 
@@ -18,10 +18,11 @@ const navLinks = [
   { label: "Skills", id: "skills" },
   { label: "Projects", id: "projects" },
   { label: "Experience", id: "experience" },
+  { label: "Resume", id: "resume", isRoute: true },
   { label: "Contact", id: "contact" },
 ];
 
-export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
+export function Navbar({ onOpenCommand }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("home");
@@ -50,7 +51,13 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
 
   useEffect(() => {
     if (!isHomePage) {
-      setActive(location.pathname.startsWith("/projects") ? "projects" : "home");
+      if (location.pathname === "/resume") {
+        setActive("resume");
+      } else if (location.pathname.startsWith("/projects")) {
+        setActive("projects");
+      } else {
+        setActive("home");
+      }
       return;
     }
 
@@ -116,7 +123,12 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
     };
   }, [menuOpen]);
 
-  const scrollTo = (id: string) => {
+  const scrollTo = (id: string, isRoute?: boolean) => {
+    if (isRoute) {
+      setMenuOpen(false);
+      navigate(`/${id}`);
+      return;
+    }
     if (menuOpen) {
       if (isHomePage) {
         pendingScrollRef.current = id;
@@ -171,7 +183,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
                   <button
                     key={link.id}
                     type="button"
-                    onClick={() => scrollTo(link.id)}
+                    onClick={() => scrollTo(link.id, link.isRoute)}
                     className={`nav-link-line py-1 text-[14px] tracking-tight transition-colors duration-200 cursor-pointer whitespace-nowrap ${
                       isCurrent
                         ? "font-bold text-foreground"
@@ -213,7 +225,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
               <Magnetic strength={0.22}>
                 <button
                   type="button"
-                  onClick={onOpenResume}
+                  onClick={() => navigate("/resume")}
                   aria-label="View CV"
                   className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-border-strong bg-surface-raised/80 text-foreground text-xs font-mono font-bold tracking-wide hover:border-primary hover:text-primary active:scale-[0.96] transition-all cursor-pointer"
                 >
@@ -301,7 +313,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
                       ease: EASE_SMOOTH,
                     }}
                     type="button"
-                    onClick={() => scrollTo(link.id)}
+                    onClick={() => scrollTo(link.id, link.isRoute)}
                     className={`text-left min-h-[48px] px-3.5 rounded-xl flex items-center justify-between text-base font-display font-bold tracking-tight transition-colors cursor-pointer active:scale-[0.98] ${
                       active === link.id
                         ? "bg-surface-raised text-primary border border-border"
@@ -321,7 +333,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
                   type="button"
                   onClick={() => {
                     setMenuOpen(false);
-                    onOpenResume();
+                    navigate("/resume");
                   }}
                   className="btn-primary w-full min-h-[48px] text-sm"
                 >

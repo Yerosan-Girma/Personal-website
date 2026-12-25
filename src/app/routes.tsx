@@ -7,6 +7,7 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 import { PageTransition } from "./components/portfolio/PageTransition";
 
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
+const ResumePage = lazy(() => import("./pages/ResumePage"));
 
 function PageFallback() {
   return (
@@ -50,6 +51,14 @@ function AnimatedRoutes() {
               }
             />
           </Route>
+          <Route
+            path="resume"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <ResumePage />
+              </Suspense>
+            }
+          />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </PageTransition>
