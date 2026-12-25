@@ -91,8 +91,8 @@ const contactChannels = [
   },
   {
     name: "Location",
-    value: "Addis Ababa, Ethiopia",
-    href: "https://maps.google.com/?q=Addis+Ababa,+Ethiopia",
+    value: "Ethiopia",
+    href: "https://maps.google.com/?q=Ethiopia",
     icon: MapPin,
     isExternal: true,
   },
@@ -583,7 +583,7 @@ export function Contact() {
                     Based In
                   </h3>
                   <p className="font-sans text-[15px] sm:text-base font-semibold text-ink-secondary">
-                    Addis Ababa, Ethiopia
+                    Ethiopia
                   </p>
                 </div>
 

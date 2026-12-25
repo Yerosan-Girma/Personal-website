@@ -48,7 +48,7 @@ export function Footer() {
                 Yerosan Girma
               </p>
               <p className="font-mono text-[13px] sm:text-xs font-medium text-ink-secondary mt-0.5">
-                Full-Stack Developer · Addis Ababa, Ethiopia
+                Full-Stack Developer · Ethiopia
               </p>
             </div>
           </div>

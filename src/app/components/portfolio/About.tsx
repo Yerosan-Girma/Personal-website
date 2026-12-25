@@ -5,14 +5,13 @@ import {
   Lightbulb,
   ArrowUpRight,
   FolderGit2,
-  Layers,
-  Award,
+  Github,
+  Briefcase,
 } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 import { SlideUp, StaggerContainer, StaggerItem } from "./Reveal";
 import { CountUp } from "./CountUp";
 import { Magnetic } from "./Magnetic";
-import { projects } from "../../data/projects";
 import { scrollToSection } from "../../utils/springPhysics";
 
 const pillars = [
@@ -52,7 +51,8 @@ const pillars = [
 
 const bioParagraphs = [
   <>
-    I&apos;m a Software Engineering student completing my{" "}
+    I&apos;m in my{" "}
+    <strong className="font-bold text-foreground">4th year</strong> of a{" "}
     <strong className="font-bold text-foreground">B.Sc. in Software Engineering</strong> at{" "}
     <strong className="font-bold text-primary sm:whitespace-nowrap">
       Haramaya University
@@ -83,22 +83,22 @@ export function About() {
   const summaryItems = [
     {
       icon: FolderGit2,
-      value: projects.length,
+      value: "7+",
       label: "Projects",
       iconClass: "text-primary",
       onClick: () => scrollToSection("projects"),
     },
     {
-      icon: Layers,
-      value: pillars.length,
-      label: "Pillars",
+      icon: Github,
+      value: "20+",
+      label: "GitHub",
       iconClass: "text-accent-violet",
-      onClick: () => scrollToSection("about-focus"),
+      onClick: () => window.open("https://github.com/Yerosan-Girma", "_blank"),
     },
     {
-      icon: Award,
-      value: 2,
-      label: "Certs",
+      icon: Briefcase,
+      value: "2+",
+      label: "Experience",
       iconClass: "text-accent-emerald",
       onClick: () => scrollToSection("experience"),
     },

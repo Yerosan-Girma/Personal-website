@@ -49,7 +49,7 @@ interface CertificateItem {
 const timeline: TimelineItem[] = [
   {
     kind: "education",
-    period: "2021 – Present",
+    period: "2023 – Present",
     title: "B.Sc. in Software Engineering",
     org: "Haramaya University",
     location: "Ethiopia",

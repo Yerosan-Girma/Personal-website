@@ -5,7 +5,7 @@
 [![React](https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 
-A personal portfolio for **Yerosan Girma**, a Software Engineering student at Haramaya University in Addis Ababa, Ethiopia. It presents selected full-stack projects, technical skills, education, and contact links.
+A personal portfolio for **Yerosan Girma**, a 4th-year Software Engineering student at Haramaya University in Ethiopia. It presents selected full-stack projects, technical skills, education, and contact links.
 
 ---
 
@@ -217,4 +217,4 @@ The `vercel.json` file includes an SPA rewrite rule for Vercel:
 - **Email:** [yerosang463@gmail.com](mailto:yerosang463@gmail.com)
 - **LinkedIn:** [linkedin.com/in/yerosan-girma-30005b37a](https://www.linkedin.com/in/yerosan-girma-30005b37a)
 - **GitHub:** [github.com/Yerosan-Girma](https://github.com/Yerosan-Girma)
-- **Location:** Addis Ababa, Ethiopia
+- **Location:** Ethiopia

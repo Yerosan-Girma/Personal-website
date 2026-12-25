@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useAnimationProfile, useOnceVisible } from "./Reveal";
 
 interface CountUpProps {
-  value: number;
+  value: number | string;
   suffix?: string;
   duration?: number;
   immediate?: boolean;
@@ -25,11 +25,15 @@ export function CountUp({
     reducedMotion,
     immediate,
   });
-  const [display, setDisplay] = useState(reducedMotion ? value : 0);
+
+  // If value is a string (e.g., "7+"), render directly without animation
+  const isStringValue = typeof value === "string";
+  const numericValue = isStringValue ? 0 : value;
+  const [display, setDisplay] = useState(reducedMotion ? numericValue : 0);
 
   useEffect(() => {
-    if (reducedMotion) {
-      setDisplay(value);
+    if (reducedMotion || isStringValue) {
+      setDisplay(isStringValue ? 0 : value);
       return;
     }
     if (!visible) return;
@@ -41,7 +45,7 @@ export function CountUp({
       if (!startTime) startTime = now;
       const progress = Math.min(1, (now - startTime) / duration);
       const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(Math.round(value * eased));
+      setDisplay(Math.round((value as number) * eased));
       if (progress < 1) {
         rafId = window.requestAnimationFrame(tick);
       }
@@ -51,12 +55,12 @@ export function CountUp({
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [value, duration, visible, reducedMotion]);
+  }, [value, duration, visible, reducedMotion, isStringValue]);
 
   return (
-    <span ref={ref} className={className} aria-label={`${value}${suffix}`}>
+    <span ref={ref} className={className} aria-label={`${isStringValue ? value : (value as number)}${suffix}`}>
       <span aria-hidden="true">
-        {display}
+        {isStringValue ? value : display}
         {suffix}
       </span>
     </span>

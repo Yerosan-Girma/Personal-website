@@ -1,3 +1,56 @@
 @import "./fonts.css";
 @import "./tailwind.css";
 @import "./theme.css";
+
+/* Print styles for CV */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Hide non-CV elements */
+  body > * {
+    display: none !important;
+  }
+
+  /* Show CV content in print */
+  [role="dialog"] {
+    display: block !important;
+    position: static !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  [role="dialog"] > *:not([class*="overflow-y-auto"]) {
+    display: none !important;
+  }
+
+  [role="dialog"] [class*="overflow-y-auto"] {
+    display: block !important;
+    overflow: visible !important;
+    max-height: none !important;
+    padding: 0.5in !important;
+  }
+
+  /* Hide modal buttons in print */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Ensure colors print correctly */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Avoid page breaks inside sections */
+  h2, h3, .space-y-4 > *, .space-y-3 > * {
+    page-break-inside: avoid;
+  }
+}

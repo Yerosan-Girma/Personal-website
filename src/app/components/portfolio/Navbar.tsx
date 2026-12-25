@@ -344,7 +344,7 @@ export function Navbar({ onOpenResume, onOpenCommand }: NavbarProps) {
                 )}
 
                 <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs font-mono text-ink-muted">
-                  <span>Addis Ababa, Ethiopia</span>
+                  <span>Ethiopia</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald inline-block" />
                   <span>Open to opportunities</span>
                 </div>

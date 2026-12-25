@@ -140,7 +140,7 @@ export function Hero({ onOpenResume }: HeroProps) {
               {/* Concise factual portfolio introduction */}
               <StaggerItem>
                 <p className="type-body text-ink-secondary mb-6 sm:mb-7 max-w-[58ch]">
-                  Software Engineering student at{" "}
+                  4th-year Software Engineering student at{" "}
                   <strong className="font-bold text-foreground">Haramaya University</strong>{" "}
                   shipping{" "}
                   <strong className="font-bold text-foreground">Kiray Bet</strong>,{" "}
@@ -206,7 +206,7 @@ export function Hero({ onOpenResume }: HeroProps) {
                       Education
                     </dt>
                     <dd className="font-display text-base sm:text-lg font-bold text-accent-violet mt-0.5">
-                      B.Sc. Software Eng.
+                      B.Sc. Software Eng. · 4th Yr
                     </dd>
                   </div>
                   <div className="col-span-2 sm:col-span-1">
