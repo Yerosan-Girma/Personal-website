@@ -41,12 +41,12 @@ export function ProjectCard({
       {/* Minimal Domain & Year Caption Strip */}
       <div className="flex items-center justify-between gap-2 px-3.5 py-2 border-b border-border bg-surface/90">
         <div className="flex items-center gap-1.5 min-w-0">
-          <Globe size={11} className="text-primary shrink-0" aria-hidden="true" />
-          <span className="font-mono text-[11px] text-ink-muted truncate">
+          <Globe size={13} className="text-primary shrink-0" aria-hidden="true" />
+          <span className="font-mono text-sm sm:text-[11px] text-ink-muted truncate">
             {project.domainUrl}
           </span>
         </div>
-        <span className="font-mono text-[11px] font-semibold text-ink-muted tabular-nums shrink-0">
+        <span className="font-mono text-sm sm:text-[11px] font-semibold text-ink-muted tabular-nums shrink-0">
           {project.year}
         </span>
       </div>
@@ -82,13 +82,13 @@ export function ProjectCard({
       </button>
 
       {shots.length > 1 && (
-        <div className="flex items-center gap-2 px-3 py-2 border-t border-border bg-surface/90 overflow-x-auto">
+        <div className="flex items-center gap-2 px-3 py-2 border-t border-border bg-surface/90 overflow-x-auto snap-x snap-mandatory">
           {shots.slice(0, 5).map((shot, i) => (
             <button
               key={i}
               type="button"
               onClick={() => setActiveShot(i)}
-              className={`min-h-[42px] md:min-h-[34px] px-2.5 py-1.5 md:py-1 rounded-lg shrink-0 border transition-all active:scale-[0.96] cursor-pointer flex items-center gap-2 ${
+              className={`min-h-[44px] md:min-h-[36px] px-2.5 py-1.5 md:py-1 rounded-lg shrink-0 snap-start border transition-all active:scale-[0.96] cursor-pointer flex items-center gap-2 ${
                 activeShot === i
                   ? "border-primary/70 bg-primary/10 text-primary"
                   : "border-border bg-surface-sunken text-ink-muted hover:text-foreground"
@@ -105,7 +105,7 @@ export function ProjectCard({
                 />
               </span>
               {labels[i] && (
-                <span className="font-mono text-[11px] font-medium whitespace-nowrap">
+                <span className="font-mono text-sm sm:text-[11px] font-medium whitespace-nowrap">
                   {labels[i]}
                 </span>
               )}
@@ -128,11 +128,11 @@ export function ProjectCard({
             }`}
           >
             <div className="flex items-center gap-3 mb-2.5 sm:mb-3">
-              <span className="font-mono text-xs font-bold text-primary tabular-nums">
+              <span className="font-mono text-sm sm:text-xs font-bold text-primary tabular-nums">
                 {displayIndex}
               </span>
               <span aria-hidden="true" className="w-5 h-px bg-border-strong" />
-              <span className="font-mono text-[11px] font-semibold tracking-[0.14em] uppercase text-ink-muted">
+              <span className="font-mono text-sm sm:text-[11px] font-semibold tracking-[0.1em] sm:tracking-[0.14em] uppercase text-ink-muted">
                 {project.categoryLabel}
               </span>
             </div>
@@ -140,11 +140,11 @@ export function ProjectCard({
             <CardHeading className="text-[22px] sm:text-[32px] lg:text-[40px] font-display font-bold tracking-[-0.025em] text-foreground leading-tight transition-all duration-300 group-hover:text-primary md:group-hover:translate-x-1">
               {project.title}
             </CardHeading>
-            <p className="font-mono text-[13px] font-medium text-ink-secondary mt-1.5 mb-3.5 sm:mb-4">
+            <p className="font-mono text-sm font-medium text-ink-secondary mt-1.5 mb-3.5 sm:mb-4">
               {project.subtitle}
             </p>
 
-            <p className="text-[15px] text-ink-secondary leading-[1.68] mb-4 sm:mb-5">
+            <p className="text-base sm:text-[15.5px] text-ink-secondary leading-[1.68] mb-4 sm:mb-5">
               {project.description}
             </p>
 
@@ -152,7 +152,7 @@ export function ProjectCard({
               {project.tech.map((t) => (
                 <span
                   key={t}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-xs font-mono font-medium border border-border bg-surface/90 text-ink-secondary group-hover:border-border-strong transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-sm sm:text-xs font-mono font-medium border border-border bg-surface/90 text-ink-secondary group-hover:border-border-strong transition-colors"
                 >
                   <TechIcon name={t} className="w-3.5 h-3.5" />
                   <span>{t}</span>
@@ -160,33 +160,35 @@ export function ProjectCard({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t border-border-subtle">
-              <div className="flex flex-wrap items-center gap-2">
-                {project.demo && (
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary h-11 md:h-10 px-4 sm:px-5 text-[13px] sm:text-xs whitespace-nowrap shrink-0"
-                  >
-                    <span>Live Demo</span>
-                    <ExternalLink size={12} aria-hidden="true" />
-                  </a>
-                )}
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-2.5 pt-4 border-t border-border-subtle">
+              {project.demo && (
                 <a
-                  href={project.github}
+                  href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary h-11 md:h-10 px-4 text-[13px] sm:text-xs whitespace-nowrap shrink-0"
+                  className="btn-primary h-11 md:h-10 px-4 sm:px-5 text-sm whitespace-nowrap w-full sm:w-auto"
                 >
-                  <Github size={13} aria-hidden="true" />
-                  <span>Code</span>
+                  <span>Live Demo</span>
+                  <ExternalLink size={13} aria-hidden="true" />
                 </a>
-              </div>
+              )}
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`btn-secondary h-11 md:h-10 px-4 text-sm whitespace-nowrap w-full sm:w-auto ${
+                  !project.demo ? "col-span-1" : ""
+                }`}
+              >
+                <Github size={14} aria-hidden="true" />
+                <span>Code</span>
+              </a>
               <button
                 type="button"
                 onClick={onOpen}
-                className="inline-flex items-center gap-1 min-h-[44px] md:min-h-[40px] px-3 rounded-full text-[13px] sm:text-xs font-mono font-semibold text-primary hover:bg-primary/10 active:scale-[0.96] transition-all cursor-pointer whitespace-nowrap shrink-0 group/btn"
+                className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] md:min-h-[40px] px-3.5 rounded-full border border-primary/30 bg-primary/8 sm:border-transparent sm:bg-transparent text-sm font-mono font-semibold text-primary hover:bg-primary/10 active:scale-[0.96] transition-all cursor-pointer whitespace-nowrap group/btn ${
+                  project.demo ? "col-span-2 sm:col-span-1 sm:ml-auto" : "col-span-1 sm:ml-auto"
+                }`}
               >
                 <span>Case Study</span>
                 <ArrowUpRight
@@ -217,22 +219,22 @@ export function ProjectCard({
 
       <div className="pt-4 @sm:pt-5 flex-1 flex flex-col">
         <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="inline-flex items-center gap-2">
-            <span className="font-mono text-xs font-bold text-primary tabular-nums">
+          <span className="inline-flex items-center gap-2 min-w-0">
+            <span className="font-mono text-sm sm:text-xs font-bold text-primary tabular-nums shrink-0">
               {displayIndex}
             </span>
-            <span className="font-mono text-[11px] font-semibold tracking-[0.12em] uppercase text-ink-muted">
+            <span className="font-mono text-sm sm:text-[11px] font-semibold tracking-[0.08em] sm:tracking-[0.12em] uppercase text-ink-muted truncate">
               {project.categoryLabel}
             </span>
           </span>
         </div>
 
-        <CardHeading className="text-[19px] sm:text-[22px] font-display font-bold tracking-[-0.02em] text-foreground group-hover:text-primary transition-colors">
+        <CardHeading className="text-[20px] sm:text-[22px] font-display font-bold tracking-[-0.02em] text-foreground group-hover:text-primary transition-colors">
           {project.title}
         </CardHeading>
-        <p className="font-mono text-[13px] text-ink-secondary mt-1 mb-3">{project.subtitle}</p>
+        <p className="font-mono text-sm text-ink-secondary mt-1 mb-3">{project.subtitle}</p>
 
-        <p className="text-[15px] text-ink-secondary leading-[1.66] mb-4">
+        <p className="text-base sm:text-[15px] text-ink-secondary leading-[1.66] mb-4">
           {project.description}
         </p>
 
@@ -240,50 +242,50 @@ export function ProjectCard({
           {project.tech.slice(0, 6).map((t) => (
             <span
               key={t}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-xs font-mono font-medium border border-border bg-surface/90 text-ink-secondary"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-sm sm:text-xs font-mono font-medium border border-border bg-surface/90 text-ink-secondary"
             >
               <TechIcon name={t} className="w-3.5 h-3.5" />
               <span>{t}</span>
             </span>
           ))}
           {project.tech.length > 6 && (
-            <span className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-xs font-mono font-medium text-ink-muted border border-border">
+            <span className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-sm sm:text-xs font-mono font-medium text-ink-muted border border-border">
               +{project.tech.length - 6}
             </span>
           )}
         </div>
 
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3.5 border-t border-border-subtle">
-          <div className="flex flex-wrap items-center gap-2">
-            {project.demo && (
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary h-11 md:h-10 px-4 sm:px-5 text-[13px] sm:text-xs whitespace-nowrap"
-              >
-                <span>Live</span>
-                <ExternalLink size={11} aria-hidden="true" />
-              </a>
-            )}
+        <div className="mt-auto grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-2 pt-3.5 border-t border-border-subtle">
+          {project.demo && (
             <a
-              href={project.github}
+              href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary h-11 md:h-10 px-4 text-[13px] sm:text-xs whitespace-nowrap"
+              className="btn-primary h-11 md:h-10 px-4 sm:px-5 text-sm whitespace-nowrap w-full sm:w-auto"
             >
-              <Github size={12} aria-hidden="true" />
-              <span>Code</span>
+              <span>Live</span>
+              <ExternalLink size={12} aria-hidden="true" />
             </a>
-          </div>
+          )}
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-secondary h-11 md:h-10 px-4 text-sm whitespace-nowrap w-full sm:w-auto"
+          >
+            <Github size={13} aria-hidden="true" />
+            <span>Code</span>
+          </a>
           <button
             type="button"
             onClick={onOpen}
-            className="inline-flex items-center gap-1 min-h-[44px] md:min-h-[38px] px-3 rounded-full text-[13px] sm:text-xs font-mono font-semibold text-primary hover:bg-primary/10 active:scale-[0.96] transition-all cursor-pointer whitespace-nowrap group/btn"
+            className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] md:min-h-[38px] px-3.5 rounded-full border border-primary/30 bg-primary/8 sm:border-transparent sm:bg-transparent text-sm font-mono font-semibold text-primary hover:bg-primary/10 active:scale-[0.96] transition-all cursor-pointer whitespace-nowrap group/btn ${
+              project.demo ? "col-span-2 sm:col-span-1 sm:ml-auto" : "col-span-1 sm:ml-auto"
+            }`}
           >
             <span>Case Study</span>
             <ArrowUpRight
-              size={13}
+              size={14}
               className="transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
               aria-hidden="true"
             />

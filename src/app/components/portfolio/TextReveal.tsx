@@ -49,10 +49,9 @@ export function TextReveal({
     return (
       <Tag
         ref={ref as never}
-        className={`split-text split-text--chars ${className}`.trim()}
+        className={`split-text split-text--chars select-text ${className}`.trim()}
       >
-        <span className="sr-only">{text}</span>
-        <span className="split-text__word" aria-hidden="true">
+        <span className="split-text__word">
           {chars.map((char, idx) => (
             <span
               key={`${char}-${idx}`}
@@ -85,27 +84,24 @@ export function TextReveal({
     const Tag = as;
 
     return (
-      <Tag ref={ref as never} className={`split-text ${className}`.trim()}>
-        <span className="sr-only">{text}</span>
+      <Tag ref={ref as never} className={`split-text select-text ${className}`.trim()}>
         {words.map((word, idx) => (
-          <span
-            key={`${word}-${idx}`}
-            aria-hidden="true"
-            className="split-text__mask pb-[0.06em] -mb-[0.06em]"
-          >
-            <m.span
-              initial={profile.reducedMotion ? false : { y: profile.yOffset, opacity: 0 }}
-              animate={visible ? { y: 0, opacity: 1 } : { y: profile.yOffset, opacity: 0 }}
-              transition={{
-                duration,
-                delay: baseDelay + idx * wordStep,
-                ease: EASE_SMOOTH,
-              }}
-              className="split-text__unit"
-            >
-              {word}
-              {idx < words.length - 1 ? "\u00A0" : ""}
-            </m.span>
+          <span key={`${word}-${idx}`}>
+            <span className="split-text__mask pb-[0.06em] -mb-[0.06em]">
+              <m.span
+                initial={profile.reducedMotion ? false : { y: profile.yOffset, opacity: 0 }}
+                animate={visible ? { y: 0, opacity: 1 } : { y: profile.yOffset, opacity: 0 }}
+                transition={{
+                  duration,
+                  delay: baseDelay + idx * wordStep,
+                  ease: EASE_SMOOTH,
+                }}
+                className="split-text__unit"
+              >
+                {word}
+              </m.span>
+            </span>
+            {idx < words.length - 1 ? " " : ""}
           </span>
         ))}
       </Tag>

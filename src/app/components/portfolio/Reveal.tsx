@@ -200,6 +200,8 @@ function scheduleTargetCheck() {
 function detachGlobalListeners() {
   if (typeof window === "undefined") return;
   window.removeEventListener("scroll", scheduleTargetCheck);
+  window.removeEventListener("scrollend", scheduleTargetCheck);
+  window.removeEventListener("hashchange", scheduleTargetCheck);
   window.removeEventListener("resize", scheduleTargetCheck);
   window.removeEventListener("orientationchange", scheduleTargetCheck);
   window.removeEventListener("pageshow", scheduleTargetCheck);
@@ -240,6 +242,8 @@ function registerScrollCheck(check: () => boolean) {
   pendingScrollChecks.add(check);
   if (pendingScrollChecks.size === 1 && typeof window !== "undefined") {
     window.addEventListener("scroll", scheduleTargetCheck, { passive: true });
+    window.addEventListener("scrollend", scheduleTargetCheck, { passive: true });
+    window.addEventListener("hashchange", scheduleTargetCheck, { passive: true });
     window.addEventListener("resize", scheduleTargetCheck, { passive: true });
     window.addEventListener("orientationchange", scheduleTargetCheck, { passive: true });
     window.addEventListener("pageshow", scheduleTargetCheck, { passive: true });
@@ -252,7 +256,7 @@ function registerScrollCheck(check: () => boolean) {
     safetySweepTimer = window.setTimeout(() => {
       safetySweepTimer = 0;
       scheduleTargetCheck();
-    }, 550);
+    }, 260);
   }
   scheduleTargetCheck();
 
@@ -268,9 +272,9 @@ function isElementVisibleOrAbove(element: HTMLElement) {
   const rect = element.getBoundingClientRect();
   if (rect.width === 0 && rect.height === 0) return false;
   const vh = window.innerHeight || document.documentElement.clientHeight;
-  const atBottom = window.scrollY + vh >= (document.documentElement.scrollHeight || 0) - 40;
-  if (atBottom && rect.top <= vh + 240) return true;
-  return rect.top <= vh * 1.08;
+  const atBottom = window.scrollY + vh >= (document.documentElement.scrollHeight || 0) - 64;
+  if (atBottom && rect.top <= vh + 320) return true;
+  return rect.top <= vh * 1.15 || rect.bottom < 0;
 }
 
 export interface UseOnceVisibleOptions {

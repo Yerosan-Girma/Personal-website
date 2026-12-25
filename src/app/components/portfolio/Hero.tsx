@@ -56,7 +56,7 @@ export function Hero() {
         <ParallaxSection
           distance={16}
           offset={["start start", "end start"]}
-          className="pointer-events-none absolute inset-x-0 top-[440px] h-[380px] sm:top-[480px] sm:h-[440px] lg:top-auto lg:bottom-0 lg:h-[60%]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] sm:h-[48%] lg:h-[60%]"
           innerClassName="w-full h-full"
         >
           <div
@@ -78,14 +78,14 @@ export function Hero() {
               className="min-w-0 lg:col-span-7 flex flex-col items-start text-left"
             >
               {/* Greeting + Role Eyebrow */}
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-3.5 sm:mb-5">
-                <span className="inline-block font-mono text-xs font-bold tracking-[0.16em] uppercase text-foreground">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-3.5 sm:mb-5">
+                <span className="inline-block font-mono text-sm sm:text-xs font-bold tracking-[0.12em] sm:tracking-[0.16em] uppercase text-foreground">
                   Hello
                 </span>
                 <span aria-hidden="true" className="text-ink-muted">
                   —
                 </span>
-                <span className="min-w-0 max-w-full font-mono text-xs font-bold tracking-[0.12em] sm:tracking-[0.16em] uppercase text-primary">
+                <span className="min-w-0 max-w-full font-mono text-sm sm:text-xs font-bold tracking-[0.09em] sm:tracking-[0.16em] uppercase text-primary">
                   Full-Stack Developer · Software Engineering
                 </span>
               </div>
@@ -105,7 +105,7 @@ export function Hero() {
 
               {/* Sharpened engineering headline */}
               <StaggerItem aboveFold>
-                <p className="text-[17px] sm:text-2xl lg:text-[26px] font-display font-bold text-foreground tracking-tight leading-[1.34] sm:leading-[1.28] mb-2.5 sm:mb-3 max-w-[36ch]">
+                <p className="text-[18px] sm:text-2xl lg:text-[26px] font-display font-bold text-foreground tracking-tight leading-[1.34] sm:leading-[1.28] mb-2.5 sm:mb-3 max-w-[36ch]">
                   I build full-stack web products engineered for{" "}
                   <span className="text-ink-secondary font-semibold">speed, clarity, and real-world use.</span>
                 </p>
@@ -125,7 +125,7 @@ export function Hero() {
               </StaggerItem>
 
               {/* Primary & Secondary CTAs */}
-              <StaggerItem className="w-full sm:w-auto">
+              <StaggerItem aboveFold className="w-full sm:w-auto">
                 <div className="grid grid-cols-2 sm:flex sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 mb-5 sm:mb-7 w-full sm:w-auto">
                   <Magnetic strength={0.26} className="col-span-2 sm:col-span-1 w-full sm:w-auto">
                     <button
@@ -155,7 +155,7 @@ export function Hero() {
                     <button
                       type="button"
                       onClick={() => navigate("/resume")}
-                      className="btn-secondary w-full sm:w-auto !px-3 sm:!px-6 text-[13px] sm:text-sm whitespace-nowrap"
+                      className="btn-secondary w-full sm:w-auto !px-3 sm:!px-6 text-sm whitespace-nowrap"
                     >
                       <FileText size={14} aria-hidden="true" />
                       <span>View CV</span>
@@ -167,7 +167,7 @@ export function Hero() {
                       type="button"
                       onClick={handleDownloadPDF}
                       disabled={isGeneratingPDF}
-                      className="btn-secondary w-full sm:w-auto !px-3 sm:!px-6 text-[13px] sm:text-sm whitespace-nowrap"
+                      className="btn-secondary w-full sm:w-auto !px-2.5 sm:!px-6 text-sm whitespace-nowrap"
                     >
                       <Download size={14} aria-hidden="true" />
                       <span>{isGeneratingPDF ? "Generating..." : "Download CV"}</span>
@@ -183,10 +183,10 @@ export function Hero() {
               )}
 
               {/* 1px Top-Bordered Factual Metadata Strip */}
-              <StaggerItem className="w-full max-w-2xl">
+              <StaggerItem aboveFold className="w-full max-w-2xl">
                 <dl className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-start gap-x-4 sm:gap-x-8 gap-y-3 sm:gap-y-4 pt-4 sm:pt-5 border-t border-border w-full mb-5 sm:mb-6">
                   <div>
-                    <dt className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">
+                    <dt className="font-mono text-sm sm:text-xs font-bold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-ink-muted">
                       Projects
                     </dt>
                     <dd className="font-display text-base sm:text-lg font-bold text-primary mt-0.5 tabular-nums">
@@ -194,26 +194,26 @@ export function Hero() {
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">
-                      Education
-                    </dt>
-                    <dd className="font-display text-base sm:text-lg font-bold text-accent-violet mt-0.5">
-                      B.Sc. Software Eng. · 4th Yr
-                    </dd>
-                  </div>
-                  <div className="col-span-2 sm:col-span-1">
-                    <dt className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">
+                    <dt className="font-mono text-sm sm:text-xs font-bold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-ink-muted">
                       Based In
                     </dt>
                     <dd className="font-display text-base sm:text-lg font-bold text-foreground mt-0.5 tabular-nums">
                       Ethiopia · GMT+3
                     </dd>
                   </div>
+                  <div className="col-span-2 sm:col-span-1">
+                    <dt className="font-mono text-sm sm:text-xs font-bold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-ink-muted">
+                      Education
+                    </dt>
+                    <dd className="font-display text-base sm:text-lg font-bold text-accent-violet mt-0.5">
+                      B.Sc. Software Eng. · 4th Yr
+                    </dd>
+                  </div>
                 </dl>
               </StaggerItem>
 
               {/* Circular Social Controls */}
-              <StaggerItem>
+              <StaggerItem aboveFold>
                 <div className="flex flex-wrap items-center gap-2.5">
                   {socials.map((s) => (
                     <Magnetic key={s.label} strength={0.28}>

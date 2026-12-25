@@ -101,12 +101,12 @@ export function SectionHeader({
         <StaggerItem className="flex items-center gap-2.5 mb-3 sm:mb-3.5 pr-2 sm:pr-16">
           <span aria-hidden="true" className={`w-6 h-[2px] rounded-full ${tone.line} opacity-80 shrink-0`} />
           {index && (
-            <span className="font-mono text-xs font-bold text-ink-muted tabular-nums">
+            <span className="font-mono text-sm sm:text-xs font-bold text-ink-muted tabular-nums">
               {index}
             </span>
           )}
           {index && eyebrow && (
-            <span aria-hidden="true" className="text-ink-muted/60 text-xs">
+            <span aria-hidden="true" className="text-ink-muted/60 text-sm sm:text-xs">
               /
             </span>
           )}

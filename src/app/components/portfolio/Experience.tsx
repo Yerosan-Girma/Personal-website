@@ -139,24 +139,24 @@ function TimelineRow({
               <span className="w-7 h-7 rounded-lg border border-accent-emerald/30 bg-accent-emerald/10 text-accent-emerald flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
                 <Icon size={14} strokeWidth={2} aria-hidden="true" />
               </span>
-              <span className="font-mono text-xs font-bold tracking-[0.12em] uppercase text-accent-emerald tabular-nums">
+              <span className="font-mono text-sm sm:text-xs font-bold tracking-[0.1em] sm:tracking-[0.12em] uppercase text-accent-emerald tabular-nums">
                 {item.period}
               </span>
             </div>
-            <p className="font-mono text-xs font-medium text-ink-muted md:pl-9">
+            <p className="font-mono text-sm sm:text-xs font-medium text-ink-muted md:pl-9">
               {kindMeta[item.kind].label} · {item.location}
             </p>
           </div>
 
           {/* Right Detail Column — Title, Organization, Description & Bullet Highlights */}
           <div className="flex-1 min-w-0">
-            <h3 className="text-[19px] sm:text-xl lg:text-[22px] font-display font-bold tracking-tight text-foreground leading-snug transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:translate-x-1">
+            <h3 className="text-[20px] sm:text-xl lg:text-[22px] font-display font-bold tracking-tight text-foreground leading-snug transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:translate-x-1">
               {item.title}{" "}
               <span className="text-ink-muted font-normal">·</span>{" "}
               <span className="text-primary font-bold">{item.org}</span>
             </h3>
 
-            <p className="text-[15px] text-ink-secondary leading-[1.68] mt-2.5 max-w-[65ch]">
+            <p className="text-base sm:text-[15.5px] text-ink-secondary leading-[1.68] mt-2.5 max-w-[65ch]">
               {item.desc}
             </p>
 
@@ -164,7 +164,7 @@ function TimelineRow({
               {item.highlights.map((h, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-3 text-[14.5px] sm:text-[15px] text-ink-secondary leading-[1.65]"
+                  className="flex items-start gap-3 text-[15px] text-ink-secondary leading-[1.65]"
                 >
                   <span
                     aria-hidden="true"
@@ -367,15 +367,15 @@ export function Experience() {
                   <ShieldCheck size={17} strokeWidth={2.1} aria-hidden="true" />
                 </span>
                 <div className="text-left">
-                  <p className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-accent-emerald">
+                  <p className="font-mono text-sm sm:text-xs font-bold tracking-[0.14em] sm:tracking-[0.16em] uppercase text-accent-emerald">
                     Verified Certificates
                   </p>
-                  <p className="text-xs sm:text-sm font-medium text-ink-secondary">
+                  <p className="text-sm font-medium text-ink-secondary">
                     Original certificate PDFs — preview inline or open directly
                   </p>
                 </div>
               </div>
-              <span className="px-3 py-1 rounded-full bg-surface-sunken border border-border font-mono text-[11px] font-semibold text-foreground tabular-nums">
+              <span className="px-3 py-1 rounded-full bg-surface-sunken border border-border font-mono text-sm sm:text-xs font-semibold text-foreground tabular-nums">
                 {certificates.length} PDFs
               </span>
             </SlideUp>
@@ -393,43 +393,43 @@ export function Experience() {
                           <FileCheck2 size={18} strokeWidth={2} aria-hidden="true" />
                         </div>
                         <div className="flex items-center gap-1.5 flex-wrap justify-end">
-                          <span className="px-2.5 py-0.5 rounded-full bg-accent-emerald/12 border border-accent-emerald/30 font-mono text-[11px] font-bold uppercase text-accent-emerald">
+                          <span className="px-2.5 py-0.5 rounded-full bg-accent-emerald/12 border border-accent-emerald/30 font-mono text-sm sm:text-[11px] font-bold uppercase text-accent-emerald">
                             PDF
                           </span>
-                          <span className="px-2.5 py-0.5 rounded-full bg-surface border border-border font-mono text-[11px] font-semibold text-foreground">
+                          <span className="px-2.5 py-0.5 rounded-full bg-surface border border-border font-mono text-sm sm:text-[11px] font-semibold text-foreground">
                             {cert.date}
                           </span>
                         </div>
                       </div>
 
-                      <h3 className="text-[19px] sm:text-xl font-display font-bold tracking-tight text-foreground leading-snug group-hover:text-primary transition-colors">
+                      <h3 className="text-[20px] sm:text-xl font-display font-bold tracking-tight text-foreground leading-snug group-hover:text-primary transition-colors">
                         {cert.title}
                       </h3>
-                      <p className="text-[13.5px] sm:text-sm font-semibold text-primary mt-1">
+                      <p className="text-sm font-semibold text-primary mt-1">
                         {cert.program}
                       </p>
-                      <p className="text-[13px] font-medium text-ink-secondary mt-0.5">
+                      <p className="text-sm font-medium text-ink-secondary mt-0.5">
                         {cert.credentialType}
                       </p>
 
-                      <div className="mt-4 pt-3.5 border-t border-border-subtle space-y-1.5 text-[13px] font-medium text-ink-secondary">
+                      <div className="mt-4 pt-3.5 border-t border-border-subtle space-y-1.5 text-sm font-medium text-ink-secondary">
                         <p>
-                          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted mr-1.5">
+                          <span className="font-mono text-sm sm:text-xs font-semibold uppercase tracking-wider text-ink-muted mr-1.5">
                             Issued by:
                           </span>
                           <span className="font-semibold text-foreground">{cert.issuer}</span>
                         </p>
                         <p>
-                          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted mr-1.5">
+                          <span className="font-mono text-sm sm:text-xs font-semibold uppercase tracking-wider text-ink-muted mr-1.5">
                             Recipient:
                           </span>
                           <span>{cert.recipient}</span>
                         </p>
                         <p>
-                          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted mr-1.5">
+                          <span className="font-mono text-sm sm:text-xs font-semibold uppercase tracking-wider text-ink-muted mr-1.5">
                             File:
                           </span>
-                          <span className="font-mono text-xs text-ink-secondary">
+                          <span className="font-mono text-sm sm:text-xs text-ink-secondary">
                             {cert.filename}
                           </span>
                         </p>
@@ -440,9 +440,9 @@ export function Experience() {
                       <button
                         type="button"
                         onClick={() => setActiveCert(cert)}
-                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-4 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold text-[13px] sm:text-xs transition-all hover:-translate-y-0.5 active:scale-[0.96] cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-4 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold text-sm transition-all hover:-translate-y-0.5 active:scale-[0.96] cursor-pointer"
                       >
-                        <Eye size={13} aria-hidden="true" />
+                        <Eye size={14} aria-hidden="true" />
                         <span>View Certificate</span>
                       </button>
 
@@ -450,9 +450,9 @@ export function Experience() {
                         href={cert.fileUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3.5 rounded-full border border-border bg-surface text-foreground font-semibold text-[13px] sm:text-xs hover:border-primary/60 hover:text-primary active:scale-[0.96] transition-all"
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3.5 rounded-full border border-border bg-surface text-foreground font-semibold text-sm hover:border-primary/60 hover:text-primary active:scale-[0.96] transition-all"
                       >
-                        <ExternalLink size={12} aria-hidden="true" />
+                        <ExternalLink size={13} aria-hidden="true" />
                         <span>Open PDF</span>
                       </a>
 
@@ -461,10 +461,10 @@ export function Experience() {
                           href={cert.verifyUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="sm:ml-auto inline-flex items-center gap-1 min-h-[44px] sm:min-h-[36px] px-2 text-[13px] sm:text-xs font-mono font-bold text-primary hover:underline"
+                          className="sm:ml-auto inline-flex items-center gap-1 min-h-[44px] sm:min-h-[38px] px-2 text-sm font-mono font-bold text-primary hover:underline"
                         >
                           <span>Verify</span>
-                          <ExternalLink size={11} aria-hidden="true" />
+                          <ExternalLink size={12} aria-hidden="true" />
                         </a>
                       )}
                     </div>

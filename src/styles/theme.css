@@ -140,7 +140,7 @@
   html {
     background-color: var(--background);
     color: var(--foreground);
-    scroll-padding-top: 5.25rem;
+    scroll-padding-top: 5.5rem;
   }
 
   html.has-smooth-scroll {
@@ -165,7 +165,7 @@
   }
 
   section[id] {
-    scroll-margin-top: 5.25rem;
+    scroll-margin-top: 5.5rem;
   }
 
   ::selection {
@@ -569,14 +569,14 @@
 @media (max-width: 639px) {
   .section-frame {
     border-radius: 20px;
-    padding: 1.25rem 1rem;
+    padding: 1.25rem 0.9375rem;
   }
 }
 
 @media (max-width: 399px) {
   .section-frame {
     border-radius: 18px;
-    padding: 1.125rem 0.875rem;
+    padding: 1.125rem 0.75rem;
   }
 }
 
@@ -691,10 +691,9 @@
   mix-blend-mode: normal;
 }
 
-/* Deferred off-screen section layout/paint optimization */
+/* Section layout spacing preserved without content-visibility scroll height jumps */
 .below-fold-defer {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 720px;
+  display: block;
 }
 
 /* Reduced motion compliance */
@@ -762,6 +761,12 @@
       box-shadow: var(--lift-3), var(--edge-light);
     }
   }
+  @media (hover: none), (pointer: coarse) {
+    .card-base:active {
+      transform: scale(0.99);
+      transition-duration: 120ms;
+    }
+  }
 
   /* ============================================================================
      SHARED BUTTON BASE — lit primary filled & crisp secondary outlined
@@ -789,7 +794,7 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .btn-primary:hover {
-      transform: translateY(-2px);
+      transform: translateY(-2px) scale(1.02);
       filter: brightness(1.06);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36),
                   0 14px 34px -8px color-mix(in srgb, var(--primary) 62%, transparent);
@@ -825,7 +830,7 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .btn-secondary:hover {
-      transform: translateY(-2px);
+      transform: translateY(-2px) scale(1.02);
       border-color: var(--primary);
       color: var(--primary);
       box-shadow: var(--edge-light), var(--lift-2);

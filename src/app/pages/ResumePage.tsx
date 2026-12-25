@@ -1,5 +1,6 @@
 import { useState, useEffect, lazy, Suspense } from "react";
 import { useNavigate } from "react-router";
+import { AnimatePresence, m } from "motion/react";
 import {
   Mail,
   Github,
@@ -16,6 +17,7 @@ import {
   Languages,
   Lightbulb,
   User,
+  ArrowUp,
 } from "lucide-react";
 import { Navbar } from "../components/portfolio/Navbar";
 import { AmbientField } from "../components/portfolio/AmbientField";
@@ -27,6 +29,7 @@ import { Magnetic } from "../components/portfolio/Magnetic";
 import { BeamBorder } from "../components/portfolio/BeamBorder";
 import { resumeData } from "../../data/resumeData";
 import { useAnyModalOpen } from "../utils/modalLock";
+import { scrollToTopSmooth } from "../utils/springPhysics";
 
 // Lazy load PDF generator and Command Palette
 const PDFDownloader = lazy(() =>
@@ -44,7 +47,15 @@ export function ResumePage() {
   const navigate = useNavigate();
   const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
+  const [showTop, setShowTop] = useState(false);
   const anyModalOpen = useAnyModalOpen();
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 520);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -190,7 +201,7 @@ export function ResumePage() {
                     <button
                       type="button"
                       onClick={handlePrint}
-                      className="btn-secondary w-full sm:w-auto !px-3 sm:!px-6 text-[13px] sm:text-sm whitespace-nowrap"
+                      className="btn-secondary w-full sm:w-auto !px-3 sm:!px-6 text-sm whitespace-nowrap"
                     >
                       <Printer size={15} aria-hidden="true" />
                       <span>Print CV</span>
@@ -200,7 +211,7 @@ export function ResumePage() {
                     <button
                       type="button"
                       onClick={handleContact}
-                      className="btn-secondary w-full sm:w-auto !px-3 sm:!px-6 text-[13px] sm:text-sm whitespace-nowrap"
+                      className="btn-secondary w-full sm:w-auto !px-3 sm:!px-6 text-sm whitespace-nowrap"
                     >
                       <Send size={15} aria-hidden="true" />
                       <span>Contact Me</span>
@@ -256,7 +267,7 @@ export function ResumePage() {
                         {skillCategory.skills.map((skill) => (
                           <span
                             key={skill}
-                            className="px-2 py-0.5 rounded-full bg-surface border border-border text-xs font-medium text-ink-secondary"
+                            className="px-2.5 py-1 rounded-full bg-surface border border-border text-sm sm:text-xs font-medium text-ink-secondary"
                           >
                             {skill}
                           </span>
@@ -297,10 +308,10 @@ export function ResumePage() {
                         {exp.period}
                       </p>
                     </div>
-                    <p className="text-sm text-ink-secondary mb-3">
+                    <p className="text-base sm:text-sm text-ink-secondary mb-3 leading-relaxed">
                       {exp.description}
                     </p>
-                    <ul className="space-y-1.5 text-sm text-ink-secondary list-disc list-inside">
+                    <ul className="space-y-1.5 text-[15px] sm:text-sm text-ink-secondary list-disc list-inside">
                       {exp.achievements.map((achievement, i) => (
                         <li key={i}>{achievement}</li>
                       ))}
@@ -310,7 +321,7 @@ export function ResumePage() {
                         {exp.technologies.map((tech) => (
                           <span
                             key={tech}
-                            className="px-2 py-0.5 rounded-full bg-surface-sunken border border-border text-xs font-medium text-ink-secondary"
+                            className="px-2.5 py-1 rounded-full bg-surface-sunken border border-border text-sm sm:text-xs font-medium text-ink-secondary"
                           >
                             {tech}
                           </span>
@@ -341,20 +352,20 @@ export function ResumePage() {
                     <h3 className="font-bold text-foreground mb-1">
                       {project.title}
                     </h3>
-                    <p className="text-sm text-ink-secondary mb-3 leading-relaxed">
+                    <p className="text-base sm:text-sm text-ink-secondary mb-3 leading-relaxed">
                       {project.description}
                     </p>
                     <div className="flex flex-wrap gap-1.5 mb-3">
                       {project.technologies.slice(0, 4).map((tech) => (
                         <span
                           key={tech}
-                          className="px-2 py-0.5 rounded-full bg-surface border border-border text-xs font-medium text-ink-secondary"
+                          className="px-2.5 py-1 rounded-full bg-surface border border-border text-sm sm:text-xs font-medium text-ink-secondary"
                         >
                           {tech}
                         </span>
                       ))}
                     </div>
-                    <ul className="space-y-1 text-[13px] sm:text-xs text-ink-secondary list-disc list-inside mb-3">
+                    <ul className="space-y-1 text-sm sm:text-xs text-ink-secondary list-disc list-inside mb-3">
                       {project.achievements.slice(0, 2).map((achievement, i) => (
                         <li key={i}>{achievement}</li>
                       ))}
@@ -365,9 +376,9 @@ export function ResumePage() {
                           href={project.liveDemo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-primary font-semibold hover:underline"
+                          className="text-sm sm:text-xs min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-primary font-semibold hover:underline"
                         >
-                          <ExternalLink size={12} aria-hidden="true" />
+                          <ExternalLink size={13} aria-hidden="true" />
                           <span>Live Demo</span>
                         </a>
                       )}
@@ -376,9 +387,9 @@ export function ResumePage() {
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-primary font-semibold hover:underline"
+                          className="text-sm sm:text-xs min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-primary font-semibold hover:underline"
                         >
-                          <Github size={12} aria-hidden="true" />
+                          <Github size={13} aria-hidden="true" />
                           <span>GitHub</span>
                         </a>
                       )}
@@ -419,12 +430,12 @@ export function ResumePage() {
                       </p>
                       {edu.coursework && (
                         <div className="mt-2">
-                          <p className="text-xs text-ink-muted mb-1">Relevant Coursework:</p>
+                          <p className="text-sm sm:text-xs text-ink-muted mb-1.5">Relevant Coursework:</p>
                           <div className="flex flex-wrap gap-1.5">
                             {edu.coursework.map((course) => (
                               <span
                                 key={course}
-                                className="px-2 py-0.5 rounded-full bg-surface border border-border text-xs font-medium text-ink-secondary"
+                                className="px-2.5 py-1 rounded-full bg-surface border border-border text-sm sm:text-xs font-medium text-ink-secondary"
                               >
                                 {course}
                               </span>
@@ -459,19 +470,19 @@ export function ResumePage() {
                         <Award size={20} className="text-accent-emerald" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h3 className="font-bold text-foreground text-sm mb-1">
+                        <h3 className="font-bold text-foreground text-base sm:text-sm mb-1">
                           {cert.title}
                         </h3>
-                        <p className="text-xs text-ink-secondary mb-1">{cert.issuer}</p>
-                        <p className="text-xs text-ink-muted font-mono">{cert.date}</p>
+                        <p className="text-sm sm:text-xs text-ink-secondary mb-1">{cert.issuer}</p>
+                        <p className="text-sm sm:text-xs text-ink-muted font-mono">{cert.date}</p>
                         {cert.verificationUrl && (
                           <a
                             href={cert.verificationUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-xs min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-primary font-semibold hover:underline mt-1"
+                            className="text-sm sm:text-xs min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-primary font-semibold hover:underline mt-1"
                           >
-                            <ExternalLink size={12} aria-hidden="true" />
+                            <ExternalLink size={13} aria-hidden="true" />
                             <span>Verify</span>
                           </a>
                         )}
@@ -579,6 +590,29 @@ export function ResumePage() {
           <CommandPalette open={commandOpen} onOpenChange={setCommandOpen} />
         </Suspense>
       )}
+
+      <AnimatePresence>
+        {showTop && !anyModalOpen && (
+          <m.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] right-3 sm:bottom-5 sm:right-5 z-30"
+          >
+            <Magnetic strength={0.26}>
+              <button
+                type="button"
+                onClick={scrollToTopSmooth}
+                className="w-11 h-11 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white border border-white/20 flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+                aria-label="Back to top"
+              >
+                <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />
+              </button>
+            </Magnetic>
+          </m.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

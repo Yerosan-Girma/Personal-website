@@ -126,7 +126,7 @@ export function About() {
             >
               {bioParagraphs.map((paragraph, idx) => (
                 <StaggerItem key={idx}>
-                  <p className="font-sans text-[15.5px] sm:text-[17.5px] font-medium text-ink-secondary leading-[1.74] sm:leading-[1.78]">
+                  <p className="font-sans text-base sm:text-[17.5px] font-medium text-ink-secondary leading-[1.72] sm:leading-[1.78]">
                     {paragraph}
                   </p>
                 </StaggerItem>
@@ -134,9 +134,9 @@ export function About() {
             </StaggerContainer>
 
             <div className="lg:col-span-4 flex flex-col justify-between gap-5">
-              {/* Compact factual stats cards — full labels visible on all screens */}
+              {/* Compact factual stats cards — full labels visible without cramping on mobile */}
               <StaggerContainer
-                className="grid grid-cols-2 min-[360px]:grid-cols-3 lg:flex lg:flex-col gap-2 sm:gap-2.5"
+                className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-col gap-2.5"
                 delayChildren={0.04}
               >
                 {summaryItems.map((stat, idx) => {
@@ -145,22 +145,22 @@ export function About() {
                     <StaggerItem
                       key={stat.label}
                       className={`@container min-w-0 lg:flex-none ${
-                        idx === 2 ? "col-span-2 min-[360px]:col-span-1" : ""
+                        idx === 2 ? "col-span-2 sm:col-span-1" : ""
                       }`}
                     >
                       <button
                         type="button"
                         onClick={stat.onClick}
                         data-tilt
-                        className="group w-full min-h-[56px] flex flex-col @xs:flex-row sm:flex-row items-start @xs:items-center sm:items-center justify-between gap-1.5 sm:gap-2.5 px-3 py-3 sm:px-4 sm:py-3.5 rounded-2xl border border-border-strong border-l-4 border-l-primary bg-surface-sunken/90 shadow-[var(--lift-1),var(--edge-light)] hover:bg-surface-raised/80 hover:border-primary/50 hover:border-l-primary hover:shadow-[var(--lift-2),var(--edge-light)] hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer text-left h-full"
+                        className="group w-full min-h-[58px] flex flex-row items-center justify-between gap-2.5 px-3.5 py-3 sm:px-4 sm:py-3.5 rounded-2xl border border-border-strong border-l-4 border-l-primary bg-surface-sunken/90 shadow-[var(--lift-1),var(--edge-light)] hover:bg-surface-raised/80 hover:border-primary/50 hover:border-l-primary hover:shadow-[var(--lift-2),var(--edge-light)] hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer text-left h-full"
                       >
-                        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                        <div className="flex items-center gap-2 min-w-0">
                           <StatIcon
-                            size={15}
+                            size={16}
                             className={`${stat.iconClass} shrink-0`}
                             aria-hidden="true"
                           />
-                          <span className="text-[12.5px] sm:text-sm font-semibold text-ink-secondary group-hover:text-foreground transition-colors leading-tight whitespace-nowrap">
+                          <span className="text-sm font-semibold text-ink-secondary group-hover:text-foreground transition-colors leading-tight whitespace-nowrap">
                             {stat.label}
                           </span>
                         </div>
@@ -201,11 +201,11 @@ export function About() {
             <SlideUp className="flex flex-wrap items-center justify-between gap-3 mb-6">
               <div className="flex items-center gap-2.5">
                 <span aria-hidden="true" className="block w-5 h-[1.5px] bg-primary" />
-                <h3 className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-primary">
+                <h3 className="font-mono text-sm sm:text-xs font-bold tracking-[0.14em] sm:tracking-[0.16em] uppercase text-primary">
                   What I focus on
                 </h3>
               </div>
-              <span className="font-mono text-xs text-ink-muted tabular-nums">
+              <span className="font-mono text-sm sm:text-xs text-ink-muted tabular-nums">
                 0{pillars.length} Engineering Pillars
               </span>
             </SlideUp>
@@ -228,7 +228,7 @@ export function About() {
                           >
                             <Icon size={18} strokeWidth={2} aria-hidden="true" />
                           </span>
-                          <span className="font-mono text-xs font-bold text-ink-muted tabular-nums">
+                          <span className="font-mono text-sm sm:text-xs font-bold text-ink-muted tabular-nums">
                             0{i + 1}
                           </span>
                         </div>
@@ -236,14 +236,14 @@ export function About() {
                         <h4 className="font-display text-[19px] sm:text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
                           {p.title}
                         </h4>
-                        <p className="text-[15px] text-ink-secondary leading-[1.68]">{p.desc}</p>
+                        <p className="text-base sm:text-[15.5px] text-ink-secondary leading-[1.68]">{p.desc}</p>
                       </div>
 
                       <div className="flex flex-wrap gap-1.5 mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-border-subtle">
                         {p.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="px-2.5 py-0.5 rounded-full border border-border bg-surface-sunken font-mono text-xs font-medium text-ink-secondary"
+                            className="px-3 py-1 rounded-full border border-border bg-surface-sunken font-mono text-sm sm:text-xs font-medium text-ink-secondary"
                           >
                             {tag}
                           </span>

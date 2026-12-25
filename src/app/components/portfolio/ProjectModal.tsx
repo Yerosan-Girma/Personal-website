@@ -94,8 +94,8 @@ export function ProjectModal({
       >
         <div className="flex items-center justify-between gap-3 px-3.5 sm:px-4 py-2.5 sm:py-3 bg-surface-sunken border-b border-border shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface border border-border font-mono text-[11px] text-ink-muted truncate">
-              <Globe size={11} className="text-primary shrink-0" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface border border-border font-mono text-sm sm:text-xs text-ink-muted truncate">
+              <Globe size={12} className="text-primary shrink-0" aria-hidden="true" />
               <span className="truncate">{project.domainUrl}</span>
             </span>
           </div>
@@ -146,13 +146,13 @@ export function ProjectModal({
                   <ChevronRight size={18} />
                 </button>
 
-                <div className="flex items-center gap-2 px-3.5 sm:px-4 py-2.5 bg-surface border-t border-border overflow-x-auto">
+                <div className="flex items-center gap-2 px-3.5 sm:px-4 py-2.5 bg-surface border-t border-border overflow-x-auto snap-x snap-mandatory">
                   {images.map((shot, i) => (
                     <button
                       key={i}
                       type="button"
                       onClick={() => setActiveIdx(i)}
-                      className={`inline-flex items-center gap-2 min-h-[42px] sm:min-h-[38px] p-1.5 pr-3 rounded-lg shrink-0 border transition-all cursor-pointer ${
+                      className={`inline-flex items-center gap-2 min-h-[44px] sm:min-h-[38px] p-1.5 pr-3 rounded-lg shrink-0 snap-start border transition-all cursor-pointer ${
                         activeIdx === i
                           ? "border-primary bg-primary/10 text-primary"
                           : "border-border bg-surface-sunken text-ink-muted hover:text-foreground"
@@ -169,7 +169,7 @@ export function ProjectModal({
                         />
                       </span>
                       {labels[i] && (
-                        <span className="font-mono text-[11px] font-bold whitespace-nowrap">
+                        <span className="font-mono text-sm sm:text-xs font-bold whitespace-nowrap">
                           {labels[i]}
                         </span>
                       )}
@@ -183,21 +183,21 @@ export function ProjectModal({
           <div className="p-4 sm:p-7 space-y-5 sm:space-y-6 text-left">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                <span className="font-mono text-[11px] font-bold tracking-[0.14em] uppercase text-primary">
+                <span className="font-mono text-sm sm:text-xs font-bold tracking-[0.12em] uppercase text-primary">
                   {project.categoryLabel}
                 </span>
                 <span className="text-ink-muted">·</span>
-                <span className="font-mono text-[11px] font-semibold text-ink-muted tabular-nums">
+                <span className="font-mono text-sm sm:text-xs font-semibold text-ink-muted tabular-nums">
                   {project.year}
                 </span>
               </div>
-              <h2 id="project-modal-title" className="text-xl sm:text-2xl font-display font-bold text-foreground">
+              <h2 id="project-modal-title" className="text-[22px] sm:text-2xl font-display font-bold text-foreground">
                 {project.title}
               </h2>
               <p className="text-sm font-medium text-ink-muted mt-0.5">{project.subtitle}</p>
             </div>
 
-            <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+            <p className="text-base text-ink-secondary leading-relaxed">
               {project.description}
             </p>
 
@@ -266,17 +266,17 @@ export function ProjectModal({
                   href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-[40px] px-4 sm:px-5 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold text-xs sm:text-sm transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-[40px] px-4 sm:px-5 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold text-sm transition-colors"
                 >
                   <span>Live Demo</span>
-                  <ExternalLink size={13} aria-hidden="true" />
+                  <ExternalLink size={14} aria-hidden="true" />
                 </a>
               )}
               <a
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-[40px] px-4 rounded-full border border-border-strong bg-surface text-foreground hover:border-primary/60 hover:text-primary font-semibold text-xs sm:text-sm transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-[40px] px-4 rounded-full border border-border-strong bg-surface text-foreground hover:border-primary/60 hover:text-primary font-semibold text-sm transition-colors"
               >
                 <Github size={14} aria-hidden="true" />
                 <span>GitHub</span>
@@ -284,7 +284,7 @@ export function ProjectModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="ml-auto min-h-[44px] sm:min-h-[40px] px-4 rounded-full text-ink-secondary hover:text-foreground text-xs sm:text-sm font-medium cursor-pointer transition-colors"
+                className="ml-auto min-h-[44px] sm:min-h-[40px] px-4 rounded-full text-ink-secondary hover:text-foreground text-sm font-medium cursor-pointer transition-colors"
               >
                 Close
               </button>

@@ -108,10 +108,9 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
       if (pendingScrollRef.current) {
         const targetId = pendingScrollRef.current;
         pendingScrollRef.current = null;
-        document.body.style.overflow = "";
         const timerId = window.setTimeout(() => {
           requestAnimationFrame(() => scrollToSection(targetId));
-        }, 40);
+        }, 60);
         return () => window.clearTimeout(timerId);
       }
       return;
@@ -285,10 +284,10 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             <m.div
               key="mobile-menu"
               id="mobile-menu"
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              initial={reducedMotion ? false : { opacity: 0, y: -10, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.985 }}
+              transition={{ duration: reducedMotion ? 0 : 0.24, ease: EASE_SMOOTH }}
               className="md:hidden pointer-events-auto mt-2.5 mx-auto max-w-md rounded-[18px] border border-border-strong bg-surface shadow-[var(--lift-3),var(--edge-light)] p-4 max-h-[calc(100dvh-5.5rem)] overflow-y-auto"
               role="dialog"
               aria-modal="true"
@@ -321,7 +320,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                   }`}
                 >
                   <span>Home</span>
-                  <span className="font-mono text-xs text-ink-muted tabular-nums">00</span>
+                  <span className="font-mono text-sm text-ink-muted tabular-nums">00</span>
                 </m.button>
                 {navLinks.map((link, idx) => (
                   <m.button
@@ -340,6 +339,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                     }}
                     type="button"
                     onClick={() => scrollTo(link.id, link.isRoute)}
+                    aria-current={active === link.id ? "true" : undefined}
                     className={`text-left min-h-[48px] px-3.5 rounded-xl flex items-center justify-between text-base font-display font-bold tracking-tight transition-colors cursor-pointer active:scale-[0.98] ${
                       active === link.id
                         ? "bg-surface-raised text-primary border border-border"
@@ -347,7 +347,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                     }`}
                   >
                     <span>{link.label}</span>
-                    <span className="font-mono text-xs text-ink-muted tabular-nums">
+                    <span className="font-mono text-sm text-ink-muted tabular-nums">
                       0{idx + 1}
                     </span>
                   </m.button>
@@ -361,7 +361,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                     setMenuOpen(false);
                     navigate("/resume");
                   }}
-                  className="btn-primary w-full min-h-[48px] text-sm"
+                  className="btn-primary w-full min-h-[48px] text-[15px]"
                 >
                   <FileText size={15} aria-hidden="true" />
                   <span>View CV</span>
@@ -374,14 +374,14 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                       setMenuOpen(false);
                       onOpenCommand();
                     }}
-                    className="w-full min-h-[46px] rounded-full border border-border bg-surface-sunken text-ink-secondary hover:text-foreground font-mono text-[13px] font-semibold flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition-all"
+                    className="w-full min-h-[46px] rounded-full border border-border bg-surface-sunken text-ink-secondary hover:text-foreground font-mono text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition-all"
                   >
-                    <Command size={13} aria-hidden="true" />
+                    <Command size={14} aria-hidden="true" />
                     <span>Quick Search</span>
                   </button>
                 )}
 
-                <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs font-mono text-ink-muted">
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-sm font-mono text-ink-muted">
                   <span>Ethiopia</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald inline-block" />
                   <span>Open to opportunities</span>

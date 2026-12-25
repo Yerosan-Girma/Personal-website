@@ -29,7 +29,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="mt-8 border-t border-border py-10 sm:py-12 pb-16 sm:pb-14 lg:pb-12 relative overflow-hidden bg-surface-sunken/85">
+    <footer className="mt-8 border-t border-border py-10 sm:py-12 pb-20 sm:pb-14 lg:pb-12 relative overflow-hidden bg-surface-sunken/85">
       <div className="w-full mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
         <SlideUp className="flex flex-col md:flex-row md:items-center justify-between gap-7 mb-7 text-left">
           <div className="flex items-center gap-3.5">
@@ -47,14 +47,14 @@ export function Footer() {
               <p className="font-display font-bold text-foreground tracking-tight text-lg sm:text-xl leading-tight">
                 Yerosan Girma
               </p>
-              <p className="font-mono text-[13px] sm:text-xs font-medium text-ink-secondary mt-0.5">
+              <p className="font-mono text-sm sm:text-xs font-medium text-ink-secondary mt-0.5">
                 Full-Stack Developer · Ethiopia
               </p>
             </div>
           </div>
 
           <nav aria-label="Footer navigation" className="w-full md:w-auto">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-primary mb-2 md:hidden">
+            <p className="font-mono text-sm sm:text-xs font-bold uppercase tracking-[0.16em] text-primary mb-2 md:hidden">
               Navigate
             </p>
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-x-6 gap-y-1">
@@ -80,7 +80,7 @@ export function Footer() {
 
         <FadeIn
           delay={80}
-          className="pt-6 border-t border-border-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:pr-16 text-[13px] sm:text-xs font-mono font-medium text-ink-secondary"
+          className="pt-6 border-t border-border-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:pr-16 text-sm sm:text-xs font-mono font-medium text-ink-secondary"
         >
           <p>© {new Date().getFullYear()} Yerosan Girma. All rights reserved.</p>
           <p>Built with React · TypeScript · Tailwind CSS · Vite</p>

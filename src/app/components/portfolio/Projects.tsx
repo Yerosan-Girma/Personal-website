@@ -49,7 +49,7 @@ export function Projects() {
               <div>
                 <StaggerItem className="flex items-center gap-2.5 mb-2">
                   <span aria-hidden="true" className="block w-5 h-[1.5px] bg-accent-violet" />
-                  <p className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-accent-violet">
+                  <p className="font-mono text-sm sm:text-xs font-bold tracking-[0.14em] sm:tracking-[0.16em] uppercase text-accent-violet">
                     More Work · {moreProjects.length} Projects
                   </p>
                 </StaggerItem>
@@ -62,7 +62,7 @@ export function Projects() {
                   </h3>
                 </StaggerItem>
                 <StaggerItem>
-                  <p className="text-[15px] text-ink-secondary leading-[1.68] mt-1.5 max-w-[56ch]">
+                  <p className="text-base sm:text-[15px] text-ink-secondary leading-[1.68] mt-1.5 max-w-[56ch]">
                     Additional full-stack applications covering multi-vendor commerce, real-time
                     seminars, digital savings groups, and team collaboration.
                   </p>
@@ -73,7 +73,7 @@ export function Projects() {
                 <Magnetic strength={0.22} className="w-full sm:w-auto shrink-0">
                   <Link
                     to="/projects"
-                    className="inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[40px] px-5 rounded-full border border-border-strong bg-surface-sunken/80 hover:border-primary/60 hover:text-primary text-foreground font-mono text-[13px] sm:text-xs font-bold transition-all hover:-translate-y-0.5 active:scale-[0.96] shrink-0 group w-full sm:w-auto"
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[40px] px-5 rounded-full border border-border-strong bg-surface-sunken/80 hover:border-primary/60 hover:text-primary text-foreground font-mono text-sm sm:text-xs font-bold transition-all hover:-translate-y-0.5 active:scale-[0.96] shrink-0 group w-full sm:w-auto"
                   >
                     <span>Dedicated Archive</span>
                     <ArrowRight

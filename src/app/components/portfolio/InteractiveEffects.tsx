@@ -43,8 +43,9 @@ export function InteractiveEffects() {
       if (tiltRect.width && tiltRect.height) {
         const ny = clampHalf((pointerPos.y - tiltRect.top) / tiltRect.height - 0.5);
         const nx = clampHalf((pointerPos.x - tiltRect.left) / tiltRect.width - 0.5);
-        rotX.target = 6 * -ny * 2;
-        rotY.target = 6 * nx * 2;
+        // Subtle 2-5 degree interactive tilt (max +/-3.5 deg)
+        rotX.target = 3.5 * -ny * 2;
+        rotY.target = 3.5 * nx * 2;
       }
     };
 
@@ -101,7 +102,12 @@ export function InteractiveEffects() {
       }
       pointerPos = { x: e.clientX, y: e.clientY };
       updateTargets();
-      scheduleTick();
+      const inHero = Boolean(
+        heroSpot && heroEl && heroEl.getBoundingClientRect().bottom > 0
+      );
+      if (activeTiltEl || inHero || !isSpringSettled(rotX) || !isSpringSettled(rotY)) {
+        scheduleTick();
+      }
     };
 
     const onPointerLeave = () => {

@@ -128,7 +128,7 @@ export function PortfolioPage() {
               <button
                 type="button"
                 onClick={scrollToTopSmooth}
-                className="w-11 h-11 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+                className="w-11 h-11 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white border border-white/20 flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
                 aria-label="Back to top"
               >
                 <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />

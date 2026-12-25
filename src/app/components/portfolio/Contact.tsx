@@ -369,7 +369,7 @@ export function Contact() {
                       <p
                         id="contact-name-error"
                         role="alert"
-                        className="text-destructive text-[13px] mt-1.5 flex items-center gap-1 font-medium"
+                        className="text-destructive text-sm mt-1.5 flex items-center gap-1 font-medium"
                       >
                         <AlertCircle size={13} aria-hidden="true" /> {errors.name}
                       </p>
@@ -401,7 +401,7 @@ export function Contact() {
                       <p
                         id="contact-email-error"
                         role="alert"
-                        className="text-destructive text-[13px] mt-1.5 flex items-center gap-1 font-medium"
+                        className="text-destructive text-sm mt-1.5 flex items-center gap-1 font-medium"
                       >
                         <AlertCircle size={13} aria-hidden="true" /> {errors.email}
                       </p>
@@ -433,7 +433,7 @@ export function Contact() {
                     <p
                       id="form-subject-error"
                       role="alert"
-                      className="text-destructive text-[13px] mt-1.5 flex items-center gap-1 font-medium"
+                      className="text-destructive text-sm mt-1.5 flex items-center gap-1 font-medium"
                     >
                       <AlertCircle size={13} aria-hidden="true" /> {errors.subject}
                     </p>
@@ -464,7 +464,7 @@ export function Contact() {
                     <p
                       id="contact-message-error"
                       role="alert"
-                      className="text-destructive text-[13px] mt-1.5 flex items-center gap-1 font-medium"
+                      className="text-destructive text-sm mt-1.5 flex items-center gap-1 font-medium"
                     >
                       <AlertCircle size={13} aria-hidden="true" /> {errors.message}
                     </p>
@@ -501,7 +501,7 @@ export function Contact() {
                       exit={{ opacity: 0 }}
                       role="status"
                       aria-live="polite"
-                      className="p-3.5 rounded-xl bg-accent-emerald/12 border border-accent-emerald/30 text-accent-emerald text-xs sm:text-sm font-medium flex items-center gap-2.5"
+                      className="p-3.5 rounded-xl bg-accent-emerald/12 border border-accent-emerald/30 text-accent-emerald text-sm font-medium flex items-center gap-2.5"
                     >
                       <CheckCircle size={16} className="shrink-0" aria-hidden="true" />
                       <span>
@@ -517,7 +517,7 @@ export function Contact() {
                       exit={{ opacity: 0 }}
                       role="alert"
                       aria-live="assertive"
-                      className="p-4 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-xs sm:text-sm space-y-2.5"
+                      className="p-4 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-sm space-y-2.5"
                     >
                       <div className="flex items-start gap-2">
                         <AlertCircle size={15} className="shrink-0 mt-0.5" aria-hidden="true" />
@@ -530,7 +530,7 @@ export function Contact() {
                         <span className="text-ink-secondary">Send via your email app instead:</span>
                         <a
                           href={buildDirectEmailHref()}
-                          className="px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-full bg-destructive text-white font-semibold text-xs cursor-pointer inline-flex items-center gap-1.5 transition-opacity hover:opacity-90"
+                          className="px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-full bg-destructive text-white font-semibold text-sm sm:text-xs cursor-pointer inline-flex items-center gap-1.5 transition-opacity hover:opacity-90"
                         >
                           <Mail size={13} aria-hidden="true" />
                           <span>Email app</span>
@@ -557,7 +557,7 @@ export function Contact() {
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3.5 sm:px-3 rounded-full border border-border bg-surface text-xs font-mono font-semibold text-ink-secondary hover:text-primary hover:border-primary/50 active:scale-[0.95] transition-all cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3.5 sm:px-3 rounded-full border border-border bg-surface text-sm sm:text-xs font-mono font-semibold text-ink-secondary hover:text-primary hover:border-primary/50 active:scale-[0.95] transition-all cursor-pointer shrink-0"
                       aria-label="Copy email address"
                     >
                       {copied ? (
@@ -575,7 +575,7 @@ export function Contact() {
                   </div>
                   <a
                     href="mailto:yerosang463@gmail.com"
-                    className="inline-flex items-center min-h-[44px] sm:min-h-0 font-display text-[15px] sm:text-lg font-bold text-primary hover:underline break-all"
+                    className="inline-flex items-center min-h-[44px] sm:min-h-0 font-display text-base sm:text-lg font-bold text-primary hover:underline break-words"
                   >
                     yerosang463@gmail.com
                   </a>

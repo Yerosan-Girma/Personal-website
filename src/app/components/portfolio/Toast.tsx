@@ -64,9 +64,9 @@ export function ToastViewport() {
             <AlertCircle size={16} className="text-destructive shrink-0 mt-0.5" aria-hidden="true" />
           )}
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold text-foreground">{item.title}</p>
+            <p className="text-sm font-semibold text-foreground">{item.title}</p>
             {item.description && (
-              <p className="text-[11px] font-mono text-ink-muted truncate mt-0.5">{item.description}</p>
+              <p className="text-xs font-mono text-ink-muted truncate mt-0.5">{item.description}</p>
             )}
           </div>
           <button
@@ -75,7 +75,7 @@ export function ToastViewport() {
               queue = queue.filter((t) => t.id !== item.id);
               emit();
             }}
-            className="text-ink-muted hover:text-foreground cursor-pointer w-9 h-9 -mr-1 -mt-1 rounded-lg flex items-center justify-center shrink-0"
+            className="text-ink-muted hover:text-foreground cursor-pointer w-11 h-11 -mr-1 -mt-1 rounded-lg flex items-center justify-center shrink-0"
             aria-label="Dismiss notification"
           >
             <X size={14} />

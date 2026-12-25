@@ -131,7 +131,7 @@ export function Skills() {
                 role="tab"
                 aria-selected={filter === "all"}
                 onClick={() => setFilter("all")}
-                className={`min-h-[44px] md:min-h-[40px] px-3.5 sm:px-4 rounded-full text-[13px] font-mono font-bold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-1.5 sm:gap-2 border ${
+                className={`min-h-[44px] md:min-h-[40px] px-3.5 sm:px-4 rounded-full text-sm font-mono font-bold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-1.5 sm:gap-2 border ${
                   filter === "all"
                     ? "bg-[#c2410c] text-white border-[#c2410c] shadow-[0_6px_18px_-6px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
                     : "bg-surface-sunken/80 text-ink-secondary border-border hover:border-border-strong hover:text-foreground"
@@ -150,7 +150,7 @@ export function Skills() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setFilter(cat.id)}
-                    className={`min-h-[44px] md:min-h-[40px] px-3.5 sm:px-4 rounded-full text-[13px] font-mono font-bold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-1.5 sm:gap-2 border ${
+                    className={`min-h-[44px] md:min-h-[40px] px-3.5 sm:px-4 rounded-full text-sm font-mono font-bold transition-all cursor-pointer active:scale-[0.96] inline-flex items-center gap-1.5 sm:gap-2 border ${
                       isSelected
                         ? "bg-[#c2410c] text-white border-[#c2410c] shadow-[0_6px_18px_-6px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
                         : "bg-surface-sunken/80 text-ink-secondary border-border hover:border-border-strong hover:text-foreground"
@@ -176,8 +176,8 @@ export function Skills() {
                   }
                 >
                   <SlideUp delay={catIdx === 0 ? 40 : 0}>
-                    <div className="flex items-start sm:items-center justify-between gap-2.5 sm:gap-3 mb-4 pb-3 border-b-2 border-primary/60 text-left">
-                      <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex flex-wrap sm:flex-nowrap items-start sm:items-center justify-between gap-x-3 gap-y-1.5 mb-4 pb-3 border-b-2 border-primary/60 text-left">
+                      <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                         <span
                           className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${category.iconSurface}`}
                         >
@@ -185,20 +185,20 @@ export function Skills() {
                         </span>
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="font-mono text-xs font-semibold text-ink-muted tabular-nums">
+                            <span className="font-mono text-sm sm:text-xs font-semibold text-ink-muted tabular-nums">
                               {category.step}
                             </span>
                             <h3 className="font-display text-[19px] sm:text-xl font-bold text-foreground">
                               {category.label}
                             </h3>
                           </div>
-                          <p className="text-[13px] sm:text-sm text-ink-secondary leading-relaxed mt-0.5">
+                          <p className="text-sm text-ink-secondary leading-relaxed mt-0.5">
                             {category.subtitle}
                           </p>
                         </div>
                       </div>
 
-                      <span className="font-mono text-xs font-medium text-ink-muted tabular-nums shrink-0 pt-1 sm:pt-0">
+                      <span className="font-mono text-sm sm:text-xs font-medium text-ink-muted tabular-nums shrink-0 pl-[46px] sm:pl-0 sm:pt-0">
                         0{category.items.length} technologies
                       </span>
                     </div>
@@ -206,19 +206,23 @@ export function Skills() {
 
                   <StaggerContainer
                     as="ul"
-                    delayChildren={0.04}
-                    className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 min-[375px]:gap-2.5 sm:gap-3"
+                    delayChildren={0.02}
+                    staggerChildren={0.04}
+                    className="grid grid-cols-2 gap-2 min-[360px]:gap-2.5 sm:grid-cols-3 lg:grid-cols-4 sm:gap-3"
                   >
                     {category.items.map((skill) => (
                       <StaggerItem
                         key={skill.iconName}
                         as="li"
-                        className="group card-base min-w-0 overflow-hidden flex items-center gap-1.5 min-[375px]:gap-2.5 sm:gap-3 px-2 min-[375px]:px-3 py-2.5 sm:px-4 sm:py-3.5 min-h-[56px] min-[375px]:min-h-[58px] sm:min-h-[64px]"
+                        className="group card-base min-w-0 overflow-hidden flex items-center gap-1.5 min-[360px]:gap-2.5 sm:gap-3 pl-2 pr-1.5 py-2.5 min-[360px]:px-3 sm:px-4 sm:py-3.5 min-h-[58px] sm:min-h-[64px]"
                       >
-                        <span className="w-6 h-6 min-[375px]:w-8 min-[375px]:h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-surface-sunken border border-border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3">
-                          <TechIcon name={skill.iconName} className="w-3.5 h-3.5 min-[375px]:w-4 min-[375px]:h-4 sm:w-4.5 sm:h-4.5" />
+                        <span className="w-6 h-6 min-[360px]:w-8 min-[360px]:h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-surface-sunken border border-border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3">
+                          <TechIcon
+                            name={skill.iconName}
+                            className="w-3.5 h-3.5 min-[360px]:w-4 min-[360px]:h-4 sm:w-4.5 sm:h-4.5"
+                          />
                         </span>
-                        <span className="min-w-0 flex-1 text-[11.5px] min-[360px]:text-[12px] min-[375px]:text-[13px] sm:text-[15px] font-bold text-foreground leading-snug break-words group-hover:text-primary transition-colors">
+                        <span className="min-w-0 flex-1 text-[13px] min-[360px]:text-sm sm:text-[15px] font-bold text-foreground leading-snug break-normal group-hover:text-primary transition-colors">
                           {skill.label}
                         </span>
                       </StaggerItem>

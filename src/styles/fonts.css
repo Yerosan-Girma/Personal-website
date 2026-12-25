@@ -70,25 +70,36 @@ pre {
 
 .type-display {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 5.8vw + 1rem, 6.25rem);
+  font-size: clamp(2.125rem, 5.6vw + 1rem, 6.25rem);
   font-weight: 700;
   letter-spacing: -0.035em;
-  line-height: 1.02;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+
+.type-page {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.6vw + 1.05rem, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.14;
+  text-wrap: balance;
 }
 
 .type-section {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw + 1rem, 3.45rem);
+  font-size: clamp(1.625rem, 2.8vw + 1rem, 3.45rem);
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.12;
+  text-wrap: balance;
 }
 
 .type-sub {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(1.1875rem, 1.5vw + 0.75rem, 1.75rem);
-  line-height: 1.22;
+  line-height: 1.24;
   letter-spacing: -0.022em;
 }
 
@@ -100,8 +111,15 @@ pre {
 
 .type-micro {
   font-family: var(--font-display);
-  font-size: clamp(0.75rem, 0.15vw + 0.72rem, 0.8125rem);
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+@media (min-width: 640px) {
+  .type-micro {
+    font-size: 0.8125rem;
+    letter-spacing: 0.16em;
+  }
 }

@@ -83,7 +83,7 @@ export function ProjectsPage() {
               <FadeIn immediate className="px-1 sm:px-0">
                 <Link
                   to="/#projects"
-                  className="inline-flex items-center gap-2 min-h-[44px] md:min-h-[40px] px-4 rounded-full border border-border-strong bg-surface shadow-[var(--lift-1),var(--edge-light)] text-[13px] sm:text-sm font-mono font-semibold text-foreground hover:border-primary/60 hover:text-primary active:scale-[0.96] transition-all mb-5 sm:mb-6 group"
+                  className="inline-flex items-center gap-2 min-h-[44px] md:min-h-[40px] px-4 rounded-full border border-border-strong bg-surface shadow-[var(--lift-1),var(--edge-light)] text-sm font-mono font-semibold text-foreground hover:border-primary/60 hover:text-primary active:scale-[0.96] transition-all mb-5 sm:mb-6 group"
                 >
                   <ArrowLeft
                     size={14}
@@ -159,7 +159,7 @@ export function ProjectsPage() {
               <button
                 type="button"
                 onClick={scrollToTopSmooth}
-                className="w-11 h-11 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+                className="w-11 h-11 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white border border-white/20 flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
                 aria-label="Back to top"
               >
                 <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />
