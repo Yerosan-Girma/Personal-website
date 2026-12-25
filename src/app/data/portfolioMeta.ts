@@ -1,0 +1,1 @@
+export const SHIPPED_PROJECTS_COUNT = 7;

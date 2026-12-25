@@ -1,13 +1,11 @@
 import { useState, useEffect, lazy, Suspense } from "react";
 import { useLocation } from "react-router";
-import { LazyMotion, domMax, MotionConfig, AnimatePresence, m } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { ArrowUp } from "lucide-react";
 
 import { Navbar } from "../components/portfolio/Navbar";
 import { AmbientField } from "../components/portfolio/AmbientField";
-import { SmoothScroll } from "../components/portfolio/SmoothScroll";
-import { CustomCursor } from "../components/portfolio/CustomCursor";
-import { InteractiveEffects } from "../components/portfolio/InteractiveEffects";
+import { DesktopEffects } from "../components/portfolio/DesktopEffects";
 import { ScrollProgress } from "../components/portfolio/ScrollProgress";
 import { Magnetic } from "../components/portfolio/Magnetic";
 import { Hero } from "../components/portfolio/Hero";
@@ -72,13 +70,9 @@ export function PortfolioPage() {
   }, []);
 
   return (
-    <LazyMotion features={domMax}>
-      <MotionConfig reducedMotion="user">
-        <div className="isolate min-h-screen bg-background text-foreground max-w-full overflow-x-clip relative">
-          <SmoothScroll paused={anyModalOpen} />
-          <CustomCursor />
-          <InteractiveEffects />
-          <AmbientField />
+    <div className="isolate min-h-screen bg-background text-foreground max-w-full relative">
+      <DesktopEffects paused={anyModalOpen} />
+      <AmbientField />
 
       <a
         href="#main-content"
@@ -89,7 +83,7 @@ export function PortfolioPage() {
 
       <ScrollProgress />
 
-      <div className="relative z-[2] max-w-full overflow-x-clip">
+      <div className="relative z-[2] max-w-full">
         <Navbar
           onOpenCommand={() => setCommandOpen(true)}
         />
@@ -97,7 +91,7 @@ export function PortfolioPage() {
         <main id="main-content">
           <Hero />
 
-          <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
+          <Suspense fallback={<div className="min-h-[40vh]" aria-hidden="true" />}>
             <BelowFoldPortfolio />
           </Suspense>
         </main>
@@ -113,37 +107,37 @@ export function PortfolioPage() {
         </Suspense>
       )}
 
-      {quickProject && (
-        <Suspense fallback={null}>
-          <ProjectModal project={quickProject} onClose={() => setQuickProject(null)} />
-        </Suspense>
-      )}
+      <AnimatePresence>
+        {quickProject && (
+          <Suspense fallback={null}>
+            <ProjectModal project={quickProject} onClose={() => setQuickProject(null)} />
+          </Suspense>
+        )}
+      </AnimatePresence>
 
-          <AnimatePresence>
-            {showTop && !anyModalOpen && (
-              <m.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 12 }}
-                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40"
+      <AnimatePresence>
+        {showTop && !anyModalOpen && (
+          <m.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] right-3 sm:bottom-5 sm:right-5 z-30"
+          >
+            <Magnetic strength={0.26}>
+              <button
+                type="button"
+                onClick={scrollToTopSmooth}
+                className="w-11 h-11 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+                aria-label="Back to top"
               >
-                <Magnetic strength={0.26}>
-                  <button
-                    type="button"
-                    onClick={scrollToTopSmooth}
-                    className="w-10 h-10 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
-                    aria-label="Back to top"
-                  >
-                    <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />
-                  </button>
-                </Magnetic>
-              </m.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </MotionConfig>
-    </LazyMotion>
+                <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />
+              </button>
+            </Magnetic>
+          </m.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 

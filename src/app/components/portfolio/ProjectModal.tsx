@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import {
   ExternalLink,
   Github,
@@ -75,13 +75,12 @@ export function ProjectModal({
   }, [onClose, images.length]);
 
   return createPortal(
-    <LazyMotion features={domAnimation}>
-      <div
-        className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center p-2.5 sm:p-6 overflow-y-auto"
-        onClick={onClose}
-      >
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-md" aria-hidden="true" />
-        <m.div
+    <div
+      className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center p-2 sm:p-6 overflow-y-auto"
+      onClick={onClose}
+    >
+      <div className="fixed inset-0 bg-black/80 backdrop-blur-md" aria-hidden="true" />
+      <m.div
         ref={modalRef}
         initial={reducedMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -93,7 +92,7 @@ export function ProjectModal({
         aria-labelledby="project-modal-title"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-3 px-4 py-3 bg-surface-sunken border-b border-border shrink-0">
+        <div className="flex items-center justify-between gap-3 px-3.5 sm:px-4 py-2.5 sm:py-3 bg-surface-sunken border-b border-border shrink-0">
           <div className="flex items-center gap-2 min-w-0">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface border border-border font-mono text-[11px] text-ink-muted truncate">
               <Globe size={11} className="text-primary shrink-0" aria-hidden="true" />
@@ -105,7 +104,7 @@ export function ProjectModal({
             ref={closeBtnRef}
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full border border-border bg-surface text-ink-secondary hover:text-foreground flex items-center justify-center cursor-pointer transition-colors shrink-0"
+            className="w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-border bg-surface text-ink-secondary hover:text-foreground flex items-center justify-center cursor-pointer transition-colors shrink-0"
             aria-label="Close project details"
           >
             <X size={16} />
@@ -133,7 +132,7 @@ export function ProjectModal({
                 <button
                   type="button"
                   onClick={() => setActiveIdx((i) => (i === 0 ? images.length - 1 : i - 1))}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/65 text-white flex items-center justify-center border border-white/20 cursor-pointer hover:bg-black/85 transition-colors"
+                  className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-black/65 text-white flex items-center justify-center border border-white/20 cursor-pointer hover:bg-black/85 transition-colors"
                   aria-label="Previous screenshot"
                 >
                   <ChevronLeft size={18} />
@@ -141,26 +140,26 @@ export function ProjectModal({
                 <button
                   type="button"
                   onClick={() => setActiveIdx((i) => (i === images.length - 1 ? 0 : i + 1))}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/65 text-white flex items-center justify-center border border-white/20 cursor-pointer hover:bg-black/85 transition-colors"
+                  className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-black/65 text-white flex items-center justify-center border border-white/20 cursor-pointer hover:bg-black/85 transition-colors"
                   aria-label="Next screenshot"
                 >
                   <ChevronRight size={18} />
                 </button>
 
-                <div className="flex items-center gap-2 px-4 py-2.5 bg-surface border-t border-border overflow-x-auto">
+                <div className="flex items-center gap-2 px-3.5 sm:px-4 py-2.5 bg-surface border-t border-border overflow-x-auto">
                   {images.map((shot, i) => (
                     <button
                       key={i}
                       type="button"
                       onClick={() => setActiveIdx(i)}
-                      className={`inline-flex items-center gap-2 p-1 pr-2.5 rounded-lg shrink-0 border transition-all cursor-pointer ${
+                      className={`inline-flex items-center gap-2 min-h-[42px] sm:min-h-[38px] p-1.5 pr-3 rounded-lg shrink-0 border transition-all cursor-pointer ${
                         activeIdx === i
                           ? "border-primary bg-primary/10 text-primary"
                           : "border-border bg-surface-sunken text-ink-muted hover:text-foreground"
                       }`}
                       aria-label={`View ${labels[i] ?? `screenshot ${i + 1}`}`}
                     >
-                      <span className="h-8 w-14 rounded overflow-hidden shrink-0 border border-border-subtle block">
+                      <span className="h-7 w-12 sm:h-8 sm:w-14 rounded overflow-hidden shrink-0 border border-border-subtle block">
                         <OptimizedPicture
                           src={shot}
                           alt=""
@@ -170,7 +169,7 @@ export function ProjectModal({
                         />
                       </span>
                       {labels[i] && (
-                        <span className="font-mono text-[10px] font-bold whitespace-nowrap">
+                        <span className="font-mono text-[11px] font-bold whitespace-nowrap">
                           {labels[i]}
                         </span>
                       )}
@@ -220,7 +219,7 @@ export function ProjectModal({
             </div>
 
             <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-2.5">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted mb-2.5">
                 Key Features
               </p>
               <ul className="grid sm:grid-cols-2 gap-2.5">
@@ -267,7 +266,7 @@ export function ProjectModal({
                   href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 h-10 px-4 sm:px-5 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold text-xs sm:text-sm transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-[40px] px-4 sm:px-5 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold text-xs sm:text-sm transition-colors"
                 >
                   <span>Live Demo</span>
                   <ExternalLink size={13} aria-hidden="true" />
@@ -277,7 +276,7 @@ export function ProjectModal({
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-border-strong bg-surface text-foreground hover:border-primary/60 hover:text-primary font-semibold text-xs sm:text-sm transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-[40px] px-4 rounded-full border border-border-strong bg-surface text-foreground hover:border-primary/60 hover:text-primary font-semibold text-xs sm:text-sm transition-colors"
               >
                 <Github size={14} aria-hidden="true" />
                 <span>GitHub</span>
@@ -285,16 +284,15 @@ export function ProjectModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="ml-auto h-10 px-4 rounded-full text-ink-secondary hover:text-foreground text-xs sm:text-sm font-medium cursor-pointer transition-colors"
+                className="ml-auto min-h-[44px] sm:min-h-[40px] px-4 rounded-full text-ink-secondary hover:text-foreground text-xs sm:text-sm font-medium cursor-pointer transition-colors"
               >
                 Close
               </button>
             </div>
           </div>
         </div>
-        </m.div>
-      </div>
-    </LazyMotion>,
+      </m.div>
+    </div>,
     document.body
   );
 }

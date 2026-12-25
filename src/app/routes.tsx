@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router";
-import { AnimatePresence, LazyMotion, domMax, MotionConfig } from "motion/react";
+import { AnimatePresence, LazyMotion, domAnimation, MotionConfig } from "motion/react";
 import { RootLayout } from "./layouts/RootLayout";
 import { PortfolioPage } from "./pages/PortfolioPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -21,7 +21,7 @@ function PageFallback() {
 
 export function AppRoutes() {
   return (
-    <LazyMotion features={domMax}>
+    <LazyMotion features={domAnimation}>
       <MotionConfig reducedMotion="user">
         <BrowserRouter>
           <AnimatedRoutes />

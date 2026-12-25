@@ -29,7 +29,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="mt-8 border-t border-border py-10 sm:py-12 pb-24 sm:pb-20 lg:pb-12 relative overflow-hidden bg-surface-sunken/85">
+    <footer className="mt-8 border-t border-border py-10 sm:py-12 pb-16 sm:pb-14 lg:pb-12 relative overflow-hidden bg-surface-sunken/85">
       <div className="w-full mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
         <SlideUp className="flex flex-col md:flex-row md:items-center justify-between gap-7 mb-7 text-left">
           <div className="flex items-center gap-3.5">
@@ -38,7 +38,7 @@ export function Footer() {
                 type="button"
                 onClick={() => scrollTo("home")}
                 aria-label="Back to top"
-                className="w-10 h-10 rounded-xl bg-surface-raised border border-border-strong flex items-center justify-center font-mono text-sm font-bold text-foreground tracking-tight hover:border-primary hover:-rotate-3 active:scale-[0.95] transition-all cursor-pointer shrink-0"
+                className="w-11 h-11 sm:w-10 sm:h-10 rounded-xl bg-surface-raised border border-border-strong flex items-center justify-center font-mono text-sm font-bold text-foreground tracking-tight hover:border-primary hover:-rotate-3 active:scale-[0.95] transition-all cursor-pointer shrink-0"
               >
                 YG<span className="text-primary">.</span>
               </button>

@@ -11,6 +11,18 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+function applyThemeToDom(theme: Theme) {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement;
+  if (theme === "dark") {
+    root.classList.add("dark");
+    root.setAttribute("data-theme", "dark");
+  } else {
+    root.classList.remove("dark");
+    root.setAttribute("data-theme", "light");
+  }
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
     if (typeof window === "undefined") return "dark";
@@ -24,14 +36,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   });
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-      root.setAttribute("data-theme", "dark");
-    } else {
-      root.classList.remove("dark");
-      root.setAttribute("data-theme", "light");
-    }
+    applyThemeToDom(theme);
   }, [theme]);
 
   const persistTheme = (next: Theme) => {
@@ -45,12 +50,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const toggleTheme = () => {
     setThemeState((prev) => {
       const next = prev === "dark" ? "light" : "dark";
+      applyThemeToDom(next);
       persistTheme(next);
       return next;
     });
   };
 
   const setTheme = (newTheme: Theme) => {
+    applyThemeToDom(newTheme);
     persistTheme(newTheme);
     setThemeState(newTheme);
   };

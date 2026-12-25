@@ -50,8 +50,8 @@ export function TextReveal({
       <Tag
         ref={ref as never}
         className={`split-text split-text--chars ${className}`.trim()}
-        aria-label={text}
       >
+        <span className="sr-only">{text}</span>
         <span className="split-text__word" aria-hidden="true">
           {chars.map((char, idx) => (
             <span
@@ -85,7 +85,8 @@ export function TextReveal({
     const Tag = as;
 
     return (
-      <Tag ref={ref as never} className={`split-text ${className}`.trim()} aria-label={text}>
+      <Tag ref={ref as never} className={`split-text ${className}`.trim()}>
+        <span className="sr-only">{text}</span>
         {words.map((word, idx) => (
           <span
             key={`${word}-${idx}`}

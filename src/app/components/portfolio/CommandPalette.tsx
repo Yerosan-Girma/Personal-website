@@ -116,7 +116,7 @@ export function CommandPalette({
 
             <Command.Group
               heading="Sections"
-              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-widest [&_[cmdk-group-heading]]:text-ink-muted"
+              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-widest [&_[cmdk-group-heading]]:text-ink-muted"
             >
               {[
                 { label: "Home", id: "home", icon: Home },
@@ -130,7 +130,7 @@ export function CommandPalette({
                   key={s.id}
                   value={s.label}
                   onSelect={() => goSection(s.id)}
-                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-foreground aria-selected:bg-surface-raised aria-selected:text-primary cursor-pointer"
+                  className="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded-xl text-sm text-foreground aria-selected:bg-surface-raised aria-selected:text-primary cursor-pointer"
                 >
                   <s.icon size={15} className="text-ink-muted" aria-hidden="true" />
                   <span>{s.label}</span>
@@ -142,7 +142,7 @@ export function CommandPalette({
                   onOpenChange(false);
                   navigate("/projects");
                 }}
-                className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-foreground aria-selected:bg-surface-raised aria-selected:text-primary cursor-pointer"
+                className="flex items-center justify-between min-h-[44px] px-3 py-2.5 rounded-xl text-sm text-foreground aria-selected:bg-surface-raised aria-selected:text-primary cursor-pointer"
               >
                 <span className="flex items-center gap-3">
                   <FolderGit2 size={15} className="text-ink-muted" aria-hidden="true" />
@@ -154,7 +154,7 @@ export function CommandPalette({
 
             <Command.Group
               heading="Projects"
-              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-widest [&_[cmdk-group-heading]]:text-ink-muted"
+              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-widest [&_[cmdk-group-heading]]:text-ink-muted"
             >
               {projects.map((p, idx) => (
                 <Command.Item
@@ -168,7 +168,7 @@ export function CommandPalette({
                       window.open(p.demo, "_blank", "noopener,noreferrer");
                     }
                   }}
-                  className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-foreground aria-selected:bg-surface-raised aria-selected:text-primary cursor-pointer"
+                  className="flex items-center justify-between min-h-[44px] px-3 py-2.5 rounded-xl text-sm text-foreground aria-selected:bg-surface-raised aria-selected:text-primary cursor-pointer"
                 >
                   <span className="flex items-center gap-3 min-w-0">
                     <span className="font-mono text-[11px] text-accent-warm tabular-nums">
@@ -185,7 +185,7 @@ export function CommandPalette({
 
             <Command.Group
               heading="Actions"
-              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-widest [&_[cmdk-group-heading]]:text-ink-muted"
+              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-widest [&_[cmdk-group-heading]]:text-ink-muted"
             >
               <Command.Item
                 value="View Curriculum Vitae CV Resume"
@@ -193,7 +193,7 @@ export function CommandPalette({
                   onOpenChange(false);
                   navigate("/resume");
                 }}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-foreground aria-selected:bg-surface-raised aria-selected:text-primary cursor-pointer"
+                className="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded-xl text-sm text-foreground aria-selected:bg-surface-raised aria-selected:text-primary cursor-pointer"
               >
                 <FileText size={15} className="text-ink-muted" aria-hidden="true" />
                 <span>View CV / Printable Resume</span>
@@ -201,7 +201,7 @@ export function CommandPalette({
               <Command.Item
                 value="Copy Email Address yerosang463@gmail.com"
                 onSelect={handleCopyEmail}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-foreground aria-selected:bg-surface-raised aria-selected:text-primary cursor-pointer"
+                className="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded-xl text-sm text-foreground aria-selected:bg-surface-raised aria-selected:text-primary cursor-pointer"
               >
                 <Copy size={15} className="text-ink-muted" aria-hidden="true" />
                 <span>Copy Email (yerosang463@gmail.com)</span>
@@ -212,7 +212,7 @@ export function CommandPalette({
                   onOpenChange(false);
                   toggleTheme();
                 }}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-foreground aria-selected:bg-surface-raised aria-selected:text-primary cursor-pointer"
+                className="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded-xl text-sm text-foreground aria-selected:bg-surface-raised aria-selected:text-primary cursor-pointer"
               >
                 {isDark ? (
                   <Sun size={15} className="text-ink-muted" aria-hidden="true" />

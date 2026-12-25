@@ -30,10 +30,11 @@ export function ImageReveal({
   const [settled, setSettled] = useState(profile.reducedMotion);
 
   const yStart = profile.reducedMotion ? 0 : Math.min(profile.yOffset, 16);
-  const initialOpacity = profile.reducedMotion ? 1 : immediate ? 0.65 : 0;
-  const effectiveDelay = profile.reducedMotion
-    ? 0
-    : (profile.isMobile || profile.isTouch ? Math.min(delay * 0.6, 160) : Math.min(delay, 240)) / 1000;
+  const initialOpacity = profile.reducedMotion ? 1 : immediate ? 0.85 : 0;
+  const effectiveDelay =
+    profile.reducedMotion || immediate
+      ? 0
+      : (profile.isMobile || profile.isTouch ? Math.min(delay * 0.6, 160) : Math.min(delay, 240)) / 1000;
 
   return (
     <div ref={ref} className={`overflow-hidden ${className}`.trim()}>

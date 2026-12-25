@@ -49,7 +49,7 @@ export function ToastViewport() {
 
   return (
     <div
-      className="fixed bottom-4 inset-x-3 sm:inset-x-auto sm:bottom-5 sm:right-5 z-[110] flex flex-col gap-2 sm:max-w-xs sm:w-full pointer-events-none"
+      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] inset-x-3 sm:inset-x-auto sm:bottom-5 sm:right-5 z-[110] flex flex-col gap-2 sm:max-w-xs sm:w-full pointer-events-none"
       aria-live="polite"
       role="status"
     >
@@ -75,10 +75,10 @@ export function ToastViewport() {
               queue = queue.filter((t) => t.id !== item.id);
               emit();
             }}
-            className="text-ink-muted hover:text-foreground cursor-pointer p-0.5"
+            className="text-ink-muted hover:text-foreground cursor-pointer w-9 h-9 -mr-1 -mt-1 rounded-lg flex items-center justify-center shrink-0"
             aria-label="Dismiss notification"
           >
-            <X size={13} />
+            <X size={14} />
           </button>
         </div>
       ))}

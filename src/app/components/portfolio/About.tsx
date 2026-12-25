@@ -93,7 +93,7 @@ export function About() {
       value: "20+",
       label: "GitHub",
       iconClass: "text-accent-violet",
-      onClick: () => window.open("https://github.com/Yerosan-Girma", "_blank"),
+      onClick: () => window.open("https://github.com/Yerosan-Girma", "_blank", "noopener,noreferrer"),
     },
     {
       icon: Briefcase,
@@ -106,7 +106,7 @@ export function About() {
 
   return (
     <section id="about" className="relative">
-      <div className="w-full mx-auto px-2 sm:px-4 lg:px-6 relative z-10">
+      <div className="w-full mx-auto px-1.5 sm:px-4 lg:px-6 relative z-10">
         <div className="section-frame">
           <SectionHeader
             index="01"
@@ -136,18 +136,23 @@ export function About() {
             <div className="lg:col-span-4 flex flex-col justify-between gap-5">
               {/* Compact factual stats cards — full labels visible on all screens */}
               <StaggerContainer
-                className="grid grid-cols-3 lg:flex lg:flex-col gap-2 sm:gap-2.5"
+                className="grid grid-cols-2 min-[360px]:grid-cols-3 lg:flex lg:flex-col gap-2 sm:gap-2.5"
                 delayChildren={0.04}
               >
-                {summaryItems.map((stat) => {
+                {summaryItems.map((stat, idx) => {
                   const StatIcon = stat.icon;
                   return (
-                    <StaggerItem key={stat.label} className="@container min-w-0 lg:flex-none">
+                    <StaggerItem
+                      key={stat.label}
+                      className={`@container min-w-0 lg:flex-none ${
+                        idx === 2 ? "col-span-2 min-[360px]:col-span-1" : ""
+                      }`}
+                    >
                       <button
                         type="button"
                         onClick={stat.onClick}
                         data-tilt
-                        className="group w-full flex flex-col @xs:flex-row sm:flex-row items-start @xs:items-center sm:items-center justify-between gap-1.5 sm:gap-2.5 px-2.5 py-3 sm:px-4 sm:py-3.5 rounded-2xl border border-border-strong border-l-4 border-l-primary bg-surface-sunken/90 shadow-[var(--lift-1),var(--edge-light)] hover:bg-surface-raised/80 hover:border-primary/50 hover:border-l-primary hover:shadow-[var(--lift-2),var(--edge-light)] hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer text-left h-full"
+                        className="group w-full min-h-[56px] flex flex-col @xs:flex-row sm:flex-row items-start @xs:items-center sm:items-center justify-between gap-1.5 sm:gap-2.5 px-3 py-3 sm:px-4 sm:py-3.5 rounded-2xl border border-border-strong border-l-4 border-l-primary bg-surface-sunken/90 shadow-[var(--lift-1),var(--edge-light)] hover:bg-surface-raised/80 hover:border-primary/50 hover:border-l-primary hover:shadow-[var(--lift-2),var(--edge-light)] hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer text-left h-full"
                       >
                         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                           <StatIcon
@@ -155,7 +160,7 @@ export function About() {
                             className={`${stat.iconClass} shrink-0`}
                             aria-hidden="true"
                           />
-                          <span className="text-[13px] sm:text-sm font-semibold text-ink-secondary group-hover:text-foreground transition-colors leading-tight">
+                          <span className="text-[12.5px] sm:text-sm font-semibold text-ink-secondary group-hover:text-foreground transition-colors leading-tight whitespace-nowrap">
                             {stat.label}
                           </span>
                         </div>

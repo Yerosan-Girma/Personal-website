@@ -82,20 +82,20 @@ export function ProjectCard({
       </button>
 
       {shots.length > 1 && (
-        <div className="flex items-center gap-1.5 px-3 py-2 border-t border-border bg-surface/90 overflow-x-auto">
+        <div className="flex items-center gap-2 px-3 py-2 border-t border-border bg-surface/90 overflow-x-auto">
           {shots.slice(0, 5).map((shot, i) => (
             <button
               key={i}
               type="button"
               onClick={() => setActiveShot(i)}
-              className={`h-7 px-2 rounded-md shrink-0 border transition-all active:scale-[0.95] cursor-pointer flex items-center gap-1.5 ${
+              className={`min-h-[42px] md:min-h-[34px] px-2.5 py-1.5 md:py-1 rounded-lg shrink-0 border transition-all active:scale-[0.96] cursor-pointer flex items-center gap-2 ${
                 activeShot === i
                   ? "border-primary/70 bg-primary/10 text-primary"
                   : "border-border bg-surface-sunken text-ink-muted hover:text-foreground"
               }`}
               aria-label={`Preview ${project.title} ${labels[i] ?? `screen ${i + 1}`}`}
             >
-              <span className="h-4 w-7 rounded-xs overflow-hidden shrink-0 border border-border-subtle block">
+              <span className="h-5 w-8 sm:h-4 sm:w-7 rounded-xs overflow-hidden shrink-0 border border-border-subtle block">
                 <OptimizedPicture
                   src={shot}
                   alt=""
@@ -105,7 +105,7 @@ export function ProjectCard({
                 />
               </span>
               {labels[i] && (
-                <span className="font-mono text-[10px] font-medium whitespace-nowrap hidden sm:inline">
+                <span className="font-mono text-[11px] font-medium whitespace-nowrap">
                   {labels[i]}
                 </span>
               )}
@@ -118,7 +118,7 @@ export function ProjectCard({
 
   if (variant === "featured") {
     const rowContent = (
-      <article className="project-row group @container rounded-[20px] border border-border-strong border-l-4 border-l-primary bg-surface shadow-[var(--lift-1),var(--edge-light)] hover:bg-surface hover:border-primary/50 hover:border-l-primary hover:-translate-y-1 hover:shadow-[var(--lift-3),var(--edge-light)] p-4 sm:p-6 lg:p-8 transition-all duration-300 text-left">
+      <article className="project-row group @container rounded-[20px] border border-border-strong border-l-4 border-l-primary bg-surface shadow-[var(--lift-1),var(--edge-light)] hover:bg-surface hover:border-primary/50 hover:border-l-primary md:hover:-translate-y-1 hover:shadow-[var(--lift-3),var(--edge-light)] p-4 sm:p-6 lg:p-8 transition-all duration-300 text-left">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-10 items-center">
           <div className={`lg:col-span-7 ${isFlipped ? "lg:order-2" : ""}`}>{mediaFrame}</div>
 
@@ -137,7 +137,7 @@ export function ProjectCard({
               </span>
             </div>
 
-            <CardHeading className="text-[22px] sm:text-[32px] lg:text-[40px] font-display font-bold tracking-[-0.025em] text-foreground leading-tight transition-all duration-300 group-hover:text-primary group-hover:translate-x-1">
+            <CardHeading className="text-[22px] sm:text-[32px] lg:text-[40px] font-display font-bold tracking-[-0.025em] text-foreground leading-tight transition-all duration-300 group-hover:text-primary md:group-hover:translate-x-1">
               {project.title}
             </CardHeading>
             <p className="font-mono text-[13px] font-medium text-ink-secondary mt-1.5 mb-3.5 sm:mb-4">
@@ -167,7 +167,7 @@ export function ProjectCard({
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-primary h-11 sm:h-10 px-4 sm:px-5 text-[13px] sm:text-xs whitespace-nowrap shrink-0"
+                    className="btn-primary h-11 md:h-10 px-4 sm:px-5 text-[13px] sm:text-xs whitespace-nowrap shrink-0"
                   >
                     <span>Live Demo</span>
                     <ExternalLink size={12} aria-hidden="true" />
@@ -177,7 +177,7 @@ export function ProjectCard({
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary h-11 sm:h-10 px-4 text-[13px] sm:text-xs whitespace-nowrap shrink-0"
+                  className="btn-secondary h-11 md:h-10 px-4 text-[13px] sm:text-xs whitespace-nowrap shrink-0"
                 >
                   <Github size={13} aria-hidden="true" />
                   <span>Code</span>
@@ -186,7 +186,7 @@ export function ProjectCard({
               <button
                 type="button"
                 onClick={onOpen}
-                className="inline-flex items-center gap-1 h-11 sm:h-10 px-3 rounded-full text-[13px] sm:text-xs font-mono font-semibold text-primary hover:bg-primary/10 active:scale-[0.96] transition-all cursor-pointer whitespace-nowrap shrink-0 group/btn"
+                className="inline-flex items-center gap-1 min-h-[44px] md:min-h-[40px] px-3 rounded-full text-[13px] sm:text-xs font-mono font-semibold text-primary hover:bg-primary/10 active:scale-[0.96] transition-all cursor-pointer whitespace-nowrap shrink-0 group/btn"
               >
                 <span>Case Study</span>
                 <ArrowUpRight
@@ -260,7 +260,7 @@ export function ProjectCard({
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary h-11 sm:h-10 px-4 sm:px-5 text-[13px] sm:text-xs whitespace-nowrap"
+                className="btn-primary h-11 md:h-10 px-4 sm:px-5 text-[13px] sm:text-xs whitespace-nowrap"
               >
                 <span>Live</span>
                 <ExternalLink size={11} aria-hidden="true" />
@@ -270,7 +270,7 @@ export function ProjectCard({
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary h-11 sm:h-10 px-4 text-[13px] sm:text-xs whitespace-nowrap"
+              className="btn-secondary h-11 md:h-10 px-4 text-[13px] sm:text-xs whitespace-nowrap"
             >
               <Github size={12} aria-hidden="true" />
               <span>Code</span>
@@ -279,7 +279,7 @@ export function ProjectCard({
           <button
             type="button"
             onClick={onOpen}
-            className="inline-flex items-center gap-1 h-11 sm:h-9 px-3 rounded-full text-[13px] sm:text-xs font-mono font-semibold text-primary hover:bg-primary/10 active:scale-[0.96] transition-all cursor-pointer whitespace-nowrap group/btn"
+            className="inline-flex items-center gap-1 min-h-[44px] md:min-h-[38px] px-3 rounded-full text-[13px] sm:text-xs font-mono font-semibold text-primary hover:bg-primary/10 active:scale-[0.96] transition-all cursor-pointer whitespace-nowrap group/btn"
           >
             <span>Case Study</span>
             <ArrowUpRight

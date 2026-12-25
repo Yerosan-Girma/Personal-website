@@ -62,20 +62,45 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
     }
 
     const observers: IntersectionObserver[] = [];
-    const allIds = ["home", ...navLinks.map((l) => l.id)];
-    allIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const obs = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) setActive(id);
-        },
-        { threshold: 0.1, rootMargin: "-90px 0px -55% 0px" }
-      );
-      obs.observe(el);
-      observers.push(obs);
-    });
-    return () => observers.forEach((o) => o.disconnect());
+    const observed = new Set<string>();
+    const allIds = ["home", ...navLinks.filter((l) => !l.isRoute).map((l) => l.id)];
+
+    const attachMissing = () => {
+      for (const id of allIds) {
+        if (observed.has(id)) continue;
+        const el = document.getElementById(id);
+        if (!el) continue;
+        observed.add(id);
+        const obs = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) setActive(id);
+          },
+          { threshold: 0.1, rootMargin: "-92px 0px -55% 0px" }
+        );
+        obs.observe(el);
+        observers.push(obs);
+      }
+    };
+
+    attachMissing();
+
+    let mutObs: MutationObserver | null = null;
+    if (observed.size < allIds.length && typeof MutationObserver !== "undefined") {
+      const target = document.getElementById("main-content") ?? document.body;
+      mutObs = new MutationObserver(() => {
+        attachMissing();
+        if (observed.size >= allIds.length) {
+          mutObs?.disconnect();
+          mutObs = null;
+        }
+      });
+      mutObs.observe(target, { childList: true, subtree: true });
+    }
+
+    return () => {
+      mutObs?.disconnect();
+      observers.forEach((o) => o.disconnect());
+    };
   }, [isHomePage, location.pathname]);
 
   useEffect(() => {
@@ -151,7 +176,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
       <header className="fixed top-2.5 sm:top-3 inset-x-2 sm:inset-x-4 lg:inset-x-6 z-50 pointer-events-none">
         <div className="w-full mx-auto pointer-events-auto">
           <div
-            className={`h-14 sm:h-[60px] px-3 sm:px-6 rounded-[18px] border transition-all duration-300 flex items-center justify-between gap-2 sm:gap-3 backdrop-blur-xl ${
+            className={`h-14 sm:h-[60px] px-3 sm:px-5 lg:px-6 rounded-[18px] border transition-shadow duration-200 flex items-center justify-between gap-2 sm:gap-3 backdrop-blur-xl ${
               scrolled || menuOpen
                 ? "bg-surface border-border-strong shadow-[var(--lift-3),var(--edge-light)]"
                 : "bg-surface/96 border-border shadow-[var(--lift-2),var(--edge-light)]"
@@ -174,7 +199,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
             {/* Center Editorial Links with Animated Underline */}
             <nav
-              className="hidden md:flex items-center gap-6 lg:gap-7"
+              className="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-7"
               aria-label="Primary"
             >
               {navLinks.map((link) => {
@@ -237,12 +262,12 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
             {/* Mobile Controls */}
             <div className="flex md:hidden items-center gap-1.5 shrink-0">
-              <ThemeToggle className="!rounded-full !w-10 !h-10" />
+              <ThemeToggle className="!rounded-full !w-11 !h-11" />
               <button
                 ref={toggleBtnRef}
                 type="button"
                 onClick={() => setMenuOpen((prev) => !prev)}
-                className="w-10 h-10 rounded-full border border-border bg-surface-raised/80 flex items-center justify-center text-foreground hover:border-border-strong transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-full border border-border bg-surface-raised/80 flex items-center justify-center text-foreground hover:border-border-strong transition-colors cursor-pointer"
                 aria-label="Toggle navigation menu"
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { acquireModalLock } from "../../utils/modalLock";
 import {
   X,
@@ -67,11 +67,10 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   };
 
   return createPortal(
-    <LazyMotion features={domAnimation}>
-      <div
-        className="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto"
-        onClick={onClose}
-      >
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto"
+      onClick={onClose}
+    >
         <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -115,7 +114,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 ref={closeBtnRef}
                 type="button"
                 onClick={onClose}
-                className="w-9 h-9 rounded-full border border-border bg-surface text-ink-secondary hover:text-foreground flex items-center justify-center transition-colors cursor-pointer"
+                className="w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-border bg-surface text-ink-secondary hover:text-foreground flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Close CV modal"
               >
                 <X size={16} />
@@ -406,8 +405,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             </div>
           </div>
         </m.div>
-      </div>
-    </LazyMotion>,
+      </div>,
     document.body
   );
 }

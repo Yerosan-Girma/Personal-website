@@ -1,21 +1,45 @@
-import { m, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { useEffect, useRef } from "react";
 
 /**
- * GPU-composited top scroll progress bar driven by Motion's scrollYProgress.
+ * Lightweight GPU-composited top scroll progress bar driven by a passive scroll listener.
  */
 export function ScrollProgress() {
-  const reducedMotion = useReducedMotion() ?? false;
-  const { scrollYProgress } = useScroll();
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 220,
-    damping: 32,
-    restDelta: 0.001,
-  });
+  const barRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return;
+
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      bar.style.transform = `scaleX(${progress.toFixed(4)})`;
+    };
+
+    const schedule = () => {
+      if (!frame) {
+        frame = window.requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   return (
-    <m.div
+    <div
+      ref={barRef}
       aria-hidden="true"
-      style={{ scaleX: reducedMotion ? scrollYProgress : smoothProgress }}
+      style={{ transform: "scaleX(0)" }}
       className="fixed top-0 left-0 right-0 h-[2px] bg-primary origin-left z-[60] pointer-events-none"
     />
   );

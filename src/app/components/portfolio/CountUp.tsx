@@ -45,7 +45,8 @@ export function CountUp({
       if (!startTime) startTime = now;
       const progress = Math.min(1, (now - startTime) / duration);
       const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(Math.round((value as number) * eased));
+      const next = Math.round((value as number) * eased);
+      setDisplay((prev) => (prev === next ? prev : next));
       if (progress < 1) {
         rafId = window.requestAnimationFrame(tick);
       }
@@ -58,7 +59,11 @@ export function CountUp({
   }, [value, duration, visible, reducedMotion, isStringValue]);
 
   return (
-    <span ref={ref} className={className} aria-label={`${isStringValue ? value : (value as number)}${suffix}`}>
+    <span ref={ref} className={className}>
+      <span className="sr-only">
+        {isStringValue ? value : (value as number)}
+        {suffix}
+      </span>
       <span aria-hidden="true">
         {isStringValue ? value : display}
         {suffix}

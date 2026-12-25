@@ -1,5 +1,12 @@
-import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
-import { m, useReducedMotion, type TargetAndTransition } from "motion/react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ElementType,
+  type ReactNode,
+} from "react";
+import { m, type TargetAndTransition } from "motion/react";
 
 export const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
 export const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
@@ -7,18 +14,18 @@ export const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
 export const ANIMATION_SETTINGS = {
   mobile: {
     yOffset: 12,
-    duration: 0.34,
-    staggerDelay: 0.06,
+    duration: 0.36,
+    staggerDelay: 0.05,
   },
   tablet: {
     yOffset: 18,
-    duration: 0.4,
-    staggerDelay: 0.08,
+    duration: 0.42,
+    staggerDelay: 0.055,
   },
   desktop: {
     yOffset: 24,
-    duration: 0.5,
-    staggerDelay: 0.1,
+    duration: 0.48,
+    staggerDelay: 0.06,
   },
 } as const;
 
@@ -46,16 +53,28 @@ export interface AnimationProfile {
   allowParallax: boolean;
 }
 
-function readViewportMatches() {
+interface MediaSnapshot {
+  reducedMotion: boolean;
+  isMobile: boolean;
+  isTablet: boolean;
+  isTouch: boolean;
+  isShortViewport: boolean;
+}
+
+const DEFAULT_SNAPSHOT: MediaSnapshot = {
+  reducedMotion: false,
+  isMobile: false,
+  isTablet: false,
+  isTouch: false,
+  isShortViewport: false,
+};
+
+function readMediaSnapshot(): MediaSnapshot {
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
-    return {
-      isMobile: false,
-      isTablet: false,
-      isTouch: false,
-      isShortViewport: false,
-    };
+    return DEFAULT_SNAPSHOT;
   }
   return {
+    reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     isMobile: window.matchMedia("(max-width: 639px)").matches,
     isTablet: window.matchMedia("(min-width: 640px) and (max-width: 1023px)").matches,
     isTouch: window.matchMedia("(hover: none), (pointer: coarse)").matches,
@@ -63,26 +82,71 @@ function readViewportMatches() {
   };
 }
 
-/** Reactive viewport & motion profile calibrated for mobile (12px/350ms/60ms) and desktop (24px/500ms/100ms). */
+let cachedMediaSnapshot: MediaSnapshot | null = null;
+const mediaSubscribers = new Set<() => void>();
+let mediaCleanup: (() => void) | null = null;
+
+function getMediaSnapshot(): MediaSnapshot {
+  if (!cachedMediaSnapshot) {
+    cachedMediaSnapshot = readMediaSnapshot();
+  }
+  return cachedMediaSnapshot;
+}
+
+function getServerMediaSnapshot(): MediaSnapshot {
+  return DEFAULT_SNAPSHOT;
+}
+
+function bindMediaListeners() {
+  if (mediaCleanup || typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return;
+  }
+  const queries = [
+    window.matchMedia("(prefers-reduced-motion: reduce)"),
+    window.matchMedia("(max-width: 639px)"),
+    window.matchMedia("(min-width: 640px) and (max-width: 1023px)"),
+    window.matchMedia("(hover: none), (pointer: coarse)"),
+    window.matchMedia("(max-height: 520px)"),
+  ];
+
+  const onChange = () => {
+    const next = readMediaSnapshot();
+    const prev = cachedMediaSnapshot;
+    if (
+      prev &&
+      prev.reducedMotion === next.reducedMotion &&
+      prev.isMobile === next.isMobile &&
+      prev.isTablet === next.isTablet &&
+      prev.isTouch === next.isTouch &&
+      prev.isShortViewport === next.isShortViewport
+    ) {
+      return;
+    }
+    cachedMediaSnapshot = next;
+    mediaSubscribers.forEach((cb) => cb());
+  };
+
+  queries.forEach((mq) => mq.addEventListener("change", onChange));
+  mediaCleanup = () => {
+    queries.forEach((mq) => mq.removeEventListener("change", onChange));
+    mediaCleanup = null;
+  };
+}
+
+function subscribeMediaStore(listener: () => void) {
+  mediaSubscribers.add(listener);
+  bindMediaListeners();
+  return () => {
+    mediaSubscribers.delete(listener);
+    if (mediaSubscribers.size === 0) {
+      mediaCleanup?.();
+    }
+  };
+}
+
+/** Shared viewport & reduced-motion profile calibrated for mobile and desktop without per-node re-renders. */
 export function useAnimationProfile(): AnimationProfile {
-  const reducedMotion = useReducedMotion() ?? false;
-  const [vp, setVp] = useState(readViewportMatches);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
-    const queries = [
-      window.matchMedia("(max-width: 639px)"),
-      window.matchMedia("(min-width: 640px) and (max-width: 1023px)"),
-      window.matchMedia("(hover: none), (pointer: coarse)"),
-      window.matchMedia("(max-height: 520px)"),
-    ];
-
-    const sync = () => setVp(readViewportMatches());
-    sync();
-
-    queries.forEach((mq) => mq.addEventListener("change", sync));
-    return () => queries.forEach((mq) => mq.removeEventListener("change", sync));
-  }, []);
+  const vp = useSyncExternalStore(subscribeMediaStore, getMediaSnapshot, getServerMediaSnapshot);
 
   const tier =
     vp.isMobile
@@ -91,16 +155,15 @@ export function useAnimationProfile(): AnimationProfile {
         ? ANIMATION_SETTINGS.tablet
         : ANIMATION_SETTINGS.desktop;
 
-  const yOffset = reducedMotion ? 0 : tier.yOffset;
+  const yOffset = vp.reducedMotion ? 0 : tier.yOffset;
   const xOffset = 0;
-  const duration = reducedMotion ? 0 : tier.duration;
-  const staggerDelay = reducedMotion ? 0 : tier.staggerDelay;
+  const duration = vp.reducedMotion ? 0 : tier.duration;
+  const staggerDelay = vp.reducedMotion ? 0 : tier.staggerDelay;
   const allowBlur = false;
   const allowParallax =
-    !reducedMotion && !vp.isMobile && !vp.isTablet && !vp.isTouch && !vp.isShortViewport;
+    !vp.reducedMotion && !vp.isMobile && !vp.isTablet && !vp.isTouch && !vp.isShortViewport;
 
   return {
-    reducedMotion,
     ...vp,
     yOffset,
     xOffset,
@@ -112,7 +175,11 @@ export function useAnimationProfile(): AnimationProfile {
 }
 
 const pendingScrollChecks = new Set<() => boolean>();
+const observerCallbacks = new WeakMap<Element, () => void>();
+let defaultObserver: IntersectionObserver | null = null;
+let sharedResizeObserver: ResizeObserver | null = null;
 let scrollCheckFrame = 0;
+let safetySweepTimer = 0;
 
 function checkPendingTargets() {
   scrollCheckFrame = 0;
@@ -135,10 +202,38 @@ function detachGlobalListeners() {
   window.removeEventListener("scroll", scheduleTargetCheck);
   window.removeEventListener("resize", scheduleTargetCheck);
   window.removeEventListener("orientationchange", scheduleTargetCheck);
+  window.removeEventListener("pageshow", scheduleTargetCheck);
+  sharedResizeObserver?.disconnect();
+  sharedResizeObserver = null;
   if (scrollCheckFrame) {
     window.cancelAnimationFrame(scrollCheckFrame);
     scrollCheckFrame = 0;
   }
+  if (safetySweepTimer) {
+    window.clearTimeout(safetySweepTimer);
+    safetySweepTimer = 0;
+  }
+}
+
+function ensureDefaultObserver() {
+  if (!defaultObserver && typeof window !== "undefined" && "IntersectionObserver" in window) {
+    defaultObserver = new IntersectionObserver(
+      (entries) => {
+        const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+        for (const entry of entries) {
+          if (entry.isIntersecting || entry.boundingClientRect.top <= vh * 1.08) {
+            const cb = observerCallbacks.get(entry.target);
+            if (cb) cb();
+          }
+        }
+      },
+      {
+        threshold: 0.01,
+        rootMargin: "80px 0px 80px 0px",
+      }
+    );
+  }
+  return defaultObserver;
 }
 
 function registerScrollCheck(check: () => boolean) {
@@ -147,7 +242,19 @@ function registerScrollCheck(check: () => boolean) {
     window.addEventListener("scroll", scheduleTargetCheck, { passive: true });
     window.addEventListener("resize", scheduleTargetCheck, { passive: true });
     window.addEventListener("orientationchange", scheduleTargetCheck, { passive: true });
+    window.addEventListener("pageshow", scheduleTargetCheck, { passive: true });
+    if (typeof ResizeObserver !== "undefined" && document.body) {
+      sharedResizeObserver = new ResizeObserver(scheduleTargetCheck);
+      sharedResizeObserver.observe(document.body);
+    }
   }
+  if (!safetySweepTimer && typeof window !== "undefined") {
+    safetySweepTimer = window.setTimeout(() => {
+      safetySweepTimer = 0;
+      scheduleTargetCheck();
+    }, 550);
+  }
+  scheduleTargetCheck();
 
   return () => {
     pendingScrollChecks.delete(check);
@@ -155,6 +262,15 @@ function registerScrollCheck(check: () => boolean) {
       detachGlobalListeners();
     }
   };
+}
+
+function isElementVisibleOrAbove(element: HTMLElement) {
+  const rect = element.getBoundingClientRect();
+  if (rect.width === 0 && rect.height === 0) return false;
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  const atBottom = window.scrollY + vh >= (document.documentElement.scrollHeight || 0) - 40;
+  if (atBottom && rect.top <= vh + 240) return true;
+  return rect.top <= vh * 1.08;
 }
 
 export interface UseOnceVisibleOptions {
@@ -165,8 +281,8 @@ export interface UseOnceVisibleOptions {
 }
 
 /**
- * Viewport detection hook using IntersectionObserver + rAF scroll fallback + safety timeout
- * so scroll-triggered elements animate once and never remain stuck invisible.
+ * Viewport detection hook using shared IntersectionObserver + batched rAF fallback
+ * so scroll-triggered elements animate once cleanly without forced mount reflows.
  */
 export function useOnceVisible<T extends HTMLElement = HTMLDivElement>({
   reducedMotion = false,
@@ -178,6 +294,7 @@ export function useOnceVisible<T extends HTMLElement = HTMLDivElement>({
   const [visible, setVisible] = useState(Boolean(reducedMotion || immediate));
 
   useEffect(() => {
+    if (visible) return;
     const element = ref.current;
     if (!element) return;
 
@@ -191,67 +308,64 @@ export function useOnceVisible<T extends HTMLElement = HTMLDivElement>({
       return;
     }
 
-    const isWithinOrAboveViewport = () => {
-      const rect = element.getBoundingClientRect();
-      if (rect.width === 0 && rect.height === 0) return false;
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      const atBottom =
-        window.scrollY + vh >= (document.documentElement.scrollHeight || 0) - 40;
-      if (atBottom && rect.top <= vh + 240) return true;
-      return rect.top <= vh * 1.08;
-    };
-
-    if (isWithinOrAboveViewport()) {
-      setVisible(true);
-      return;
-    }
-
-    let unregisterScrollCheck = () => {};
-    let observer: IntersectionObserver | null = null;
     let revealed = false;
+    let customObserver: IntersectionObserver | null = null;
+    let unregisterScrollCheck = () => {};
+    const usingDefault = threshold == null && rootMargin == null;
 
     const reveal = () => {
       if (revealed) return;
       revealed = true;
       setVisible(true);
-      observer?.disconnect();
+      observerCallbacks.delete(element);
+      if (usingDefault) {
+        defaultObserver?.unobserve(element);
+      } else {
+        customObserver?.disconnect();
+      }
       unregisterScrollCheck();
     };
 
-    observer = new IntersectionObserver(
-      ([entry]) => {
-        if (
-          entry.isIntersecting ||
-          entry.boundingClientRect.top <= (window.innerHeight || 0) * 1.08
-        ) {
-          reveal();
-        }
-      },
-      {
-        threshold: threshold ?? 0.01,
-        rootMargin: rootMargin ?? "80px 0px 80px 0px",
+    if (usingDefault) {
+      const obs = ensureDefaultObserver();
+      if (obs) {
+        observerCallbacks.set(element, reveal);
+        obs.observe(element);
       }
-    );
+    } else {
+      customObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (
+            entry.isIntersecting ||
+            entry.boundingClientRect.top <= (window.innerHeight || 0) * 1.08
+          ) {
+            reveal();
+          }
+        },
+        {
+          threshold: threshold ?? 0.01,
+          rootMargin: rootMargin ?? "80px 0px 80px 0px",
+        }
+      );
+      customObserver.observe(element);
+    }
 
-    observer.observe(element);
     unregisterScrollCheck = registerScrollCheck(() => {
-      if (!isWithinOrAboveViewport()) return false;
+      if (!isElementVisibleOrAbove(element)) return false;
       reveal();
       return true;
     });
 
-    const safetyTimer = window.setTimeout(() => {
-      if (!revealed && isWithinOrAboveViewport()) {
-        reveal();
-      }
-    }, 650);
-
     return () => {
-      window.clearTimeout(safetyTimer);
-      observer?.disconnect();
+      observerCallbacks.delete(element);
+      if (usingDefault) {
+        defaultObserver?.unobserve(element);
+      } else {
+        customObserver?.disconnect();
+      }
       unregisterScrollCheck();
     };
-  }, [reducedMotion, immediate, threshold, rootMargin]);
+  }, [visible, reducedMotion, immediate, threshold, rootMargin]);
 
   return [ref, visible] as const;
 }
@@ -504,6 +618,7 @@ export interface StaggerItemProps {
   className?: string;
   variant?: "slideInUp" | "fade" | "scale" | "slideInLeft" | "slideInRight";
   as?: "div" | "li" | "span";
+  aboveFold?: boolean;
 }
 
 export function StaggerItem({
@@ -511,6 +626,7 @@ export function StaggerItem({
   className = "",
   variant = "slideInUp",
   as = "div",
+  aboveFold = false,
 }: StaggerItemProps) {
   const profile = useAnimationProfile();
 
@@ -518,8 +634,11 @@ export function StaggerItem({
     profile.reducedMotion
       ? { opacity: 1, y: 0 }
       : variant === "fade"
-        ? { opacity: 0 }
-        : { opacity: 0, y: profile.yOffset };
+        ? { opacity: aboveFold ? 0.88 : 0 }
+        : {
+            opacity: aboveFold ? 0.88 : 0,
+            y: aboveFold ? Math.min(profile.yOffset, 10) : profile.yOffset,
+          };
 
   const visibleState: TargetAndTransition = {
     opacity: 1,

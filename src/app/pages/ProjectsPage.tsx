@@ -1,13 +1,11 @@
 import { useState, useEffect, lazy, Suspense } from "react";
 import { Link } from "react-router";
-import { LazyMotion, domMax, MotionConfig, AnimatePresence, m } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { ArrowLeft, ArrowUp } from "lucide-react";
 
 import { Navbar } from "../components/portfolio/Navbar";
 import { AmbientField } from "../components/portfolio/AmbientField";
-import { SmoothScroll } from "../components/portfolio/SmoothScroll";
-import { CustomCursor } from "../components/portfolio/CustomCursor";
-import { InteractiveEffects } from "../components/portfolio/InteractiveEffects";
+import { DesktopEffects } from "../components/portfolio/DesktopEffects";
 import { ScrollProgress } from "../components/portfolio/ScrollProgress";
 import { FadeIn } from "../components/portfolio/Reveal";
 import { Magnetic } from "../components/portfolio/Magnetic";
@@ -61,120 +59,116 @@ export function ProjectsPage() {
   }, []);
 
   return (
-    <LazyMotion features={domMax}>
-      <MotionConfig reducedMotion="user">
-        <div className="isolate min-h-screen bg-background text-foreground max-w-full overflow-x-clip relative flex flex-col">
-          <SmoothScroll paused={anyModalOpen} />
-          <CustomCursor />
-          <InteractiveEffects />
-          <AmbientField />
+    <div className="isolate min-h-screen bg-background text-foreground max-w-full relative flex flex-col">
+      <DesktopEffects paused={anyModalOpen} />
+      <AmbientField />
 
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-primary focus:text-primary-foreground focus:font-mono focus:text-xs focus:font-bold"
-          >
-            Skip to main content
-          </a>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-primary focus:text-primary-foreground focus:font-mono focus:text-xs focus:font-bold"
+      >
+        Skip to main content
+      </a>
 
-          <ScrollProgress />
+      <ScrollProgress />
 
-          <div className="relative z-[2] max-w-full overflow-x-clip flex-1 flex flex-col">
-            <Navbar
-              onOpenCommand={() => setCommandOpen(true)}
-            />
+      <div className="relative z-[2] max-w-full flex-1 flex flex-col">
+        <Navbar
+          onOpenCommand={() => setCommandOpen(true)}
+        />
 
-            <main id="main-content" className="flex-1 pt-24 sm:pt-28 pb-10">
-              <section className="py-4 sm:py-6 relative">
-                <div className="w-full mx-auto px-2 sm:px-4 lg:px-6 relative z-10">
-                  <FadeIn immediate className="px-1 sm:px-0">
-                    <Link
-                      to="/#projects"
-                      className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-border-strong bg-surface shadow-[var(--lift-1),var(--edge-light)] text-xs sm:text-sm font-mono font-semibold text-foreground hover:border-primary/60 hover:text-primary active:scale-[0.96] transition-all mb-6 group"
-                    >
-                      <ArrowLeft
-                        size={14}
-                        className="transition-transform group-hover:-translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                      <span>Back to Featured Projects</span>
-                    </Link>
-                  </FadeIn>
+        <main id="main-content" className="flex-1 pt-22 sm:pt-28 pb-8 sm:pb-10">
+          <section className="py-3 sm:py-6 relative">
+            <div className="w-full mx-auto px-1.5 sm:px-4 lg:px-6 relative z-10">
+              <FadeIn immediate className="px-1 sm:px-0">
+                <Link
+                  to="/#projects"
+                  className="inline-flex items-center gap-2 min-h-[44px] md:min-h-[40px] px-4 rounded-full border border-border-strong bg-surface shadow-[var(--lift-1),var(--edge-light)] text-[13px] sm:text-sm font-mono font-semibold text-foreground hover:border-primary/60 hover:text-primary active:scale-[0.96] transition-all mb-5 sm:mb-6 group"
+                >
+                  <ArrowLeft
+                    size={14}
+                    className="transition-transform group-hover:-translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>Back to Featured Projects</span>
+                </Link>
+              </FadeIn>
 
-                  <div className="section-frame">
-                    <SectionHeader
-                      as="h1"
-                      eyebrow="More Projects"
-                      title="Four more products,"
-                      titleAccent="built end-to-end"
-                      align="left"
-                      accentTone="violet"
-                      lead="Additional full-stack applications covering multi-vendor commerce, real-time seminars, digital savings groups, and team collaboration."
-                      immediate
+              <div className="section-frame">
+                <SectionHeader
+                  as="h1"
+                  eyebrow="More Projects"
+                  title="Four more products,"
+                  titleAccent="built end-to-end"
+                  align="left"
+                  accentTone="violet"
+                  lead="Additional full-stack applications covering multi-vendor commerce, real-time seminars, digital savings groups, and team collaboration."
+                  immediate
+                />
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                  {moreProjects.map((project, index) => (
+                    <ProjectCard
+                      key={project.id}
+                      project={project}
+                      index={index}
+                      displayNumber={index + 1}
+                      variant="grid"
+                      headingAs="h2"
+                      eager
+                      onOpen={() => setSelected(project)}
                     />
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-                      {moreProjects.map((project, index) => (
-                        <ProjectCard
-                          key={project.id}
-                          project={project}
-                          index={index}
-                          displayNumber={index + 1}
-                          variant="grid"
-                          headingAs="h2"
-                          eager
-                          onOpen={() => setSelected(project)}
-                        />
-                      ))}
-                    </div>
-                  </div>
+                  ))}
                 </div>
-              </section>
-            </main>
+              </div>
+            </div>
+          </section>
+        </main>
 
-            <Footer />
-          </div>
+        <Footer />
+      </div>
 
-          {commandOpen && (
-            <Suspense fallback={null}>
-              <CommandPalette
-                open={commandOpen}
-                onOpenChange={setCommandOpen}
-                onSelectProject={(project) => setSelected(project)}
-              />
-            </Suspense>
-          )}
+      {commandOpen && (
+        <Suspense fallback={null}>
+          <CommandPalette
+            open={commandOpen}
+            onOpenChange={setCommandOpen}
+            onSelectProject={(project) => setSelected(project)}
+          />
+        </Suspense>
+      )}
 
-          {selected && (
-            <Suspense fallback={null}>
-              <ProjectModal project={selected} onClose={() => setSelected(null)} />
-            </Suspense>
-          )}
+      <AnimatePresence>
+        {selected && (
+          <Suspense fallback={null}>
+            <ProjectModal project={selected} onClose={() => setSelected(null)} />
+          </Suspense>
+        )}
+      </AnimatePresence>
 
-          <AnimatePresence>
-            {showTop && !anyModalOpen && (
-              <m.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 12 }}
-                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40"
+      <AnimatePresence>
+        {showTop && !anyModalOpen && (
+          <m.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] right-3 sm:bottom-5 sm:right-5 z-30"
+          >
+            <Magnetic strength={0.26}>
+              <button
+                type="button"
+                onClick={scrollToTopSmooth}
+                className="w-11 h-11 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
+                aria-label="Back to top"
               >
-                <Magnetic strength={0.26}>
-                  <button
-                    type="button"
-                    onClick={scrollToTopSmooth}
-                    className="w-10 h-10 rounded-full bg-[#c2410c] hover:bg-[#9a3412] text-white flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105 active:scale-95"
-                    aria-label="Back to top"
-                  >
-                    <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />
-                  </button>
-                </Magnetic>
-              </m.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </MotionConfig>
-    </LazyMotion>
+                <ArrowUp size={16} strokeWidth={2.5} aria-hidden="true" />
+              </button>
+            </Magnetic>
+          </m.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 

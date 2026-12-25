@@ -1,10 +1,11 @@
 import { useEffect, useRef } from "react";
 import { pdf } from "@react-pdf/renderer";
 import { ResumePDF } from "./ResumePDF";
+import { resumeData as defaultResumeData } from "../../../data/resumeData";
 import type { ResumeData } from "../../../types/resume.types";
 
 interface PDFDownloaderProps {
-  data: ResumeData;
+  data?: ResumeData;
   onComplete: () => void;
 }
 
@@ -17,7 +18,7 @@ export function PDFDownloader({ data, onComplete }: PDFDownloaderProps) {
 
     const generatePDF = async () => {
       try {
-        const doc = <ResumePDF data={data} />;
+        const doc = <ResumePDF data={data ?? defaultResumeData} />;
         const blob = await pdf(doc).toBlob();
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");

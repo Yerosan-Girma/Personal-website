@@ -1,5 +1,6 @@
 import { useState, lazy, Suspense } from "react";
 import { Link } from "react-router";
+import { AnimatePresence } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 import { ProjectCard } from "./ProjectCard";
@@ -16,7 +17,7 @@ export function Projects() {
 
   return (
     <section id="projects" className="relative">
-      <div className="w-full mx-auto px-2 sm:px-4 lg:px-6 relative z-10">
+      <div className="w-full mx-auto px-1.5 sm:px-4 lg:px-6 relative z-10">
         <div className="section-frame">
           <SectionHeader
             index="03"
@@ -72,7 +73,7 @@ export function Projects() {
                 <Magnetic strength={0.22} className="w-full sm:w-auto shrink-0">
                   <Link
                     to="/projects"
-                    className="inline-flex items-center justify-center gap-2 h-11 sm:h-10 px-5 rounded-full border border-border-strong bg-surface-sunken/80 hover:border-primary/60 hover:text-primary text-foreground font-mono text-[13px] sm:text-xs font-bold transition-all hover:-translate-y-0.5 active:scale-[0.96] shrink-0 group w-full sm:w-auto"
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[40px] px-5 rounded-full border border-border-strong bg-surface-sunken/80 hover:border-primary/60 hover:text-primary text-foreground font-mono text-[13px] sm:text-xs font-bold transition-all hover:-translate-y-0.5 active:scale-[0.96] shrink-0 group w-full sm:w-auto"
                   >
                     <span>Dedicated Archive</span>
                     <ArrowRight
@@ -101,11 +102,13 @@ export function Projects() {
         </div>
       </div>
 
-      {selected && (
-        <Suspense fallback={null}>
-          <ProjectModal project={selected} onClose={() => setSelected(null)} />
-        </Suspense>
-      )}
+      <AnimatePresence>
+        {selected && (
+          <Suspense fallback={null}>
+            <ProjectModal project={selected} onClose={() => setSelected(null)} />
+          </Suspense>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

@@ -47,23 +47,19 @@ function criticalHtmlPlugin() {
         });
       }
 
-      // Preload H1 display + serif fonts so hero headline renders with near-zero font-swap shift
-      const spaceFont = files.find((f) => /space-grotesk-latin-wght-normal-.*\.woff2$/i.test(f));
-      const serifFont = files.find((f) => /instrument-serif-latin-400-italic-.*\.woff2$/i.test(f));
-      for (const fontFile of [spaceFont, serifFont]) {
-        if (fontFile) {
-          tags.push({
-            tag: "link",
-            attrs: {
-              rel: "preload",
-              as: "font",
-              type: "font/woff2",
-              href: `/${fontFile}`,
-              crossorigin: "",
-            },
-            injectTo: "head-prepend",
-          });
-        }
+      const fontFiles = files.filter((f) => /^(assets\/)?(archivo|syne)-latin.*\.woff2$/i.test(f));
+      for (const fontFile of fontFiles) {
+        tags.push({
+          tag: "link",
+          attrs: {
+            rel: "preload",
+            as: "font",
+            type: "font/woff2",
+            href: `/${fontFile}`,
+            crossorigin: "",
+          },
+          injectTo: "head-prepend",
+        });
       }
 
       return { html: out, tags };
@@ -96,7 +92,7 @@ export default defineConfig({
   },
   build: {
     chunkSizeWarningLimit: 500,
-    cssCodeSplit: true,
+    cssCodeSplit: false,
     rollupOptions: {
       output: {
         manualChunks: {

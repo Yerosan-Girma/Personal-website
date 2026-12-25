@@ -106,7 +106,7 @@ const contactChannels = [
 ];
 
 const inputBase =
-  "w-full px-3.5 py-2.5 min-h-[48px] sm:min-h-[52px] rounded-xl bg-input-background border text-foreground font-medium text-base sm:text-[15px] outline-none transition-all duration-200 placeholder:text-ink-muted";
+  "w-full px-3.5 py-2.5 min-h-[48px] sm:min-h-[52px] scroll-mb-24 rounded-xl bg-input-background border text-foreground font-medium text-base sm:text-[15px] outline-none transition-all duration-200 placeholder:text-ink-muted";
 
 const inputNormal = `${inputBase} border-border focus:border-primary focus:ring-2 focus:ring-primary/20`;
 const inputError = `${inputBase} border-destructive focus:border-destructive focus:ring-2 focus:ring-destructive/20`;
@@ -319,7 +319,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative">
-      <div className="w-full mx-auto px-2 sm:px-4 lg:px-6 relative z-10">
+      <div className="w-full mx-auto px-1.5 sm:px-4 lg:px-6 relative z-10">
         <div className="section-frame">
           <SectionHeader
             index="05"
@@ -352,6 +352,7 @@ export function Contact() {
                       id="contact-name"
                       name="name"
                       autoComplete="name"
+                      enterKeyHint="next"
                       required
                       minLength={2}
                       aria-invalid={Boolean(errors.name)}
@@ -384,6 +385,7 @@ export function Contact() {
                       id="contact-email"
                       name="email"
                       autoComplete="email"
+                      enterKeyHint="next"
                       required
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? "contact-email-error" : undefined}
@@ -415,6 +417,7 @@ export function Contact() {
                     type="text"
                     id="form-subject"
                     name="subject"
+                    enterKeyHint="next"
                     required
                     aria-invalid={Boolean(errors.subject)}
                     aria-describedby={errors.subject ? "form-subject-error" : undefined}
@@ -468,7 +471,7 @@ export function Contact() {
                   )}
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-2 scroll-mb-24">
                   <Magnetic strength={0.18} className="w-full">
                     <button
                       type="submit"
@@ -527,7 +530,7 @@ export function Contact() {
                         <span className="text-ink-secondary">Send via your email app instead:</span>
                         <a
                           href={buildDirectEmailHref()}
-                          className="px-3.5 py-2 min-h-[38px] rounded-full bg-destructive text-white font-semibold text-xs cursor-pointer inline-flex items-center gap-1.5 transition-opacity hover:opacity-90"
+                          className="px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-full bg-destructive text-white font-semibold text-xs cursor-pointer inline-flex items-center gap-1.5 transition-opacity hover:opacity-90"
                         >
                           <Mail size={13} aria-hidden="true" />
                           <span>Email app</span>
@@ -554,7 +557,7 @@ export function Contact() {
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-full border border-border bg-surface text-xs font-mono font-semibold text-ink-secondary hover:text-primary hover:border-primary/50 active:scale-[0.95] transition-all cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3.5 sm:px-3 rounded-full border border-border bg-surface text-xs font-mono font-semibold text-ink-secondary hover:text-primary hover:border-primary/50 active:scale-[0.95] transition-all cursor-pointer shrink-0"
                       aria-label="Copy email address"
                     >
                       {copied ? (
@@ -572,7 +575,7 @@ export function Contact() {
                   </div>
                   <a
                     href="mailto:yerosang463@gmail.com"
-                    className="inline-block font-display text-[15px] sm:text-lg font-bold text-primary hover:underline break-all"
+                    className="inline-flex items-center min-h-[44px] sm:min-h-0 font-display text-[15px] sm:text-lg font-bold text-primary hover:underline break-all"
                   >
                     yerosang463@gmail.com
                   </a>

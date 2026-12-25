@@ -15,8 +15,7 @@ import { CountUp } from "./CountUp";
 import { Magnetic } from "./Magnetic";
 import { BeamBorder } from "./BeamBorder";
 import { scrollToSection } from "../../utils/springPhysics";
-import { projects } from "../../data/projects";
-import { resumeData } from "../../../data/resumeData";
+import { SHIPPED_PROJECTS_COUNT } from "../../data/portfolioMeta";
 
 const PDFDownloader = lazy(() =>
   import("./PDFDownloader").then((m) => ({ default: m.PDFDownloader }))
@@ -51,13 +50,13 @@ export function Hero() {
     <>
       <section
         id="home"
-        className="relative flex flex-col justify-center pt-24 pb-12 sm:pt-32 sm:pb-20 lg:pt-32 lg:pb-24 min-h-[100dvh] overflow-hidden"
+        className="relative flex flex-col justify-start lg:justify-center pt-22 pb-10 sm:pt-28 sm:pb-16 lg:pt-28 lg:pb-20 lg:min-h-[100svh] overflow-hidden"
       >
         {/* Architectural 3D perspective floor grid + ambient orbs + pointer radial spotlight */}
         <ParallaxSection
           distance={16}
           offset={["start start", "end start"]}
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] lg:h-[60%]"
+          className="pointer-events-none absolute inset-x-0 top-[440px] h-[380px] sm:top-[480px] sm:h-[440px] lg:top-auto lg:bottom-0 lg:h-[60%]"
           innerClassName="w-full h-full"
         >
           <div
@@ -74,19 +73,19 @@ export function Hero() {
             {/* Editorial copy column with Haven Café-inspired sequential entrance */}
             <StaggerContainer
               immediate
-              delayChildren={0.04}
-              staggerChildren={0.07}
+              delayChildren={0}
+              staggerChildren={0.045}
               className="min-w-0 lg:col-span-7 flex flex-col items-start text-left"
             >
               {/* Greeting + Role Eyebrow */}
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-4 sm:mb-5">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-3.5 sm:mb-5">
                 <span className="inline-block font-mono text-xs font-bold tracking-[0.16em] uppercase text-foreground">
                   Hello
                 </span>
                 <span aria-hidden="true" className="text-ink-muted">
                   —
                 </span>
-                <span className="min-w-0 max-w-full font-mono text-xs font-bold tracking-[0.14em] sm:tracking-[0.16em] uppercase text-primary">
+                <span className="min-w-0 max-w-full font-mono text-xs font-bold tracking-[0.12em] sm:tracking-[0.16em] uppercase text-primary">
                   Full-Stack Developer · Software Engineering
                 </span>
               </div>
@@ -94,27 +93,27 @@ export function Hero() {
               {/* Monumental unified geometric display name */}
               <h1
                 aria-label="Yerosan Girma"
-                className="type-display text-foreground mb-4 sm:mb-5"
+                className="type-display text-foreground mb-3.5 sm:mb-5"
               >
-                <StaggerItem as="span" className="block pb-0.5 font-bold">
+                <StaggerItem as="span" aboveFold className="block pb-0.5 font-bold">
                   Yerosan
                 </StaggerItem>
-                <StaggerItem as="span" className="hero-name-outline block pb-1.5 font-bold">
+                <StaggerItem as="span" aboveFold className="hero-name-outline block pb-1.5 font-bold">
                   Girma
                 </StaggerItem>
               </h1>
 
               {/* Sharpened engineering headline */}
-              <StaggerItem>
-                <p className="text-[17px] sm:text-2xl lg:text-[26px] font-display font-bold text-foreground tracking-tight leading-[1.3] sm:leading-[1.28] mb-3 max-w-[36ch]">
+              <StaggerItem aboveFold>
+                <p className="text-[17px] sm:text-2xl lg:text-[26px] font-display font-bold text-foreground tracking-tight leading-[1.34] sm:leading-[1.28] mb-2.5 sm:mb-3 max-w-[36ch]">
                   I build full-stack web products engineered for{" "}
                   <span className="text-ink-secondary font-semibold">speed, clarity, and real-world use.</span>
                 </p>
               </StaggerItem>
 
               {/* Concise factual portfolio introduction */}
-              <StaggerItem>
-                <p className="type-body text-ink-secondary mb-6 sm:mb-7 max-w-[58ch]">
+              <StaggerItem aboveFold>
+                <p className="type-body text-ink-secondary mb-5 sm:mb-7 max-w-[58ch]">
                   4th-year Software Engineering student at{" "}
                   <strong className="font-bold text-foreground">Haramaya University</strong>{" "}
                   shipping{" "}
@@ -127,8 +126,8 @@ export function Hero() {
 
               {/* Primary & Secondary CTAs */}
               <StaggerItem className="w-full sm:w-auto">
-                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 mb-6 sm:mb-7 w-full sm:w-auto">
-                  <Magnetic strength={0.26} className="w-full sm:w-auto">
+                <div className="grid grid-cols-2 sm:flex sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 mb-5 sm:mb-7 w-full sm:w-auto">
+                  <Magnetic strength={0.26} className="col-span-2 sm:col-span-1 w-full sm:w-auto">
                     <button
                       type="button"
                       onClick={() => scrollToSection("projects")}
@@ -156,7 +155,7 @@ export function Hero() {
                     <button
                       type="button"
                       onClick={() => navigate("/resume")}
-                      className="btn-secondary w-full sm:w-auto"
+                      className="btn-secondary w-full sm:w-auto !px-3 sm:!px-6 text-[13px] sm:text-sm whitespace-nowrap"
                     >
                       <FileText size={14} aria-hidden="true" />
                       <span>View CV</span>
@@ -168,7 +167,7 @@ export function Hero() {
                       type="button"
                       onClick={handleDownloadPDF}
                       disabled={isGeneratingPDF}
-                      className="btn-secondary w-full sm:w-auto"
+                      className="btn-secondary w-full sm:w-auto !px-3 sm:!px-6 text-[13px] sm:text-sm whitespace-nowrap"
                     >
                       <Download size={14} aria-hidden="true" />
                       <span>{isGeneratingPDF ? "Generating..." : "Download CV"}</span>
@@ -179,10 +178,7 @@ export function Hero() {
 
               {isGeneratingPDF && (
                 <Suspense fallback={null}>
-                  <PDFDownloader
-                    data={resumeData}
-                    onComplete={() => setIsGeneratingPDF(false)}
-                  />
+                  <PDFDownloader onComplete={() => setIsGeneratingPDF(false)} />
                 </Suspense>
               )}
 
@@ -194,7 +190,7 @@ export function Hero() {
                       Projects
                     </dt>
                     <dd className="font-display text-base sm:text-lg font-bold text-primary mt-0.5 tabular-nums">
-                      <CountUp value={projects.length} suffix=" shipped" immediate />
+                      <CountUp value={SHIPPED_PROJECTS_COUNT} suffix=" shipped" immediate />
                     </dd>
                   </div>
                   <div>
@@ -225,7 +221,7 @@ export function Hero() {
                         href={s.href}
                         target={s.href.startsWith("mailto:") ? undefined : "_blank"}
                         rel={s.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                        className="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-border bg-surface/85 flex items-center justify-center text-ink-secondary hover:text-primary hover:border-primary/60 hover:-translate-y-0.5 active:scale-[0.95] transition-all cursor-pointer shrink-0"
+                        className="w-11 h-11 md:w-10 md:h-10 rounded-full border border-border bg-surface/85 flex items-center justify-center text-ink-secondary hover:text-primary hover:border-primary/60 hover:-translate-y-0.5 active:scale-[0.95] transition-all cursor-pointer shrink-0"
                         aria-label={s.label}
                       >
                         <s.icon size={16} aria-hidden="true" />
@@ -238,10 +234,10 @@ export function Hero() {
 
             {/* Clean full-height Profile Portrait Panel — single ImageReveal, zero double nesting */}
             <div className="min-w-0 lg:col-span-5 relative flex items-stretch justify-center lg:justify-end">
-              <div className="hero-portrait-stage w-full flex items-stretch justify-center lg:justify-end">
+              <div className="hero-portrait-stage w-full max-w-[360px] sm:max-w-[440px] lg:max-w-none mx-auto flex items-stretch justify-center lg:justify-end">
                 <div
                   data-tilt
-                  className="portrait-monolith relative z-10 w-full aspect-[4/4.2] sm:aspect-[4/4.4] lg:aspect-auto lg:h-[calc(100svh-8.5rem)] lg:min-h-[520px] lg:max-h-[820px] border border-border-strong"
+                  className="portrait-monolith relative z-10 w-full aspect-[4/4.2] sm:aspect-[4/4.3] lg:aspect-auto lg:h-[calc(100svh-8.5rem)] lg:min-h-[520px] lg:max-h-[820px] border border-border-strong"
                 >
                   <BeamBorder
                     colorFrom="var(--primary)"
@@ -252,8 +248,8 @@ export function Hero() {
                     radius={24}
                     className="z-[25]"
                   />
-                  <ParallaxMedia className="absolute -inset-y-[18px] inset-x-0" distance={14}>
-                    <ImageReveal immediate direction="up" delay={100} className="w-full h-full">
+                  <ParallaxMedia className="absolute inset-0 lg:-inset-y-[18px]" distance={14}>
+                    <ImageReveal immediate direction="up" delay={0} className="w-full h-full">
                       <OptimizedPicture
                         src={heroImg}
                         alt="Yerosan Girma"
@@ -277,7 +273,7 @@ export function Hero() {
           delay={440}
           className="hidden lg:flex flex-col items-center gap-1.5 pointer-events-none select-none absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10"
         >
-          <span className="font-mono text-[10px] font-semibold tracking-[0.26em] uppercase text-ink-muted">
+          <span className="font-mono text-[11px] font-semibold tracking-[0.26em] uppercase text-ink-muted">
             Scroll
           </span>
           <span className="hero__scroll-line !h-6" />
