@@ -108,10 +108,11 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
       if (pendingScrollRef.current) {
         const targetId = pendingScrollRef.current;
         pendingScrollRef.current = null;
-        const rafId = requestAnimationFrame(() => {
-          scrollToSection(targetId);
-        });
-        return () => cancelAnimationFrame(rafId);
+        document.body.style.overflow = "";
+        const timerId = window.setTimeout(() => {
+          requestAnimationFrame(() => scrollToSection(targetId));
+        }, 40);
+        return () => window.clearTimeout(timerId);
       }
       return;
     }

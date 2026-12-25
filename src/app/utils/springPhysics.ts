@@ -71,6 +71,7 @@ export function scrollToSection(id: string) {
 
   if (id === "home") {
     if (activeLenis && !reduced) {
+      activeLenis.start();
       activeLenis.scrollTo(0, { duration: 1.1 });
       return;
     }
@@ -82,11 +83,13 @@ export function scrollToSection(id: string) {
   if (!el) return;
 
   if (activeLenis && !reduced) {
+    activeLenis.start();
     activeLenis.scrollTo(el, { offset: -84, duration: 1.1 });
     return;
   }
 
-  el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 80);
+  window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
 }
 
 export function scrollToTopSmooth() {

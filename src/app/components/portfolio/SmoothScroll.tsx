@@ -24,7 +24,8 @@ export function SmoothScroll({ paused = false }: SmoothScrollProps) {
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarse = window.matchMedia("(pointer: coarse)").matches;
-    if (reduced || coarse) return;
+    const narrow = window.matchMedia("(max-width: 1023px)").matches;
+    if (reduced || coarse || narrow) return;
 
     let cancelled = false;
     let rafId = 0;

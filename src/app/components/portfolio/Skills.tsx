@@ -207,18 +207,18 @@ export function Skills() {
                   <StaggerContainer
                     as="ul"
                     delayChildren={0.04}
-                    className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3"
+                    className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 min-[375px]:gap-2.5 sm:gap-3"
                   >
                     {category.items.map((skill) => (
                       <StaggerItem
                         key={skill.iconName}
                         as="li"
-                        className="group card-base min-w-0 overflow-hidden flex items-center gap-2 min-[360px]:gap-2.5 sm:gap-3 px-2.5 min-[360px]:px-3 py-2.5 sm:px-4 sm:py-3.5 min-h-[58px] sm:min-h-[64px]"
+                        className="group card-base min-w-0 overflow-hidden flex items-center gap-1.5 min-[375px]:gap-2.5 sm:gap-3 px-2 min-[375px]:px-3 py-2.5 sm:px-4 sm:py-3.5 min-h-[56px] min-[375px]:min-h-[58px] sm:min-h-[64px]"
                       >
-                        <span className="w-7 h-7 min-[360px]:w-8 min-[360px]:h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-surface-sunken border border-border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3">
-                          <TechIcon name={skill.iconName} className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
+                        <span className="w-6 h-6 min-[375px]:w-8 min-[375px]:h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-surface-sunken border border-border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3">
+                          <TechIcon name={skill.iconName} className="w-3.5 h-3.5 min-[375px]:w-4 min-[375px]:h-4 sm:w-4.5 sm:h-4.5" />
                         </span>
-                        <span className="min-w-0 flex-1 text-[12px] min-[360px]:text-[13px] sm:text-[15px] font-bold text-foreground leading-snug hyphens-none break-words group-hover:text-primary transition-colors">
+                        <span className="min-w-0 flex-1 text-[11.5px] min-[360px]:text-[12px] min-[375px]:text-[13px] sm:text-[15px] font-bold text-foreground leading-snug break-words group-hover:text-primary transition-colors">
                           {skill.label}
                         </span>
                       </StaggerItem>
