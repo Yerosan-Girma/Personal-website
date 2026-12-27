@@ -12,7 +12,9 @@ import {
   Copy,
   Check,
   Clock,
+  WifiOff,
 } from "lucide-react";
+import { useOnlineStatus } from "../../hooks/useOnlineStatus";
 import { toast } from "./Toast";
 import { SectionHeader } from "./SectionHeader";
 import { ResponsiveContainer } from "./ResponsiveContainer";
@@ -148,6 +150,7 @@ function LocalTimeClock() {
 }
 
 export function Contact() {
+  const online = useOnlineStatus();
   const reducedMotion = useReducedMotion();
   const [form, setForm] = useState<FormData>({
     name: "",
@@ -213,7 +216,7 @@ export function Contact() {
   // Primary delivery via Web3Forms with dynamic EmailJS fallback
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (status === "loading" || !validate(e.currentTarget)) return;
+    if (!navigator.onLine || status === "loading" || !validate(e.currentTarget)) return;
 
     setStatus("loading");
     setErrorMessage("");
@@ -279,9 +282,13 @@ export function Contact() {
         }
       }
 
-      if (!delivered) {
+      if (!delivered && navigator.onLine) {
         try {
           const emailjs = (await import("@emailjs/browser")).default;
+          if (!navigator.onLine) {
+            setStatus("idle");
+            return;
+          }
           await emailjs.send(
             emailJsConfig.serviceId,
             emailJsConfig.templateId,
@@ -319,6 +326,10 @@ export function Contact() {
       toast.success("Message sent successfully");
       window.setTimeout(() => setStatus("idle"), 6000);
     } catch (err: unknown) {
+      if (!navigator.onLine) {
+        setStatus("idle");
+        return;
+      }
       const msg = err instanceof Error ? err.message : "";
       console.warn("Contact form gateway notice:", msg || err);
       setErrorMessage(
@@ -487,10 +498,21 @@ export function Contact() {
                 </div>
 
                 <div className="pt-2 scroll-mb-24">
+                  {!online && (
+                    <p
+                      id="contact-offline"
+                      role="status"
+                      className="mb-3 flex items-start gap-2 text-sm leading-relaxed text-ink-secondary"
+                    >
+                      <WifiOff size={16} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+                      You’re offline. Reconnect to send your message.
+                    </p>
+                  )}
                   <Magnetic strength={0.18} className="w-full">
                     <button
                       type="submit"
-                      disabled={status === "loading"}
+                      disabled={!online || status === "loading"}
+                      aria-describedby={online ? undefined : "contact-offline"}
                       aria-live="polite"
                       className="btn-primary w-full h-12"
                     >
@@ -509,7 +531,7 @@ export function Contact() {
                   </Magnetic>
                 </div>
 
-                {status === "success" && (
+                {online && status === "success" && (
                   <m.div
                     initial={reducedMotion ? false : { y: 6 }}
                     animate={{ y: 0 }}
@@ -525,7 +547,7 @@ export function Contact() {
                   </m.div>
                 )}
 
-                {status === "error" && (
+                {online && status === "error" && (
                   <m.div
                     initial={reducedMotion ? false : { y: 6 }}
                     animate={{ y: 0 }}

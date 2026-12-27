@@ -21,6 +21,7 @@ import { projects, type Project } from "../../data/projects";
 import { useTheme } from "../../context/ThemeContext";
 import { scrollToSection } from "../../utils/springPhysics";
 import { acquireModalLock } from "../../utils/modalLock";
+import { openExternalWebsite } from "../../utils/externalLinks";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -165,7 +166,7 @@ export function CommandPalette({
                     if (onSelectProject) {
                       onSelectProject(p);
                     } else if (p.demo) {
-                      window.open(p.demo, "_blank", "noopener,noreferrer");
+                      openExternalWebsite(p.demo);
                     }
                   }}
                   className="flex items-center justify-between min-h-[44px] px-3 py-2.5 rounded-xl text-sm text-foreground aria-selected:bg-surface-raised aria-selected:text-primary cursor-pointer"

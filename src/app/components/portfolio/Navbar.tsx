@@ -3,6 +3,8 @@ import { useLocation, useNavigate } from "react-router";
 import { AnimatePresence, m } from "motion/react";
 import { ArrowUp, Menu, X, FileText, Command } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
+import { InstallAppButton } from "../pwa/InstallAppButton";
+import { InstallInstructions } from "../pwa/InstallInstructions";
 import { Magnetic } from "./Magnetic";
 import { scrollToSection, scrollToTopSmooth, whenSectionsReady } from "../../utils/springPhysics";
 import { acquireModalLock } from "../../utils/modalLock";
@@ -27,6 +29,12 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [showTop, setShowTop] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const showInstallHelp = () => {
+    if (menuOpen) toggleBtnRef.current?.focus({ preventScroll: true });
+    setMenuOpen(false);
+    setHelpOpen(true);
+  };
   const [active, setActive] = useState("home");
   const { reducedMotion } = useAnimationProfile();
 
@@ -154,7 +162,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-0 lg:pt-3 inset-x-0 lg:inset-x-6 z-50 pointer-events-none">
+      <header className="fixed top-[var(--safe-top)] lg:pt-3 left-[env(safe-area-inset-left)] right-[env(safe-area-inset-right)] lg:inset-x-6 z-50 pointer-events-none">
         <div
           aria-hidden="true"
           className="hidden lg:block fixed top-0 inset-x-0 h-14 bg-gradient-to-b from-background/95 via-background/70 to-transparent -z-10 pointer-events-none"
@@ -184,7 +192,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
             {/* Center Editorial Links with Sliding Active Indicator */}
             <nav
-              className="hidden lg:flex items-center gap-6 xl:gap-7"
+              className="hidden lg:flex items-center gap-3 xl:gap-5 2xl:gap-7"
               aria-label="Primary"
             >
               {navLinks.map((link) => {
@@ -242,6 +250,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                 </button>
               )}
 
+              <InstallAppButton onHelp={showInstallHelp} />
               <ThemeToggle className="!rounded-full !w-9 !h-9" />
 
               <Magnetic strength={0.22}>
@@ -295,7 +304,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: reducedMotion ? 0 : -6, pointerEvents: "none" }}
               transition={{ duration: reducedMotion ? 0 : 0.18, ease: EASE_SMOOTH }}
-              className="lg:hidden pointer-events-auto border-b border-border bg-background max-h-[calc(100dvh-68px)] overflow-y-auto overscroll-contain"
+              className="lg:hidden pointer-events-auto border-b border-border bg-background max-h-[calc(100dvh-68px-var(--safe-top))] overflow-y-auto overscroll-contain"
               role="dialog"
               aria-modal="true"
               aria-label="Navigation menu"
@@ -322,19 +331,20 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                   ))}
                 </nav>
 
-                <div className="pt-3 border-t border-border flex flex-col gap-2.5">
+                <div className="pt-3 border-t border-border grid grid-cols-2 gap-2.5">
                   <button
                     type="button"
                     onClick={() => {
                       setMenuOpen(false);
                       navigate("/resume");
                     }}
-                    className="btn-primary w-full min-h-[48px] text-[15px]"
+                    className="btn-primary w-full px-2 min-h-[48px] text-[15px] [&:not(:has(+.install-app))]:col-span-full"
                   >
                     <FileText size={15} aria-hidden="true" />
                     <span>View CV</span>
                   </button>
 
+                  <InstallAppButton onHelp={showInstallHelp} />
                   {onOpenCommand && (
                     <button
                       type="button"
@@ -342,14 +352,14 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                         setMenuOpen(false);
                         onOpenCommand();
                       }}
-                      className="w-full min-h-[46px] rounded-full border border-border bg-surface-sunken text-ink-secondary hover:text-foreground font-mono text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition-all"
+                      className="col-span-full w-full min-h-[46px] rounded-full border border-border bg-surface-sunken text-ink-secondary hover:text-foreground font-mono text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition-all"
                     >
                       <Command size={14} aria-hidden="true" />
                       <span>Quick Search</span>
                     </button>
                   )}
 
-                  <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-sm font-mono text-ink-muted">
+                  <div className="col-span-full flex flex-wrap items-center justify-center gap-2 pt-1 text-sm font-mono text-ink-muted">
                     <span>Ethiopia</span>
                     <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald inline-block" />
                     <span>Open to opportunities</span>
@@ -360,6 +370,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
           )}
         </AnimatePresence>
       </header>
+      {helpOpen && <InstallInstructions onClose={() => setHelpOpen(false)} />}
 
       <AnimatePresence>
         {menuOpen && (

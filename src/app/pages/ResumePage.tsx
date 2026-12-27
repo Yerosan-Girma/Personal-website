@@ -1,3 +1,4 @@
+import { downloadCV } from "../utils/downloadCV";
 import { useState, useEffect, lazy, Suspense } from "react";
 import { useNavigate } from "react-router";
 import { AnimatePresence, m } from "motion/react";
@@ -86,11 +87,7 @@ function ResumeKeywords({
 }
 
 // Lazy load PDF generator and Command Palette
-const PDFDownloader = lazy(() =>
-  import("../components/portfolio/PDFDownloader").then((m) => ({
-    default: m.PDFDownloader,
-  }))
-);
+
 const CommandPalette = lazy(() =>
   import("../components/portfolio/CommandPalette").then((m) => ({
     default: m.CommandPalette,
@@ -99,7 +96,6 @@ const CommandPalette = lazy(() =>
 
 export function ResumePage() {
   const navigate = useNavigate();
-  const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
   const [showTop, setShowTop] = useState(false);
   const [activeSection, setActiveSection] = useState<string>(resumeSections[0].id);
@@ -168,9 +164,6 @@ export function ResumePage() {
     navigate("/#contact");
   };
 
-  const handleDownloadPDF = () => {
-    setIsGeneratingPDF(true);
-  };
 
   const handlePrint = () => {
     window.print();
@@ -295,9 +288,7 @@ export function ResumePage() {
                 <Magnetic strength={0.22} className="col-span-2 sm:col-span-1 w-full sm:w-auto">
                   <button
                     type="button"
-                    onClick={handleDownloadPDF}
-                    disabled={isGeneratingPDF}
-                    aria-busy={isGeneratingPDF}
+                    onClick={downloadCV}
                     className="btn-primary relative overflow-hidden w-full sm:w-auto whitespace-nowrap"
                   >
                     <BeamBorder
@@ -311,7 +302,7 @@ export function ResumePage() {
                     />
                     <span className="relative z-20 flex items-center gap-2">
                       <Download size={16} aria-hidden="true" />
-                      <span>{isGeneratingPDF ? "Generating..." : "Download PDF"}</span>
+                      <span>Download PDF</span>
                     </span>
                   </button>
                 </Magnetic>
@@ -337,22 +328,13 @@ export function ResumePage() {
                 </AnimatedButton>
               </div>
             </div>
-
-            {isGeneratingPDF && (
-              <Suspense fallback={null}>
-                <PDFDownloader
-                  data={resumeData}
-                  onComplete={() => setIsGeneratingPDF(false)}
-                />
-              </Suspense>
-            )}
           </ResponsiveContainer>
 
           {/* Sticky Quick-Jump CV Section Strip */}
           <nav
             id="resume-nav"
             aria-label="Resume sections"
-            className="no-print lg:hidden mb-8 sticky top-[68px] z-30 bg-background border-y border-border"
+            className="no-print lg:hidden mb-8 sticky top-[calc(68px+var(--safe-top))] z-30 bg-background border-y border-border"
           >
             <div className="mobile-container flex items-center gap-6 overflow-x-auto scroll-px-5 snap-x snap-proximity max-sm:[mask-image:linear-gradient(to_right,transparent,black_1rem,black_calc(100%_-_1rem),transparent)]">
               {resumeSections.map((sec) => {
@@ -639,12 +621,11 @@ export function ResumePage() {
                     variant="secondary"
                     magneticStrength={0.2}
                     wrapperClassName="w-full sm:w-auto"
-                    onClick={handleDownloadPDF}
-                    disabled={isGeneratingPDF}
+                    onClick={downloadCV}
                     className="w-full sm:w-auto"
                   >
                     <Download size={16} aria-hidden="true" />
-                    <span>{isGeneratingPDF ? "Generating..." : "Download CV"}</span>
+                    <span>Download CV</span>
                   </AnimatedButton>
                 </div>
               </div>

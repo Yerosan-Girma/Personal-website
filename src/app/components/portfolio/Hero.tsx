@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense } from "react";
+import { downloadCV } from "../../utils/downloadCV";
 import { useNavigate } from "react-router";
 import { Github, Linkedin, Mail, ArrowRight, FileText, Download } from "lucide-react";
 import heroImg from "../image/yeroimage1.jpg";
@@ -13,9 +13,6 @@ import { BeamBorder } from "./BeamBorder";
 import { scrollToSection } from "../../utils/springPhysics";
 import { SHIPPED_PROJECTS_COUNT } from "../../data/portfolioMeta";
 
-const PDFDownloader = lazy(() =>
-  import("./PDFDownloader").then((m) => ({ default: m.PDFDownloader }))
-);
 
 const socials = [
   { icon: Github, href: "https://github.com/Yerosan-Girma", label: "GitHub" },
@@ -36,11 +33,7 @@ const marqueeItems = [
 
 export function Hero() {
   const navigate = useNavigate();
-  const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
 
-  const handleDownloadPDF = () => {
-    setIsGeneratingPDF(true);
-  };
   return (
     <>
       <section
@@ -150,21 +143,13 @@ export function Hero() {
                     variant="secondary"
                     magneticStrength={0.2}
                     wrapperClassName="w-full sm:w-auto"
-                    onClick={handleDownloadPDF}
-                    disabled={isGeneratingPDF}
-                    aria-busy={isGeneratingPDF}
+                    onClick={downloadCV}
                     className="w-full sm:w-auto px-2 sm:px-6 max-lg:h-12 text-sm max-lg:bg-transparent max-lg:shadow-none"
                   >
                     <Download size={14} aria-hidden="true" />
-                    <span>{isGeneratingPDF ? "Generating..." : "Download CV"}</span>
+                    <span>Download CV</span>
                   </AnimatedButton>
                 </div>
-
-                {isGeneratingPDF && (
-                  <Suspense fallback={null}>
-                    <PDFDownloader onComplete={() => setIsGeneratingPDF(false)} />
-                  </Suspense>
-                )}
 
                 {/* 1px Top-Bordered Factual Metadata Strip */}
                 <dl className="hero-details max-w-2xl grid sm:flex sm:flex-wrap sm:items-start sm:gap-x-8 gap-y-3 sm:gap-y-4 pt-5 border-t border-border w-full mb-5 sm:mb-6">

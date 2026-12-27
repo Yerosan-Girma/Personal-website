@@ -14,6 +14,7 @@ import { SlideUp, StaggerContainer, StaggerItem } from "./Reveal";
 import { CountUp } from "./CountUp";
 import { Magnetic } from "./Magnetic";
 import { scrollToSection } from "../../utils/springPhysics";
+import { openExternalWebsite } from "../../utils/externalLinks";
 
 const pillars = [
   {
@@ -94,7 +95,7 @@ export function About() {
       value: "20+",
       label: "GitHub",
       iconClass: "text-accent-violet",
-      onClick: () => window.open("https://github.com/Yerosan-Girma", "_blank", "noopener,noreferrer"),
+      onClick: () => openExternalWebsite("https://github.com/Yerosan-Girma"),
     },
     {
       icon: Briefcase,

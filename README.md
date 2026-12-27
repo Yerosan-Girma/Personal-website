@@ -187,6 +187,16 @@ npm run extract:icons
 
 ---
 
+## Installable portfolio
+
+Use Node 22 LTS and `npm ci`. Run `npm run dev` for local installation testing in a regular browser window on localhost. The development worker leaves source modules uncached for live editing. Run `npm run build` and `npm run preview` to test the complete offline cache and updates.
+
+Choose **Install App** in the header or mobile menu. On iPhone and iPad, open the site in Safari, tap Share, choose Add to Home Screen, enable Open as Web App when offered and tap Add. The operating system controls the final installation and launch screen.
+
+The build creates one manifest and one root service worker. Workbox stores the application shell, routes, responsive AVIF and WebP images, fonts, icons and public PDFs. The first visit needs an internet connection until installation finishes. Cached data may be evicted by the browser. Contact delivery and external sites require connectivity.
+
+Edit `src/data/resumeData.ts` and the existing `ResumePDF.tsx` template to change the public CV. Vite generates `/Yerosan-Girma-Full-Stack-Developer-CV.pdf` on every build. Recreate the PNG icons from the branding with `node scripts/generate-pwa-icons.mjs`.
+
 ## 🚀 Deployment (Vercel)
 
 The `vercel.json` file includes an SPA rewrite rule for Vercel:
@@ -207,7 +217,9 @@ The `vercel.json` file includes an SPA rewrite rule for Vercel:
    - **Install Command:** `npm install`
 3. Add the environment variables:
    - `VITE_WEB3FORMS_ACCESS_KEY`
-4. Deploy.
+4. Create a preview deployment. Keep the current SPA rewrite and static headers in `vercel.json`. Verify the HTTPS preview serves `/sw.js` as JavaScript, `/manifest.webmanifest` as manifest JSON and the CV as PDF. Check for revalidation on each. Confirm `/resume` and `/projects` work on refresh.
+5. In Chrome DevTools, check Application → Manifest and Service Workers. Wait for the worker to activate, disconnect and reload the portfolio. Check the CV download and disabled contact form. Reconnect before testing updates.
+6. After approval, deploy to the existing production domain. To test updates, keep a tab open and publish a second build on the same origin. Reload or return to the tab after a minute. The app also checks hourly while visible. **Later** leaves the current version running. **Update Now** activates the waiting worker and reloads controlled windows. Closing all windows also lets a waiting version activate.
 
 ---
 
