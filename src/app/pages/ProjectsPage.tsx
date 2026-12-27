@@ -7,14 +7,14 @@ import { Navbar } from "../components/portfolio/Navbar";
 import { AmbientField } from "../components/portfolio/AmbientField";
 import { DesktopEffects } from "../components/portfolio/DesktopEffects";
 import { ScrollProgress } from "../components/portfolio/ScrollProgress";
-import { FadeIn } from "../components/portfolio/Reveal";
 import { Magnetic } from "../components/portfolio/Magnetic";
 import { SectionHeader } from "../components/portfolio/SectionHeader";
 import { ProjectCard } from "../components/portfolio/ProjectCard";
 import { Footer } from "../components/portfolio/Footer";
 import { scrollToTopSmooth } from "../utils/springPhysics";
 import { useAnyModalOpen } from "../utils/modalLock";
-import { moreProjects, type Project } from "../data/projects";
+import { moreProjects } from "../data/projects";
+import type { ProjectSelection } from "../components/portfolio/ProjectModal";
 
 const ProjectModal = lazy(() =>
   import("../components/portfolio/ProjectModal").then((m) => ({ default: m.ProjectModal }))
@@ -24,7 +24,7 @@ const CommandPalette = lazy(() =>
 );
 
 export function ProjectsPage() {
-  const [selected, setSelected] = useState<Project | null>(null);
+  const [selected, setSelected] = useState<ProjectSelection | null>(null);
   const [showTop, setShowTop] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
   const anyModalOpen = useAnyModalOpen();
@@ -41,7 +41,6 @@ export function ProjectsPage() {
   }, []);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "auto" });
     const prevTitle = document.title;
     document.title = "More Projects — Yerosan Girma";
     return () => {
@@ -80,10 +79,10 @@ export function ProjectsPage() {
         <main id="main-content" className="flex-1 pt-22 sm:pt-28 pb-8 sm:pb-10">
           <section className="py-3 sm:py-6 relative">
             <div className="w-full mx-auto px-1.5 sm:px-4 lg:px-6 relative z-10">
-              <FadeIn immediate className="px-1 sm:px-0">
+              <div className="px-1 sm:px-0">
                 <Link
                   to="/#projects"
-                  className="inline-flex items-center gap-2 min-h-[44px] md:min-h-[40px] px-4 rounded-full border border-border-strong bg-surface shadow-[var(--lift-1),var(--edge-light)] text-sm font-mono font-semibold text-foreground hover:border-primary/60 hover:text-primary active:scale-[0.96] transition-all mb-5 sm:mb-6 group"
+                  className="inline-flex items-center gap-2 min-h-11 lg:min-h-10 px-4 rounded-full border border-border-strong bg-surface shadow-[var(--lift-1),var(--edge-light)] text-sm font-mono font-semibold text-foreground hover:border-primary/60 hover:text-primary active:scale-[0.96] transition duration-200 mb-4 sm:mb-6 group"
                 >
                   <ArrowLeft
                     size={14}
@@ -92,9 +91,9 @@ export function ProjectsPage() {
                   />
                   <span>Back to Featured Projects</span>
                 </Link>
-              </FadeIn>
+              </div>
 
-              <div className="section-frame">
+              <div className="section-frame page-enter">
                 <SectionHeader
                   as="h1"
                   eyebrow="More Projects"
@@ -115,8 +114,8 @@ export function ProjectsPage() {
                       displayNumber={index + 1}
                       variant="grid"
                       headingAs="h2"
-                      eager
-                      onOpen={() => setSelected(project)}
+                      eager={index < 2}
+                      onOpen={(initialIdx) => setSelected({ project, initialIdx })}
                     />
                   ))}
                 </div>
@@ -133,7 +132,7 @@ export function ProjectsPage() {
           <CommandPalette
             open={commandOpen}
             onOpenChange={setCommandOpen}
-            onSelectProject={(project) => setSelected(project)}
+            onSelectProject={(project) => setSelected({ project })}
           />
         </Suspense>
       )}
@@ -141,7 +140,7 @@ export function ProjectsPage() {
       <AnimatePresence>
         {selected && (
           <Suspense fallback={null}>
-            <ProjectModal project={selected} onClose={() => setSelected(null)} />
+            <ProjectModal {...selected} onClose={() => setSelected(null)} />
           </Suspense>
         )}
       </AnimatePresence>
@@ -153,7 +152,7 @@ export function ProjectsPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] right-3 sm:bottom-5 sm:right-5 z-30"
+            className="hidden lg:block fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] right-3 sm:bottom-5 sm:right-5 z-30"
           >
             <Magnetic strength={0.26}>
               <button

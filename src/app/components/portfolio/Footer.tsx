@@ -29,15 +29,15 @@ export function Footer() {
   };
 
   return (
-    <footer className="mt-8 border-t border-border py-10 sm:py-12 pb-20 sm:pb-14 lg:pb-12 relative overflow-hidden bg-surface-sunken/85">
+    <footer className="mt-8 border-t border-border py-10 sm:py-12 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:pb-14 lg:pb-12 relative overflow-hidden bg-surface-sunken/85">
       <div className="w-full mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
-        <SlideUp className="flex flex-col md:flex-row md:items-center justify-between gap-7 mb-7 text-left">
+        <SlideUp className="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-7 mb-7 text-left">
           <div className="flex items-center gap-3.5">
             <Magnetic strength={0.26}>
               <button
                 type="button"
                 onClick={() => scrollTo("home")}
-                aria-label="Back to top"
+                aria-label="YG. Back to top"
                 className="w-11 h-11 sm:w-10 sm:h-10 rounded-xl bg-surface-raised border border-border-strong flex items-center justify-center font-mono text-sm font-bold text-foreground tracking-tight hover:border-primary hover:-rotate-3 active:scale-[0.95] transition-all cursor-pointer shrink-0"
               >
                 YG<span className="text-primary">.</span>
@@ -63,14 +63,14 @@ export function Footer() {
                   key={id}
                   type="button"
                   onClick={() => scrollTo(id)}
-                  className="text-left min-h-[44px] sm:min-h-0 flex items-center text-[15px] sm:text-sm font-medium text-ink-secondary hover:text-primary active:scale-[0.97] transition-all cursor-pointer"
+                  className="text-left min-h-11 lg:min-h-0 flex items-center text-[15px] sm:text-sm font-medium text-ink-secondary hover:text-primary active:scale-[0.97] transition-all cursor-pointer"
                 >
                   {label}
                 </button>
               ))}
               <Link
                 to="/projects"
-                className="text-left min-h-[44px] sm:min-h-0 flex items-center text-[15px] sm:text-sm font-medium text-ink-secondary hover:text-primary active:scale-[0.97] transition-all"
+                className="text-left min-h-11 lg:min-h-0 flex items-center text-[15px] sm:text-sm font-medium text-ink-secondary hover:text-primary active:scale-[0.97] transition-all"
               >
                 More Projects
               </Link>

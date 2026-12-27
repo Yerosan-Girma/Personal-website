@@ -9,7 +9,7 @@ import { DesktopEffects } from "../components/portfolio/DesktopEffects";
 import { ScrollProgress } from "../components/portfolio/ScrollProgress";
 import { Magnetic } from "../components/portfolio/Magnetic";
 import { Hero } from "../components/portfolio/Hero";
-import { scrollToSection, scrollToTopSmooth } from "../utils/springPhysics";
+import { scrollToTopSmooth } from "../utils/springPhysics";
 import { useAnyModalOpen } from "../utils/modalLock";
 import type { Project } from "../data/projects";
 
@@ -22,11 +22,11 @@ const ProjectModal = lazy(() =>
 );
 
 export function PortfolioPage() {
+  const { hash } = useLocation();
   const [showTop, setShowTop] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
   const [quickProject, setQuickProject] = useState<Project | null>(null);
   const anyModalOpen = useAnyModalOpen();
-  const { hash } = useLocation();
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -38,27 +38,6 @@ export function PortfolioPage() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
-
-  useEffect(() => {
-    if (!hash) {
-      window.scrollTo({ top: 0, behavior: "auto" });
-      return;
-    }
-    const id = hash.replace(/^#/, "");
-    let attempts = 0;
-    let timer = 0;
-    const tryScroll = () => {
-      const el = document.getElementById(id);
-      if (el) {
-        scrollToSection(id);
-      } else if (attempts < 20) {
-        attempts += 1;
-        timer = window.setTimeout(tryScroll, 80);
-      }
-    };
-    timer = window.setTimeout(tryScroll, 40);
-    return () => window.clearTimeout(timer);
-  }, [hash]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -88,10 +67,10 @@ export function PortfolioPage() {
           onOpenCommand={() => setCommandOpen(true)}
         />
 
-        <main id="main-content">
+        <main id="main-content" className={hash ? undefined : "page-enter"}>
           <Hero />
 
-          <Suspense fallback={<div className="min-h-[40vh]" aria-hidden="true" />}>
+          <Suspense fallback={<div data-sections-loading className="min-h-[40vh]" aria-hidden="true" />}>
             <BelowFoldPortfolio />
           </Suspense>
         </main>
@@ -122,7 +101,7 @@ export function PortfolioPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] right-3 sm:bottom-5 sm:right-5 z-30"
+            className="hidden lg:block fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] right-3 sm:bottom-5 sm:right-5 z-30"
           >
             <Magnetic strength={0.26}>
               <button

@@ -1,21 +1,44 @@
-import { forwardRef, type ReactNode } from "react";
-import { m } from "motion/react";
-import { useAnimationProfile } from "./Reveal";
+import { useLayoutEffect, useRef } from "react";
+import { useLocation, useNavigationType } from "react-router";
+import { whenSectionsReady } from "../../utils/springPhysics";
 
-export const PageTransition = forwardRef<HTMLDivElement, { children: ReactNode }>(
-  function PageTransition({ children }, ref) {
-    const { reducedMotion } = useAnimationProfile();
+/** Restore each history entry before paint, independently of the content entrance. */
+export function PageTransition() {
+  const { key, hash } = useLocation();
+  const navigation = useNavigationType();
+  const positions = useRef(new Map<string, number>());
 
-    return (
-      <m.div
-        ref={ref}
-        initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ duration: reducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-      >
-        {children}
-      </m.div>
-    );
-  }
-);
+  useLayoutEffect(() => {
+    const previous = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    return () => {
+      history.scrollRestoration = previous;
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    const top = navigation === "POP" ? positions.current.get(key) : undefined;
+    const remember = () => positions.current.set(key, window.scrollY);
+    const restore = () => {
+      const target = top == null && hash ? document.getElementById(hash.slice(1)) : null;
+      // A fresh document already starts at the top. Avoid forcing layout before first paint.
+      if (target) {
+        target.scrollIntoView({ behavior: "instant" });
+        remember();
+      } else {
+        if (positions.current.size > 0) window.scrollTo({ top: top ?? 0, behavior: "instant" });
+        positions.current.set(key, top ?? 0);
+      }
+      window.addEventListener("scroll", remember, { passive: true });
+    };
+
+    // The lazy portfolio sections must be present before restoring a deep position.
+    const cancel = top || hash ? whenSectionsReady(restore) : restore();
+    return () => {
+      cancel?.();
+      window.removeEventListener("scroll", remember);
+    };
+  }, [key, hash, navigation]);
+
+  return null;
+}

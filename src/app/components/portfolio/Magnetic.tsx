@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
+import { useAnimationProfile } from "./Reveal";
 import { createSpring, isSpringSettled, stepSpring } from "../../utils/springPhysics";
 
 interface MagneticProps {
@@ -11,13 +12,12 @@ interface MagneticProps {
  * Magnetic — 120Hz sub-stepped spring-physics pointer attraction matching reference site.
  */
 export function Magnetic({ children, strength = 0.28, className = "" }: MagneticProps) {
+  const { allowParallax } = useAnimationProfile();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)").matches) return;
+    if (!el || !allowParallax) return;
 
     const sx = createSpring(0, "follow");
     const sy = createSpring(0, "follow");
@@ -67,7 +67,7 @@ export function Magnetic({ children, strength = 0.28, className = "" }: Magnetic
       el.removeEventListener("pointerleave", onLeave);
       el.style.transform = "";
     };
-  }, [strength]);
+  }, [strength, allowParallax]);
 
   return <div ref={ref} className={`magnetic inline-flex ${className}`}>{children}</div>;
 }

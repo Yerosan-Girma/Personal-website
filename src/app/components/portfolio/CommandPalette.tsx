@@ -85,7 +85,7 @@ export function CommandPalette({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center pt-[10vh] sm:pt-[12vh] px-3 sm:px-4"
+      className="fixed inset-0 z-[100] flex items-start justify-center pt-[8dvh] sm:pt-[12dvh] px-3 sm:px-4"
       onClick={() => onOpenChange(false)}
     >
       <div className="fixed inset-0 bg-black/70 backdrop-blur-sm" aria-hidden="true" />
@@ -97,26 +97,26 @@ export function CommandPalette({
         onClick={(e) => e.stopPropagation()}
       >
         <Command label="Portfolio command palette" className="w-full">
-          <div className="flex items-center gap-2.5 px-4 border-b border-border">
+          <div className="flex items-center gap-2 px-2 sm:px-4 border-b border-border focus-within:border-primary">
             <Search size={16} className="text-ink-muted shrink-0" aria-hidden="true" />
             <Command.Input
               autoFocus
               placeholder="Jump to section, project, or action…"
-              className="w-full h-12 bg-transparent text-sm text-foreground placeholder:text-ink-muted outline-none"
+              className="min-w-0 flex-1 h-12 bg-transparent text-base sm:text-sm text-foreground placeholder:text-ink-muted outline-none"
             />
             <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-ink-muted border border-border rounded">
               ESC
             </kbd>
           </div>
 
-          <Command.List className="max-h-[360px] overflow-y-auto p-2 space-y-2">
+          <Command.List className="max-h-[min(360px,calc(78dvh-3rem))] overflow-y-auto overscroll-contain p-2 space-y-2">
             <Command.Empty className="py-8 text-center text-xs font-mono text-ink-muted">
               No matching section or project.
             </Command.Empty>
 
             <Command.Group
               heading="Sections"
-              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-widest [&_[cmdk-group-heading]]:text-ink-muted"
+              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs lg:[&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-widest [&_[cmdk-group-heading]]:text-ink-muted"
             >
               {[
                 { label: "Home", id: "home", icon: Home },
@@ -154,7 +154,7 @@ export function CommandPalette({
 
             <Command.Group
               heading="Projects"
-              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-widest [&_[cmdk-group-heading]]:text-ink-muted"
+              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs lg:[&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-widest [&_[cmdk-group-heading]]:text-ink-muted"
             >
               {projects.map((p, idx) => (
                 <Command.Item
@@ -171,12 +171,12 @@ export function CommandPalette({
                   className="flex items-center justify-between min-h-[44px] px-3 py-2.5 rounded-xl text-sm text-foreground aria-selected:bg-surface-raised aria-selected:text-primary cursor-pointer"
                 >
                   <span className="flex items-center gap-3 min-w-0">
-                    <span className="font-mono text-[11px] text-accent-warm tabular-nums">
+                    <span className="font-mono text-sm lg:text-[11px] text-accent-warm tabular-nums">
                       0{idx + 1}
                     </span>
-                    <span className="truncate font-medium">{p.title}</span>
+                    <span className="wrap-anywhere font-medium">{p.title}</span>
                   </span>
-                  <span className="font-mono text-[11px] text-ink-muted shrink-0 ml-2">
+                  <span className="font-mono text-sm lg:text-[11px] text-ink-muted shrink-0 ml-2">
                     {p.year}
                   </span>
                 </Command.Item>
@@ -185,7 +185,7 @@ export function CommandPalette({
 
             <Command.Group
               heading="Actions"
-              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-widest [&_[cmdk-group-heading]]:text-ink-muted"
+              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs lg:[&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-widest [&_[cmdk-group-heading]]:text-ink-muted"
             >
               <Command.Item
                 value="View Curriculum Vitae CV Resume"

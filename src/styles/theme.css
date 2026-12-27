@@ -161,11 +161,6 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
-    overflow-x: clip;
-  }
-
-  section[id] {
-    scroll-margin-top: 5.5rem;
   }
 
   ::selection {
@@ -339,43 +334,68 @@
   z-index: 1;
 }
 
-.hero-name-outline,
-.hero-name-outline .split-text__unit {
+.hero-name-outline {
   color: color-mix(in srgb, var(--primary) 13%, transparent);
   -webkit-text-stroke: 2px var(--primary);
   paint-order: stroke fill;
   text-shadow: 0 0 36px color-mix(in srgb, var(--primary) 24%, transparent);
 }
 
-@media (max-width: 639px) {
-  .hero-name-outline,
-  .hero-name-outline .split-text__unit {
-    color: color-mix(in srgb, var(--primary) 18%, transparent);
-    -webkit-text-stroke-width: 1.65px;
+@media (width < 64rem) {
+  .hero-name-outline {
+    color: var(--primary);
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+  }
+
+  .hero-lead {
+    text-wrap: balance;
+  }
+
+  #home .type-display {
+    font-size: clamp(2rem, 11vw, 2.75rem);
+    line-height: 1.1;
+  }
+
+  #home .portrait-monolith {
+    border-radius: clamp(1rem, 4vw, 1.5rem);
   }
 }
 
-/* SplitText masked character / word reveal (from portfolio_website-master) */
-.split-text {
-  display: inline;
+/* Animate on entry only. Without CSS or the observer the resting layout is visible. */
+@keyframes page-up {
+  from { translate: 0 8px; }
+}
+@keyframes card-up {
+  from { translate: 0 var(--rise, 12px); opacity: 0.84; }
+}
+@keyframes image-settle {
+  from { transform: scale(1.035); }
 }
 
-.split-text--chars,
-.split-text__word {
-  display: inline-flex;
-  flex-wrap: nowrap;
-  white-space: nowrap;
-  max-width: 100%;
-}
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Move only the opening block, keeping the rest of a long page out of its layer. */
+  .page-enter > :first-child,
+  .heading-in {
+    animation: page-up 280ms var(--ease-smooth);
+  }
 
-.split-text__mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-}
+  .image-in {
+    animation: image-settle 380ms var(--ease-smooth);
+  }
 
-.split-text__unit {
-  display: inline-block;
+  .reveal-in {
+    animation: card-up 360ms var(--ease-smooth) backwards;
+  }
+
+  .reveal-fade { --rise: 0px; }
+
+  .reveal-group > .reveal-in {
+    animation-delay: min(150ms, calc(var(--lead) + var(--order, 3) * var(--stagger)));
+  }
+  .reveal-group > :first-child { --order: 0; }
+  .reveal-group > :nth-child(2) { --order: 1; }
+  .reveal-group > :nth-child(3) { --order: 2; }
 }
 
 /* Nav animated active / hover underline */
@@ -438,7 +458,7 @@
   animation-delay: -4s;
 }
 
-@media (max-width: 767px) {
+@media (width < 64rem), (hover: none), (pointer: coarse) {
   .hero__orb {
     animation: none;
   }
@@ -450,6 +470,7 @@
   }
   .beam::before {
     animation: none;
+    will-change: auto;
     background: color-mix(in srgb, var(--primary) 35%, transparent);
     opacity: 0.55;
   }
@@ -552,7 +573,6 @@
   background-color: color-mix(in srgb, var(--surface) 60%, var(--surface-sunken));
   box-shadow: var(--lift-2), var(--edge-light);
   padding: clamp(1.85rem, 3.8vw, 3.85rem);
-  overflow: hidden;
 }
 
 #projects .section-frame,
@@ -598,7 +618,7 @@
 #projects,
 #experience,
 #contact {
-  padding-block: clamp(0.65rem, 1.8vw, 1.5rem);
+  padding-block: clamp(1rem, 1.8vw, 1.5rem);
 }
 
 /* Hero subtle 3D perspective floor grid inspired by reference aesthetic */
@@ -718,6 +738,9 @@
     opacity: 1 !important;
     filter: none !important;
     clip-path: none !important;
+  }
+  button, a, [role="button"], button svg, a svg {
+    transition-duration: 0s !important;
   }
   html.has-custom-cursor,
   html.has-custom-cursor * {

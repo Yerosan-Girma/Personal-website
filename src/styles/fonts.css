@@ -86,6 +86,7 @@ pre {
   text-wrap: balance;
 }
 
+.archive-heading,
 .type-section {
   font-family: var(--font-display);
   font-size: clamp(1.625rem, 2.8vw + 1rem, 3.45rem);
@@ -121,5 +122,30 @@ pre {
   .type-micro {
     font-size: 0.8125rem;
     letter-spacing: 0.16em;
+  }
+}
+
+@media (width < 64rem) {
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.22;
+  }
+
+  .archive-heading,
+  .type-page {
+    font-size: clamp(1.75rem, 7.5vw, 2.25rem);
+    line-height: 1.18;
+  }
+
+  .type-section {
+    font-size: clamp(1.5rem, 6.8vw, 2rem);
+    line-height: 1.18;
+  }
+
+  .type-body {
+    line-height: 1.6;
+  }
+
+  .type-micro {
+    letter-spacing: 0.09em;
   }
 }

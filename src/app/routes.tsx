@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router";
-import { AnimatePresence, LazyMotion, domAnimation, MotionConfig } from "motion/react";
+import { BrowserRouter, Routes, Route } from "react-router";
+import { LazyMotion, domAnimation, MotionConfig } from "motion/react";
 import { RootLayout } from "./layouts/RootLayout";
 import { PortfolioPage } from "./pages/PortfolioPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -24,44 +24,21 @@ export function AppRoutes() {
     <LazyMotion features={domAnimation}>
       <MotionConfig reducedMotion="user">
         <BrowserRouter>
-          <AnimatedRoutes />
+          <Suspense fallback={<PageFallback />}>
+            <PageTransition />
+            <Routes>
+              <Route path="/" element={<RootLayout />}>
+                <Route index element={<PortfolioPage />} />
+                <Route path="portfolio" element={<PortfolioPage />} />
+                <Route path="home" element={<PortfolioPage />} />
+                <Route path="projects" element={<ProjectsPage />} />
+              </Route>
+              <Route path="resume" element={<ResumePage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
         </BrowserRouter>
       </MotionConfig>
     </LazyMotion>
-  );
-}
-
-function AnimatedRoutes() {
-  const location = useLocation();
-
-  return (
-    <AnimatePresence mode="wait" initial={false}>
-      <PageTransition key={location.pathname}>
-        <Routes location={location}>
-          <Route path="/" element={<RootLayout />}>
-            <Route index element={<PortfolioPage />} />
-            <Route path="portfolio" element={<PortfolioPage />} />
-            <Route path="home" element={<PortfolioPage />} />
-            <Route
-              path="projects"
-              element={
-                <Suspense fallback={<PageFallback />}>
-                  <ProjectsPage />
-                </Suspense>
-              }
-            />
-          </Route>
-          <Route
-            path="resume"
-            element={
-              <Suspense fallback={<PageFallback />}>
-                <ResumePage />
-              </Suspense>
-            }
-          />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </PageTransition>
-    </AnimatePresence>
   );
 }

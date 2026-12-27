@@ -64,32 +64,44 @@ export function registerLenisController(instance: LenisController | null) {
   activeLenis = instance;
 }
 
-export function scrollToSection(id: string) {
-  const reduced =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Wait only for the lazy section boundary, without polling for a guessed duration. */
+export function whenSectionsReady(callback: () => void) {
+  const placeholder = document.querySelector("[data-sections-loading]");
+  const main = placeholder?.parentElement;
+  if (!main || !placeholder) {
+    callback();
+    return;
+  }
 
-  if (id === "home") {
+  const observer = new MutationObserver(() => {
+    if (placeholder.isConnected) return;
+    observer.disconnect();
+    if (main.isConnected) callback();
+  });
+  observer.observe(main, { childList: true });
+  return () => observer.disconnect();
+}
+
+export function scrollToSection(id: string) {
+  const scroll = () => {
+    const target = id === "home" ? 0 : document.getElementById(id);
+    if (target == null) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const behavior = reduced ? "instant" : "smooth";
+
+    // Both Lenis and native scrollIntoView honor the fixed header's CSS scroll-padding.
     if (activeLenis && !reduced) {
       activeLenis.start();
-      activeLenis.scrollTo(0, { duration: 1.1 });
-      return;
+      activeLenis.scrollTo(target, { duration: 0.7 });
+    } else if (target === 0) {
+      window.scrollTo({ top: 0, behavior });
+    } else {
+      target.scrollIntoView({ behavior });
     }
-    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-    return;
-  }
+  };
 
-  const el = document.getElementById(id);
-  if (!el) return;
-
-  if (activeLenis && !reduced) {
-    activeLenis.start();
-    activeLenis.scrollTo(el, { offset: -84, duration: 1.1 });
-    return;
-  }
-
-  const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 80);
-  window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+  if (id === "home") scroll();
+  else whenSectionsReady(scroll);
 }
 
 export function scrollToTopSmooth() {

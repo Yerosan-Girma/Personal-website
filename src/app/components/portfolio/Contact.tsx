@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { m, AnimatePresence, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import {
   Mail,
   Github,
@@ -106,13 +106,16 @@ const contactChannels = [
 ];
 
 const inputBase =
-  "w-full px-3.5 py-2.5 min-h-[48px] sm:min-h-[52px] scroll-mb-24 rounded-xl bg-input-background border text-foreground font-medium text-base sm:text-[15px] outline-none transition-all duration-200 placeholder:text-ink-muted";
+  "block w-full min-w-0 px-3.5 py-3 min-h-[48px] sm:min-h-[52px] scroll-mt-28 scroll-mb-24 rounded-xl bg-input-background border text-foreground font-medium text-base lg:text-[15px] outline-none transition-colors duration-200 placeholder:text-ink-muted";
 
 const inputNormal = `${inputBase} border-border focus:border-primary focus:ring-2 focus:ring-primary/20`;
 const inputError = `${inputBase} border-destructive focus:border-destructive focus:ring-2 focus:ring-destructive/20`;
 
 const labelClass =
-  "block font-sans text-sm font-semibold text-foreground/90 mb-2";
+  "block font-sans text-sm font-semibold text-foreground mb-2";
+
+const fieldErrorClass =
+  "mt-1.5 flex items-start gap-1.5 text-sm font-medium text-destructive [&>svg]:mt-1 [&>svg]:shrink-0";
 
 function LocalTimeClock() {
   const [timeStr, setTimeStr] = useState<string>("");
@@ -169,7 +172,7 @@ export function Contact() {
     }
   };
 
-  const validate = (): boolean => {
+  const validate = (element: HTMLFormElement): boolean => {
     const errs: FormErrors = {};
     if (!form.name.trim() || form.name.trim().length < 2) {
       errs.name = "Please enter your name (at least 2 characters).";
@@ -186,7 +189,16 @@ export function Contact() {
       errs.message = "Message must be at least 10 characters.";
     }
     setErrors(errs);
-    return Object.keys(errs).length === 0;
+    const firstError = Object.keys(errs)[0];
+    if (!firstError) return true;
+
+    // On short screens the first invalid field can be above the fixed navbar.
+    const field = element.elements.namedItem(firstError);
+    if (field instanceof HTMLElement) {
+      field.focus({ preventScroll: true });
+      field.scrollIntoView({ block: "center", behavior: "instant" });
+    }
+    return false;
   };
 
   const buildDirectEmailHref = () => {
@@ -198,9 +210,9 @@ export function Contact() {
   };
 
   // Primary delivery via Web3Forms with dynamic EmailJS fallback
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (status === "loading" || !validate(e.currentTarget)) return;
 
     setStatus("loading");
     setErrorMessage("");
@@ -334,7 +346,7 @@ export function Contact() {
           {/* 2-Column Editorial Grid: Validated Form + Structured Contact Aside */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start text-left">
             {/* Left: Contact Form */}
-            <SlideUp className="lg:col-span-7">
+            <SlideUp className="min-w-0 lg:col-span-7">
               <div className="rounded-[20px] sm:rounded-[22px] border border-border-strong border-l-4 border-l-primary bg-surface p-4 sm:p-7 shadow-[var(--lift-2),var(--edge-light)]">
               <form
                 onSubmit={handleSubmit}
@@ -342,7 +354,7 @@ export function Contact() {
                 aria-busy={status === "loading"}
                 noValidate
               >
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="contact-name" className={labelClass}>
                       Name *
@@ -369,7 +381,7 @@ export function Contact() {
                       <p
                         id="contact-name-error"
                         role="alert"
-                        className="text-destructive text-sm mt-1.5 flex items-center gap-1 font-medium"
+                        className={fieldErrorClass}
                       >
                         <AlertCircle size={13} aria-hidden="true" /> {errors.name}
                       </p>
@@ -382,6 +394,9 @@ export function Contact() {
                     </label>
                     <input
                       type="email"
+                      inputMode="email"
+                      autoCapitalize="none"
+                      spellCheck={false}
                       id="contact-email"
                       name="email"
                       autoComplete="email"
@@ -401,7 +416,7 @@ export function Contact() {
                       <p
                         id="contact-email-error"
                         role="alert"
-                        className="text-destructive text-sm mt-1.5 flex items-center gap-1 font-medium"
+                        className={fieldErrorClass}
                       >
                         <AlertCircle size={13} aria-hidden="true" /> {errors.email}
                       </p>
@@ -433,7 +448,7 @@ export function Contact() {
                     <p
                       id="form-subject-error"
                       role="alert"
-                      className="text-destructive text-sm mt-1.5 flex items-center gap-1 font-medium"
+                      className={fieldErrorClass}
                     >
                       <AlertCircle size={13} aria-hidden="true" /> {errors.subject}
                     </p>
@@ -464,7 +479,7 @@ export function Contact() {
                     <p
                       id="contact-message-error"
                       role="alert"
-                      className="text-destructive text-sm mt-1.5 flex items-center gap-1 font-medium"
+                      className={fieldErrorClass}
                     >
                       <AlertCircle size={13} aria-hidden="true" /> {errors.message}
                     </p>
@@ -476,11 +491,12 @@ export function Contact() {
                     <button
                       type="submit"
                       disabled={status === "loading"}
+                      aria-live="polite"
                       className="btn-primary w-full h-12"
                     >
                       {status === "loading" ? (
                         <>
-                          <Loader2 size={15} className="animate-spin" aria-hidden="true" />
+                          <Loader2 size={15} className="motion-safe:animate-spin" aria-hidden="true" />
                           <span>Sending…</span>
                         </>
                       ) : (
@@ -493,58 +509,56 @@ export function Contact() {
                   </Magnetic>
                 </div>
 
-                <AnimatePresence>
-                  {status === "success" && (
-                    <m.div
-                      initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0 }}
-                      role="status"
-                      aria-live="polite"
-                      className="p-3.5 rounded-xl bg-accent-emerald/12 border border-accent-emerald/30 text-accent-emerald text-sm font-medium flex items-center gap-2.5"
-                    >
-                      <CheckCircle size={16} className="shrink-0" aria-hidden="true" />
-                      <span>
-                        Thank you — your message was sent. I&apos;ll reply by email shortly.
-                      </span>
-                    </m.div>
-                  )}
+                {status === "success" && (
+                  <m.div
+                    initial={reducedMotion ? false : { y: 6 }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.2 }}
+                    role="status"
+                    aria-live="polite"
+                    className="p-3.5 rounded-xl bg-accent-emerald/12 border border-accent-emerald/30 text-accent-emerald text-sm font-medium flex items-center gap-2.5"
+                  >
+                    <CheckCircle size={16} className="shrink-0" aria-hidden="true" />
+                    <span>
+                      Thank you — your message was sent. I&apos;ll reply by email shortly.
+                    </span>
+                  </m.div>
+                )}
 
-                  {status === "error" && (
-                    <m.div
-                      initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0 }}
-                      role="alert"
-                      aria-live="assertive"
-                      className="p-4 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-sm space-y-2.5"
-                    >
-                      <div className="flex items-start gap-2">
-                        <AlertCircle size={15} className="shrink-0 mt-0.5" aria-hidden="true" />
-                        <div>
-                          <p className="font-semibold">Delivery failed.</p>
-                          <p className="mt-0.5 text-ink-secondary">{errorMessage}</p>
-                        </div>
+                {status === "error" && (
+                  <m.div
+                    initial={reducedMotion ? false : { y: 6 }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.2 }}
+                    role="alert"
+                    aria-live="assertive"
+                    className="p-4 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-sm space-y-2.5"
+                  >
+                    <div className="flex items-start gap-2">
+                      <AlertCircle size={15} className="shrink-0 mt-0.5" aria-hidden="true" />
+                      <div className="min-w-0 [overflow-wrap:anywhere]">
+                        <p className="font-semibold">Delivery failed.</p>
+                        <p className="mt-0.5 text-ink-secondary">{errorMessage}</p>
                       </div>
-                      <div className="pt-2.5 border-t border-destructive/20 flex items-center justify-between gap-2 flex-wrap">
-                        <span className="text-ink-secondary">Send via your email app instead:</span>
-                        <a
-                          href={buildDirectEmailHref()}
-                          className="px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-full bg-destructive text-white font-semibold text-sm sm:text-xs cursor-pointer inline-flex items-center gap-1.5 transition-opacity hover:opacity-90"
-                        >
-                          <Mail size={13} aria-hidden="true" />
-                          <span>Email app</span>
-                        </a>
-                      </div>
-                    </m.div>
-                  )}
-                </AnimatePresence>
+                    </div>
+                    <div className="pt-2.5 border-t border-destructive/20 flex items-center justify-between gap-2 flex-wrap">
+                      <span className="text-ink-secondary">Send via your email app instead:</span>
+                      <a
+                        href={buildDirectEmailHref()}
+                        className="px-3.5 py-2 min-h-[44px] lg:min-h-[38px] rounded-full bg-destructive text-white font-semibold text-sm lg:text-xs cursor-pointer inline-flex items-center gap-1.5 transition-opacity hover:opacity-90"
+                      >
+                        <Mail size={13} aria-hidden="true" />
+                        <span>Email app</span>
+                      </a>
+                    </div>
+                  </m.div>
+                )}
               </form>
               </div>
             </SlideUp>
 
             {/* Right: Contact Details Aside */}
-            <SlideUp delay={80} className="lg:col-span-5">
+            <SlideUp delay={50} className="min-w-0 lg:col-span-5">
               <aside
                 data-tilt
                 className="card-base @container border-l-4 border-l-primary p-4 sm:p-7 space-y-5 sm:space-y-6"
@@ -557,7 +571,7 @@ export function Contact() {
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3.5 sm:px-3 rounded-full border border-border bg-surface text-sm sm:text-xs font-mono font-semibold text-ink-secondary hover:text-primary hover:border-primary/50 active:scale-[0.95] transition-all cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3.5 sm:px-3 rounded-full border border-border bg-surface text-sm lg:text-xs font-mono font-semibold text-ink-secondary hover:text-primary hover:border-primary/50 motion-safe:active:scale-[0.95] transition-all cursor-pointer shrink-0"
                       aria-label="Copy email address"
                     >
                       {copied ? (
@@ -575,7 +589,7 @@ export function Contact() {
                   </div>
                   <a
                     href="mailto:yerosang463@gmail.com"
-                    className="inline-flex items-center min-h-[44px] sm:min-h-0 font-display text-base sm:text-lg font-bold text-primary hover:underline break-words"
+                    className="inline-flex max-w-full items-center min-h-[44px] lg:min-h-0 font-display text-base sm:text-lg font-bold text-primary hover:underline [overflow-wrap:anywhere]"
                   >
                     yerosang463@gmail.com
                   </a>
@@ -602,7 +616,7 @@ export function Contact() {
                   <h3 className="font-display text-lg font-bold text-foreground mb-3">
                     Social &amp; Direct Links
                   </h3>
-                  <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="flex flex-wrap items-center gap-1 min-[360px]:gap-2.5">
                     {contactChannels.map((item) => {
                       const Icon = item.icon;
                       return (
@@ -613,7 +627,7 @@ export function Contact() {
                             rel={item.isExternal ? "noopener noreferrer" : undefined}
                             title={`${item.name}: ${item.value}`}
                             aria-label={`${item.name}: ${item.value}`}
-                            className="w-11 h-11 rounded-full border border-border bg-surface flex items-center justify-center text-ink-secondary hover:text-primary hover:border-primary/60 hover:-translate-y-0.5 active:scale-[0.95] transition-all cursor-pointer shrink-0"
+                            className="w-11 h-11 rounded-full border border-border bg-surface flex items-center justify-center text-ink-secondary hover:text-primary hover:border-primary/60 motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.95] transition-all cursor-pointer shrink-0"
                           >
                             <Icon size={17} strokeWidth={2} aria-hidden="true" />
                           </a>
