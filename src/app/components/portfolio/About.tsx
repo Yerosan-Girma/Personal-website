@@ -9,6 +9,7 @@ import {
   Briefcase,
 } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
+import { ResponsiveContainer } from "./ResponsiveContainer";
 import { SlideUp, StaggerContainer, StaggerItem } from "./Reveal";
 import { CountUp } from "./CountUp";
 import { Magnetic } from "./Magnetic";
@@ -106,8 +107,7 @@ export function About() {
 
   return (
     <section id="about" className="relative">
-      <div className="w-full mx-auto px-1.5 sm:px-4 lg:px-6 relative z-10">
-        <div className="section-frame">
+      <ResponsiveContainer>
           <SectionHeader
             index="01"
             eyebrow="About Me"
@@ -121,12 +121,12 @@ export function About() {
           {/* Editorial Bio + Summary Strip */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 pb-8 sm:pb-12 border-b border-border">
             <StaggerContainer
-              className="lg:col-span-8 max-w-[64ch] border-l-2 border-primary/40 pl-3 sm:pl-7 text-left space-y-4 sm:space-y-5"
+              className="lg:col-span-8 max-w-[64ch] lg:border-l-2 border-primary/40 lg:pl-7 text-left space-y-5"
               delayChildren={0.04}
             >
               {bioParagraphs.map((paragraph, idx) => (
                 <StaggerItem key={idx}>
-                  <p className="font-sans text-base sm:text-[17.5px] font-medium text-ink-secondary leading-[1.65] sm:leading-[1.78]">
+                  <p className="font-sans text-[clamp(1rem,4.3vw,1.125rem)] lg:text-[17.5px] lg:font-medium text-ink-secondary leading-[1.7] lg:leading-[1.78] max-lg:[&_strong]:font-medium">
                     {paragraph}
                   </p>
                 </StaggerItem>
@@ -134,37 +134,35 @@ export function About() {
             </StaggerContainer>
 
             <div className="lg:col-span-4 flex flex-col justify-between gap-5">
-              {/* Compact factual stats cards — full labels visible without cramping on mobile */}
+              {/* The three statistics share a single row on mobile. */}
               <StaggerContainer
-                className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-col gap-2.5"
+                className="grid grid-cols-3 lg:flex lg:flex-col gap-1 lg:gap-2.5"
                 delayChildren={0.04}
               >
-                {summaryItems.map((stat, idx) => {
+                {summaryItems.map((stat) => {
                   const StatIcon = stat.icon;
                   return (
                     <StaggerItem
                       key={stat.label}
-                      className={`@container min-w-0 lg:flex-none ${
-                        idx === 2 ? "min-[360px]:col-span-2 sm:col-span-1" : ""
-                      }`}
+                      className="@container min-w-0 lg:flex-none"
                     >
                       <button
                         type="button"
                         onClick={stat.onClick}
                         data-tilt
-                        className="group w-full min-h-[58px] flex flex-row items-center justify-between gap-2 px-2.5 py-3 sm:px-4 sm:py-3.5 rounded-2xl border border-border-strong border-l-4 border-l-primary bg-surface-sunken/90 shadow-[var(--lift-1),var(--edge-light)] hover:bg-surface-raised/80 hover:border-primary/50 hover:border-l-primary hover:shadow-[var(--lift-2),var(--edge-light)] hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer text-left h-full"
+                        className="group w-full min-h-[58px] flex flex-col-reverse lg:flex-row items-center lg:justify-between gap-1 lg:gap-2 py-2 lg:px-4 lg:py-3.5 rounded-2xl lg:border border-border-strong lg:border-l-4 border-l-primary lg:bg-surface-sunken/90 lg:shadow-[var(--lift-1),var(--edge-light)] lg:hover:bg-surface-raised/80 hover:border-primary/50 hover:border-l-primary lg:hover:shadow-[var(--lift-2),var(--edge-light)] hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer text-left h-full"
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           <StatIcon
                             size={16}
-                            className={`${stat.iconClass} shrink-0`}
+                            className={`${stat.iconClass} shrink-0 hidden sm:block`}
                             aria-hidden="true"
                           />
                           <span className="text-sm font-semibold text-ink-secondary group-hover:text-foreground transition-colors leading-snug">
                             {stat.label}
                           </span>
                         </div>
-                        <span className="font-display text-lg sm:text-xl font-bold text-foreground tabular-nums shrink-0">
+                        <span className="font-display text-2xl lg:text-xl font-bold text-foreground tabular-nums shrink-0">
                           <CountUp value={stat.value} />
                         </span>
                       </button>
@@ -174,12 +172,12 @@ export function About() {
               </StaggerContainer>
 
               {/* Action buttons */}
-              <SlideUp delay={80} className="flex flex-col sm:flex-row lg:flex-col gap-2.5">
-                <Magnetic strength={0.22} className="sm:flex-1 lg:flex-none">
+              <SlideUp delay={80} className="flex flex-wrap lg:flex-col gap-2.5">
+                <Magnetic strength={0.22} className="grow lg:grow-0">
                   <button
                     type="button"
                     onClick={() => scrollToSection("projects")}
-                    className="btn-primary w-full whitespace-nowrap"
+                    className="btn-primary w-full max-lg:px-3 max-[360px]:text-sm whitespace-nowrap"
                   >
                     <span>See my projects</span>
                     <ArrowUpRight size={15} aria-hidden="true" />
@@ -188,7 +186,7 @@ export function About() {
                 <button
                   type="button"
                   onClick={() => scrollToSection("contact")}
-                  className="btn-secondary sm:flex-1 lg:flex-none whitespace-nowrap"
+                  className="btn-secondary grow lg:grow-0 max-lg:px-3 max-lg:bg-transparent max-lg:shadow-none whitespace-nowrap"
                 >
                   Get in touch
                 </button>
@@ -211,7 +209,7 @@ export function About() {
             </SlideUp>
 
             <StaggerContainer
-              className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"
+              className="grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-6 lg:gap-5"
             >
               {pillars.map((p, i) => {
                 const Icon = p.icon;
@@ -219,10 +217,10 @@ export function About() {
                   <StaggerItem key={p.title} className="h-full">
                     <article
                       data-tilt
-                      className="group @container card-base overflow-hidden h-full p-4 sm:p-6 lg:p-7 flex flex-col justify-between"
+                      className="group @container card-base mobile-plain lg:overflow-hidden h-full lg:p-7 flex flex-col justify-between"
                     >
                       <div>
-                        <div className="flex items-center justify-between gap-3 mb-4">
+                        <div className="flex items-center justify-between gap-3 mb-3 lg:mb-4">
                           <span
                             className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 ${p.iconSurface}`}
                           >
@@ -236,28 +234,27 @@ export function About() {
                         <h4 className="font-display text-[19px] sm:text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
                           {p.title}
                         </h4>
-                        <p className="text-base sm:text-[15.5px] text-ink-secondary leading-[1.68]">{p.desc}</p>
+                        <p className="text-base lg:text-[15.5px] text-ink-secondary leading-[1.68]">{p.desc}</p>
                       </div>
 
-                      <div className="flex flex-wrap gap-1.5 mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-border-subtle">
+                      <div className="flex flex-wrap gap-x-3 gap-y-1 lg:gap-1.5 mt-3 lg:mt-5 lg:pt-4 lg:border-t border-border-subtle">
                         {p.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="px-3 py-1 rounded-full border border-border bg-surface-sunken font-mono text-sm sm:text-xs font-medium text-ink-secondary"
+                            className="lg:px-3 lg:py-1 lg:rounded-full lg:border border-border lg:bg-surface-sunken font-mono text-sm lg:text-xs font-medium text-ink-muted lg:text-ink-secondary"
                           >
                             {tag}
                           </span>
                         ))}
                       </div>
-                      <i className="process-line" aria-hidden="true" />
+                      <i className="process-line hidden lg:block" aria-hidden="true" />
                     </article>
                   </StaggerItem>
                 );
               })}
             </StaggerContainer>
           </div>
-        </div>
-      </div>
+      </ResponsiveContainer>
     </section>
   );
 }

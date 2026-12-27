@@ -134,51 +134,51 @@ function TimelineRow({
 
   return (
     <SlideUp delay={Math.min(index, 3) * 50}>
-      <article className="group relative py-5 sm:py-8 sm:px-4 rounded-2xl hover:bg-gradient-to-r hover:from-primary/[0.05] hover:to-transparent transition-colors duration-200 text-left">
+      <article className="group relative pt-2 pb-9 lg:py-8 lg:px-4 lg:rounded-2xl lg:hover:bg-gradient-to-r lg:hover:from-primary/[0.05] lg:hover:to-transparent transition-colors duration-200 text-left">
         {/* Timeline milestone dot aligned to left rail */}
         <span
           aria-hidden="true"
-          className="absolute -left-6 sm:-left-8 top-[27px] sm:top-[39px] w-3.5 h-3.5 rounded-full bg-background border-2 border-accent-emerald motion-safe:group-hover:scale-125 group-hover:bg-accent-emerald transition-all duration-200 shadow-[0_0_0_4px_var(--surface)]"
+          className="absolute -left-[25px] top-[15px] size-2.5 lg:-left-8 lg:top-[39px] lg:size-3.5 rounded-full bg-background border-2 border-accent-emerald motion-safe:group-hover:scale-125 group-hover:bg-accent-emerald transition-all duration-200 lg:shadow-[0_0_0_4px_var(--surface)]"
         />
-        <div className="flex flex-col md:flex-row md:items-start gap-3.5 sm:gap-4 md:gap-10">
+        <div className="flex flex-col lg:flex-row lg:items-start gap-3 lg:gap-10">
           {/* Left Metadata Column — Period, Kind & Location */}
-          <div className="md:w-52 lg:w-60 shrink-0 flex flex-col min-[400px]:flex-row md:flex-col items-start min-[400px]:items-center md:items-start justify-between md:justify-start gap-x-2 gap-y-1 md:gap-y-2">
+          <div className="lg:w-60 shrink-0 flex flex-wrap lg:flex-col items-center lg:items-start gap-x-4 gap-y-1 lg:gap-y-2">
             <div className="inline-flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg border border-accent-emerald/30 bg-accent-emerald/10 text-accent-emerald flex items-center justify-center shrink-0 transition-transform duration-200 motion-safe:group-hover:scale-105">
-                <Icon size={14} strokeWidth={2} aria-hidden="true" />
+              <span className="lg:size-7 lg:rounded-lg lg:border lg:border-accent-emerald/30 lg:bg-accent-emerald/10 text-accent-emerald flex items-center justify-center shrink-0 transition-transform duration-200 motion-safe:group-hover:scale-105">
+                <Icon size={14} className="max-lg:size-4" strokeWidth={2} aria-hidden="true" />
               </span>
-              <span className="font-mono text-sm lg:text-xs font-bold tracking-[0.08em] sm:tracking-[0.12em] uppercase text-accent-emerald tabular-nums">
+              <span className="font-mono text-base lg:text-xs font-semibold lg:font-bold lg:tracking-[0.12em] lg:uppercase text-accent-emerald tabular-nums">
                 {item.period}
               </span>
             </div>
-            <p className="font-mono text-sm lg:text-xs font-medium text-ink-secondary max-[400px]:pl-9 md:pl-9">
+            <p className="font-mono text-sm lg:text-xs font-medium text-ink-secondary lg:pl-9">
               {kindMeta[item.kind].label} · {item.location}
             </p>
           </div>
 
           {/* Right Detail Column — Title, Organization, Description & Bullet Highlights */}
           <div className="flex-1 min-w-0">
-            <h3 className="text-[clamp(1.125rem,5.2vw,1.25rem)] lg:text-[22px] font-display font-bold tracking-tight text-foreground leading-[1.25] transition-transform duration-200 motion-safe:lg:group-hover:translate-x-1">
+            <h3 className="text-[clamp(1.25rem,5.6vw,1.375rem)] lg:text-[22px] font-display font-bold tracking-tight text-foreground leading-[1.25] transition-transform duration-200 motion-safe:lg:group-hover:translate-x-1">
               {item.title}{" "}
-              <span className="max-lg:block max-lg:mt-1 max-lg:text-lg text-primary font-bold">
+              <span className="max-lg:block max-lg:mt-1.5 max-lg:font-sans max-lg:text-[17px] max-lg:font-medium max-lg:tracking-normal text-primary lg:font-bold">
                 <span className="hidden lg:inline text-ink-muted font-normal">· </span>
                 {item.org}
               </span>
             </h3>
 
-            <p className="text-base lg:text-[15.5px] text-ink-secondary leading-[1.68] mt-2.5 max-w-[65ch]">
+            <p className="text-[17px] lg:text-[15.5px] text-ink-secondary leading-relaxed lg:leading-[1.68] mt-3 lg:mt-2.5 max-w-[65ch]">
               {item.desc}
             </p>
 
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-4 space-y-3 lg:space-y-2">
               {item.highlights.map((h, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-2.5 sm:gap-3 text-[15px] text-ink-secondary leading-[1.65]"
+                  className="flex items-start gap-2.5 sm:gap-3 text-base lg:text-[15px] text-ink-secondary leading-relaxed lg:leading-[1.65]"
                 >
                   <span
                     aria-hidden="true"
-                    className="w-1.5 h-1.5 rounded-full border border-accent-emerald mt-2 shrink-0"
+                    className="size-1 lg:size-1.5 rounded-full max-lg:bg-accent-emerald lg:border lg:border-accent-emerald mt-2.5 lg:mt-2 shrink-0"
                   />
                   <span>{h}</span>
                 </li>
@@ -363,29 +363,29 @@ export function Experience() {
         />
 
         {/* Continuous Vertical Milestone Timeline Rail */}
-        <div className="relative pl-4 sm:pl-6 border-l-2 border-accent-emerald/35">
+        <div className="relative max-lg:ml-1 pl-5 lg:pl-6 border-l lg:border-l-2 border-accent-emerald/35">
           {timeline.map((item, idx) => (
             <TimelineRow key={item.title} item={item} index={idx} />
           ))}
         </div>
 
         {/* Verified Certificates Archive */}
-        <div className="mt-6 sm:mt-12 pt-6 sm:pt-10 border-t border-border">
-          <SlideUp className="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div className="mt-6 lg:mt-12 pt-8 sm:pt-10 border-t border-border">
+          <SlideUp className="flex flex-wrap items-center justify-between gap-2 lg:gap-3 mb-6">
             <div className="flex items-center gap-3">
-              <span className="w-9 h-9 rounded-xl bg-accent-emerald/12 border border-accent-emerald/30 text-accent-emerald flex items-center justify-center shrink-0">
+              <span className="w-9 h-9 rounded-xl bg-accent-emerald/12 border border-accent-emerald/30 text-accent-emerald hidden lg:flex items-center justify-center shrink-0">
                 <ShieldCheck size={17} strokeWidth={2.1} aria-hidden="true" />
               </span>
               <div className="text-left">
-                <p className="font-mono text-sm lg:text-xs font-bold tracking-[0.1em] sm:tracking-[0.16em] uppercase text-accent-emerald">
+                <p className="max-lg:font-display text-[22px] lg:font-mono lg:text-xs font-bold lg:tracking-[0.16em] lg:uppercase text-accent-emerald">
                   Verified Certificates
                 </p>
-                <p className="text-sm font-medium text-ink-secondary">
+                <p className="max-lg:mt-1 text-base lg:text-sm lg:font-medium text-ink-secondary">
                   Original certificate PDFs — preview inline or open directly
                 </p>
               </div>
             </div>
-            <span className="px-3 py-1 rounded-full bg-surface-sunken border border-border font-mono text-sm lg:text-xs font-semibold text-foreground tabular-nums">
+            <span className="lg:px-3 lg:py-1 lg:rounded-full lg:bg-surface-sunken lg:border lg:border-border font-mono text-sm lg:text-xs font-semibold text-ink-muted lg:text-foreground tabular-nums">
               {certificates.length} PDFs
             </span>
           </SlideUp>
@@ -393,17 +393,17 @@ export function Experience() {
           <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             {certificates.map((cert) => (
               <StaggerItem key={cert.filename} className="h-full">
-                <AnimatedCard className="group @container overflow-hidden h-full p-4 sm:p-6 lg:p-7 flex flex-col justify-between text-left">
+                <AnimatedCard className="group @container overflow-hidden h-full p-4 sm:p-6 lg:p-7 max-lg:border-l max-lg:border-border max-lg:shadow-none flex flex-col justify-between text-left">
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <div className="w-10 h-10 rounded-xl bg-accent-emerald/10 border border-accent-emerald/25 text-accent-emerald flex items-center justify-center shrink-0 transition-transform duration-200 motion-safe:group-hover:scale-105">
+                    <div className="flex items-center lg:justify-between gap-2 mb-4">
+                      <div className="lg:size-10 lg:rounded-xl lg:bg-accent-emerald/10 lg:border lg:border-accent-emerald/25 text-accent-emerald flex items-center justify-center shrink-0 transition-transform duration-200 motion-safe:group-hover:scale-105">
                         <FileCheck2 size={18} strokeWidth={2} aria-hidden="true" />
                       </div>
-                      <div className="flex items-center gap-1.5 flex-wrap justify-end">
-                        <span className="px-2 py-0.5 rounded-full bg-accent-emerald/12 border border-accent-emerald/30 font-mono text-sm lg:text-[11px] font-bold uppercase text-accent-emerald">
+                      <div className="flex items-center gap-1.5 flex-wrap max-lg:flex-1 justify-between lg:justify-end">
+                        <span className="lg:px-2 lg:py-0.5 lg:rounded-full lg:bg-accent-emerald/12 lg:border lg:border-accent-emerald/30 font-mono text-sm lg:text-[11px] font-bold uppercase text-accent-emerald">
                           PDF
                         </span>
-                        <span className="px-2 py-0.5 rounded-full bg-surface border border-border font-mono text-sm lg:text-[11px] font-semibold text-foreground">
+                        <span className="lg:px-2 lg:py-0.5 lg:rounded-full lg:bg-surface lg:border lg:border-border font-mono text-sm lg:text-[11px] font-semibold text-foreground">
                           {cert.date}
                         </span>
                       </div>
@@ -430,10 +430,10 @@ export function Experience() {
                     <h3 className="text-[clamp(1.125rem,5.2vw,1.25rem)] font-display font-bold tracking-tight text-foreground leading-[1.25] group-hover:text-primary transition-colors">
                       {cert.title}
                     </h3>
-                    <p className="text-sm font-semibold text-primary mt-1">
+                    <p className="text-base lg:text-sm font-semibold text-primary mt-2 lg:mt-1">
                       {cert.program}
                     </p>
-                    <p className="text-sm font-medium text-ink-secondary mt-0.5">
+                    <p className="text-[15px] lg:text-sm lg:font-medium text-ink-secondary mt-0.5">
                       {cert.credentialType}
                     </p>
 

@@ -46,6 +46,45 @@ const resumeSections = [
   { id: "resume-certifications", label: "Certificates" },
 ] as const;
 
+const resumeSection = "max-lg:scroll-mt-16 mb-12 lg:mb-8";
+const resumeEntry = "h-full lg:p-5 max-lg:border-0 max-lg:shadow-none max-lg:bg-transparent max-lg:transform-none";
+
+function ResumeHeading({ children, summary = false }: { children: string; summary?: boolean }) {
+  return (
+    <div className={`flex items-center gap-2 ${summary ? "mb-4" : "mb-6"}`}>
+      <div className="hidden lg:block w-1 h-6 bg-primary rounded-full" />
+      <h2 className="text-[clamp(1.375rem,6.2vw,1.625rem)] lg:text-xl font-display font-bold text-foreground">
+        {children}
+      </h2>
+    </div>
+  );
+}
+
+// A flowing list on phones leaves more room for long names and coursework.
+function ResumeKeywords({
+  items, variant = "standard", className = "",
+}: {
+  items: string[];
+  variant?: "standard" | "sunken" | "soft";
+  className?: string;
+}) {
+  const soft = variant === "soft";
+  return (
+    <ul className={`max-lg:text-pretty text-base leading-relaxed text-ink-secondary lg:flex lg:flex-wrap ${soft ? "lg:gap-2" : "lg:gap-1.5"} ${className}`}>
+      {items.map((label) => (
+        <li
+          key={label}
+          className={`max-lg:inline max-lg:not-last:after:content-[',_'] lg:rounded-full lg:border lg:border-border lg:font-medium ${
+            soft ? "lg:px-3 lg:py-1.5 lg:text-sm" : "lg:px-2.5 lg:py-1 lg:text-xs"
+          } ${variant === "standard" ? "lg:bg-surface" : "lg:bg-surface-sunken"}`}
+        >
+          {label}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 // Lazy load PDF generator and Command Palette
 const PDFDownloader = lazy(() =>
   import("../components/portfolio/PDFDownloader").then((m) => ({
@@ -123,6 +162,7 @@ export function ResumePage() {
     languages,
     softSkills,
   } = resumeData;
+  const [role, ...details] = personal.professionalTitle.split(" | ");
 
   const handleContact = () => {
     navigate("/#contact");
@@ -177,23 +217,28 @@ export function ResumePage() {
       <div className="relative z-[2] flex-1 flex flex-col">
         <Navbar onOpenCommand={() => setCommandOpen(true)} />
 
-        <main id="main-content" className="page-enter flex-1 pt-22 sm:pt-24 pb-12 sm:pb-16 lg:px-2 max-w-5xl w-full mx-auto">
+        <main id="main-content" className="page-enter flex-1 pt-25 lg:pt-24 pb-12 sm:pb-16 lg:px-2 max-w-5xl w-full mx-auto">
           {/* Header Section */}
-          <ResponsiveContainer className="mb-4 sm:mb-6 lg:mb-8">
+          <ResponsiveContainer className="mb-7 lg:mb-8">
             <div className="flex flex-col lg:flex-row justify-between gap-5 sm:gap-6 items-start lg:items-center">
               {/* Personal Info */}
               <div className="flex-1 min-w-0 w-full">
-                <div className="inline-flex lg:hidden items-center gap-2 px-3 py-1 rounded-full border border-border-strong bg-surface-sunken text-sm font-semibold text-foreground mb-3">
+                <div className="inline-flex lg:hidden items-center gap-2 text-sm font-medium text-ink-secondary mb-4">
                   <span className="h-2 w-2 shrink-0 rounded-full bg-accent-emerald" aria-hidden="true" />
                   <span>Open to opportunities</span>
                 </div>
-                <h1 className="text-[clamp(1.75rem,7.5vw,2.25rem)] lg:text-5xl font-display font-bold text-foreground mb-2 leading-tight">
+                <h1 className="text-[clamp(2rem,10.2vw,2.75rem)] lg:text-5xl font-display font-bold text-foreground mb-2 leading-tight">
                   {personal.fullName}
                 </h1>
-                <p className="text-lg sm:text-xl font-semibold text-primary mb-2 sm:mb-4 leading-snug text-balance">
-                  {personal.professionalTitle}
+                <p className="text-xl font-semibold text-primary mb-4 leading-snug text-balance">
+                  {role}{" "}
+                  {details.length > 0 && (
+                    <span className="max-sm:block max-sm:mt-1 max-sm:text-base max-sm:font-normal max-sm:text-ink-secondary">
+                      <span className="max-sm:sr-only">| </span>{details.join(" | ")}
+                    </span>
+                  )}
                 </p>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 sm:gap-x-4 text-sm text-ink-secondary">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 text-[15px] lg:text-sm text-ink-secondary">
                   <div className="inline-flex items-center gap-1.5 min-w-0 max-[380px]:basis-full">
                     <a
                       href={`mailto:${personal.email}`}
@@ -205,13 +250,13 @@ export function ResumePage() {
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex items-center justify-center size-11 lg:size-9 rounded-full border border-border bg-surface-sunken text-ink-secondary hover:border-primary/60 hover:text-primary active:scale-[0.95] transition-all cursor-pointer"
+                      className="inline-flex items-center justify-center size-11 lg:size-9 rounded-full lg:border lg:border-border lg:bg-surface-sunken text-ink-secondary hover:border-primary/60 hover:text-primary active:scale-[0.95] transition-all cursor-pointer"
                       aria-label="Copy email address"
                     >
                       {emailCopied ? <Check size={14} className="text-accent-emerald" /> : <Copy size={14} />}
                     </button>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 min-h-11 lg:min-h-0">
+                  <span className="inline-flex items-center gap-1.5 max-[380px]:basis-full">
                     <MapPin size={16} className="shrink-0" aria-hidden="true" />
                     <span>{personal.location}</span>
                   </span>
@@ -307,9 +352,9 @@ export function ResumePage() {
           <nav
             id="resume-nav"
             aria-label="Resume sections"
-            className="no-print lg:hidden px-1.5 sm:px-4 mb-5 sm:mb-7 sticky top-[72px] sm:top-20 z-30"
+            className="no-print lg:hidden mb-8 sticky top-[68px] z-30 bg-background border-y border-border"
           >
-            <div className="rounded-2xl border border-border-strong bg-surface shadow-[var(--lift-2),var(--edge-light)] px-2.5 py-2 flex items-center gap-2 overflow-x-auto scroll-px-2.5 snap-x snap-proximity">
+            <div className="mobile-container flex items-center gap-6 overflow-x-auto scroll-px-5 snap-x snap-proximity max-sm:[mask-image:linear-gradient(to_right,transparent,black_1rem,black_calc(100%_-_1rem),transparent)]">
               {resumeSections.map((sec) => {
                 const isCurr = activeSection === sec.id;
                 return (
@@ -318,10 +363,10 @@ export function ResumePage() {
                     type="button"
                     onClick={() => scrollToSection(sec.id)}
                     aria-current={isCurr ? "true" : undefined}
-                    className={`min-h-11 px-3.5 rounded-full text-sm font-mono font-bold shrink-0 snap-start border transition-all active:scale-[0.96] cursor-pointer whitespace-nowrap ${
+                    className={`min-h-12 text-[15px] font-mono font-semibold shrink-0 snap-start border-b-2 transition-colors active:scale-[0.96] cursor-pointer whitespace-nowrap focus-visible:outline-offset-[-2px] ${
                       isCurr
-                        ? "bg-[#c2410c] text-white border-[#c2410c] shadow-[0_4px_14px_-4px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
-                        : "bg-surface-sunken text-ink-secondary border-border hover:border-border-strong hover:text-foreground"
+                        ? "text-primary border-primary"
+                        : "text-ink-secondary border-transparent hover:text-foreground"
                     }`}
                   >
                     {sec.label}
@@ -332,47 +377,28 @@ export function ResumePage() {
           </nav>
 
           {/* Professional Summary */}
-          <div id="resume-summary" className="max-lg:scroll-mt-16 mb-6 sm:mb-8">
+          <div id="resume-summary" className={resumeSection}>
             <ResponsiveContainer>
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-1 h-6 bg-primary rounded-full" />
-                <h2 className="text-xl font-display font-bold text-foreground">
-                  Professional Summary
-                </h2>
-              </div>
-              <p className="text-base text-ink-secondary leading-relaxed max-w-4xl">
+              <ResumeHeading summary>Professional Summary</ResumeHeading>
+              <p className="text-[17px] lg:text-base text-ink-secondary leading-relaxed max-w-[65ch] lg:max-w-4xl">
                 {summary}
               </p>
             </ResponsiveContainer>
           </div>
 
           {/* Technical Skills */}
-          <div id="resume-skills" className="max-lg:scroll-mt-16 mb-6 sm:mb-8">
+          <div id="resume-skills" className={resumeSection}>
             <ResponsiveContainer>
-              <div className="flex items-center gap-2 mb-6">
-                <div className="w-1 h-6 bg-primary rounded-full" />
-                <h2 className="text-xl font-display font-bold text-foreground">
-                  Technical Skills
-                </h2>
-              </div>
-              <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" staggerChildren={0.045}>
+              <ResumeHeading>Technical Skills</ResumeHeading>
+              <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-4" staggerChildren={0.045}>
                 {skills.map((skillCategory) => (
                   <StaggerItem key={skillCategory.category} className="h-full">
-                    <AnimatedCard as="div" className="p-4 sm:p-5 h-full">
-                      <h3 className="font-semibold text-foreground mb-2.5 flex items-center gap-2">
+                    <AnimatedCard as="div" className={resumeEntry}>
+                      <h3 className="font-semibold text-foreground mb-1.5 lg:mb-2.5 flex items-center gap-2">
                         <Code2 size={16} className="text-primary shrink-0" />
                         <span>{skillCategory.category}</span>
                       </h3>
-                      <div className="flex flex-wrap gap-1.5">
-                        {skillCategory.skills.map((skill) => (
-                          <span
-                            key={skill}
-                            className="px-2.5 py-1 rounded-full bg-surface border border-border text-sm sm:text-xs font-medium text-ink-secondary"
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
+                      <ResumeKeywords items={skillCategory.skills} />
                     </AnimatedCard>
                   </StaggerItem>
                 ))}
@@ -381,26 +407,21 @@ export function ResumePage() {
           </div>
 
           {/* Experience */}
-          <div id="resume-experience" className="max-lg:scroll-mt-16 mb-6 sm:mb-8">
+          <div id="resume-experience" className={resumeSection}>
             <ResponsiveContainer>
-              <div className="flex items-center gap-2 mb-6">
-                <div className="w-1 h-6 bg-primary rounded-full" />
-                <h2 className="text-xl font-display font-bold text-foreground">
-                  Experience & Training
-                </h2>
-              </div>
-              <StaggerContainer className="space-y-6">
+              <ResumeHeading>Experience & Training</ResumeHeading>
+              <StaggerContainer className="space-y-9 lg:space-y-6">
                 {experience.map((exp) => (
                   <StaggerItem
                     key={`${exp.position}-${exp.organization}`}
-                    className="relative pl-5 sm:pl-6 border-l-2 border-border"
+                    className="relative pl-5 sm:pl-6 border-l lg:border-l-2 border-border"
                   >
-                    <div className="absolute left-0 top-2 w-4 h-4 rounded-full bg-primary border-4 border-background -translate-x-[9px]" />
-                    <div className="mb-2">
-                      <h3 className="text-lg font-bold text-foreground">
+                    <div className="absolute left-0 top-1 lg:top-2 w-4 h-4 rounded-full bg-primary border-4 border-background -translate-x-[9px]" />
+                    <div className="mb-4 lg:mb-2">
+                      <h3 className="text-xl lg:text-lg font-bold text-foreground">
                         {exp.position}
                       </h3>
-                      <p className="text-primary font-medium">
+                      <p className="max-lg:mt-1.5 text-primary font-medium">
                         {exp.organization}
                         {exp.location && ` · ${exp.location}`}
                       </p>
@@ -411,22 +432,13 @@ export function ResumePage() {
                     <p className="text-base lg:text-sm text-ink-secondary mb-3 leading-relaxed">
                       {exp.description}
                     </p>
-                    <ul className="space-y-1.5 text-[15px] sm:text-sm text-ink-secondary list-disc pl-5 lg:pl-0 lg:list-inside">
+                    <ul className="space-y-2.5 lg:space-y-1.5 text-base lg:text-sm text-ink-secondary list-disc pl-5 lg:pl-0 lg:list-inside">
                       {exp.achievements.map((achievement, i) => (
                         <li key={i}>{achievement}</li>
                       ))}
                     </ul>
                     {exp.technologies && (
-                      <div className="flex flex-wrap gap-1.5 mt-3">
-                        {exp.technologies.map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2.5 py-1 rounded-full bg-surface-sunken border border-border text-sm sm:text-xs font-medium text-ink-secondary"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
+                      <ResumeKeywords items={exp.technologies} variant="sunken" className="mt-3 max-lg:font-medium" />
                     )}
                   </StaggerItem>
                 ))}
@@ -435,40 +447,26 @@ export function ResumePage() {
           </div>
 
           {/* Featured Projects */}
-          <div id="resume-projects" className="max-lg:scroll-mt-16 mb-6 sm:mb-8">
+          <div id="resume-projects" className={resumeSection}>
             <ResponsiveContainer>
-              <div className="flex items-center gap-2 mb-6">
-                <div className="w-1 h-6 bg-primary rounded-full" />
-                <h2 className="text-xl font-display font-bold text-foreground">
-                  Featured Projects
-                </h2>
-              </div>
-              <StaggerContainer className="grid sm:grid-cols-2 gap-4" staggerChildren={0.05}>
+              <ResumeHeading>Featured Projects</ResumeHeading>
+              <StaggerContainer className="grid sm:grid-cols-2 gap-7 lg:gap-4" staggerChildren={0.05}>
                 {projects.map((project) => (
                   <StaggerItem key={project.title} className="h-full">
-                    <AnimatedCard className="p-4 sm:p-5 h-full flex flex-col">
-                      <h3 className="font-bold text-lg lg:text-base text-foreground mb-1">
+                    <AnimatedCard className={`${resumeEntry} flex flex-col`}>
+                      <h3 className="font-bold text-xl lg:text-base text-foreground mb-2 lg:mb-1">
                         {project.title}
                       </h3>
                       <p className="text-base lg:text-sm text-ink-secondary mb-3 leading-relaxed">
                         {project.description}
                       </p>
-                      <div className="flex flex-wrap gap-1.5 mb-3">
-                        {project.technologies.slice(0, 4).map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2.5 py-1 rounded-full bg-surface border border-border text-sm sm:text-xs font-medium text-ink-secondary"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                      <ul className="space-y-1 text-sm sm:text-xs text-ink-secondary list-disc pl-5 lg:pl-0 lg:list-inside mb-3">
+                      <ResumeKeywords items={project.technologies.slice(0, 4)} className="mb-3 max-lg:font-medium" />
+                      <ul className="space-y-2 lg:space-y-1 text-base lg:text-xs text-ink-secondary list-disc pl-5 lg:pl-0 lg:list-inside mb-3">
                         {project.achievements.slice(0, 2).map((achievement, i) => (
                           <li key={i}>{achievement}</li>
                         ))}
                       </ul>
-                      <div className="mt-auto flex flex-wrap gap-3 pt-1">
+                      <div className="mt-auto flex flex-wrap gap-6 lg:gap-3 pt-1">
                         {project.liveDemo && (
                           <a
                             href={project.liveDemo}
@@ -500,21 +498,16 @@ export function ResumePage() {
           </div>
 
           {/* Education */}
-          <div id="resume-education" className="max-lg:scroll-mt-16 mb-6 sm:mb-8">
+          <div id="resume-education" className={resumeSection}>
             <ResponsiveContainer>
-              <div className="flex items-center gap-2 mb-6">
-                <div className="w-1 h-6 bg-primary rounded-full" />
-                <h2 className="text-xl font-display font-bold text-foreground">
-                  Education
-                </h2>
-              </div>
+              <ResumeHeading>Education</ResumeHeading>
               <StaggerContainer className="space-y-4">
                 {education.map((edu) => (
                   <StaggerItem
                     key={`${edu.degree}-${edu.institution}`}
                     className="flex items-start gap-3.5 sm:gap-4"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-surface-sunken border border-border flex items-center justify-center shrink-0">
+                    <div className="lg:size-10 lg:rounded-xl lg:bg-surface-sunken lg:border lg:border-border flex lg:items-center justify-center shrink-0">
                       <GraduationCap size={20} className="text-primary" />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -528,18 +521,9 @@ export function ResumePage() {
                         {edu.expectedGraduation && ` · Expected ${edu.expectedGraduation}`}
                       </p>
                       {edu.coursework && (
-                        <div className="mt-2">
-                          <p className="text-sm sm:text-xs text-ink-muted mb-1.5">Relevant Coursework:</p>
-                          <div className="flex flex-wrap gap-1.5">
-                            {edu.coursework.map((course) => (
-                              <span
-                                key={course}
-                                className="px-2.5 py-1 rounded-full bg-surface border border-border text-sm sm:text-xs font-medium text-ink-secondary"
-                              >
-                                {course}
-                              </span>
-                            ))}
-                          </div>
+                        <div className="mt-4 lg:mt-2">
+                          <p className="text-base lg:text-xs text-ink-muted mb-1.5">Relevant Coursework:</p>
+                          <ResumeKeywords items={edu.coursework} />
                         </div>
                       )}
                     </div>
@@ -550,28 +534,23 @@ export function ResumePage() {
           </div>
 
           {/* Certifications */}
-          <div id="resume-certifications" className="max-lg:scroll-mt-16 mb-6 sm:mb-8">
+          <div id="resume-certifications" className={resumeSection}>
             <ResponsiveContainer>
-              <div className="flex items-center gap-2 mb-6">
-                <div className="w-1 h-6 bg-primary rounded-full" />
-                <h2 className="text-xl font-display font-bold text-foreground">
-                  Certifications
-                </h2>
-              </div>
-              <StaggerContainer className="grid sm:grid-cols-2 gap-4" staggerChildren={0.05}>
+              <ResumeHeading>Certifications</ResumeHeading>
+              <StaggerContainer className="grid sm:grid-cols-2 gap-6 lg:gap-4" staggerChildren={0.05}>
                 {certifications.map((cert) => (
                   <StaggerItem key={cert.title} className="h-full">
-                    <AnimatedCard as="div" className="p-4 sm:p-5 h-full">
+                    <AnimatedCard as="div" className={resumeEntry}>
                       <div className="flex items-start gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-surface border border-border flex items-center justify-center shrink-0">
+                        <div className="lg:size-10 lg:rounded-xl lg:bg-surface lg:border lg:border-border flex lg:items-center justify-center shrink-0">
                           <Award size={20} className="text-accent-emerald" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h3 className="font-bold text-foreground text-base sm:text-sm mb-1">
+                          <h3 className="font-bold text-foreground text-lg lg:text-sm mb-1">
                             {cert.title}
                           </h3>
-                          <p className="text-sm sm:text-xs text-ink-secondary mb-1">{cert.issuer}</p>
-                          <p className="text-sm sm:text-xs text-ink-muted font-mono">{cert.date}</p>
+                          <p className="text-base lg:text-xs text-ink-secondary mb-1">{cert.issuer}</p>
+                          <p className="text-sm lg:text-xs text-ink-muted font-mono">{cert.date}</p>
                           {cert.verificationUrl && (
                             <a
                               href={cert.verificationUrl}
@@ -594,8 +573,8 @@ export function ResumePage() {
 
           {/* Soft Skills & Languages */}
           <SlideUp>
-            <ResponsiveContainer className="mb-6 sm:mb-8">
-              <div className="grid sm:grid-cols-2 gap-6">
+            <ResponsiveContainer className="mb-12 lg:mb-8">
+              <div className="grid sm:grid-cols-2 gap-9 lg:gap-6">
                 {/* Soft Skills */}
                 <div>
                   <div className="flex items-center gap-2 mb-4">
@@ -604,16 +583,7 @@ export function ResumePage() {
                       Soft Skills
                     </h2>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    {softSkills.map((skill) => (
-                      <span
-                        key={skill.name}
-                        className="px-3 py-1.5 rounded-full bg-surface-sunken border border-border text-sm font-medium text-ink-secondary"
-                      >
-                        {skill.name}
-                      </span>
-                    ))}
-                  </div>
+                  <ResumeKeywords items={softSkills.map((skill) => skill.name)} variant="soft" />
                 </div>
 
                 {/* Languages */}
@@ -630,7 +600,7 @@ export function ResumePage() {
                         key={lang.name}
                         className="flex justify-between items-center"
                       >
-                        <span className="text-sm text-ink-secondary">{lang.name}</span>
+                        <span className="text-base lg:text-sm text-ink-secondary">{lang.name}</span>
                         <span className="text-sm lg:text-xs font-mono text-ink-muted">
                           {lang.proficiency}
                         </span>

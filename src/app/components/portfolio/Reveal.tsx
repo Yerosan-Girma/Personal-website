@@ -53,7 +53,7 @@ export function useOnceVisible<T extends HTMLElement = HTMLDivElement>({
         pending.delete(entry.target);
         observer?.unobserve(entry.target);
       }
-    }, { rootMargin: "0px 0px 24px" });
+    }, { rootMargin: "0px" });
 
     pending.set(node, () => setSeen(true));
     observer.observe(node);

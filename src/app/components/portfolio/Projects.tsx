@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { AnimatePresence } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
+import { ResponsiveContainer } from "./ResponsiveContainer";
 import { ProjectCard } from "./ProjectCard";
 import { Magnetic } from "./Magnetic";
 import { featuredProjects, moreProjects } from "../../data/projects";
@@ -17,8 +18,7 @@ export function Projects() {
 
   return (
     <section id="projects" className="relative">
-      <div className="w-full mx-auto px-1.5 sm:px-4 lg:px-6 relative z-10">
-        <div className="section-frame">
+      <ResponsiveContainer>
           <SectionHeader
             index="03"
             eyebrow="Selected Work"
@@ -29,8 +29,7 @@ export function Projects() {
             lead="Full-stack applications with live sites and open source — from a real estate marketplace to a real-time collaboration platform."
           />
 
-          {/* Flagship featured showcase rows — exact order preserved */}
-          <div className="space-y-5 sm:space-y-8">
+          <div className="space-y-12 lg:space-y-8">
             {featuredProjects.map((p, i) => (
               <ProjectCard
                 key={p.id}
@@ -43,9 +42,8 @@ export function Projects() {
             ))}
           </div>
 
-          {/* More Work Grid — all 4 remaining full-stack builds showcased directly */}
-          <div className="mt-10 sm:mt-16 pt-8 sm:pt-12 border-t border-border">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 sm:mb-8 text-left">
+          <div className="mt-12 sm:mt-16 pt-10 sm:pt-12 border-t border-border">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-7 sm:mb-8 text-left">
               <div>
                 <div className="flex items-center gap-2.5 mb-2">
                   <span aria-hidden="true" className="block w-5 h-[1.5px] bg-accent-violet" />
@@ -53,22 +51,22 @@ export function Projects() {
                     More Work · {moreProjects.length} Projects
                   </p>
                 </div>
-                <h3 className="type-sub text-foreground text-balance">
+                <h3 className="type-sub text-foreground text-balance max-lg:text-2xl!">
                   Apps, platforms &amp;{" "}
                   <span className="font-bold text-accent-violet">
                     collaboration systems
                   </span>
                 </h3>
-                <p className="text-base lg:text-[15px] text-ink-secondary leading-[1.68] mt-2 lg:mt-1.5 max-w-[56ch]">
+                <p className="text-[clamp(1rem,4.4vw,1.0625rem)] lg:text-[15px] text-ink-secondary leading-[1.65] lg:leading-[1.68] mt-3 lg:mt-1.5 max-w-[56ch]">
                   Additional full-stack applications covering multi-vendor commerce, real-time
                   seminars, digital savings groups, and team collaboration.
                 </p>
               </div>
 
-              <Magnetic strength={0.22} className="w-full sm:w-auto shrink-0">
+              <Magnetic strength={0.22} className="shrink-0">
                 <Link
                   to="/projects"
-                  className="inline-flex items-center justify-center gap-2 min-h-11 lg:min-h-10 px-5 rounded-full border border-border-strong bg-surface-sunken/80 hover:border-primary/60 hover:text-primary text-foreground font-mono text-sm lg:text-xs font-bold transition duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.96] shrink-0 group w-full sm:w-auto"
+                  className="inline-flex items-center justify-center gap-2 min-h-11 lg:min-h-10 lg:px-5 lg:rounded-full lg:border border-border-strong lg:bg-surface-sunken/80 hover:border-primary/60 hover:text-primary text-accent-violet lg:text-foreground font-mono text-base lg:text-xs font-bold transition duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.96] shrink-0 group"
                 >
                   <span>Dedicated Archive</span>
                   <ArrowRight
@@ -80,7 +78,7 @@ export function Projects() {
               </Magnetic>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-12 lg:gap-y-6">
               {moreProjects.map((p, i) => (
                 <ProjectCard
                   key={p.id}
@@ -93,8 +91,7 @@ export function Projects() {
               ))}
             </div>
           </div>
-        </div>
-      </div>
+      </ResponsiveContainer>
 
       <AnimatePresence>
         {selected && (

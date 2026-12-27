@@ -154,17 +154,17 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-0 pt-2.5 sm:pt-3 inset-x-2 sm:inset-x-4 lg:inset-x-6 z-50 pointer-events-none">
+      <header className="fixed top-0 lg:pt-3 inset-x-0 lg:inset-x-6 z-50 pointer-events-none">
         <div
           aria-hidden="true"
-          className="fixed top-0 inset-x-0 h-14 bg-gradient-to-b from-background/95 via-background/70 to-transparent -z-10 pointer-events-none"
+          className="hidden lg:block fixed top-0 inset-x-0 h-14 bg-gradient-to-b from-background/95 via-background/70 to-transparent -z-10 pointer-events-none"
         />
-        <div className="w-full mx-auto pointer-events-auto">
+        <div className={`w-full mx-auto pointer-events-auto max-lg:border-b transition-colors duration-200 ${scrolled || menuOpen ? "max-lg:bg-background max-lg:border-border" : "max-lg:border-transparent"}`}>
           <div
-            className={`h-14 sm:h-[60px] px-3 sm:px-5 lg:px-6 rounded-[18px] border transition-shadow duration-200 flex items-center justify-between gap-2 sm:gap-3 lg:backdrop-blur-xl ${
+            className={`mobile-container h-[67px] lg:h-[60px] lg:px-6 lg:rounded-[18px] lg:border transition-shadow duration-200 flex items-center justify-between gap-1 sm:gap-3 lg:backdrop-blur-xl ${
               scrolled || menuOpen
-                ? "bg-surface border-border-strong shadow-[var(--lift-3),var(--edge-light)]"
-                : "bg-surface/96 border-border shadow-[var(--lift-2),var(--edge-light)]"
+                ? "lg:bg-surface lg:border-border-strong lg:shadow-[var(--lift-3),var(--edge-light)]"
+                : "lg:bg-surface/96 lg:border-border lg:shadow-[var(--lift-2),var(--edge-light)]"
             }`}
           >
             {/* Brand Mark */}
@@ -172,12 +172,12 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
               type="button"
               onClick={() => scrollTo("home")}
               aria-label="YG. Yerosan Girma — back to top"
-              className="inline-flex items-center gap-2 sm:gap-2.5 min-w-0 min-h-[44px] lg:min-h-0 px-1 py-1 rounded-xl cursor-pointer group lg:shrink-0"
+              className="inline-flex items-center gap-2 sm:gap-2.5 min-w-0 min-h-[44px] lg:min-h-0 lg:px-1 py-1 rounded-xl cursor-pointer group lg:shrink-0"
             >
-              <span className="w-8 h-8 shrink-0 rounded-lg bg-surface-raised border border-border-strong flex items-center justify-center font-mono text-xs font-bold text-foreground tracking-tight group-hover:border-primary group-hover:-rotate-3 group-hover:scale-105 transition-all duration-200">
+              <span className="w-8 h-8 shrink-0 rounded-lg lg:bg-surface-raised lg:border border-border-strong flex items-center justify-center font-mono text-xl lg:text-xs font-bold text-foreground tracking-tight group-hover:border-primary group-hover:-rotate-3 group-hover:scale-105 transition-all duration-200">
                 YG<span className="text-primary">.</span>
               </span>
-              <span className="font-display text-[15px] sm:text-[17px] font-bold text-foreground tracking-tight text-left leading-tight">
+              <span className="lg:font-display text-[clamp(0.9375rem,4.6vw,1.125rem)] lg:text-[17px] font-bold text-foreground tracking-tight text-left leading-tight">
                 Yerosan Girma
               </span>
             </button>
@@ -258,34 +258,34 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             </div>
 
             {/* Mobile Controls */}
-            <div className="flex lg:hidden items-center gap-1.5 shrink-0">
+            <div className="flex lg:hidden items-center -mr-2.5 shrink-0">
               {showTop && !menuOpen && (
                 <button
                   type="button"
                   onClick={scrollToTopSmooth}
                   aria-label="Back to top"
-                  className="w-11 h-11 rounded-full bg-[#c2410c] text-white border border-white/20 flex items-center justify-center transition-transform duration-150 cursor-pointer active:scale-95"
+                  className="w-11 h-11 rounded-full text-primary flex items-center justify-center transition-transform duration-150 cursor-pointer active:scale-95"
                 >
                   <ArrowUp size={18} strokeWidth={2.5} aria-hidden="true" />
                 </button>
               )}
-              <ThemeToggle className="!rounded-full !w-11 !h-11" />
+              <ThemeToggle className="!border-0 !bg-transparent !rounded-full !w-11 !h-11 [&>svg]:size-5" />
               <button
                 ref={toggleBtnRef}
                 type="button"
                 onClick={() => setMenuOpen((prev) => !prev)}
-                className="w-11 h-11 rounded-full border border-border bg-surface-raised/80 flex items-center justify-center text-foreground hover:border-border-strong transition duration-150 cursor-pointer active:scale-95"
+                className="w-11 h-11 rounded-full flex items-center justify-center text-foreground transition duration-150 cursor-pointer active:scale-95"
                 aria-label="Toggle navigation menu"
                 aria-expanded={menuOpen}
                 aria-controls={menuOpen ? "mobile-menu" : undefined}
               >
-                {menuOpen ? <X size={18} /> : <Menu size={18} />}
+                {menuOpen ? <X size={24} /> : <Menu size={24} />}
               </button>
             </div>
           </div>
         </div>
 
-        {/* Detached Mobile Navigation Sheet */}
+        {/* The menu extends the same surface as the mobile header. */}
         <AnimatePresence>
           {menuOpen && (
             <m.div
@@ -295,12 +295,12 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: reducedMotion ? 0 : -6, pointerEvents: "none" }}
               transition={{ duration: reducedMotion ? 0 : 0.18, ease: EASE_SMOOTH }}
-              className="lg:hidden pointer-events-auto mt-2.5 mx-auto max-w-md rounded-[18px] border border-border-strong bg-surface shadow-[var(--lift-3),var(--edge-light)] p-3 sm:p-4 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain"
+              className="lg:hidden pointer-events-auto border-b border-border bg-background max-h-[calc(100dvh-68px)] overflow-y-auto overscroll-contain"
               role="dialog"
               aria-modal="true"
               aria-label="Navigation menu"
             >
-              <div ref={sheetRef} className="flex flex-col gap-3">
+              <div ref={sheetRef} className="mobile-container flex flex-col gap-4 pt-2 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
                 <nav aria-label="Primary" className="flex flex-col gap-1">
                   {mobileLinks.map((link, idx) => (
                     <button
@@ -308,10 +308,10 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                       type="button"
                       onClick={() => scrollTo(link.id, link.isRoute)}
                       aria-current={active === link.id ? "true" : undefined}
-                      className={`text-left min-h-12 px-3.5 rounded-xl flex items-center justify-between text-base font-display font-bold tracking-tight transition duration-150 cursor-pointer active:scale-[0.98] ${
+                      className={`text-left min-h-12 flex items-center justify-between text-lg font-display font-bold tracking-tight transition duration-150 cursor-pointer active:scale-[0.98] ${
                         active === link.id
-                          ? "bg-surface-raised text-primary border border-border"
-                          : "text-foreground hover:bg-surface-raised/50 hover:text-primary"
+                          ? "text-primary"
+                          : "text-foreground hover:text-primary"
                       }`}
                     >
                       <span>{link.label}</span>

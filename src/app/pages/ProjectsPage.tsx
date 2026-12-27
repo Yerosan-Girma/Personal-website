@@ -76,13 +76,13 @@ export function ProjectsPage() {
           onOpenCommand={() => setCommandOpen(true)}
         />
 
-        <main id="main-content" className="flex-1 pt-22 sm:pt-28 pb-8 sm:pb-10">
-          <section className="py-3 sm:py-6 relative">
-            <div className="w-full mx-auto px-1.5 sm:px-4 lg:px-6 relative z-10">
-              <div className="px-1 sm:px-0">
+        <main id="main-content" className="flex-1 pt-20 lg:pt-28 pb-8 sm:pb-10">
+          <section className="py-2 lg:py-6 relative">
+            <div className="mobile-container w-full mx-auto px-1.5 sm:px-4 lg:px-6 relative z-10">
+              <div>
                 <Link
                   to="/#projects"
-                  className="inline-flex items-center gap-2 min-h-11 lg:min-h-10 px-4 rounded-full border border-border-strong bg-surface shadow-[var(--lift-1),var(--edge-light)] text-sm font-mono font-semibold text-foreground hover:border-primary/60 hover:text-primary active:scale-[0.96] transition duration-200 mb-4 sm:mb-6 group"
+                  className="inline-flex items-center gap-2 min-h-11 lg:min-h-10 lg:px-4 lg:rounded-full lg:border border-border-strong lg:bg-surface lg:shadow-[var(--lift-1),var(--edge-light)] text-sm font-mono font-semibold text-ink-secondary lg:text-foreground hover:border-primary/60 hover:text-primary active:scale-[0.96] transition duration-200 mb-5 sm:mb-6 group"
                 >
                   <ArrowLeft
                     size={14}
@@ -105,7 +105,7 @@ export function ProjectsPage() {
                   immediate
                 />
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-12 lg:gap-y-6">
                   {moreProjects.map((project, index) => (
                     <ProjectCard
                       key={project.id}

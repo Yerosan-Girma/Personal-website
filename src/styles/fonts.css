@@ -132,8 +132,13 @@ pre {
 
   .archive-heading,
   .type-page {
-    font-size: clamp(1.75rem, 7.5vw, 2.25rem);
-    line-height: 1.18;
+    font-size: clamp(1.875rem, 8.8vw, 2.625rem);
+    line-height: 1.13;
+  }
+
+  .mobile-container .type-section {
+    font-size: clamp(1.75rem, 8.2vw, 2.375rem);
+    line-height: 1.15;
   }
 
   .type-section {
@@ -141,8 +146,12 @@ pre {
     line-height: 1.18;
   }
 
-  .type-body {
-    line-height: 1.6;
+  .type-body { line-height: 1.6; }
+
+  .mobile-container .type-body {
+    font-size: clamp(1rem, 4.4vw, 1.125rem);
+    font-weight: 400;
+    line-height: 1.62;
   }
 
   .type-micro {

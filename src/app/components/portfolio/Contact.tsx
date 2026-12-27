@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { toast } from "./Toast";
 import { SectionHeader } from "./SectionHeader";
+import { ResponsiveContainer } from "./ResponsiveContainer";
 import { SlideUp } from "./Reveal";
 import { Magnetic } from "./Magnetic";
 
@@ -106,13 +107,13 @@ const contactChannels = [
 ];
 
 const inputBase =
-  "block w-full min-w-0 px-3.5 py-3 min-h-[48px] sm:min-h-[52px] scroll-mt-28 scroll-mb-24 rounded-xl bg-input-background border text-foreground font-medium text-base lg:text-[15px] outline-none transition-colors duration-200 placeholder:text-ink-muted";
+  "block w-full min-w-0 px-4 lg:px-3.5 py-3 min-h-[52px] scroll-mt-28 scroll-mb-24 rounded-xl bg-input-background border text-foreground lg:font-medium text-base lg:text-[15px] outline-none transition-colors duration-200 placeholder:text-ink-muted";
 
-const inputNormal = `${inputBase} border-border focus:border-primary focus:ring-2 focus:ring-primary/20`;
+const inputNormal = `${inputBase} border-border-strong lg:border-border focus:border-primary focus:ring-2 focus:ring-primary/20`;
 const inputError = `${inputBase} border-destructive focus:border-destructive focus:ring-2 focus:ring-destructive/20`;
 
 const labelClass =
-  "block font-sans text-sm font-semibold text-foreground mb-2";
+  "block font-sans text-[15px] lg:text-sm font-semibold text-foreground mb-2";
 
 const fieldErrorClass =
   "mt-1.5 flex items-start gap-1.5 text-sm font-medium text-destructive [&>svg]:mt-1 [&>svg]:shrink-0";
@@ -331,8 +332,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative">
-      <div className="w-full mx-auto px-1.5 sm:px-4 lg:px-6 relative z-10">
-        <div className="section-frame">
+      <ResponsiveContainer>
           <SectionHeader
             index="05"
             eyebrow="Get In Touch"
@@ -344,17 +344,17 @@ export function Contact() {
           />
 
           {/* 2-Column Editorial Grid: Validated Form + Structured Contact Aside */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start text-left">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start text-left">
             {/* Left: Contact Form */}
             <SlideUp className="min-w-0 lg:col-span-7">
-              <div className="rounded-[20px] sm:rounded-[22px] border border-border-strong border-l-4 border-l-primary bg-surface p-4 sm:p-7 shadow-[var(--lift-2),var(--edge-light)]">
+              <div className="lg:rounded-[22px] lg:border border-border-strong lg:border-l-4 border-l-primary lg:bg-surface lg:p-7 lg:shadow-[var(--lift-2),var(--edge-light)]">
               <form
                 onSubmit={handleSubmit}
-                className="space-y-4"
+                className="space-y-5 lg:space-y-4"
                 aria-busy={status === "loading"}
                 noValidate
               >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-4">
                   <div>
                     <label htmlFor="contact-name" className={labelClass}>
                       Name *
@@ -561,7 +561,7 @@ export function Contact() {
             <SlideUp delay={50} className="min-w-0 lg:col-span-5">
               <aside
                 data-tilt
-                className="card-base @container border-l-4 border-l-primary p-4 sm:p-7 space-y-5 sm:space-y-6"
+                className="card-base mobile-plain @container lg:p-7 space-y-5 sm:space-y-6"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -639,8 +639,7 @@ export function Contact() {
               </aside>
             </SlideUp>
           </div>
-        </div>
-      </div>
+      </ResponsiveContainer>
     </section>
   );
 }

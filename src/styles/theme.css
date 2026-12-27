@@ -348,23 +348,66 @@
     text-shadow: none;
   }
 
-  .hero-lead {
-    text-wrap: balance;
-  }
-
   #home .type-display {
-    font-size: clamp(2rem, 11vw, 2.75rem);
-    line-height: 1.1;
+    font-size: clamp(2.875rem, 14vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.036em;
   }
 
   #home .portrait-monolith {
-    border-radius: clamp(1rem, 4vw, 1.5rem);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--background), 0 0 0 4px var(--border-strong);
+  }
+
+  #home .hero-portrait-stage::before,
+  #home .portrait-monolith::after,
+  #home .beam { display: none; }
+
+  #home .hero-lead {
+    font-family: var(--font-sans);
+    font-weight: 440;
+    letter-spacing: normal;
+    text-wrap: balance;
+    line-height: 1.48;
+  }
+
+  .hero-intro strong { font-weight: inherit; }
+  .hero-details dt {
+    text-transform: none;
+    font-weight: 400;
+    letter-spacing: normal;
+    font-size: 0.9375rem;
+  }
+  .hero-details dd {
+    font: 500 1rem/1.5 var(--font-sans);
+    margin: 0;
+  }
+}
+
+/* Short phone screens need the primary actions closer to the introduction. */
+@media (width < 40rem) and (height < 45rem) {
+  #home { padding-top: 5rem; }
+  #home .hero-portrait-stage { width: 3.75rem; }
+  #home .type-display { font-size: clamp(2rem, 11vw, 3.75rem); }
+  #home .type-display span { display: inline; }
+  .hero-greeting, .hero-identity, .hero-identity p, .hero-summary { margin-top: 0.625rem; }
+  .hero-intro { margin-bottom: 1rem; }
+  #home .hero-lead { margin-bottom: 0.5rem; line-height: 1.4; }
+}
+
+@media (width < 40rem) {
+  .hero-details > div {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 0.5rem;
   }
 }
 
 /* Animate on entry only. Without CSS or the observer the resting layout is visible. */
 @keyframes page-up {
-  from { translate: 0 8px; }
+  from { translate: 0 var(--enter-y, 8px); }
 }
 @keyframes card-up {
   from { translate: 0 var(--rise, 12px); opacity: 0.84; }
@@ -396,6 +439,21 @@
   .reveal-group > :first-child { --order: 0; }
   .reveal-group > :nth-child(2) { --order: 1; }
   .reveal-group > :nth-child(3) { --order: 2; }
+
+  @media (width < 64rem) {
+    .page-enter > #home { animation: none; }
+    .hero-identity, .hero-copy, .hero-actions {
+      --enter-y: 12px;
+      animation: page-up 350ms var(--ease-smooth) backwards;
+    }
+    .hero-copy { animation-delay: 45ms; }
+    .hero-actions { animation-delay: 90ms; }
+    .reveal-in { animation-duration: 400ms; --rise: 14px; }
+    .reveal-fade { --rise: 0px; }
+    .reveal-group > .reveal-in {
+      animation-delay: min(100ms, calc(var(--order, 2) * var(--stagger)));
+    }
+  }
 }
 
 /* Nav animated active / hover underline */
@@ -473,6 +531,20 @@
     will-change: auto;
     background: color-mix(in srgb, var(--primary) 35%, transparent);
     opacity: 0.55;
+  }
+}
+
+@media (width < 64rem) {
+  .hero__orb--one, .hero__orb--two {
+    width: min(125vw, 42rem);
+    height: min(125vw, 42rem);
+    left: 50%;
+    translate: -50% 0;
+  }
+  .hero__orb--one { top: 0; opacity: 0.64; }
+  .hero__orb--two { bottom: 22%; opacity: 0.26; }
+  .marquee-track {
+    mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
   }
 }
 
@@ -619,6 +691,34 @@
 #experience,
 #contact {
   padding-block: clamp(1rem, 1.8vw, 1.5rem);
+}
+
+@media screen and (width < 64rem) {
+  /* One reading column. Only Skills retains the original inset panel. */
+  .mobile-container {
+    width: 100%;
+    max-width: 48rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.125rem, 6vw, 1.5rem);
+  }
+
+  .mobile-container > .section-frame,
+  .card-base.mobile-plain,
+  #projects .section-frame,
+  #contact .section-frame {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+  }
+
+  #about, #projects, #experience, #contact {
+    padding-block: clamp(2.75rem, 9vw, 4rem);
+  }
+  #projects, #contact { background-color: var(--surface-sunken); }
+  #skills { padding-block: 0 2.75rem; }
 }
 
 /* Hero subtle 3D perspective floor grid inspired by reference aesthetic */
