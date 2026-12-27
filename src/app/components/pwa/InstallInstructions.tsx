@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
-import { Download, Share, PlusSquare, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Download, Share, PlusSquare, X, Link as LinkIcon, Check } from "lucide-react";
 import { usePWAInstall } from "../../hooks/usePWAInstall";
 
 export const apple = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -8,6 +8,8 @@ export const apple = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
 export function InstallInstructions({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const { state, install } = usePWAInstall();
+  const [copied, setCopied] = useState(false);
+
   useEffect(() => {
     if (state === "hidden") onClose();
   }, [state, onClose]);
@@ -17,6 +19,25 @@ export function InstallInstructions({ onClose }: { onClose: () => void }) {
     return () => el.close();
   }, []);
 
+  async function handleShare() {
+    const url = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "Yerosan Girma Portfolio",
+          text: "Check out my portfolio - a Full-Stack Developer showcase",
+          url,
+        });
+      } catch {
+        // User cancelled or share failed
+      }
+    } else {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  }
+
   return (
     <dialog ref={dialog} onClose={onClose} aria-labelledby="install-heading"
       className="m-auto w-[calc(100%-2rem)] max-w-md max-h-[85dvh] overflow-y-auto overscroll-contain rounded-3xl border border-border-strong bg-surface text-foreground p-5 sm:p-7 backdrop:bg-black/65 motion-safe:transition-opacity motion-safe:starting:opacity-0">
@@ -25,26 +46,90 @@ export function InstallInstructions({ onClose }: { onClose: () => void }) {
         <button type="button" aria-label="Close installation instructions" onClick={() => dialog.current?.close()}
           className="grid size-11 place-items-center cursor-pointer rounded-full hover:bg-surface-raised"><X size={20} /></button>
       </div>
-      <h2 id="install-heading" className="text-2xl font-bold mt-2">Install My Portfolio</h2>
-      <p className="text-ink-secondary mt-3">Keep my portfolio on your home screen for quick access.</p>
-      {state === "ready" || state === "busy" ? (
-        <button type="button" className="btn-primary w-full mt-5" disabled={state === "busy"}
-          onClick={() => void install(() => {})}>Install App</button>
-      ) : apple ? (
-        <ol className="list-decimal pl-6 marker:text-primary mt-5 space-y-3">
-          <li>Open this website in Safari.</li>
-          <li>Tap the <Share className="inline text-primary" size={18} aria-hidden="true" /> Share icon.</li>
-          <li>Select <PlusSquare className="inline text-primary" size={18} aria-hidden="true" /> Add to Home Screen.</li>
-          <li>Enable Open as Web App if available.</li>
-          <li>Tap Add.</li>
+
+      <div className="flex items-center gap-4 mt-4">
+        <img src="/icons/icon-192x192.png" alt="" className="size-16 rounded-2xl border border-border" />
+        <div>
+          <h2 id="install-heading" className="text-xl font-bold">Yerosan Girma Portfolio</h2>
+          <p className="text-sm text-ink-secondary mt-1">Full-Stack Developer</p>
+        </div>
+      </div>
+
+      <p className="text-ink-secondary mt-4">Install this portfolio app for offline access and quick launch from your home screen.</p>
+
+      <div className="flex gap-3 mt-5">
+        {state === "ready" || state === "busy" ? (
+          <button type="button" className="btn-primary flex-1 py-3" disabled={state === "busy"}
+            onClick={() => void install(() => {})}>
+            <Download size={16} className="inline mr-2" aria-hidden="true" />
+            Install App
+          </button>
+        ) : apple ? (
+          <button type="button" className="btn-primary flex-1 py-3" onClick={() => {
+            alert("To install: Open in Safari → Tap Share → Add to Home Screen");
+          }}>
+            <Download size={16} className="inline mr-2" aria-hidden="true" />
+            View Instructions
+          </button>
+        ) : (
+          <button type="button" className="btn-primary flex-1 py-3" onClick={() => {
+            alert("Installation will be offered by your browser. Look for the install icon in the address bar or browser menu.");
+          }}>
+            <Download size={16} className="inline mr-2" aria-hidden="true" />
+            View Instructions
+          </button>
+        )}
+        <button type="button" className="btn-secondary flex-1 py-3" onClick={handleShare}>
+          {copied ? (
+            <>
+              <Check size={16} className="inline mr-2" aria-hidden="true" />
+              Copied!
+            </>
+          ) : (
+            <>
+              <Share size={16} className="inline mr-2" aria-hidden="true" />
+              Share
+            </>
+          )}
+        </button>
+      </div>
+
+      {apple ? (
+        <ol className="list-decimal pl-6 marker:text-primary mt-6 space-y-2 text-sm text-ink-secondary">
+          <li>Open this website in Safari</li>
+          <li>Tap the <Share className="inline text-primary" size={14} aria-hidden="true" /> Share icon</li>
+          <li>Select <PlusSquare className="inline text-primary" size={14} aria-hidden="true" /> Add to Home Screen</li>
+          <li>Tap Add to install</li>
         </ol>
       ) : !window.isSecureContext ? (
-        <p className="mt-5">Open the HTTPS version of this site to install it. On the development computer you can also use localhost.</p>
-      ) : /Chrome\//.test(navigator.userAgent) && !/Edg|Android/.test(navigator.userAgent) ? (
-        <p className="mt-5">Chrome hasn’t offered installation yet. Use a regular window and look for the install icon in the address bar. You can also open <strong>⋮ → Cast, save, and share → Install page as app</strong>.</p>
+        <p className="mt-6 text-sm text-ink-secondary">Open the HTTPS version of this site to install it.</p>
       ) : (
-        <p className="mt-5">Open your browser menu and choose <strong>Install app</strong>, <strong>Add to Home screen</strong> or <strong>Add to Dock</strong>. If these options are missing, open this site in Chrome or Edge.</p>
+        <p className="mt-6 text-sm text-ink-secondary">Your browser will offer installation automatically. Look for the install icon in the address bar or browser menu.</p>
       )}
+
+      <div className="mt-6 pt-4 border-t border-border">
+        <p className="text-xs text-ink-muted">Share this app with others:</p>
+        <div className="flex items-center gap-2 mt-2 p-2 bg-surface-sunken rounded-lg">
+          <LinkIcon size={14} className="text-ink-muted shrink-0" />
+          <input
+            type="text"
+            readOnly
+            value={window.location.href}
+            className="flex-1 bg-transparent text-xs text-ink-secondary outline-none"
+          />
+          <button
+            type="button"
+            onClick={() => {
+              navigator.clipboard.writeText(window.location.href);
+              setCopied(true);
+              setTimeout(() => setCopied(false), 2000);
+            }}
+            className="text-xs text-primary hover:underline cursor-pointer"
+          >
+            {copied ? "Copied!" : "Copy"}
+          </button>
+        </div>
+      </div>
     </dialog>
   );
 }
