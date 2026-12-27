@@ -16,14 +16,6 @@ let prompting = false;
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach(listener => listener());
 
-// Check if already installed on load
-function checkInstalled() {
-  if (standalone.matches || ("standalone" in navigator && navigator.standalone)) {
-    installed = true;
-  }
-}
-checkInstalled();
-
 // Capture once, before React or a lazy route mounts. The event is single-use.
 window.addEventListener("beforeinstallprompt", event => {
   event.preventDefault();
@@ -47,7 +39,7 @@ function subscribe(listener: () => void) {
 }
 
 function snapshot() {
-  if (installed || standalone.matches || ("standalone" in navigator && navigator.standalone)) return "hidden";
+  if (installed) return "hidden";
   return prompting ? "busy" : pending ? "ready" : "manual";
 }
 

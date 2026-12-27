@@ -13,7 +13,7 @@ export function InstallBanner() {
   const [help, setHelp] = useState(false);
 
   useEffect(() => {
-    if (state === "busy" || state === "hidden") {
+    if (state === "busy") {
       setVisible(false);
       return;
     }
@@ -25,18 +25,15 @@ export function InstallBanner() {
     return () => window.clearTimeout(timer);
   }, [state]);
 
-  // Show install modal immediately if URL has ?install=true (only if not already installed)
+  // Show install modal immediately if URL has ?install=true
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get("install") === "true" && state !== "hidden") {
+    if (urlParams.get("install") === "true") {
       setHelp(true);
       // Clean URL without reloading
       window.history.replaceState({}, "", window.location.pathname);
     }
-  }, [state]);
-
-  // If already installed, don't show anything
-  if (state === "hidden") return null;
+  }, []);
 
   function dismiss() {
     setVisible(false);
