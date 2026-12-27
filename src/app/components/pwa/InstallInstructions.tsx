@@ -9,10 +9,7 @@ export function InstallInstructions({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const { state, install } = usePWAInstall();
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (state === "hidden") onClose();
-  }, [state, onClose]);
+  const isInstalled = state === "hidden";
   useEffect(() => {
     const el = dialog.current!;
     el.showModal();
@@ -56,58 +53,85 @@ export function InstallInstructions({ onClose }: { onClose: () => void }) {
         </div>
       </div>
 
-      <p className="text-ink-secondary mt-4">Install this portfolio app for offline access and quick launch from your home screen.</p>
-
-      <div className="flex gap-3 mt-5">
-        {state === "ready" || state === "busy" ? (
-          <button type="button" className="btn-primary flex-1 py-3" disabled={state === "busy"}
-            onClick={() => void install(() => {})}>
-            <Download size={16} className="inline mr-2" aria-hidden="true" />
-            Install App
-          </button>
-        ) : apple ? (
-          <button type="button" className="btn-primary flex-1 py-3" onClick={() => {
-            // Try to trigger install prompt
-            void install(() => {});
-          }}>
-            <Download size={16} className="inline mr-2" aria-hidden="true" />
-            Install
-          </button>
-        ) : (
-          <button type="button" className="btn-primary flex-1 py-3" onClick={() => {
-            // Try to trigger install prompt
-            void install(() => {});
-          }}>
-            <Download size={16} className="inline mr-2" aria-hidden="true" />
-            Install
-          </button>
-        )}
-        <button type="button" className="btn-secondary flex-1 py-3" onClick={handleShare}>
-          {copied ? (
-            <>
+      {isInstalled ? (
+        <>
+          <p className="text-ink-secondary mt-4">This app is already installed on your device. You can launch it from your home screen or app drawer.</p>
+          <div className="flex gap-3 mt-5">
+            <button type="button" className="btn-primary flex-1 py-3" onClick={onClose}>
               <Check size={16} className="inline mr-2" aria-hidden="true" />
-              Copied!
-            </>
-          ) : (
-            <>
-              <Share size={16} className="inline mr-2" aria-hidden="true" />
-              Share
-            </>
-          )}
-        </button>
-      </div>
-
-      {apple ? (
-        <ol className="list-decimal pl-6 marker:text-primary mt-6 space-y-2 text-sm text-ink-secondary">
-          <li>Open this website in Safari</li>
-          <li>Tap the <Share className="inline text-primary" size={14} aria-hidden="true" /> Share icon</li>
-          <li>Select <PlusSquare className="inline text-primary" size={14} aria-hidden="true" /> Add to Home Screen</li>
-          <li>Tap Add to install</li>
-        </ol>
-      ) : !window.isSecureContext ? (
-        <p className="mt-6 text-sm text-ink-secondary">Open the HTTPS version of this site to install it.</p>
+              Got it
+            </button>
+            <button type="button" className="btn-secondary flex-1 py-3" onClick={handleShare}>
+              {copied ? (
+                <>
+                  <Check size={16} className="inline mr-2" aria-hidden="true" />
+                  Copied!
+                </>
+              ) : (
+                <>
+                  <Share size={16} className="inline mr-2" aria-hidden="true" />
+                  Share
+                </>
+              )}
+            </button>
+          </div>
+        </>
       ) : (
-        <p className="mt-6 text-sm text-ink-secondary">Your browser will offer installation automatically. Look for the install icon in the address bar or browser menu.</p>
+        <>
+          <p className="text-ink-secondary mt-4">Install this portfolio app for offline access and quick launch from your home screen.</p>
+
+          <div className="flex gap-3 mt-5">
+            {state === "ready" || state === "busy" ? (
+              <button type="button" className="btn-primary flex-1 py-3" disabled={state === "busy"}
+                onClick={() => void install(() => {})}>
+                <Download size={16} className="inline mr-2" aria-hidden="true" />
+                Install App
+              </button>
+            ) : apple ? (
+              <button type="button" className="btn-primary flex-1 py-3" onClick={() => {
+                // Try to trigger install prompt
+                void install(() => {});
+              }}>
+                <Download size={16} className="inline mr-2" aria-hidden="true" />
+                Install
+              </button>
+            ) : (
+              <button type="button" className="btn-primary flex-1 py-3" onClick={() => {
+                // Try to trigger install prompt
+                void install(() => {});
+              }}>
+                <Download size={16} className="inline mr-2" aria-hidden="true" />
+                Install
+              </button>
+            )}
+            <button type="button" className="btn-secondary flex-1 py-3" onClick={handleShare}>
+              {copied ? (
+                <>
+                  <Check size={16} className="inline mr-2" aria-hidden="true" />
+                  Copied!
+                </>
+              ) : (
+                <>
+                  <Share size={16} className="inline mr-2" aria-hidden="true" />
+                  Share
+                </>
+              )}
+            </button>
+          </div>
+
+          {apple ? (
+            <ol className="list-decimal pl-6 marker:text-primary mt-6 space-y-2 text-sm text-ink-secondary">
+              <li>Open this website in Safari</li>
+              <li>Tap the <Share className="inline text-primary" size={14} aria-hidden="true" /> Share icon</li>
+              <li>Select <PlusSquare className="inline text-primary" size={14} aria-hidden="true" /> Add to Home Screen</li>
+              <li>Tap Add to install</li>
+            </ol>
+          ) : !window.isSecureContext ? (
+            <p className="mt-6 text-sm text-ink-secondary">Open the HTTPS version of this site to install it.</p>
+          ) : (
+            <p className="mt-6 text-sm text-ink-secondary">Your browser will offer installation automatically. Look for the install icon in the address bar or browser menu.</p>
+          )}
+        </>
       )}
 
       <div className="mt-6 pt-4 border-t border-border">

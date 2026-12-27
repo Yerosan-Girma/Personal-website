@@ -25,15 +25,18 @@ export function InstallBanner() {
     return () => window.clearTimeout(timer);
   }, [state]);
 
-  // Show install modal immediately if URL has ?install=true
+  // Show install modal immediately if URL has ?install=true (only if not already installed)
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get("install") === "true") {
+    if (urlParams.get("install") === "true" && state !== "hidden") {
       setHelp(true);
       // Clean URL without reloading
       window.history.replaceState({}, "", window.location.pathname);
     }
-  }, []);
+  }, [state]);
+
+  // If already installed, don't show anything
+  if (state === "hidden") return null;
 
   function dismiss() {
     setVisible(false);
@@ -41,7 +44,7 @@ export function InstallBanner() {
   }
 
   if (help) return <InstallInstructions onClose={() => setHelp(false)} />;
-  if (!visible || !online || modal || state === "hidden" || state === "busy") return null;
+  if (!visible || !online || modal || state === "busy") return null;
   return (
     <aside aria-label="Install portfolio" className="install-banner fixed z-30 bottom-4 right-4 sm:bottom-6 sm:right-6 flex items-center gap-2 rounded-full border border-primary/30 bg-surface/95 backdrop-blur-sm px-3 py-2 shadow-lg print:hidden">
       <img src="/icons/icon-192x192.png" alt="" className="size-7 rounded-lg" />
