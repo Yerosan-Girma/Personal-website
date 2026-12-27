@@ -341,6 +341,11 @@
   text-shadow: 0 0 36px color-mix(in srgb, var(--primary) 24%, transparent);
 }
 
+.hero-intro strong {
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
 @media (width < 64rem) {
   .hero-name-outline {
     color: var(--primary);
@@ -349,29 +354,19 @@
   }
 
   #home .type-display {
-    font-size: clamp(2.875rem, 14vw, 4.25rem);
-    line-height: 1.02;
+    font-size: clamp(2rem, 11.3vw, 3.75rem);
+    line-height: 1.08;
     letter-spacing: -0.036em;
   }
 
   #home .portrait-monolith {
-    border-radius: 50%;
-    box-shadow: 0 0 0 3px var(--background), 0 0 0 4px var(--border-strong);
+    border-radius: clamp(1rem, 4vw, 1.5rem);
   }
 
-  #home .hero-portrait-stage::before,
-  #home .portrait-monolith::after,
   #home .beam { display: none; }
 
-  #home .hero-lead {
-    font-family: var(--font-sans);
-    font-weight: 440;
-    letter-spacing: normal;
-    text-wrap: balance;
-    line-height: 1.48;
-  }
-
-  .hero-intro strong { font-weight: inherit; }
+  #home .hero-lead, .hero-intro, .hero-intro > span { text-wrap: balance; }
+  .hero-intro strong { font-weight: 520; }
   .hero-details dt {
     text-transform: none;
     font-weight: 400;
@@ -387,12 +382,11 @@
 /* Short phone screens need the primary actions closer to the introduction. */
 @media (width < 40rem) and (height < 45rem) {
   #home { padding-top: 5rem; }
-  #home .hero-portrait-stage { width: 3.75rem; }
-  #home .type-display { font-size: clamp(2rem, 11vw, 3.75rem); }
-  #home .type-display span { display: inline; }
-  .hero-greeting, .hero-identity, .hero-identity p, .hero-summary { margin-top: 0.625rem; }
-  .hero-intro { margin-bottom: 1rem; }
-  #home .hero-lead { margin-bottom: 0.5rem; line-height: 1.4; }
+  .hero-greeting { margin-bottom: 0.75rem; }
+  .hero-identity p { margin-top: 0.5rem; }
+  .hero-summary { margin-top: 1.25rem; }
+  .hero-intro { margin-bottom: 1.125rem; }
+  #home .hero-lead { margin-bottom: 0.625rem; }
 }
 
 @media (width < 40rem) {

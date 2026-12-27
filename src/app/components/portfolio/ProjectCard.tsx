@@ -229,7 +229,7 @@ export function ProjectCard({
               {project.subtitle}
             </p>
 
-            <p className="text-[clamp(1rem,4.4vw,1.0625rem)] lg:text-[15.5px] text-ink-secondary leading-[1.65] lg:leading-[1.68] mb-4 sm:mb-5">
+            <p className="mobile-prose lg:text-[15.5px] text-ink-secondary lg:leading-[1.68] mb-4 sm:mb-5">
               {project.description}
             </p>
 
@@ -268,7 +268,7 @@ export function ProjectCard({
         </CardHeading>
         <p className="font-mono text-[15px] lg:text-sm text-ink-secondary mt-1 mb-3">{project.subtitle}</p>
 
-        <p className="text-[clamp(1rem,4.4vw,1.0625rem)] lg:text-[15px] text-ink-secondary leading-[1.66] mb-4">
+        <p className="mobile-prose lg:text-[15px] text-ink-secondary lg:leading-[1.66] mb-4">
           {project.description}
         </p>
 

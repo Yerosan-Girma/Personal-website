@@ -218,23 +218,23 @@ export function ProjectModal({
               <p className="text-sm font-medium text-ink-secondary mt-1">{project.subtitle}</p>
             </div>
 
-            <p className="text-base text-ink-secondary leading-relaxed">
+            <p className="mobile-prose lg:text-base text-ink-secondary lg:leading-relaxed">
               {project.description}
             </p>
 
-            <div className="grid sm:grid-cols-2 gap-3.5">
+            <div className="grid sm:grid-cols-2 gap-5 lg:gap-3.5">
               {[
                 { label: "Problem", text: project.problem },
                 { label: "Solution", text: project.solution },
               ].map(({ label, text }) => (
                 <div
                   key={label}
-                  className="p-4 rounded-xl bg-surface-sunken border border-border"
+                  className="lg:p-4 lg:rounded-xl lg:bg-surface-sunken lg:border border-border"
                 >
                   <p className="font-mono text-sm lg:text-xs font-bold uppercase tracking-[0.1em] lg:tracking-[0.16em] text-accent-warm mb-1.5">
                     {label}
                   </p>
-                  <p className="text-base lg:text-sm text-ink-secondary leading-relaxed">{text}</p>
+                  <p className="mobile-prose lg:text-sm text-ink-secondary lg:leading-relaxed">{text}</p>
                 </div>
               ))}
             </div>
@@ -247,7 +247,7 @@ export function ProjectModal({
                 {project.features.map((f, i) => (
                   <li
                     key={i}
-                    className="flex items-start gap-2.5 text-[15px] lg:text-sm text-ink-secondary p-3 rounded-xl bg-surface-sunken border border-border-subtle"
+                    className="flex items-start gap-2.5 text-base lg:text-sm text-ink-secondary lg:p-3 lg:rounded-xl lg:bg-surface-sunken lg:border border-border-subtle"
                   >
                     <CheckCircle2
                       size={15}
@@ -264,7 +264,7 @@ export function ProjectModal({
               <p className="font-mono text-sm lg:text-xs font-bold uppercase tracking-[0.1em] lg:tracking-[0.16em] text-ink-muted mb-2">
                 Architecture
               </p>
-              <p className="text-[15px] lg:text-sm text-ink-secondary leading-relaxed p-3.5 rounded-xl bg-surface-sunken border border-border font-mono">
+              <p className="mobile-prose lg:text-sm text-ink-secondary lg:leading-relaxed lg:p-3.5 lg:rounded-xl lg:bg-surface-sunken lg:border border-border font-mono">
                 {project.architectureNotes}
               </p>
             </div>

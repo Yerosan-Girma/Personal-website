@@ -380,7 +380,7 @@ export function ResumePage() {
           <div id="resume-summary" className={resumeSection}>
             <ResponsiveContainer>
               <ResumeHeading summary>Professional Summary</ResumeHeading>
-              <p className="text-[17px] lg:text-base text-ink-secondary leading-relaxed max-w-[65ch] lg:max-w-4xl">
+              <p className="mobile-prose lg:text-base text-ink-secondary lg:leading-relaxed max-w-[65ch] lg:max-w-4xl">
                 {summary}
               </p>
             </ResponsiveContainer>

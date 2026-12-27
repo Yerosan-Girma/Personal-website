@@ -57,7 +57,7 @@ export function Projects() {
                     collaboration systems
                   </span>
                 </h3>
-                <p className="text-[clamp(1rem,4.4vw,1.0625rem)] lg:text-[15px] text-ink-secondary leading-[1.65] lg:leading-[1.68] mt-3 lg:mt-1.5 max-w-[56ch]">
+                <p className="mobile-prose lg:text-[15px] text-ink-secondary lg:leading-[1.68] mt-3 lg:mt-1.5 max-w-[56ch]">
                   Additional full-stack applications covering multi-vendor commerce, real-time
                   seminars, digital savings groups, and team collaboration.
                 </p>

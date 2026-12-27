@@ -45,7 +45,7 @@ export function Hero() {
     <>
       <section
         id="home"
-        className="relative flex flex-col justify-start lg:justify-center pt-[clamp(5.75rem,12svh,7.5rem)] pb-10 sm:pb-16 lg:pt-28 lg:pb-20 lg:min-h-[100svh] overflow-hidden"
+        className="relative flex flex-col justify-start lg:justify-center pt-[clamp(5.5rem,11.5svh,7.5rem)] pb-10 sm:pb-16 lg:pt-28 lg:pb-20 lg:min-h-[100svh] overflow-hidden"
       >
         {/* Architectural 3D perspective floor grid + ambient orbs + pointer radial spotlight */}
         <ParallaxSection
@@ -64,14 +64,15 @@ export function Hero() {
         <div aria-hidden="true" className="hero__spot" />
 
         <div className="mobile-container w-full mx-auto lg:px-10 xl:px-14 relative z-10">
-          <div className="flex flex-col-reverse items-center lg:grid lg:grid-cols-12 lg:gap-12">
-            <div className="w-full lg:flex lg:col-span-7 min-w-0 lg:flex-col lg:items-start text-center lg:text-left">
-              <div className="hero-greeting flex justify-center items-center gap-2 mt-5 lg:mt-0 lg:mb-5">
-                <span className="font-mono text-[15px] lg:text-xs font-medium lg:font-bold lg:tracking-[0.16em] lg:uppercase text-foreground">
+          <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_32%] items-center gap-x-3 sm:gap-x-6 lg:grid-cols-12 lg:gap-12">
+            <div className="contents lg:flex lg:col-span-7 min-w-0 lg:flex-col lg:items-start text-left">
+              <div className="hero-greeting col-span-2 flex flex-wrap items-center gap-2.5 mb-5 lg:gap-2">
+                <span className="font-mono text-sm lg:text-xs font-bold tracking-[0.12em] lg:tracking-[0.16em] uppercase text-foreground">
                   Hello
                 </span>
                 <span aria-hidden="true" className="text-ink-muted">—</span>
-                <span className="lg:hidden font-mono text-[15px] text-ink-secondary">
+                <span className="inline-flex items-center gap-2 lg:hidden text-sm sm:text-base font-medium text-ink-secondary">
+                  <span aria-hidden="true" className="size-2 rounded-full bg-accent-emerald" />
                   Open to opportunities
                 </span>
                 <span className="hidden lg:inline font-mono text-xs font-bold tracking-[0.16em] uppercase text-primary">
@@ -79,43 +80,42 @@ export function Hero() {
                 </span>
               </div>
 
-              <div className="hero-identity mt-5 lg:mt-0">
+              <div className="hero-identity min-w-0">
                 <h1 aria-label="Yerosan Girma" className="type-display text-foreground lg:mb-5">
-                  <span className="block sm:inline lg:block lg:pb-0.5">Yerosan</span>{" "}
-                  <span className="hero-name-outline block sm:inline lg:block lg:pb-1.5">Girma</span>
+                  <span className="block lg:pb-0.5">Yerosan</span>
+                  <span className="hero-name-outline block lg:pb-1.5">Girma</span>
                 </h1>
-                <p className="lg:hidden mt-4 text-[clamp(1.3125rem,5.8vw,1.625rem)] font-semibold tracking-tight leading-tight">
+                <p className="lg:hidden mt-3 text-[clamp(1.125rem,5.35vw,1.625rem)] text-primary font-bold tracking-[-0.015em] leading-tight">
                   Full-Stack Developer{" "}
-                  <span className="block sm:inline mt-1 text-base sm:text-lg text-ink-secondary font-normal tracking-normal">
-                    <span aria-hidden="true" className="hidden sm:inline">· </span>Software Engineering
+                  <span className="block mt-1 text-[clamp(0.875rem,3.95vw,1.125rem)] text-ink-secondary font-medium tracking-normal leading-snug">
+                    Software Engineering
                   </span>
                 </p>
               </div>
 
-              <div className="hero-summary mt-5 lg:mt-0 min-w-0 w-full">
+              <div className="hero-summary col-span-2 mt-7 sm:mt-9 lg:mt-0 min-w-0 w-full">
                 <div className="hero-copy">
-                  <p className="hero-lead text-lg sm:text-xl lg:text-[26px] font-display font-bold text-foreground tracking-tight lg:leading-[1.28] mb-3 max-lg:mx-auto max-w-[36ch]">
-                    I build full-stack web products engineered for{" "}
-                    <span className="lg:text-ink-secondary lg:font-semibold">speed, clarity, and <span className="whitespace-nowrap">real-world use.</span></span>
+                  <p className="hero-lead text-[clamp(1.125rem,5.35vw,1.5rem)] lg:text-[26px] font-display font-bold text-foreground tracking-tight leading-[1.36] lg:leading-[1.28] mb-3 max-w-[36ch]">
+                    I build web apps that{" "}
+                    <span className="text-ink-secondary font-semibold">are fast and easy to use.</span>
                   </p>
-                  <p className="hero-intro type-body text-ink-secondary mb-7 max-lg:mx-auto max-w-[58ch]">
-                    4th-year Software Engineering student at{" "}
-                    <strong className="lg:font-bold lg:text-foreground">Haramaya University</strong>{" "}
-                    shipping{" "}
-                    <strong className="lg:font-bold lg:text-foreground whitespace-nowrap">Kiray Bet</strong>,{" "}
-                    <strong className="lg:font-bold lg:text-foreground">TeamFlow</strong>,{" "}
-                    <strong className="lg:font-bold lg:text-foreground">Digital Equb</strong>, and{" "}
-                    <strong className="lg:font-bold lg:text-foreground">WabiSeminar Live</strong>.
+                  <p className="hero-intro type-body text-ink-secondary mb-6 lg:mb-7 max-w-[58ch]">
+                    I’m a fourth-year Software Engineering student at{" "}
+                    <strong>Haramaya&nbsp;University</strong>.{" "}
+                    <span className="max-lg:block">
+                      I’ve shipped <strong>Kiray&nbsp;Bet</strong>, <strong>TeamFlow</strong>,{" "}
+                      <strong>Digital&nbsp;Equb</strong>, and <strong>WabiSeminar&nbsp;Live</strong>.
+                    </span>
                   </p>
                 </div>
 
                 {/* Primary & Secondary CTAs */}
-                <div className="hero-actions grid grid-cols-[1.35fr_1fr] sm:flex sm:flex-wrap items-center justify-center lg:justify-start gap-3 mb-4 lg:mb-7 w-full sm:w-auto">
-                  <Magnetic strength={0.26} className="w-full sm:w-auto">
+                <div className="hero-actions grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 mb-6 lg:mb-7 w-full sm:w-auto">
+                  <Magnetic strength={0.26} className="col-span-2 w-full sm:w-auto">
                     <button
                       type="button"
                       onClick={() => scrollToSection("projects")}
-                      className="btn-primary relative overflow-hidden w-full sm:w-auto group max-sm:px-2 max-lg:h-[52px] max-lg:text-base max-[360px]:text-sm"
+                      className="btn-primary relative overflow-hidden w-full sm:w-auto group max-lg:h-[52px] max-lg:text-base"
                     >
                       <BeamBorder
                         colorFrom="#fff0e8"
@@ -140,7 +140,7 @@ export function Hero() {
                     magneticStrength={0.2}
                     wrapperClassName="w-full sm:w-auto"
                     onClick={() => navigate("/resume")}
-                    className="w-full sm:w-auto !px-2 sm:!px-6 text-sm max-lg:h-[52px] max-lg:text-[15px] max-lg:bg-transparent max-lg:shadow-none whitespace-nowrap"
+                    className="w-full sm:w-auto px-2 sm:px-6 max-lg:h-12 text-sm max-lg:bg-transparent max-lg:shadow-none"
                   >
                     <FileText size={14} aria-hidden="true" />
                     <span>View CV</span>
@@ -149,11 +149,11 @@ export function Hero() {
                   <AnimatedButton
                     variant="secondary"
                     magneticStrength={0.2}
-                    wrapperClassName="col-span-2 justify-center"
+                    wrapperClassName="w-full sm:w-auto"
                     onClick={handleDownloadPDF}
                     disabled={isGeneratingPDF}
                     aria-busy={isGeneratingPDF}
-                    className="max-lg:border-0 max-lg:shadow-none max-lg:bg-transparent max-lg:px-0 max-lg:text-ink-secondary text-sm"
+                    className="w-full sm:w-auto px-2 sm:px-6 max-lg:h-12 text-sm max-lg:bg-transparent max-lg:shadow-none"
                   >
                     <Download size={14} aria-hidden="true" />
                     <span>{isGeneratingPDF ? "Generating..." : "Download CV"}</span>
@@ -167,7 +167,7 @@ export function Hero() {
                 )}
 
                 {/* 1px Top-Bordered Factual Metadata Strip */}
-                <dl className="hero-details max-w-2xl max-lg:mx-auto grid sm:flex sm:flex-wrap sm:items-start sm:justify-center lg:justify-start sm:gap-x-8 gap-y-3 sm:gap-y-4 pt-5 border-t border-border w-full mb-5 sm:mb-6">
+                <dl className="hero-details max-w-2xl grid sm:flex sm:flex-wrap sm:items-start sm:gap-x-8 gap-y-3 sm:gap-y-4 pt-5 border-t border-border w-full mb-5 sm:mb-6">
                   <div>
                     <dt className="font-mono text-sm sm:text-xs font-bold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-ink-muted">
                       Projects
@@ -195,7 +195,7 @@ export function Hero() {
                 </dl>
 
                 {/* Circular Social Controls */}
-                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                <div className="flex flex-wrap items-center gap-2.5">
                   {socials.map((s) => (
                     <Magnetic key={s.label} strength={0.28}>
                       <a
@@ -213,12 +213,12 @@ export function Hero() {
               </div>
             </div>
 
-            {/* The same portrait leads the mobile introduction and fills the desktop column. */}
-            <div className="lg:col-span-5 min-w-0 relative">
-              <div className="hero-portrait-stage w-[clamp(5rem,24vw,7rem)] lg:w-full mx-auto flex items-stretch justify-center lg:justify-end">
+            {/* Keep the portrait alongside the name without narrowing the introduction. */}
+            <div className="col-start-2 row-start-2 lg:row-auto lg:col-span-5 min-w-0 relative">
+              <div className="hero-portrait-stage w-full max-w-56 lg:max-w-none mx-auto flex items-stretch justify-center lg:justify-end">
                 <div
                   data-tilt
-                  className="portrait-monolith relative z-10 w-full aspect-square lg:aspect-auto lg:h-[calc(100svh-8.5rem)] lg:min-h-[520px] lg:max-h-[820px] border border-border-strong"
+                  className="portrait-monolith relative z-10 w-full aspect-[4/5] sm:aspect-square lg:aspect-auto lg:h-[calc(100svh-8.5rem)] lg:min-h-[520px] lg:max-h-[820px] border border-border-strong"
                 >
                   <BeamBorder
                     colorFrom="var(--primary)"
@@ -234,7 +234,7 @@ export function Hero() {
                       <OptimizedPicture
                         src={heroImg}
                         alt="Yerosan Girma"
-                        sizes="(max-width: 1023px) 112px, 40vw"
+                        sizes="(max-width: 1023px) 32vw, 40vw"
                         loading="eager"
                         fetchPriority="high"
                         decoding="sync"
@@ -244,7 +244,6 @@ export function Hero() {
                   </ParallaxMedia>
                 </div>
               </div>
-              <span aria-hidden="true" className="lg:hidden absolute right-[6%] bottom-[4%] w-[16%] aspect-square ring-[3px] ring-background bg-accent-emerald rounded-full" />
             </div>
           </div>
         </div>

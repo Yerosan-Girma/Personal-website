@@ -166,7 +166,7 @@ function TimelineRow({
               </span>
             </h3>
 
-            <p className="text-[17px] lg:text-[15.5px] text-ink-secondary leading-relaxed lg:leading-[1.68] mt-3 lg:mt-2.5 max-w-[65ch]">
+            <p className="mobile-prose lg:text-[15.5px] text-ink-secondary lg:leading-[1.68] mt-3 lg:mt-2.5 max-w-[65ch]">
               {item.desc}
             </p>
 

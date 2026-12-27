@@ -126,7 +126,7 @@ export function About() {
             >
               {bioParagraphs.map((paragraph, idx) => (
                 <StaggerItem key={idx}>
-                  <p className="font-sans text-[clamp(1rem,4.3vw,1.125rem)] lg:text-[17.5px] lg:font-medium text-ink-secondary leading-[1.7] lg:leading-[1.78] max-lg:[&_strong]:font-medium">
+                  <p className="mobile-prose lg:text-[17.5px] lg:font-medium text-ink-secondary lg:leading-[1.78]">
                     {paragraph}
                   </p>
                 </StaggerItem>
@@ -234,7 +234,7 @@ export function About() {
                         <h4 className="font-display text-[19px] sm:text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
                           {p.title}
                         </h4>
-                        <p className="text-base lg:text-[15.5px] text-ink-secondary leading-[1.68]">{p.desc}</p>
+                        <p className="mobile-prose lg:text-[15.5px] text-ink-secondary lg:leading-[1.68]">{p.desc}</p>
                       </div>
 
                       <div className="flex flex-wrap gap-x-3 gap-y-1 lg:gap-1.5 mt-3 lg:mt-5 lg:pt-4 lg:border-t border-border-subtle">
