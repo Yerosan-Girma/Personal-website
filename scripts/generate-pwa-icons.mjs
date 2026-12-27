@@ -1,28 +1,46 @@
-// Run `node scripts/generate-pwa-icons.mjs` after changing the YG mark.
+// Run `node scripts/generate-pwa-icons.mjs` to generate PWA icons from profile photo.
 import { mkdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
-const svg = await readFile(new URL("../public/favicon.svg", import.meta.url));
+const profilePhoto = await readFile(new URL("../src/app/components/image/yeroimage1.jpg", import.meta.url));
 const icons = new URL("../public/icons/", import.meta.url);
 const background = "#050505";
 await mkdir(icons, { recursive: true });
 
-async function render(filename, size, { opaque = false, inset = 0 } = {}) {
-  const mark = sharp(svg, { density: 1152 }).resize(size - inset * 2);
-  if (opaque) mark.flatten({ background });
-  if (inset) mark.extend({ top: inset, right: inset, bottom: inset, left: inset, background });
-  await mark.png({ compressionLevel: 9 }).toFile(fileURLToPath(new URL(filename, icons)));
+async function renderIcon(filename, size, { maskable = false } = {}) {
+  const baseSize = maskable ? size : size;
+  let icon = sharp(profilePhoto)
+    .resize(baseSize, baseSize, {
+      fit: "cover",
+      position: "center",
+    });
+
+  if (maskable) {
+    // For maskable icons, add padding and ensure full fill
+    const padding = Math.ceil(size * 0.1);
+    icon = icon
+      .extend({
+        top: padding,
+        right: padding,
+        bottom: padding,
+        left: padding,
+        background,
+      })
+      .resize(size, size);
+  }
+
+  await icon.png({ compressionLevel: 9 }).toFile(fileURLToPath(new URL(filename, icons)));
 }
 
+// Generate standard icons
 for (const size of [192, 512]) {
-  await render(`icon-${size}x${size}.png`, size);
-  // Keep all three parts of the mark within the central 80% diameter safe circle.
-  await render(`maskable-icon-${size}x${size}.png`, size, {
-    opaque: true,
-    inset: Math.ceil(size * 0.1),
-  });
+  await renderIcon(`icon-${size}x${size}.png`, size, { maskable: false });
+  await renderIcon(`maskable-icon-${size}x${size}.png`, size, { maskable: true });
 }
 
-await render("apple-touch-icon.png", 180, { opaque: true });
-await render("favicon-32x32.png", 32);
+// Generate Apple touch icon and favicon
+await renderIcon("apple-touch-icon.png", 180, { maskable: false });
+await renderIcon("favicon-32x32.png", 32, { maskable: false });
+
+console.log("PWA icons generated from profile photo successfully.");
