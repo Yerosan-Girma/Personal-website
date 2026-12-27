@@ -25,6 +25,16 @@ export function InstallBanner() {
     return () => window.clearTimeout(timer);
   }, [state]);
 
+  // Show install modal immediately if URL has ?install=true
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("install") === "true") {
+      setHelp(true);
+      // Clean URL without reloading
+      window.history.replaceState({}, "", window.location.pathname);
+    }
+  }, []);
+
   function dismiss() {
     setVisible(false);
     try { sessionStorage.setItem("install-dismissed", "1"); } catch { /* Optional. */ }

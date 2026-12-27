@@ -20,19 +20,20 @@ export function InstallInstructions({ onClose }: { onClose: () => void }) {
   }, []);
 
   async function handleShare() {
-    const url = window.location.href;
+    const baseUrl = window.location.origin + window.location.pathname;
+    const installUrl = baseUrl + "?install=true";
     if (navigator.share) {
       try {
         await navigator.share({
-          title: "Yerosan Girma Portfolio",
-          text: "Check out my portfolio - a Full-Stack Developer showcase",
-          url,
+          title: "Install Yerosan Girma Portfolio",
+          text: "Install this portfolio app for offline access",
+          url: installUrl,
         });
       } catch {
         // User cancelled or share failed
       }
     } else {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(installUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
@@ -66,17 +67,19 @@ export function InstallInstructions({ onClose }: { onClose: () => void }) {
           </button>
         ) : apple ? (
           <button type="button" className="btn-primary flex-1 py-3" onClick={() => {
-            alert("To install: Open in Safari → Tap Share → Add to Home Screen");
+            // Try to trigger install prompt
+            void install(() => {});
           }}>
             <Download size={16} className="inline mr-2" aria-hidden="true" />
-            View Instructions
+            Install
           </button>
         ) : (
           <button type="button" className="btn-primary flex-1 py-3" onClick={() => {
-            alert("Installation will be offered by your browser. Look for the install icon in the address bar or browser menu.");
+            // Try to trigger install prompt
+            void install(() => {});
           }}>
             <Download size={16} className="inline mr-2" aria-hidden="true" />
-            View Instructions
+            Install
           </button>
         )}
         <button type="button" className="btn-secondary flex-1 py-3" onClick={handleShare}>
@@ -114,13 +117,14 @@ export function InstallInstructions({ onClose }: { onClose: () => void }) {
           <input
             type="text"
             readOnly
-            value={window.location.href}
+            value={window.location.origin + window.location.pathname + "?install=true"}
             className="flex-1 bg-transparent text-xs text-ink-secondary outline-none"
           />
           <button
             type="button"
             onClick={() => {
-              navigator.clipboard.writeText(window.location.href);
+              const installUrl = window.location.origin + window.location.pathname + "?install=true";
+              navigator.clipboard.writeText(installUrl);
               setCopied(true);
               setTimeout(() => setCopied(false), 2000);
             }}
