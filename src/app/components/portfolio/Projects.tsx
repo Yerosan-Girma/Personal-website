@@ -29,7 +29,7 @@ export function Projects() {
             lead="Full-stack applications with live sites and open source — from a real estate marketplace to a real-time collaboration platform."
           />
 
-          <div className="space-y-12 lg:space-y-8">
+          <div className="editorial-project-list">
             {featuredProjects.map((p, i) => (
               <ProjectCard
                 key={p.id}

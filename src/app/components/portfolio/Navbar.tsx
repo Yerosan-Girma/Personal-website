@@ -15,6 +15,7 @@ interface NavbarProps {
 }
 
 const navLinks = [
+  { label: "Home", id: "home" },
   { label: "About", id: "about" },
   { label: "Skills", id: "skills" },
   { label: "Projects", id: "projects" },
@@ -22,7 +23,7 @@ const navLinks = [
   { label: "Resume", id: "resume", isRoute: true },
   { label: "Contact", id: "contact" },
 ];
-const mobileLinks = [{ label: "Home", id: "home", isRoute: false }, ...navLinks];
+const mobileLinks = navLinks;
 const sectionIds = mobileLinks.filter((link) => !link.isRoute).map((link) => link.id);
 
 export function Navbar({ onOpenCommand }: NavbarProps) {
@@ -192,7 +193,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
             {/* Center Editorial Links with Sliding Active Indicator */}
             <nav
-              className="hidden lg:flex items-center gap-3 xl:gap-5 2xl:gap-7"
+              className="hidden lg:flex items-center gap-2.5 xl:gap-4 2xl:gap-5"
               aria-label="Primary"
             >
               {navLinks.map((link) => {
@@ -311,22 +312,20 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             >
               <div ref={sheetRef} className="mobile-container flex flex-col gap-4 pt-2 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
                 <nav aria-label="Primary" className="flex flex-col gap-1">
-                  {mobileLinks.map((link, idx) => (
+                  {mobileLinks.map((link) => (
                     <button
                       key={link.id}
                       type="button"
                       onClick={() => scrollTo(link.id, link.isRoute)}
                       aria-current={active === link.id ? "true" : undefined}
-                      className={`text-left min-h-12 flex items-center justify-between text-lg font-display font-bold tracking-tight transition duration-150 cursor-pointer active:scale-[0.98] ${
+                      className={`mobile-nav-link text-left min-h-12 flex items-center justify-between text-lg font-display font-bold tracking-tight transition duration-150 cursor-pointer ${
                         active === link.id
                           ? "text-primary"
                           : "text-foreground hover:text-primary"
                       }`}
                     >
                       <span>{link.label}</span>
-                      <span className="font-mono text-sm text-ink-muted tabular-nums">
-                        0{idx}
-                      </span>
+                      <ArrowUp size={16} className="rotate-90 text-ink-muted" aria-hidden="true" />
                     </button>
                   ))}
                 </nav>

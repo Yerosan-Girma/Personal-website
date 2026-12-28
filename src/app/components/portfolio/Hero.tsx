@@ -3,7 +3,6 @@ import { useNavigate } from "react-router";
 import { Github, Linkedin, Mail, ArrowRight, FileText, Download } from "lucide-react";
 import heroImg from "../image/yeroimage1.jpg";
 import { OptimizedPicture } from "./OptimizedPicture";
-import { ParallaxMedia } from "./ParallaxMedia";
 import { ParallaxSection } from "./ParallaxSection";
 import { ImageReveal } from "./ImageReveal";
 import { FadeIn } from "./Reveal";
@@ -38,7 +37,7 @@ export function Hero() {
     <>
       <section
         id="home"
-        className="relative flex flex-col justify-start lg:justify-center pt-[clamp(5.5rem,11.5svh,7.5rem)] pb-10 sm:pb-16 lg:pt-28 lg:pb-20 lg:min-h-[100svh] overflow-hidden"
+        className="portfolio-hero relative flex flex-col justify-start lg:justify-center pt-[clamp(5.5rem,11.5svh,7.5rem)] pb-10 sm:pb-16 lg:pt-28 lg:pb-20 overflow-hidden"
       >
         {/* Architectural 3D perspective floor grid + ambient orbs + pointer radial spotlight */}
         <ParallaxSection
@@ -56,8 +55,8 @@ export function Hero() {
         <div className="hero__orb hero__orb--two" aria-hidden="true" />
         <div aria-hidden="true" className="hero__spot" />
 
-        <div className="mobile-container w-full mx-auto lg:px-10 xl:px-14 relative z-10">
-          <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_32%] items-center gap-x-3 sm:gap-x-6 lg:grid-cols-12 lg:gap-12">
+        <div className="hero-layout mobile-container w-full mx-auto lg:px-10 xl:px-14 relative z-10">
+          <div className="hero-grid grid min-w-0 grid-cols-[minmax(0,1fr)_32%] items-center gap-x-3 sm:gap-x-6 lg:grid-cols-12 lg:gap-12">
             <div className="contents lg:flex lg:col-span-7 min-w-0 lg:flex-col lg:items-start text-left">
               <div className="hero-greeting col-span-2 flex flex-wrap items-center gap-2.5 mb-5 lg:gap-2">
                 <span className="font-mono text-sm lg:text-xs font-bold tracking-[0.12em] lg:tracking-[0.16em] uppercase text-foreground">
@@ -200,33 +199,23 @@ export function Hero() {
 
             {/* Keep the portrait alongside the name without narrowing the introduction. */}
             <div className="col-start-2 row-start-2 lg:row-auto lg:col-span-5 min-w-0 relative">
-              <div className="hero-portrait-stage w-full max-w-56 lg:max-w-none mx-auto flex items-stretch justify-center lg:justify-end">
+              <div className="hero-portrait-stage w-full max-w-56 lg:max-w-[380px] xl:max-w-[410px] mx-auto flex items-stretch justify-center">
                 <div
-                  data-tilt
-                  className="portrait-monolith relative z-10 w-full aspect-[4/5] sm:aspect-square lg:aspect-auto lg:h-[calc(100svh-8.5rem)] lg:min-h-[520px] lg:max-h-[820px] border border-border-strong"
+                  className="portrait-monolith relative z-10 w-full aspect-[4/5] border border-border-strong"
                 >
-                  <BeamBorder
-                    colorFrom="var(--primary)"
-                    colorTo="#f07048"
-                    duration={7}
-                    thickness={2.5}
-                    arc={160}
-                    radius={24}
-                    className="z-[25]"
-                  />
-                  <ParallaxMedia className="absolute inset-0 lg:-inset-y-[18px]" distance={14}>
+                  <div className="absolute inset-0">
                     <ImageReveal immediate className="w-full h-full">
                       <OptimizedPicture
                         src={heroImg}
                         alt="Yerosan Girma"
-                        sizes="(max-width: 1023px) 32vw, 40vw"
+                        sizes="(max-width: 639px) 32vw, (max-width: 1023px) 224px, 410px"
                         loading="eager"
                         fetchPriority="high"
                         decoding="sync"
-                        className="w-full h-full object-cover object-[center_36%] lg:object-[center_16%] select-none brightness-[0.95] contrast-[1.04] saturate-[0.94]"
+                        className="w-full h-full object-cover object-[center_30%] select-none"
                       />
                     </ImageReveal>
-                  </ParallaxMedia>
+                  </div>
                 </div>
               </div>
             </div>

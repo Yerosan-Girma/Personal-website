@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { ParallaxSection } from "./ParallaxSection";
 import { TextReveal } from "./TextReveal";
 
 interface SectionHeaderProps {
@@ -47,20 +46,6 @@ export function SectionHeader({
 
   return (
     <div className={`relative mb-6 sm:mb-12 ${centered ? "text-center" : "text-left"}`}>
-      {!centered && index && (
-        <ParallaxSection
-          distance={24}
-          className="hidden sm:block absolute -top-3 right-0 pointer-events-none select-none"
-        >
-          <span
-            aria-hidden="true"
-            className="block font-display font-extrabold text-[5.5rem] lg:text-[7.5rem] leading-none tracking-[-0.05em] text-foreground/[0.085] tabular-nums"
-          >
-            {index}
-          </span>
-        </ParallaxSection>
-      )}
-
       {(eyebrow || index) && (
         <div className={`flex items-center gap-2.5 mb-2.5 sm:mb-3.5 ${centered ? "justify-center" : "pr-2 sm:pr-16"}`}>
           <span
@@ -87,7 +72,7 @@ export function SectionHeader({
           {titleAccent && <span className={`font-bold ${tone.text}`}> {titleAccent}</span>}
         </TextReveal>
         {(lead || action) && (
-          <div className={centered ? "mt-3.5 max-w-2xl mx-auto" : "lg:col-span-5 flex flex-col items-start lg:items-end lg:text-right gap-3"}>
+          <div className={centered ? "mt-3.5 max-w-2xl mx-auto" : "lg:col-span-5 flex flex-col items-start text-left gap-3"}>
             {lead && <p className="type-body text-ink-secondary max-w-[48ch]">{lead}</p>}
             {action}
           </div>

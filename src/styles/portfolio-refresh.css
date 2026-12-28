@@ -1,0 +1,163 @@
+/* Editorial portfolio refinement: original orange identity, calm motion, compact work previews. */
+@media screen {
+  #home .hero-layout {
+    max-width: 82rem;
+  }
+  #home .hero-name-outline {
+    color: var(--primary);
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+  }
+  #home .hero-copy p {
+    text-wrap: pretty;
+  }
+  #home .hero-lead {
+    max-width: 35ch;
+  }
+  #home .hero-portrait-stage::before {
+    inset: 12px -10px -12px 12px;
+    border-radius: 1.5rem;
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--primary) 22%, var(--surface)),
+      color-mix(in srgb, var(--accent-violet) 11%, var(--surface)));
+    box-shadow: none;
+  }
+  #home .portrait-monolith {
+    transform: none;
+    box-shadow: var(--lift-2);
+  }
+  #home .portrait-monolith::after {
+    background: linear-gradient(to bottom, transparent 70%, rgba(7, 10, 18, 0.22));
+  }
+  .editorial-project-list {
+    border-top: 1px solid var(--border-strong);
+  }
+  .editorial-project {
+    padding-block: clamp(1.5rem, 3vw, 2.5rem);
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .editorial-project .project-media {
+    box-shadow: var(--lift-1);
+  }
+  .editorial-project .project-feature-copy {
+    overflow-wrap: anywhere;
+  }
+  #projects .project-grid-card {
+    border-left-width: 1px;
+    box-shadow: none;
+  }
+  .mobile-nav-link {
+    padding-inline: 0.625rem;
+    border-radius: 0.625rem;
+  }
+  .mobile-nav-link[aria-current="true"] {
+    background: color-mix(in srgb, var(--primary) 11%, var(--surface));
+  }
+  /* Reduce the custom pointer footprint so links remain easy to read. */
+  .cursor-blob--lead { width: 15px; height: 15px; }
+  .cursor-blob--mid { width: 26px; height: 26px; }
+  .cursor-blob--tail { width: 40px; height: 40px; }
+  .cursor-blob--mid.is-active { opacity: .28; }
+  .cursor-blob--tail.is-active { opacity: .13; }
+
+  @media (min-width: 64rem) {
+    #home.portfolio-hero {
+      min-height: min(100svh, 51rem);
+    }
+    #home .type-display {
+      font-size: clamp(4.25rem, 6.6vw, 6.75rem);
+      line-height: .99;
+      font-weight: 800;
+      letter-spacing: -.045em;
+    }
+    #home .hero-portrait-stage {
+      margin-inline: auto;
+      width: 94%;
+    }
+    #home .hero__orb--one { opacity: .75; }
+    #home .hero__orb--two { opacity: .48; }
+    .editorial-project .project-preview-tabs button {
+      min-height: 2.25rem;
+    }
+    #projects .project-grid-card:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  @media (width < 64rem) {
+    #home .type-display {
+      line-height: 1.05;
+      font-weight: 800;
+      font-size: clamp(2rem, 10.15vw, 3.875rem);
+      letter-spacing: -.04em;
+    }
+    #home .hero-summary { margin-top: 1.75rem; }
+    #home .hero-copy p { text-wrap: pretty; }
+    #home .hero-intro {
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+    #home .hero-actions {
+      gap: .625rem;
+    }
+    #home .hero-details {
+      gap: .65rem 1rem;
+    }
+    .editorial-project .project-media {
+      box-shadow: none;
+    }
+    .project-preview-tabs button {
+      min-height: 44px;
+    }
+    #projects .project-grid-card {
+      border-left: 0;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 1.5rem;
+    }
+  }
+
+  @media (width < 25rem) {
+    #home .hero-grid {
+      grid-template-columns: minmax(0, 1fr) 29%;
+    }
+    #home .type-display {
+      font-size: clamp(1.95rem, 10vw, 2.5rem);
+    }
+    #home .hero-identity p {
+      font-size: 1.125rem;
+    }
+    #home .hero-identity p span {
+      font-size: .9rem;
+    }
+    #home .hero-details dd {
+      font-size: .9375rem;
+      text-align: end;
+    }
+    #home .hero-details dt { font-size: .875rem; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #home .hero-greeting,
+    #home .hero-identity,
+    #home .hero-copy,
+    #home .hero-actions,
+    #home .hero-portrait-stage {
+      animation: portfolio-hero-in .55s var(--ease-smooth) both;
+    }
+    #home .hero-identity { animation-delay: 50ms; }
+    #home .hero-copy { animation-delay: 100ms; }
+    #home .hero-actions { animation-delay: 150ms; }
+    #home .hero-portrait-stage { animation-delay: 110ms; }
+    @keyframes portfolio-hero-in {
+      from { translate: 0 12px; }
+      to { translate: 0 0; }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #home .hero-portrait-stage,
+    #home .hero-greeting,
+    #home .hero-identity,
+    #home .hero-copy,
+    #home .hero-actions { animation: none !important; }
+  }
+}
