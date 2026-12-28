@@ -33,13 +33,11 @@ export function ProjectCard({
   const displayIndex = num < 10 ? `0${num}` : `${num}`;
   const CardHeading = headingAs;
   const isContain = project.imageFit === "contain";
-  const isFlipped = variant === "featured" && index % 2 === 1;
   const revealDelay = (index % (variant === "featured" ? 3 : 2)) * 50;
   const tech = variant === "featured" ? project.tech : project.tech.slice(0, 6);
 
   const mediaFrame = (
     <div
-      {...(variant === "featured" ? { "data-tilt": "" } : {})}
       className="group/frame lg:rounded-2xl lg:border border-border lg:bg-surface-sunken lg:overflow-hidden lg:shadow-[var(--lift-1)] transition-all duration-300 lg:group-hover:border-primary/40 lg:group-hover:shadow-[var(--lift-2)]"
     >
       <div className="flex items-center justify-between gap-3 lg:gap-2 lg:px-3.5 pb-2.5 lg:py-2 lg:border-b border-border lg:bg-surface/90">
@@ -85,8 +83,8 @@ export function ProjectCard({
               alt={`${project.title} — ${labels[activeShot] ?? project.subtitle}`}
               sizes={
                 variant === "featured"
-                  ? "(max-width: 1023px) 100vw, 52vw"
-                  : "(max-width: 767px) 100vw, 44vw"
+                  ? "(max-width: 1023px) 100vw, 36vw"
+                  : "(max-width: 767px) 100vw, (max-width: 1279px) 44vw, 28vw"
               }
               loading={eager ? "eager" : "lazy"}
               className={`w-full h-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -203,14 +201,10 @@ export function ProjectCard({
 
   if (variant === "featured") {
     const rowContent = (
-      <article className="project-row group @container lg:rounded-[20px] lg:border border-border-strong lg:border-l-4 border-l-primary lg:bg-surface lg:shadow-[var(--lift-1),var(--edge-light)] lg:hover:bg-surface hover:border-primary/50 hover:border-l-primary motion-safe:lg:hover:-translate-y-1 lg:hover:shadow-[var(--lift-3),var(--edge-light)] lg:p-8 transition-all duration-300 text-left">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-10 items-center">
-          <div className={`min-w-0 lg:col-span-7 ${isFlipped ? "lg:order-2" : ""}`}>{mediaFrame}</div>
-
+      <article className="project-row group @container text-left py-7 sm:py-9 lg:py-10 transition-colors duration-300">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-12 items-center">
           <div
-            className={`@container lg:col-span-5 flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              isFlipped ? "lg:order-1" : ""
-            }`}
+            className="@container lg:col-span-7 min-w-0 flex flex-col"
           >
             <div className="flex items-center gap-3 mb-2.5 sm:mb-3">
               <span className="font-mono text-sm lg:text-xs font-bold text-primary tabular-nums">
@@ -222,7 +216,7 @@ export function ProjectCard({
               </span>
             </div>
 
-            <CardHeading className="text-[clamp(1.5rem,6.5vw,2rem)] lg:text-[40px] font-display font-bold tracking-[-0.025em] text-foreground leading-tight transition-all duration-300 lg:group-hover:text-primary motion-safe:lg:group-hover:translate-x-1">
+            <CardHeading className="text-[clamp(1.5rem,6.5vw,2rem)] lg:text-[clamp(2rem,3.3vw,2.5rem)] font-display font-bold tracking-[-0.025em] text-foreground leading-tight transition-all duration-300 lg:group-hover:text-primary">
               {project.title}
             </CardHeading>
             <p className="font-mono text-[15px] lg:text-sm font-medium text-ink-secondary mt-1.5 mb-3.5 sm:mb-4">
@@ -236,6 +230,7 @@ export function ProjectCard({
             {stack}
             {actions}
           </div>
+          <div className="min-w-0 lg:col-span-5">{mediaFrame}</div>
         </div>
       </article>
     );
@@ -248,7 +243,7 @@ export function ProjectCard({
   }
 
   const gridCard = (
-    <AnimatedCard className="group @container text-left flex flex-col h-full max-lg:bg-transparent max-lg:shadow-none max-lg:border-0 max-lg:rounded-none max-lg:transform-none lg:p-6">
+    <AnimatedCard className="group @container text-left flex flex-col h-full max-lg:bg-transparent max-lg:shadow-none max-lg:border-0 max-lg:rounded-none max-lg:transform-none lg:p-5" tilt={false}>
       {mediaFrame}
 
       <div className="pt-4 @sm:pt-5 flex-1 flex flex-col">
