@@ -1,10 +1,9 @@
+import { useEffect, useRef } from "react";
 import { downloadCV } from "../../utils/downloadCV";
 import { useNavigate } from "react-router";
 import { Github, Linkedin, Mail, ArrowRight, FileText, Download } from "lucide-react";
 import heroImg from "../image/yeroimage1.jpg";
 import { OptimizedPicture } from "./OptimizedPicture";
-import { ParallaxMedia } from "./ParallaxMedia";
-import { ParallaxSection } from "./ParallaxSection";
 import { ImageReveal } from "./ImageReveal";
 import { FadeIn } from "./Reveal";
 import { Magnetic } from "./Magnetic";
@@ -33,25 +32,36 @@ const marqueeItems = [
 
 export function Hero() {
   const navigate = useNavigate();
+  const heroRef = useRef<HTMLElement>(null);
+  const ribbonRef = useRef<HTMLDivElement>(null);
+
+  // Decorative loops only run while their own region is visible.
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const elements = [heroRef.current, ribbonRef.current].filter((el): el is HTMLElement => el !== null);
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        entry.target.classList.toggle("motion-in-view", entry.isIntersecting);
+      }
+    }, { threshold: 0 });
+    elements.forEach((el) => observer.observe(el));
+    return () => {
+      observer.disconnect();
+      elements.forEach((el) => el.classList.remove("motion-in-view"));
+    };
+  }, []);
 
   return (
     <>
       <section
         id="home"
+        ref={heroRef}
         className="relative flex flex-col justify-start lg:justify-center pt-[clamp(5.5rem,11.5svh,7.5rem)] pb-10 sm:pb-16 lg:pt-28 lg:pb-20 lg:min-h-[min(100svh,850px)] overflow-hidden"
       >
-        {/* Architectural 3D perspective floor grid + ambient orbs + pointer radial spotlight */}
-        <ParallaxSection
-          distance={16}
-          offset={["start start", "end start"]}
-          className="hidden lg:block pointer-events-none absolute inset-x-0 bottom-0 h-[60%]"
-          innerClassName="w-full h-full"
-        >
-          <div
-            aria-hidden="true"
-            className="hero-floor-grid w-full h-full opacity-75 dark:opacity-65"
-          />
-        </ParallaxSection>
+        {/* Static floor grid avoids competing scroll-linked background layers. */}
+        <div aria-hidden="true" className="hidden lg:block pointer-events-none absolute inset-x-0 bottom-0 h-[60%]">
+          <div className="hero-floor-grid w-full h-full opacity-75 dark:opacity-65" />
+        </div>
         <div className="hero__orb hero__orb--one" aria-hidden="true" />
         <div className="hero__orb hero__orb--two" aria-hidden="true" />
         <div aria-hidden="true" className="hero__spot" />
@@ -180,7 +190,7 @@ export function Hero() {
                 </dl>
 
                 {/* Circular Social Controls */}
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="hero-socials flex flex-wrap items-center gap-2.5">
                   {socials.map((s) => (
                     <Magnetic key={s.label} strength={0.28}>
                       <a
@@ -214,7 +224,7 @@ export function Hero() {
                     radius={24}
                     className="z-[25]"
                   />
-                  <ParallaxMedia className="absolute inset-0 lg:-inset-y-[8px]" distance={14}>
+                  <div className="absolute inset-0">
                     <ImageReveal immediate className="w-full h-full">
                       <OptimizedPicture
                         src={heroImg}
@@ -226,14 +236,14 @@ export function Hero() {
                         className="w-full h-full object-cover object-[center_36%] lg:object-[center_28%] select-none brightness-[0.95] contrast-[1.04] saturate-[0.94]"
                       />
                     </ImageReveal>
-                  </ParallaxMedia>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Reference-style desktop scroll indicator */}
+        {/* Desktop scroll indicator */}
         <FadeIn
           immediate
           delay={120}
@@ -250,6 +260,7 @@ export function Hero() {
       <FadeIn delay={60}>
         <div
           aria-hidden="true"
+          ref={ribbonRef}
           className="marquee-track border-y border-border bg-surface py-3 sm:py-4 overflow-hidden select-none"
         >
           <div className="animate-marquee flex items-center gap-8 sm:gap-10 w-max">

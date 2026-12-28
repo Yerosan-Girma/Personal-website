@@ -6,6 +6,7 @@ import { SectionHeader } from "./SectionHeader";
 import { ResponsiveContainer } from "./ResponsiveContainer";
 import { ProjectCard } from "./ProjectCard";
 import { Magnetic } from "./Magnetic";
+import { SlideUp } from "./Reveal";
 import { featuredProjects, moreProjects } from "../../data/projects";
 import type { ProjectSelection } from "./ProjectModal";
 
@@ -43,7 +44,7 @@ export function Projects() {
           </div>
 
           <div className="mt-12 sm:mt-16 pt-10 sm:pt-12 border-t border-border">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-7 sm:mb-8 text-left">
+            <SlideUp className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-7 sm:mb-8 text-left">
               <div>
                 <div className="flex items-center gap-2.5 mb-2">
                   <span aria-hidden="true" className="block w-5 h-[1.5px] bg-accent-violet" />
@@ -76,7 +77,7 @@ export function Projects() {
                   />
                 </Link>
               </Magnetic>
-            </div>
+            </SlideUp>
 
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-12 lg:gap-y-6">
               {moreProjects.map((p, i) => (

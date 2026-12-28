@@ -36,12 +36,12 @@ export function useOnceVisible<T extends HTMLElement = HTMLDivElement>({
   reducedMotion = false,
 } = {}) {
   const ref = useRef<T>(null);
-  const [seen, setSeen] = useState(immediate || reducedMotion);
+  const [seen, setSeen] = useState(immediate || reducedMotion || Boolean(reduce && reduce.matches));
 
   useEffect(() => {
     const node = ref.current;
     if (!node || seen) return;
-    if (immediate || reducedMotion || typeof IntersectionObserver === "undefined") {
+    if (immediate || reducedMotion || (reduce && reduce.matches) || typeof IntersectionObserver === "undefined") {
       setSeen(true);
       return;
     }
@@ -53,7 +53,7 @@ export function useOnceVisible<T extends HTMLElement = HTMLDivElement>({
         pending.delete(entry.target);
         observer?.unobserve(entry.target);
       }
-    }, { rootMargin: "0px" });
+    }, { rootMargin: "0px 0px -6% 0px" });
 
     pending.set(node, () => setSeen(true));
     observer.observe(node);
@@ -64,6 +64,23 @@ export function useOnceVisible<T extends HTMLElement = HTMLDivElement>({
   }, [seen, immediate, reducedMotion]);
 
   return [ref, seen] as const;
+}
+
+// Section headings can replay when revisited without reanimating every card.
+export function useSectionMotion(immediate = false) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(immediate);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || immediate || (reduce && reduce.matches)) return;
+    if (typeof IntersectionObserver === "undefined") return;
+    const sectionObserver = new IntersectionObserver(([entry]) => {
+      setInView(entry.isIntersecting && entry.intersectionRatio >= 0.1);
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+    sectionObserver.observe(node);
+    return () => sectionObserver.disconnect();
+  }, [immediate]);
+  return [ref, inView] as const;
 }
 
 interface RevealProps {
@@ -80,7 +97,7 @@ export function SlideUp({ children, className = "", as: Tag = "div", immediate, 
     <Tag
       ref={ref}
       className={`reveal-item ${seen && !immediate ? "reveal-in" : ""} ${className}`}
-      style={delay ? { animationDelay: `${Math.min(delay, 150)}ms` } : undefined}
+      style={delay ? { animationDelay: `${Math.min(delay, 200)}ms` } : undefined}
     >
       {children}
     </Tag>

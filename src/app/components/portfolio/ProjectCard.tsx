@@ -38,7 +38,7 @@ export function ProjectCard({
 
   const mediaFrame = (
     <div
-      className="group/frame lg:rounded-2xl lg:border border-border lg:bg-surface-sunken lg:overflow-hidden lg:shadow-[var(--lift-1)] transition-all duration-300 lg:group-hover:border-primary/40 lg:group-hover:shadow-[var(--lift-2)]"
+      className="project-media group/frame lg:rounded-2xl lg:border border-border lg:bg-surface-sunken lg:overflow-hidden lg:shadow-[var(--lift-1)] transition-all duration-300 lg:group-hover:border-primary/40 lg:group-hover:shadow-[var(--lift-2)]"
     >
       <div className="flex items-center justify-between gap-3 lg:gap-2 lg:px-3.5 pb-2.5 lg:py-2 lg:border-b border-border lg:bg-surface/90">
         <div className="flex items-center gap-2 min-w-0">
@@ -73,9 +73,9 @@ export function ProjectCard({
         >
           <m.div
             key={activeShot}
-            initial={reducedMotion ? false : { opacity: 0.86 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.18, ease: EASE_SMOOTH }}
+            initial={reducedMotion ? false : { opacity: 0.82, y: 4, scale: 1.018 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: reducedMotion ? 0 : 0.32, ease: EASE_SMOOTH }}
             className="w-full h-full"
           >
             <OptimizedPicture
@@ -204,7 +204,7 @@ export function ProjectCard({
       <article className="project-row group @container text-left py-7 sm:py-9 lg:py-10 transition-colors duration-300">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-12 items-center">
           <div
-            className="@container lg:col-span-7 min-w-0 flex flex-col"
+            className="project-feature-copy @container lg:col-span-7 min-w-0 flex flex-col"
           >
             <div className="flex items-center gap-3 mb-2.5 sm:mb-3">
               <span className="font-mono text-sm lg:text-xs font-bold text-primary tabular-nums">
@@ -236,7 +236,7 @@ export function ProjectCard({
     );
 
     return (
-      <SlideUp delay={revealDelay}>
+      <SlideUp delay={revealDelay} className="project-reveal">
         {rowContent}
       </SlideUp>
     );

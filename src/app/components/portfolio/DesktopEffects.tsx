@@ -42,8 +42,8 @@ export function DesktopEffects({ paused = false }: { paused?: boolean }) {
   return (
     <Suspense fallback={null}>
       <SmoothScroll paused={paused} />
-      <CustomCursor />
-      <InteractiveEffects />
+      {!paused && <CustomCursor />}
+      {!paused && <InteractiveEffects />}
     </Suspense>
   );
 }
