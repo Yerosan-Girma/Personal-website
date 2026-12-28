@@ -12,13 +12,11 @@ interface SmoothScrollProps {
 export function SmoothScroll({ paused = false }: SmoothScrollProps) {
   const lenisRef = useRef<LenisController | null>(null);
   const pausedRef = useRef(paused);
+  const syncRef = useRef<(() => void) | null>(null);
   pausedRef.current = paused;
 
   useEffect(() => {
-    const inst = lenisRef.current;
-    if (!inst) return;
-    if (paused) inst.stop();
-    else inst.start();
+    syncRef.current?.();
   }, [paused]);
 
   useEffect(() => {
@@ -38,22 +36,34 @@ export function SmoothScroll({ paused = false }: SmoothScrollProps) {
         document.documentElement.classList.add("has-smooth-scroll");
 
         const lenis = new Lenis({
-          lerp: 0.09,
-          duration: 1.15,
+          lerp: 0.13,
+          duration: 0.85,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           smoothWheel: true,
-          wheelMultiplier: 0.95,
+          wheelMultiplier: 1,
         }) as unknown as LenisController;
 
         lenisRef.current = lenis;
         registerLenisController(lenis);
-        if (pausedRef.current) lenis.stop();
-
         const raf = (time: number) => {
+          rafId = 0;
+          if (pausedRef.current || document.hidden) return;
           lenis.raf(time);
           rafId = requestAnimationFrame(raf);
         };
-        rafId = requestAnimationFrame(raf);
+        const sync = () => {
+          if (pausedRef.current || document.hidden) {
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = 0;
+            lenis.stop();
+          } else {
+            lenis.start();
+            if (!rafId) rafId = requestAnimationFrame(raf);
+          }
+        };
+        syncRef.current = sync;
+        document.addEventListener("visibilitychange", sync);
+        sync();
       } catch {
         // Native scroll remains active if dynamic import fails
       }
@@ -64,6 +74,8 @@ export function SmoothScroll({ paused = false }: SmoothScrollProps) {
     return () => {
       cancelled = true;
       cancelAnimationFrame(rafId);
+      if (syncRef.current) document.removeEventListener("visibilitychange", syncRef.current);
+      syncRef.current = null;
       registerLenisController(null);
       lenisRef.current?.destroy();
       lenisRef.current = null;

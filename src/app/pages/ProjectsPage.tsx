@@ -93,7 +93,7 @@ export function ProjectsPage() {
                 </Link>
               </div>
 
-              <div className="section-frame page-enter">
+              <div className="section-frame">
                 <SectionHeader
                   as="h1"
                   eyebrow="More Projects"

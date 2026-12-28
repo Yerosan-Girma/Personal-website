@@ -67,7 +67,7 @@ export function PortfolioPage() {
           onOpenCommand={() => setCommandOpen(true)}
         />
 
-        <main id="main-content" className={hash ? undefined : "page-enter"}>
+        <main id="main-content" className={hash ? "portfolio-deep-link" : "portfolio-entry"}>
           <Hero />
 
           <Suspense fallback={<div data-sections-loading className="min-h-[40vh]" aria-hidden="true" />}>

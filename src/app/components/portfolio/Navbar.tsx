@@ -72,30 +72,55 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
       return;
     }
 
-    if (!("IntersectionObserver" in window)) return;
-    // Keep the first section below the fixed header active, even for very tall cards.
-    const visible = new Set<string>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target.id);
-          else visible.delete(entry.target.id);
-        }
-        const current = sectionIds.find((id) => visible.has(id));
-        if (current) setActive(current);
-      },
-      { rootMargin: "-96px 0px 0px" }
-    );
-    const cancel = whenSectionsReady(() => {
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el) observer.observe(el);
+    // Cache section offsets, then update the active indicator without layout reads
+    // on every scroll frame. ResizeObserver refreshes positions as content loads.
+    let frame = 0;
+    let sections: HTMLElement[] = [];
+    let positions: { id: string; top: number }[] = [];
+    let viewportHeight = window.innerHeight;
+    let pageHeight = 0;
+    let resizeObserver: ResizeObserver | undefined;
+    const sync = () => {
+      frame = 0;
+      const activationLine = window.scrollY + Math.min(180, Math.max(100, viewportHeight * 0.25));
+      let current = positions[0]?.id ?? "home";
+      for (const section of positions) {
+        if (section.top > activationLine) break;
+        current = section.id;
       }
+      if (window.scrollY + viewportHeight >= pageHeight - 12 && positions.length) {
+        current = positions[positions.length - 1].id;
+      }
+      setActive(current);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(sync);
+    };
+    const measure = () => {
+      const scrollTop = window.scrollY;
+      positions = sections.map((section) => ({ id: section.id, top: section.getBoundingClientRect().top + scrollTop }));
+      viewportHeight = window.innerHeight;
+      pageHeight = document.documentElement.scrollHeight;
+      schedule();
+    };
+    const cancel = whenSectionsReady(() => {
+      sections = sectionIds.map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => el !== null);
+      measure();
+      if (typeof ResizeObserver !== "undefined") {
+        resizeObserver = new ResizeObserver(measure);
+        sections.forEach((section) => resizeObserver?.observe(section));
+      }
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", measure, { passive: true });
     });
 
     return () => {
       cancel?.();
-      observer.disconnect();
+      resizeObserver?.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", measure);
     };
   }, [isHomePage, location.pathname]);
 

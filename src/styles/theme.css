@@ -986,3 +986,42 @@
     display: none !important;
   }
 }
+
+/* Editorial project showcase: preserve the original palette and all portfolio content. */
+@media screen and (width >= 64rem) {
+  .hero-shell { max-width: 1320px; }
+  #home .type-display {
+    font-size: clamp(4.25rem, 7.3vw, 7rem);
+    line-height: .99;
+    font-weight: 800;
+    letter-spacing: -.045em;
+  }
+  .hero-portrait-stage::before { inset: 18px -14px -14px 16px; }
+  .hero-portrait-stage .portrait-monolith { transform: rotateX(1deg) rotateY(-2deg); }
+  #projects .section-frame { max-width: 1320px; margin-inline: auto; }
+  #projects .featured-work-list > :first-child .project-row { padding-top: 0; }
+  #projects .featured-work-list > :last-child .project-row { padding-bottom: 0; }
+}
+
+/* Smaller phones get more room for the name; no full-screen portrait or clipped copy. */
+@media screen and (width < 40rem) {
+  .hero-layout { grid-template-columns: minmax(0, 1fr) minmax(72px, 27%); }
+  #home .type-display { font-size: clamp(1.875rem, 10.4vw, 3.75rem); }
+  .hero-portrait-stage::before { inset: 7px -3px -6px 6px; }
+  #projects .project-row { padding-block: 1.75rem; }
+  #projects .featured-work-list > :first-child .project-row { padding-top: 0; }
+}
+
+/* The reference uses motion for emphasis; never make text invisible while waiting for an observer. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes editorial-rise { from { translate: 0 14px; opacity: .94; } }
+  #home .hero-identity, #home .hero-copy, #home .hero-actions {
+    animation-name: editorial-rise;
+    animation-duration: 520ms;
+    animation-timing-function: var(--ease-smooth);
+    animation-fill-mode: backwards;
+  }
+  #home .hero-copy { animation-delay: 60ms; }
+  #home .hero-actions { animation-delay: 110ms; }
+  #projects .reveal-in { --rise: 10px; animation-duration: 460ms; }
+}

@@ -52,12 +52,12 @@ const resumeEntry = "h-full lg:p-5 max-lg:border-0 max-lg:shadow-none max-lg:bg-
 
 function ResumeHeading({ children, summary = false }: { children: string; summary?: boolean }) {
   return (
-    <div className={`flex items-center gap-2 ${summary ? "mb-4" : "mb-6"}`}>
+    <SlideUp className={`flex items-center gap-2 ${summary ? "mb-4" : "mb-6"}`}>
       <div className="hidden lg:block w-1 h-6 bg-primary rounded-full" />
       <h2 className="text-[clamp(1.375rem,6.2vw,1.625rem)] lg:text-xl font-display font-bold text-foreground">
         {children}
       </h2>
-    </div>
+    </SlideUp>
   );
 }
 
@@ -212,7 +212,7 @@ export function ResumePage() {
 
         <main id="main-content" className="page-enter flex-1 pt-25 lg:pt-24 pb-12 sm:pb-16 lg:px-2 max-w-5xl w-full mx-auto">
           {/* Header Section */}
-          <ResponsiveContainer className="mb-7 lg:mb-8">
+          <ResponsiveContainer className="resume-intro mb-7 lg:mb-8">
             <div className="flex flex-col lg:flex-row justify-between gap-5 sm:gap-6 items-start lg:items-center">
               {/* Personal Info */}
               <div className="flex-1 min-w-0 w-full">

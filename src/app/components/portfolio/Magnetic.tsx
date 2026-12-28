@@ -9,7 +9,7 @@ interface MagneticProps {
 }
 
 /**
- * Magnetic — 120Hz sub-stepped spring-physics pointer attraction matching reference site.
+ * Magnetic — bounded spring-physics pointer attraction.
  */
 export function Magnetic({ children, strength = 0.28, className = "" }: MagneticProps) {
   const { allowParallax } = useAnimationProfile();
@@ -47,8 +47,10 @@ export function Magnetic({ children, strength = 0.28, className = "" }: Magnetic
 
     const onMove = (e: PointerEvent) => {
       const rect = el.getBoundingClientRect();
-      sx.target = (e.clientX - (rect.left + rect.width / 2)) * strength;
-      sy.target = (e.clientY - (rect.top + rect.height / 2)) * strength;
+      // Give pointer feedback without moving a target far enough to miss a click.
+      const limit = (value: number) => Math.max(-6, Math.min(6, value));
+      sx.target = limit((e.clientX - (rect.left + rect.width / 2)) * strength);
+      sy.target = limit((e.clientY - (rect.top + rect.height / 2)) * strength);
       scheduleTick();
     };
 

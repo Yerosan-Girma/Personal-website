@@ -1,0 +1,243 @@
+/* Coordinated entrance motion and lighter pointer/background feedback.
+   Presentation only: all theme tokens, content and layout are preserved. */
+@media screen {
+  #home .hero-identity, #home .hero-copy, #home .hero-actions {
+    animation: none;
+  }
+
+  /* Continuous decorative effects remain parked outside their own viewport. */
+  #home .hero__orb, #home .hero__scroll-line,
+  .marquee-track .animate-marquee {
+    animation-play-state: paused;
+  }
+  #home.motion-in-view .hero__orb,
+  #home.motion-in-view .hero__scroll-line,
+  .marquee-track.motion-in-view .animate-marquee {
+    animation-play-state: running;
+  }
+  .marquee-track:hover .animate-marquee {
+    animation-play-state: paused;
+  }
+
+  /* A soft radial gradient is already diffuse; no full-area blur is needed. */
+  #home .hero__spot {
+    width: 400px;
+    height: 400px;
+    filter: none;
+    transition: opacity .2s ease;
+  }
+
+  /* Native pointer remains visible; only a light outline follows it. */
+  .portfolio-pointer-halo {
+    position: fixed;
+    inset: 0 auto auto 0;
+    width: 0;
+    height: 0;
+    z-index: 9998;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+  .portfolio-pointer-halo > span {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--primary) 66%, transparent);
+    transform: translate(-50%, -50%) scale(.85);
+    transition: transform 200ms var(--ease-smooth);
+  }
+  .portfolio-pointer-halo.is-active { opacity: 1; }
+  .portfolio-pointer-halo.is-hovering > span {
+    transform: translate(-50%, -50%) scale(1.38);
+  }
+  .beam::before { animation-play-state: paused; }
+
+  #home .hero-intro, #home .hero-lead, .section-intro-lead p {
+    text-wrap: pretty;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover .beam::before,
+    .btn-primary:focus-visible .beam::before,
+    .portrait-monolith:hover .beam::before {
+      animation-play-state: running;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes portfolio-rise {
+      from { translate: 0 var(--motion-distance, 18px); opacity: .9; }
+      to { translate: 0 0; opacity: 1; }
+    }
+    @keyframes portfolio-media-in {
+      from { translate: 0 var(--motion-distance, 16px); scale: .982; opacity: .9; }
+      to { translate: 0 0; scale: 1; opacity: 1; }
+    }
+    @keyframes portfolio-tab-in {
+      from { scale: .97; }
+      to { scale: 1; }
+    }
+    @keyframes portfolio-line-in {
+      from { scale: .24 1; }
+      to { scale: 1 1; }
+    }
+
+    /* Each hero line, supporting paragraph, and CTA arrives independently.
+       Nothing is hidden before the animation starts. */
+    .portfolio-entry #home .hero-greeting,
+    .portfolio-entry #home .hero-identity h1 > span,
+    .portfolio-entry #home .hero-identity > p,
+    .portfolio-entry #home .hero-copy > p,
+    .portfolio-entry #home .hero-actions,
+    .portfolio-entry #home .hero-details,
+    .portfolio-entry #home .hero-socials {
+      --motion-distance: 24px;
+      animation: portfolio-rise 660ms var(--ease-smooth) backwards;
+    }
+    .portfolio-entry #home .hero-greeting { animation-delay: 0ms; --motion-distance: 8px; }
+    .portfolio-entry #home .hero-identity h1 > span:first-child { animation-delay: 55ms; }
+    .portfolio-entry #home .hero-identity h1 > span:nth-child(2) { animation-delay: 120ms; }
+    .portfolio-entry #home .hero-identity > p { animation-delay: 160ms; }
+    .portfolio-entry #home .hero-copy > p:first-child { animation-delay: 190ms; }
+    .portfolio-entry #home .hero-copy > p:nth-child(2) { animation-delay: 245ms; }
+    .portfolio-entry #home .hero-actions { animation-delay: 295ms; }
+    .portfolio-entry #home .hero-details { animation-delay: 330ms; }
+    .portfolio-entry #home .hero-socials { animation-delay: 365ms; }
+    .portfolio-entry #home .hero-portrait-stage {
+      animation: portfolio-media-in 760ms var(--ease-smooth) 125ms backwards;
+    }
+
+    /* Each page section uses its own coordinated heading and description. */
+    .section-intro-in .section-intro-eyebrow {
+      --motion-distance: 8px;
+      animation: portfolio-rise 420ms var(--ease-smooth) backwards;
+    }
+    .section-intro-in .section-intro-eyebrow > span:first-child {
+      transform-origin: left center;
+      animation: portfolio-line-in 520ms var(--ease-smooth) backwards;
+    }
+    .section-intro-in .section-intro-heading {
+      --motion-distance: 22px;
+      animation: portfolio-rise 580ms var(--ease-smooth) 65ms backwards;
+    }
+    .section-intro-in .section-intro-lead {
+      --motion-distance: 14px;
+      animation: portfolio-rise 530ms var(--ease-smooth) 130ms backwards;
+    }
+    .reveal-in, #projects .reveal-in {
+      --motion-distance: 16px;
+      animation-name: portfolio-rise;
+      animation-duration: 530ms;
+      animation-timing-function: var(--ease-smooth);
+      animation-fill-mode: backwards;
+    }
+    .reveal-fade { --motion-distance: 0px; }
+    .reveal-group > .reveal-in {
+      animation-delay: min(180ms, calc(var(--lead, 0s) + var(--motion-order, 0) * var(--stagger, .05s)));
+    }
+    .reveal-group > :nth-child(4n + 1) { --motion-order: 0; }
+    .reveal-group > :nth-child(4n + 2) { --motion-order: 1; }
+    .reveal-group > :nth-child(4n + 3) { --motion-order: 2; }
+    .reveal-group > :nth-child(4n) { --motion-order: 3; }
+
+    #skills [role="tab"][aria-selected="true"] {
+      animation: portfolio-tab-in 220ms var(--ease-smooth);
+    }
+
+    /* Work rows reveal copy and media separately, rather than moving a whole row. */
+    .project-reveal.reveal-in, #projects .project-reveal.reveal-in {
+      animation-name: none;
+    }
+    .project-reveal.reveal-in .project-feature-copy {
+      --motion-distance: 18px;
+      animation: portfolio-rise 540ms var(--ease-smooth) backwards;
+    }
+    .project-reveal.reveal-in .project-media {
+      --motion-distance: 16px;
+      animation: portfolio-media-in 620ms var(--ease-smooth) 85ms backwards;
+    }
+
+    /* Archive headings and resume headers animate without shifting the page. */
+    .page-enter > .resume-intro { animation: none; }
+    .resume-intro h1 {
+      --motion-distance: 18px;
+      animation: portfolio-rise 560ms var(--ease-smooth) backwards;
+    }
+    .resume-intro h1 + p {
+      --motion-distance: 10px;
+      animation: portfolio-rise 500ms var(--ease-smooth) 75ms backwards;
+    }
+    #mobile-menu nav > button {
+      --motion-distance: 8px;
+      animation: portfolio-rise 300ms var(--ease-smooth) backwards;
+    }
+    #mobile-menu nav > button:nth-child(2) { animation-delay: 20ms; }
+    #mobile-menu nav > button:nth-child(3) { animation-delay: 40ms; }
+    #mobile-menu nav > button:nth-child(4) { animation-delay: 60ms; }
+    #mobile-menu nav > button:nth-child(5) { animation-delay: 80ms; }
+    #mobile-menu nav > button:nth-child(6) { animation-delay: 100ms; }
+    #mobile-menu nav > button:nth-child(7) { animation-delay: 120ms; }
+
+    @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+      .project-row .project-media {
+        transition: translate 280ms var(--ease-smooth), border-color 220ms ease, box-shadow 280ms ease;
+      }
+      .project-row:hover .project-media, .project-row:focus-within .project-media {
+        translate: 0 -2px;
+      }
+    }
+
+    @media (width < 64rem) {
+      .portfolio-entry #home .hero-greeting,
+      .portfolio-entry #home .hero-identity h1 > span,
+      .portfolio-entry #home .hero-identity > p,
+      .portfolio-entry #home .hero-copy > p,
+      .portfolio-entry #home .hero-actions,
+      .portfolio-entry #home .hero-details,
+      .portfolio-entry #home .hero-socials {
+        --motion-distance: 12px;
+        animation-duration: 410ms;
+      }
+      .portfolio-entry #home .hero-identity h1 > span:first-child { animation-delay: 30ms; }
+      .portfolio-entry #home .hero-identity h1 > span:nth-child(2) { animation-delay: 65ms; }
+      .portfolio-entry #home .hero-identity > p { animation-delay: 95ms; }
+      .portfolio-entry #home .hero-copy > p:first-child { animation-delay: 110ms; }
+      .portfolio-entry #home .hero-copy > p:nth-child(2) { animation-delay: 140ms; }
+      .portfolio-entry #home .hero-actions { animation-delay: 170ms; }
+      .portfolio-entry #home .hero-details { animation-delay: 190ms; }
+      .portfolio-entry #home .hero-socials { animation-delay: 210ms; }
+      .portfolio-entry #home .hero-portrait-stage {
+        --motion-distance: 8px;
+        animation-duration: 440ms;
+        animation-delay: 60ms;
+      }
+      .section-intro-in .section-intro-heading,
+      .section-intro-in .section-intro-lead,
+      .reveal-in, #projects .reveal-in,
+      .project-reveal.reveal-in .project-feature-copy,
+      .project-reveal.reveal-in .project-media {
+        --motion-distance: 10px;
+        animation-duration: 400ms;
+      }
+      .section-intro-in .section-intro-heading { animation-delay: 30ms; }
+      .section-intro-in .section-intro-lead { animation-delay: 70ms; }
+      .project-reveal.reveal-in .project-media { animation-delay: 45ms; }
+      .reveal-group > .reveal-in {
+        animation-delay: min(100ms, calc(var(--motion-order, 0) * var(--stagger, .05s)));
+      }
+    }
+  }
+
+  @media (width < 64rem), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .portfolio-pointer-halo { display: none; }
+    #home .hero__orb { animation: none; }
+    #home .hero__spot { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track .animate-marquee, .beam::before { animation: none !important; }
+  }
+}
