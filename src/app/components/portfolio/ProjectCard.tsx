@@ -84,7 +84,7 @@ export function ProjectCard({
               sizes={
                 variant === "featured"
                   ? "(max-width: 1023px) 100vw, 36vw"
-                  : "(max-width: 767px) 100vw, (max-width: 1279px) 44vw, 28vw"
+                  : "(max-width: 767px) 100vw, 44vw"
               }
               loading={eager ? "eager" : "lazy"}
               className={`w-full h-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${

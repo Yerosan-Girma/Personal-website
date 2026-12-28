@@ -79,7 +79,7 @@ export function Projects() {
               </Magnetic>
             </SlideUp>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-12 lg:gap-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-12 lg:gap-y-6">
               {moreProjects.map((p, i) => (
                 <ProjectCard
                   key={p.id}
