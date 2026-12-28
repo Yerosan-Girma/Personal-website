@@ -26,9 +26,14 @@ export function ScrollProgress() {
       }
     };
 
+    // Lazy sections, filters and images can change the page height at rest.
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
+    observer?.observe(document.body);
+    update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule, { passive: true });
     return () => {
+      observer?.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       if (frame) window.cancelAnimationFrame(frame);
@@ -40,7 +45,7 @@ export function ScrollProgress() {
       ref={barRef}
       aria-hidden="true"
       style={{ transform: "scaleX(0)" }}
-      className="fixed top-[var(--safe-top)] left-0 right-0 h-[2px] bg-primary origin-left z-[60] pointer-events-none"
+      className="fixed top-[var(--safe-top)] left-0 right-0 h-[3px] bg-primary origin-left z-[60] pointer-events-none"
     />
   );
 }

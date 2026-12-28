@@ -20,7 +20,7 @@ export function NotFoundPage() {
           <p className="font-mono text-sm sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] text-ink-muted">
             Page not found
           </p>
-          <h1 className="type-display font-display text-primary mt-3">404</h1>
+          <h1 className="missing-number type-display font-display text-primary mt-3">404</h1>
           <p className="text-base sm:text-[15px] text-ink-secondary mt-3 mb-7 leading-relaxed">
             This link may be out of date. Head back to my portfolio or explore my projects.
           </p>

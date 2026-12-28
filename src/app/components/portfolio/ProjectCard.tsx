@@ -67,7 +67,7 @@ export function ProjectCard({
         aria-label={`Inspect ${project.title} case study`}
       >
         <div
-          className={`relative max-lg:aspect-[16/10] lg:aspect-video w-full overflow-hidden ${
+          className={`project-screen relative max-lg:aspect-[16/10] lg:aspect-video w-full overflow-hidden ${
             isContain ? "bg-surface-raised dark:bg-[#0b101e]" : "bg-surface-sunken"
           }`}
         >

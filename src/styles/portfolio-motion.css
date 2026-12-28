@@ -70,11 +70,11 @@
 
   @media (prefers-reduced-motion: no-preference) {
     @keyframes portfolio-rise {
-      from { translate: 0 var(--motion-distance, 18px); opacity: .9; }
+      from { translate: 0 var(--motion-distance, 18px); opacity: .55; }
       to { translate: 0 0; opacity: 1; }
     }
     @keyframes portfolio-media-in {
-      from { translate: 0 var(--motion-distance, 16px); scale: .982; opacity: .9; }
+      from { translate: 0 var(--motion-distance, 16px); scale: .965; opacity: .65; }
       to { translate: 0 0; scale: 1; opacity: 1; }
     }
     @keyframes portfolio-tab-in {
@@ -120,9 +120,12 @@
       transform-origin: left center;
       animation: portfolio-line-in 520ms var(--ease-smooth) backwards;
     }
-    .section-intro-in .section-intro-heading {
-      --motion-distance: 22px;
-      animation: portfolio-rise 580ms var(--ease-smooth) 65ms backwards;
+    @keyframes word-rise {
+      from { translate: 0 .48em; opacity: .32; }
+    }
+    .section-intro-in .heading-word {
+      animation: word-rise 570ms var(--ease-smooth) backwards;
+      animation-delay: min(220ms, calc(var(--word-index) * 42ms));
     }
     .section-intro-in .section-intro-lead {
       --motion-distance: 14px;
@@ -215,7 +218,6 @@
         animation-duration: 440ms;
         animation-delay: 60ms;
       }
-      .section-intro-in .section-intro-heading,
       .section-intro-in .section-intro-lead,
       .reveal-in, #projects .reveal-in,
       .project-reveal.reveal-in .project-feature-copy,
@@ -223,7 +225,7 @@
         --motion-distance: 10px;
         animation-duration: 400ms;
       }
-      .section-intro-in .section-intro-heading { animation-delay: 30ms; }
+      .section-intro-in .heading-word { animation-duration: 440ms; }
       .section-intro-in .section-intro-lead { animation-delay: 70ms; }
       .project-reveal.reveal-in .project-media { animation-delay: 45ms; }
       .reveal-group > .reveal-in {
@@ -239,5 +241,123 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .marquee-track .animate-marquee, .beam::before { animation: none !important; }
+  }
+}
+
+@media screen {
+  .section-intro-heading {
+    text-wrap: balance;
+    line-height: 1.1;
+    letter-spacing: -.035em;
+  }
+  .heading-word {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    vertical-align: baseline;
+  }
+  .section-intro-lead p { line-height: 1.6; }
+  .resume-heading { position: relative; }
+  .resume-heading::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    margin-inline-start: .65rem;
+    background: linear-gradient(to right, var(--primary), transparent);
+    transform-origin: left;
+  }
+  #contact label:has(+ :focus) {
+    color: var(--primary);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .resume-heading.reveal-in::after {
+    animation: portfolio-line-in 750ms var(--ease-smooth) backwards;
+  }
+  .missing-number {
+    animation: portfolio-media-in 700ms var(--ease-smooth) backwards;
+  }
+  #skills .reveal-in .card-base > span:first-child {
+    animation: icon-settle 480ms var(--ease-smooth) backwards;
+  }
+  @keyframes icon-settle {
+    from { rotate: -8deg; scale: .82; }
+  }
+
+  /* Native timelines reverse with the reader. Keep the full content visible
+     on browsers without scroll timelines and during keyboard navigation. */
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    @keyframes trace-rail {
+      from { scale: 1 0; }
+      to { scale: 1 1; }
+    }
+    .milestone-rail {
+      view-timeline-name: --milestones;
+      view-timeline-inset: 45% 45%;
+    }
+    .milestone-rail::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 -2px;
+      width: 3px;
+      border-radius: 3px;
+      background: var(--accent-emerald);
+      transform-origin: top;
+      animation: trace-rail linear both;
+      animation-timeline: --milestones;
+      animation-range: cover 0% cover 100%;
+      pointer-events: none;
+    }
+    @keyframes frame-settle {
+      from { scale: .95; translate: 0 3%; }
+      to { scale: 1; translate: 0 0; }
+    }
+    .project-screen {
+      animation: frame-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+    }
+    @keyframes chapter-number {
+      from { translate: 0 .22em; opacity: .35; }
+      to { translate: 0 -.12em; opacity: 1; }
+    }
+    .section-intro > .absolute > span[aria-hidden] {
+      animation: chapter-number linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 85%;
+    }
+    @keyframes line-extend {
+      from { scale: .15 1; }
+      to { scale: 1 1; }
+    }
+    .resume-heading.reveal-in::after {
+      animation: line-extend linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 45%;
+    }
+    @keyframes highlight-text {
+      from { background-size: 0% .32em; }
+      to { background-size: 100% .32em; }
+    }
+    #about .mobile-prose strong.text-primary {
+      background: linear-gradient(color-mix(in srgb, var(--primary) 15%, transparent) 0 0)
+        no-repeat left bottom;
+      animation: highlight-text linear both;
+      animation-timeline: view();
+      animation-range: cover 8% cover 40%;
+    }
+    @keyframes portrait-depth {
+      from { translate: 0 0; }
+      to { translate: 0 8%; }
+    }
+    #home .hero-portrait-stage {
+      view-timeline-name: --portrait;
+    }
+    #home .hero-portrait-stage::before {
+      animation: portrait-depth linear both;
+      animation-timeline: --portrait;
+      animation-range: exit 0% exit 100%;
+    }
   }
 }

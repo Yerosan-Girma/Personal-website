@@ -363,7 +363,7 @@ export function Experience() {
         />
 
         {/* Continuous Vertical Milestone Timeline Rail */}
-        <div className="relative max-lg:ml-1 pl-5 lg:pl-6 border-l lg:border-l-2 border-accent-emerald/35">
+        <div className="milestone-rail relative max-lg:ml-1 pl-5 lg:pl-6 border-l lg:border-l-2 border-accent-emerald/35">
           {timeline.map((item, idx) => (
             <TimelineRow key={item.title} item={item} index={idx} />
           ))}

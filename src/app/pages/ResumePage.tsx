@@ -52,7 +52,7 @@ const resumeEntry = "h-full lg:p-5 mobile-panel";
 
 function ResumeHeading({ children, summary = false }: { children: string; summary?: boolean }) {
   return (
-    <SlideUp className={`flex items-center gap-2 ${summary ? "mb-4" : "mb-6"}`}>
+    <SlideUp className={`resume-heading flex items-center gap-2 ${summary ? "mb-4" : "mb-6"}`}>
       <div className="shrink-0 w-1 h-6 bg-primary rounded-full" />
       <h2 className="text-[clamp(1.375rem,6.2vw,1.625rem)] lg:text-xl font-display font-bold text-foreground">
         {children}
