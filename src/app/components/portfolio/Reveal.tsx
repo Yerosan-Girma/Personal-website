@@ -53,7 +53,7 @@ export function useOnceVisible<T extends HTMLElement = HTMLDivElement>({
         pending.delete(entry.target);
         observer?.unobserve(entry.target);
       }
-    }, { rootMargin: "0px 0px -6% 0px" });
+    }, { rootMargin: "0px 0px 12px 0px" });
 
     pending.set(node, () => setSeen(true));
     observer.observe(node);
@@ -66,38 +66,21 @@ export function useOnceVisible<T extends HTMLElement = HTMLDivElement>({
   return [ref, seen] as const;
 }
 
-// Section headings can replay when revisited without reanimating every card.
-export function useSectionMotion(immediate = false) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(immediate);
-  useEffect(() => {
-    const node = ref.current;
-    if (!node || immediate || (reduce && reduce.matches)) return;
-    if (typeof IntersectionObserver === "undefined") return;
-    const sectionObserver = new IntersectionObserver(([entry]) => {
-      setInView(entry.isIntersecting && entry.intersectionRatio >= 0.1);
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
-    sectionObserver.observe(node);
-    return () => sectionObserver.disconnect();
-  }, [immediate]);
-  return [ref, inView] as const;
-}
-
 interface RevealProps {
   children: ReactNode;
   className?: string;
   delay?: number;
   immediate?: boolean;
-  as?: "div" | "li";
+  as?: "div" | "li" | "p";
 }
 
 export function SlideUp({ children, className = "", as: Tag = "div", immediate, delay }: RevealProps) {
-  const [ref, seen] = useOnceVisible<HTMLDivElement & HTMLLIElement>({ immediate });
+  const [ref, seen] = useOnceVisible<HTMLDivElement & HTMLLIElement & HTMLParagraphElement>({ immediate });
   return (
     <Tag
       ref={ref}
       className={`reveal-item ${seen && !immediate ? "reveal-in" : ""} ${className}`}
-      style={delay ? { animationDelay: `${Math.min(delay, 200)}ms` } : undefined}
+      style={delay ? { "--reveal-delay": `${delay}ms` } as CSSProperties : undefined}
     >
       {children}
     </Tag>

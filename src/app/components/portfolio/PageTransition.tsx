@@ -18,6 +18,11 @@ export function PageTransition() {
 
   useLayoutEffect(() => {
     const top = navigation === "POP" ? positions.current.get(key) : undefined;
+    // Keep restored positions and deep links still. Only animate new route content.
+    const main = document.querySelector("main");
+    const enter = navigation !== "POP" && !hash;
+    if (enter) main?.classList.add("route-enter");
+
     const remember = () => positions.current.set(key, window.scrollY);
     const restore = () => {
       const target = top == null && hash ? document.getElementById(hash.slice(1)) : null;
@@ -35,6 +40,7 @@ export function PageTransition() {
     // The lazy portfolio sections must be present before restoring a deep position.
     const cancel = top || hash ? whenSectionsReady(restore) : restore();
     return () => {
+      main?.classList.remove("route-enter");
       cancel?.();
       window.removeEventListener("scroll", remember);
     };

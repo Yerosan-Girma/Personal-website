@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { useSectionMotion } from "./Reveal";
+import { useOnceVisible } from "./Reveal";
 
 interface SectionHeaderProps {
   index?: string;
@@ -58,7 +58,7 @@ export function SectionHeader({
   const centered = align === "center";
   const tone = toneClassMap[accentTone];
   const Heading = as;
-  const [ref, seen] = useSectionMotion(immediate || as === "h1");
+  const [ref, seen] = useOnceVisible({ immediate: immediate || as === "h1" });
 
   return (
     <div ref={ref} className={`section-intro ${seen ? "section-intro-in" : ""} relative mb-6 sm:mb-12 ${centered ? "text-center" : "text-left"}`}>

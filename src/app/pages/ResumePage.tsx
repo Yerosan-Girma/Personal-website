@@ -231,7 +231,7 @@ export function ResumePage() {
                     </span>
                   )}
                 </p>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 text-[15px] lg:text-sm text-ink-secondary">
+                <div className="resume-links flex flex-wrap items-center gap-x-4 gap-y-0.5 text-[15px] lg:text-sm text-ink-secondary">
                   <div className="inline-flex items-center gap-1.5 min-w-0 max-[380px]:basis-full">
                     <a
                       href={`mailto:${personal.email}`}
@@ -284,7 +284,7 @@ export function ResumePage() {
               </div>
 
               {/* Action Buttons */}
-              <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 w-full lg:w-auto">
+              <div className="resume-actions grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 w-full lg:w-auto">
                 <Magnetic strength={0.22} className="col-span-2 sm:col-span-1 w-full sm:w-auto">
                   <button
                     type="button"
@@ -362,9 +362,9 @@ export function ResumePage() {
           <div id="resume-summary" className={resumeSection}>
             <ResponsiveContainer>
               <ResumeHeading summary>Professional Summary</ResumeHeading>
-              <p className="mobile-prose lg:text-base text-ink-secondary lg:leading-relaxed max-w-[65ch] lg:max-w-4xl">
+              <SlideUp as="p" delay={90} className="mobile-prose lg:text-base text-ink-secondary lg:leading-relaxed max-w-[65ch] lg:max-w-4xl">
                 {summary}
-              </p>
+              </SlideUp>
             </ResponsiveContainer>
           </div>
 

@@ -357,7 +357,7 @@ export function Contact() {
           {/* 2-Column Editorial Grid: Validated Form + Structured Contact Aside */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start text-left">
             {/* Left: Contact Form */}
-            <SlideUp className="min-w-0 lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <div className="lg:rounded-[22px] lg:border border-border-strong lg:border-l-4 border-l-primary lg:bg-surface lg:p-7 lg:shadow-[var(--lift-2),var(--edge-light)]">
               <form
                 onSubmit={handleSubmit}
@@ -366,7 +366,7 @@ export function Contact() {
                 noValidate
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-4">
-                  <div>
+                  <SlideUp delay={35}>
                     <label htmlFor="contact-name" className={labelClass}>
                       Name *
                     </label>
@@ -397,9 +397,9 @@ export function Contact() {
                         <AlertCircle size={13} aria-hidden="true" /> {errors.name}
                       </p>
                     )}
-                  </div>
+                  </SlideUp>
 
-                  <div>
+                  <SlideUp delay={95}>
                     <label htmlFor="contact-email" className={labelClass}>
                       Email *
                     </label>
@@ -432,10 +432,10 @@ export function Contact() {
                         <AlertCircle size={13} aria-hidden="true" /> {errors.email}
                       </p>
                     )}
-                  </div>
+                  </SlideUp>
                 </div>
 
-                <div>
+                <SlideUp delay={140}>
                   <label htmlFor="form-subject" className={labelClass}>
                     Subject *
                   </label>
@@ -464,9 +464,9 @@ export function Contact() {
                       <AlertCircle size={13} aria-hidden="true" /> {errors.subject}
                     </p>
                   )}
-                </div>
+                </SlideUp>
 
-                <div>
+                <SlideUp delay={180}>
                   <label htmlFor="contact-message" className={labelClass}>
                     Message *
                   </label>
@@ -495,9 +495,9 @@ export function Contact() {
                       <AlertCircle size={13} aria-hidden="true" /> {errors.message}
                     </p>
                   )}
-                </div>
+                </SlideUp>
 
-                <div className="pt-2 scroll-mb-24">
+                <SlideUp delay={210} className="pt-2 scroll-mb-24">
                   {!online && (
                     <p
                       id="contact-offline"
@@ -529,7 +529,7 @@ export function Contact() {
                       )}
                     </button>
                   </Magnetic>
-                </div>
+                </SlideUp>
 
                 {online && status === "success" && (
                   <m.div
@@ -577,15 +577,15 @@ export function Contact() {
                 )}
               </form>
               </div>
-            </SlideUp>
+            </div>
 
             {/* Right: Contact Details Aside */}
-            <SlideUp delay={50} className="min-w-0 lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <aside
                 data-tilt
                 className="card-base mobile-panel @container lg:p-7 space-y-5 sm:space-y-6"
               >
-                <div>
+                <SlideUp delay={45}>
                   <div className="flex items-center justify-between gap-2 mb-1.5">
                     <h3 className="font-display text-lg font-bold text-foreground">
                       Email
@@ -615,26 +615,26 @@ export function Contact() {
                   >
                     yerosang463@gmail.com
                   </a>
-                </div>
+                </SlideUp>
 
-                <div className="pt-5 border-t border-border-subtle">
+                <SlideUp delay={100} className="pt-5 border-t border-border-subtle">
                   <h3 className="font-display text-lg font-bold text-foreground mb-1.5">
                     Based In
                   </h3>
                   <p className="font-sans text-[15px] sm:text-base font-semibold text-ink-secondary">
                     Ethiopia
                   </p>
-                </div>
+                </SlideUp>
 
-                <div className="pt-5 border-t border-border-subtle">
+                <SlideUp delay={150} className="pt-5 border-t border-border-subtle">
                   <h3 className="font-display text-lg font-bold text-foreground mb-1.5 flex items-center gap-1.5">
                     <Clock size={14} className="text-primary" aria-hidden="true" />
                     <span>Local Time (GMT+3)</span>
                   </h3>
                   <LocalTimeClock />
-                </div>
+                </SlideUp>
 
-                <div className="pt-5 border-t border-border-subtle">
+                <SlideUp delay={200} className="pt-5 border-t border-border-subtle">
                   <h3 className="font-display text-lg font-bold text-foreground mb-3">
                     Social &amp; Direct Links
                   </h3>
@@ -657,9 +657,9 @@ export function Contact() {
                       );
                     })}
                   </div>
-                </div>
+                </SlideUp>
               </aside>
-            </SlideUp>
+            </div>
           </div>
       </ResponsiveContainer>
     </section>

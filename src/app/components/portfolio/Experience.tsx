@@ -166,9 +166,9 @@ function TimelineRow({
               </span>
             </h3>
 
-            <p className="mobile-prose lg:text-[15.5px] text-ink-secondary lg:leading-[1.68] mt-3 lg:mt-2.5 max-w-[65ch]">
+            <SlideUp as="p" delay={90} className="mobile-prose lg:text-[15.5px] text-ink-secondary lg:leading-[1.68] mt-3 lg:mt-2.5 max-w-[65ch]">
               {item.desc}
-            </p>
+            </SlideUp>
 
             <ul className="mt-4 space-y-3 lg:space-y-2">
               {item.highlights.map((h, i) => (

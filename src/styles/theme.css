@@ -394,71 +394,6 @@
   }
 }
 
-/* Animate on entry only. Without CSS or the observer the resting layout is visible. */
-@keyframes page-up {
-  from { translate: 0 var(--enter-y, 8px); }
-}
-@keyframes card-up {
-  from { translate: 0 var(--rise, 12px); opacity: 0.84; }
-}
-@keyframes image-settle {
-  from { transform: scale(1.035); }
-}
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  /* Move only the opening block, keeping the rest of a long page out of its layer. */
-  .page-enter > :first-child,
-  .heading-in {
-    animation: page-up 280ms var(--ease-smooth);
-  }
-
-  .name-line {
-    display: block;
-    animation: name-rise 640ms var(--ease-smooth) backwards;
-  }
-  .name-line + .name-line { animation-delay: 105ms; }
-  .heading-in {
-    animation: card-up 560ms var(--ease-smooth);
-    --rise: 24px;
-  }
-  @keyframes name-rise {
-    from { opacity: 0; translate: 0 45%; clip-path: inset(0 0 100%); }
-    to { opacity: 1; translate: 0 0; clip-path: inset(-20%); }
-  }
-
-  .image-in {
-    animation: image-settle 380ms var(--ease-smooth);
-  }
-
-  .reveal-in {
-    animation: card-up 360ms var(--ease-smooth) backwards;
-  }
-
-  .reveal-fade { --rise: 0px; }
-
-  .reveal-group > .reveal-in {
-    animation-delay: min(150ms, calc(var(--lead) + var(--order, 3) * var(--stagger)));
-  }
-  .reveal-group > :first-child { --order: 0; }
-  .reveal-group > :nth-child(2) { --order: 1; }
-  .reveal-group > :nth-child(3) { --order: 2; }
-
-  @media (width < 64rem) {
-    .page-enter > #home { animation: none; }
-    .hero-copy, .hero-actions {
-      --enter-y: 12px;
-      animation: page-up 350ms var(--ease-smooth) backwards;
-    }
-    .hero-copy { animation-delay: 140ms; }
-    .hero-actions { animation-delay: 220ms; }
-    .reveal-in { animation-duration: 580ms; --rise: 22px; }
-    .reveal-fade { --rise: 0px; }
-    .reveal-group > .reveal-in {
-      animation-delay: min(100ms, calc(var(--order, 2) * var(--stagger)));
-    }
-  }
-}
-
 /* Nav animated active / hover underline */
 .nav-link-line {
   position: relative;
@@ -998,20 +933,6 @@
   .hero-portrait-stage::before { inset: 7px -3px -6px 6px; }
 }
 
-/* The reference uses motion for emphasis; never make text invisible while waiting for an observer. */
-@media screen and (prefers-reduced-motion: no-preference) {
-  @keyframes editorial-rise { from { translate: 0 14px; opacity: .94; } }
-  #home .hero-identity, #home .hero-copy, #home .hero-actions {
-    animation-name: editorial-rise;
-    animation-duration: 520ms;
-    animation-timing-function: var(--ease-smooth);
-    animation-fill-mode: backwards;
-  }
-  #home .hero-copy { animation-delay: 60ms; }
-  #home .hero-actions { animation-delay: 110ms; }
-  #projects .reveal-in { --rise: 10px; animation-duration: 460ms; }
-}
-
 /* Shared touch layouts for the portfolio, project archive and resume. */
 @media screen and (width < 64rem) {
   #home::before,
@@ -1114,16 +1035,8 @@
   #resume-nav ~ div h2 { letter-spacing: -.035em; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .menu-link { animation: menu-enter .38s var(--ease-smooth) backwards; }
-    .hero-portrait-stage { animation: portrait-enter .72s var(--ease-smooth) backwards; }
     .timeline-entry:focus-within { background: var(--surface); }
     #home .beam::before { animation: beam-spin 8s linear infinite; }
     .mobile-panel:has(.project-preview):active { border-color: var(--primary); }
-    @keyframes menu-enter {
-      from { opacity: 0; transform: translateX(-12px); }
-    }
-    @keyframes portrait-enter {
-      from { opacity: .25; transform: translateY(18px) rotate(4deg); }
-    }
   }
 }
