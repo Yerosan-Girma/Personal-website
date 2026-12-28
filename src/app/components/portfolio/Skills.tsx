@@ -109,8 +109,8 @@ export function Skills() {
           <SectionHeader
             index="02"
             eyebrow="Skills"
-            title="Tools &"
-            titleAccent="technologies"
+            title="My tech"
+            titleAccent="stack"
             align="left"
             accentTone="violet"
             lead="Technologies I use across frontend interfaces, backend APIs, databases, and deployment."

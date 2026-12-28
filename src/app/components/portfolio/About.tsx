@@ -218,7 +218,7 @@ export function About() {
                   <StaggerItem key={p.title} className="h-full">
                     <article
                       data-tilt
-                      className="group @container card-base mobile-plain lg:overflow-hidden h-full lg:p-7 flex flex-col justify-between"
+                      className="group @container card-base mobile-panel lg:overflow-hidden h-full lg:p-7 flex flex-col justify-between"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-3 mb-3 lg:mb-4">

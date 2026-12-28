@@ -134,7 +134,7 @@ function TimelineRow({
 
   return (
     <SlideUp delay={Math.min(index, 3) * 50}>
-      <article className="group relative pt-2 pb-9 lg:py-8 lg:px-4 lg:rounded-2xl lg:hover:bg-gradient-to-r lg:hover:from-primary/[0.05] lg:hover:to-transparent transition-colors duration-200 text-left">
+      <article className="timeline-entry group relative pt-2 pb-9 lg:py-8 lg:px-4 lg:rounded-2xl lg:hover:bg-gradient-to-r lg:hover:from-primary/[0.05] lg:hover:to-transparent transition-colors duration-200 text-left">
         {/* Timeline milestone dot aligned to left rail */}
         <span
           aria-hidden="true"
@@ -355,8 +355,8 @@ export function Experience() {
         <SectionHeader
           index="04"
           eyebrow="Background"
-          title="Education,"
-          titleAccent="training & certificates"
+          title="Education &"
+          titleAccent="training"
           align="left"
           accentTone="emerald"
           lead="Academic foundation in Software Engineering, intensive full-stack training, and verified certificates."

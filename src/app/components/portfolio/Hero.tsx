@@ -85,13 +85,13 @@ export function Hero() {
 
               <div className="hero-identity min-w-0">
                 <h1 aria-label="Yerosan Girma" className="type-display text-foreground lg:mb-5">
-                  <span className="block lg:pb-0.5">Yerosan</span>
-                  <span className="hero-name-outline block lg:pb-1.5">Girma</span>
+                  <span className="name-line block lg:pb-0.5">Yerosan</span>
+                  <span className="name-line text-primary block lg:pb-1.5">Girma</span>
                 </h1>
                 <p className="lg:hidden mt-3 text-[clamp(1.125rem,5.35vw,1.625rem)] text-primary font-bold tracking-[-0.015em] leading-tight">
                   Full-Stack Developer{" "}
                   <span className="block mt-1 text-[clamp(0.875rem,3.95vw,1.125rem)] text-ink-secondary font-medium tracking-normal leading-snug">
-                    Software Engineering
+                    Based in Ethiopia
                   </span>
                 </p>
               </div>
@@ -99,8 +99,8 @@ export function Hero() {
               <div className="hero-summary col-span-2 mt-7 sm:mt-9 lg:mt-0 min-w-0 w-full">
                 <div className="hero-copy">
                   <p className="hero-lead text-[clamp(1.125rem,5.35vw,1.5rem)] lg:text-[26px] font-display font-bold text-foreground tracking-tight leading-[1.36] lg:leading-[1.28] mb-3 max-w-[36ch]">
-                    I build web apps that{" "}
-                    <span className="text-ink-secondary font-semibold">are fast and easy to use.</span>
+                    I build web apps for{" "}
+                    <span className="text-primary">housing, teamwork, and live events.</span>
                   </p>
                   <p className="hero-intro type-body text-ink-secondary mb-6 lg:mb-7 max-w-[58ch]">
                     I’m a fourth-year Software Engineering student at{" "}
@@ -183,7 +183,7 @@ export function Hero() {
                     <dt className="font-mono text-sm sm:text-xs font-bold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-ink-muted">
                       Education
                     </dt>
-                    <dd className="font-display text-base sm:text-lg font-bold text-accent-violet mt-0.5">
+                    <dd className="font-display text-base sm:text-lg font-bold text-foreground mt-0.5">
                       B.Sc. Software Eng. · 4th Yr
                     </dd>
                   </div>

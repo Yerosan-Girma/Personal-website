@@ -30,7 +30,7 @@ export function Projects() {
             lead="Full-stack applications with live sites and open source — from a real estate marketplace to a real-time collaboration platform."
           />
 
-          <div className="featured-work-list divide-y divide-border">
+          <div className="featured-work-list space-y-6 lg:space-y-8">
             {featuredProjects.map((p, i) => (
               <ProjectCard
                 key={p.id}
@@ -79,7 +79,7 @@ export function Projects() {
               </Magnetic>
             </SlideUp>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-12 lg:gap-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
               {moreProjects.map((p, i) => (
                 <ProjectCard
                   key={p.id}

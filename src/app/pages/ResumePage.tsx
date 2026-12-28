@@ -48,12 +48,12 @@ const resumeSections = [
 ] as const;
 
 const resumeSection = "max-lg:scroll-mt-16 mb-12 lg:mb-8";
-const resumeEntry = "h-full lg:p-5 max-lg:border-0 max-lg:shadow-none max-lg:bg-transparent max-lg:transform-none";
+const resumeEntry = "h-full lg:p-5 mobile-panel";
 
 function ResumeHeading({ children, summary = false }: { children: string; summary?: boolean }) {
   return (
     <SlideUp className={`flex items-center gap-2 ${summary ? "mb-4" : "mb-6"}`}>
-      <div className="hidden lg:block w-1 h-6 bg-primary rounded-full" />
+      <div className="shrink-0 w-1 h-6 bg-primary rounded-full" />
       <h2 className="text-[clamp(1.375rem,6.2vw,1.625rem)] lg:text-xl font-display font-bold text-foreground">
         {children}
       </h2>
@@ -188,8 +188,8 @@ export function ResumePage() {
     if (!current || !strip) return;
     const { left, right } = current.getBoundingClientRect();
     const bounds = strip.getBoundingClientRect();
-    if (left < bounds.left || right > bounds.right) {
-      strip.scrollBy({ left: (left + right - bounds.left - bounds.right) / 2, behavior: "instant" });
+    if (left < bounds.left + 16 || right > bounds.right - 16) {
+      strip.scrollBy({ left: (left + right - bounds.left - bounds.right) / 2, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     }
   }, [activeSection]);
 
@@ -220,7 +220,7 @@ export function ResumePage() {
                   <span className="h-2 w-2 shrink-0 rounded-full bg-accent-emerald" aria-hidden="true" />
                   <span>Open to opportunities</span>
                 </div>
-                <h1 className="text-[clamp(2rem,10.2vw,2.75rem)] lg:text-5xl font-display font-bold text-foreground mb-2 leading-tight">
+                <h1 className="resume-name text-[clamp(2rem,11vw,3.75rem)] lg:text-5xl font-display text-foreground mb-2 leading-tight">
                   {personal.fullName}
                 </h1>
                 <p className="text-xl font-semibold text-primary mb-4 leading-snug text-balance">
@@ -336,7 +336,7 @@ export function ResumePage() {
             aria-label="Resume sections"
             className="no-print lg:hidden mb-8 sticky top-[calc(68px+var(--safe-top))] z-30 bg-background border-y border-border"
           >
-            <div className="mobile-container flex items-center gap-6 overflow-x-auto scroll-px-5 snap-x snap-proximity max-sm:[mask-image:linear-gradient(to_right,transparent,black_1rem,black_calc(100%_-_1rem),transparent)]">
+            <div className="mobile-container flex items-center gap-4 overflow-x-auto scroll-px-5 snap-x snap-proximity max-sm:[mask-image:linear-gradient(to_right,transparent,black_1rem,black_calc(100%_-_1rem),transparent)]">
               {resumeSections.map((sec) => {
                 const isCurr = activeSection === sec.id;
                 return (

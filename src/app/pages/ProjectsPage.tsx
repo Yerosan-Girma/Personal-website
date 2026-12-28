@@ -96,16 +96,16 @@ export function ProjectsPage() {
               <div className="section-frame">
                 <SectionHeader
                   as="h1"
-                  eyebrow="More Projects"
-                  title="Four more products,"
-                  titleAccent="built end-to-end"
+                  eyebrow="Project archive"
+                  title="More"
+                  titleAccent="projects"
                   align="left"
                   accentTone="violet"
                   lead="Additional full-stack applications covering multi-vendor commerce, real-time seminars, digital savings groups, and team collaboration."
                   immediate
                 />
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-12 lg:gap-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
                   {moreProjects.map((project, index) => (
                     <ProjectCard
                       key={project.id}

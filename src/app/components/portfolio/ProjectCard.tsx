@@ -38,7 +38,7 @@ export function ProjectCard({
 
   const mediaFrame = (
     <div
-      className="project-media group/frame lg:rounded-2xl lg:border border-border lg:bg-surface-sunken lg:overflow-hidden lg:shadow-[var(--lift-1)] transition-all duration-300 lg:group-hover:border-primary/40 lg:group-hover:shadow-[var(--lift-2)]"
+      className="project-media project-preview group/frame lg:rounded-2xl lg:border border-border lg:bg-surface-sunken lg:overflow-hidden lg:shadow-[var(--lift-1)] transition-all duration-300 lg:group-hover:border-primary/40 lg:group-hover:shadow-[var(--lift-2)]"
     >
       <div className="flex items-center justify-between gap-3 lg:gap-2 lg:px-3.5 pb-2.5 lg:py-2 lg:border-b border-border lg:bg-surface/90">
         <div className="flex items-center gap-2 min-w-0">
@@ -67,7 +67,7 @@ export function ProjectCard({
         aria-label={`Inspect ${project.title} case study`}
       >
         <div
-          className={`relative aspect-video w-full overflow-hidden ${
+          className={`relative max-lg:aspect-[16/10] lg:aspect-video w-full overflow-hidden ${
             isContain ? "bg-surface-raised dark:bg-[#0b101e]" : "bg-surface-sunken"
           }`}
         >
@@ -134,7 +134,7 @@ export function ProjectCard({
   );
 
   const stack = (
-    <div className={`flex flex-wrap gap-x-4 gap-y-2 lg:gap-1.5 mb-5 ${variant === "featured" ? "lg:mb-6" : ""}`}>
+    <div className={`project-stack flex flex-wrap gap-1.5 mb-5 ${variant === "featured" ? "lg:mb-6" : ""}`}>
       {tech.map((t) => (
         <span
           key={t}
@@ -155,7 +155,7 @@ export function ProjectCard({
   );
 
   const actions = (
-    <div className={`grid grid-cols-2 @sm:flex @sm:items-center max-lg:flex max-lg:flex-wrap max-lg:items-center max-lg:justify-between gap-2 lg:border-t border-border-subtle ${
+    <div className={`grid grid-cols-2 @sm:flex @sm:items-center max-lg:flex max-lg:flex-wrap max-lg:items-center max-lg:justify-start gap-2 lg:border-t border-border-subtle ${
       variant === "featured" ? "lg:gap-2.5 lg:pt-4" : "lg:pt-3.5 mt-auto"
     }`}>
       {project.demo && (
@@ -201,7 +201,7 @@ export function ProjectCard({
 
   if (variant === "featured") {
     const rowContent = (
-      <article className="project-row group @container text-left py-7 sm:py-9 lg:py-10 transition-colors duration-300">
+      <article className="project-row mobile-panel group @container lg:rounded-[20px] lg:border border-border-strong lg:border-l-4 border-l-primary lg:bg-surface lg:shadow-[var(--lift-1),var(--edge-light)] lg:hover:bg-surface hover:border-primary/50 hover:border-l-primary motion-safe:lg:hover:-translate-y-1 lg:hover:shadow-[var(--lift-3),var(--edge-light)] lg:p-8 transition-all duration-300 text-left">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-12 items-center">
           <div
             className="project-feature-copy @container lg:col-span-7 min-w-0 flex flex-col"
@@ -243,7 +243,7 @@ export function ProjectCard({
   }
 
   const gridCard = (
-    <AnimatedCard className="group @container text-left flex flex-col h-full max-lg:bg-transparent max-lg:shadow-none max-lg:border-0 max-lg:rounded-none max-lg:transform-none lg:p-5" tilt={false}>
+    <AnimatedCard className="group @container text-left flex flex-col h-full mobile-panel lg:p-5" tilt={false}>
       {mediaFrame}
 
       <div className="pt-4 @sm:pt-5 flex-1 flex flex-col">

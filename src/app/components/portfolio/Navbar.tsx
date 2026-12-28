@@ -342,7 +342,8 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                       type="button"
                       onClick={() => scrollTo(link.id, link.isRoute)}
                       aria-current={active === link.id ? "true" : undefined}
-                      className={`text-left min-h-12 flex items-center justify-between text-lg font-display font-bold tracking-tight transition duration-150 cursor-pointer active:scale-[0.98] ${
+                      style={{ animationDelay: `${idx * 32}ms` }}
+                      className={`menu-link text-left min-h-12 flex items-center justify-between text-lg font-display font-bold tracking-tight transition duration-150 cursor-pointer active:scale-[0.98] ${
                         active === link.id
                           ? "text-primary"
                           : "text-foreground hover:text-primary"

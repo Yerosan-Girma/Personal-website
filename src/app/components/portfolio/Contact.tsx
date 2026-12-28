@@ -583,7 +583,7 @@ export function Contact() {
             <SlideUp delay={50} className="min-w-0 lg:col-span-5">
               <aside
                 data-tilt
-                className="card-base mobile-plain @container lg:p-7 space-y-5 sm:space-y-6"
+                className="card-base mobile-panel @container lg:p-7 space-y-5 sm:space-y-6"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-1.5">

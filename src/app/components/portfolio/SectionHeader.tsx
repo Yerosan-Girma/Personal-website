@@ -80,7 +80,7 @@ export function SectionHeader({
           className={`section-intro-heading ${as === "h1" ? "archive-heading" : "type-section"} text-foreground ${lead || action ? "lg:col-span-7" : "lg:col-span-12"}`}
         >
           {title}
-          {titleAccent && <span className={`font-bold ${tone.text}`}> {titleAccent}</span>}
+          {titleAccent && <span className={`font-extrabold ${tone.text}`}> {titleAccent}</span>}
         </Heading>
         {(lead || action) && (
           <div className={`section-intro-lead ${centered ? "mt-3.5 max-w-2xl mx-auto" : "lg:col-span-5 flex flex-col items-start lg:items-end lg:text-right gap-3"}`}>
