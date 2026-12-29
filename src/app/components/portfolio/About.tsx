@@ -151,7 +151,7 @@ export function About() {
                         type="button"
                         onClick={stat.onClick}
                         data-tilt
-                        className="group w-full min-h-[58px] flex flex-col-reverse lg:flex-row items-center lg:justify-between gap-1 lg:gap-2 py-2 lg:px-4 lg:py-3.5 rounded-2xl lg:border border-border-strong lg:border-l-4 border-l-primary lg:bg-surface-sunken/90 lg:shadow-[var(--lift-1),var(--edge-light)] lg:hover:bg-surface-raised/80 hover:border-primary/50 hover:border-l-primary lg:hover:shadow-[var(--lift-2),var(--edge-light)] hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer text-left h-full"
+                        className="group w-full min-h-[58px] flex flex-col-reverse lg:flex-row items-center lg:justify-between gap-1 lg:gap-2 py-2 lg:px-4 lg:py-3.5 lg:border-b border-border hover:border-primary/50 hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer text-left h-full"
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           <StatIcon

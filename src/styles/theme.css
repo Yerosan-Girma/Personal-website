@@ -578,11 +578,6 @@
   padding: clamp(1.85rem, 3.8vw, 3.85rem);
 }
 
-#projects .section-frame,
-#contact .section-frame {
-  background-color: var(--surface-sunken);
-}
-
 @media (max-width: 1023px) {
   .section-frame {
     border-radius: 26px;
@@ -616,13 +611,12 @@
     radial-gradient(720px 520px at 94% 8%, rgba(183, 148, 246, 0.06), transparent 62%);
 }
 
-#about,
-#skills,
-#projects,
-#experience,
-#contact {
-  padding-block: clamp(1rem, 1.8vw, 1.5rem);
+#skills { padding-block: clamp(1rem, 1.8vw, 1.5rem); }
+#about, #projects, #experience, #contact {
+  padding-block: clamp(2.5rem, 5vw, 5rem);
 }
+.featured-work-list > * { padding-block: clamp(2rem, 4vw, 3.5rem); }
+.featured-work-list > :last-child { padding-bottom: 0; }
 
 @media screen and (width < 64rem) {
   /* Keep a shared reading width across mobile sections. */
@@ -633,20 +627,7 @@
     padding-inline: clamp(1.125rem, 6vw, 1.5rem);
   }
 
-  main .mobile-container:has(> .section-frame) {
-    padding-inline: 8px;
-  }
-  main .mobile-container > .section-frame {
-    padding: clamp(1.6rem, 7vw, 3rem) clamp(.8rem, 4.2vw, 1.6rem);
-    border-radius: 22px;
-    border: 1px solid var(--border);
-    background: color-mix(in srgb, var(--surface) 82%, var(--background));
-    box-shadow: var(--lift-2), var(--edge-light);
-  }
-  #about, #projects, #experience, #contact, #skills { padding-block: 10px; }
-  #projects .section-frame, #contact .section-frame {
-    background: color-mix(in srgb, var(--surface-sunken) 60%, var(--surface));
-  }
+  #skills { padding-block: 10px; }
 }
 
 /* Hero subtle 3D perspective floor grid inspired by reference aesthetic */
@@ -915,7 +896,6 @@
   }
   .hero-portrait-stage::before { inset: 18px -14px -14px 16px; }
   .hero-portrait-stage .portrait-monolith { transform: rotateX(1deg) rotateY(-2deg); }
-  #projects .section-frame { max-width: 1320px; margin-inline: auto; }
 }
 
 /* Smaller phones get more room for the name; no full-screen portrait or clipped copy. */
@@ -980,15 +960,7 @@
     box-shadow: var(--shadow-card);
     overflow-wrap: anywhere;
   }
-  .project-preview {
-    padding: .7rem .6rem .25rem;
-    margin: -.4rem;
-    margin-bottom: 0;
-    box-shadow: var(--lift-1);
-    background: var(--surface-sunken);
-    border-radius: 14px;
-  }
-  .project-preview button { font-weight: 600; }
+  .project-media button { font-weight: 600; }
   .project-stack > span {
     padding: .22rem .52rem;
     background: var(--surface-sunken);
@@ -996,7 +968,7 @@
     border-radius: 999px;
     font-size: .8125rem;
   }
-  .mobile-panel:has(.project-preview) :is(h2,h3),
+  .project-entry :is(h2,h3),
   #project-modal-title {
     font-weight: 750;
     letter-spacing: -.035em;
@@ -1026,7 +998,6 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .timeline-entry:focus-within { background: var(--surface); }
-    .mobile-panel:has(.project-preview):active { border-color: var(--primary); }
   }
 }
 

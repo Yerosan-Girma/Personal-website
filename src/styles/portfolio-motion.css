@@ -193,11 +193,10 @@
 
     @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
       .project-row .project-media {
-        transition: translate 320ms var(--ease-smooth), border-color 240ms ease, box-shadow 320ms ease;
+        transition: translate 320ms var(--ease-smooth);
       }
       .project-row:is(:hover, :focus-within) .project-media {
         translate: 0 -3px;
-        box-shadow: var(--lift-2);
       }
     }
   }

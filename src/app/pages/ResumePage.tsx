@@ -47,7 +47,7 @@ const resumeSections = [
   { id: "resume-certifications", label: "Certificates" },
 ] as const;
 
-const resumeSection = "max-lg:scroll-mt-16 mb-12 lg:mb-8";
+const resumeSection = "max-lg:scroll-mt-16 mb-12 lg:mb-14";
 const resumeEntry = "h-full lg:p-5 mobile-panel";
 
 function ResumeHeading({ children, summary = false }: { children: string; summary?: boolean }) {
@@ -432,10 +432,10 @@ export function ResumePage() {
           <div id="resume-projects" className={resumeSection}>
             <ResponsiveContainer>
               <ResumeHeading>Featured Projects</ResumeHeading>
-              <StaggerContainer className="grid sm:grid-cols-2 gap-7 lg:gap-4" staggerChildren={0.05}>
+              <StaggerContainer className="grid sm:grid-cols-2 gap-7 lg:gap-8" staggerChildren={0.05}>
                 {projects.map((project) => (
                   <StaggerItem key={project.title} className="h-full">
-                    <AnimatedCard className={`${resumeEntry} flex flex-col`}>
+                    <article className="h-full flex flex-col border-t border-border pt-4">
                       <h3 className="font-bold text-xl lg:text-base text-foreground mb-2 lg:mb-1">
                         {project.title}
                       </h3>
@@ -472,7 +472,7 @@ export function ResumePage() {
                           </a>
                         )}
                       </div>
-                    </AnimatedCard>
+                    </article>
                   </StaggerItem>
                 ))}
               </StaggerContainer>

@@ -4,7 +4,6 @@ import { ExternalLink, Github, ArrowUpRight, Globe } from "lucide-react";
 import type { Project } from "../../data/projects";
 import { OptimizedPicture } from "./OptimizedPicture";
 import { TechIcon } from "./TechIcon";
-import { AnimatedCard } from "./AnimatedCard";
 import { EASE_SMOOTH, SlideUp, useAnimationProfile } from "./Reveal";
 
 export function ProjectCard({
@@ -37,10 +36,8 @@ export function ProjectCard({
   const tech = variant === "featured" ? project.tech : project.tech.slice(0, 6);
 
   const mediaFrame = (
-    <div
-      className="project-media project-preview group/frame lg:rounded-2xl lg:border border-border lg:bg-surface-sunken lg:overflow-hidden lg:shadow-[var(--lift-1)] transition-all duration-300 lg:group-hover:border-primary/40 lg:group-hover:shadow-[var(--lift-2)]"
-    >
-      <div className="flex items-center justify-between gap-3 lg:gap-2 lg:px-3.5 pb-2.5 lg:py-2 lg:border-b border-border lg:bg-surface/90">
+    <div className="project-media group/frame">
+      <div className="flex items-center justify-between gap-3 lg:gap-2 pb-2.5">
         <div className="flex items-center gap-2 min-w-0">
           {project.demo ? (
             <span
@@ -63,7 +60,7 @@ export function ProjectCard({
         type="button"
         onClick={() => onOpen(activeShot)}
         aria-haspopup="dialog"
-        className="block w-full relative overflow-hidden max-lg:rounded-xl bg-surface-sunken cursor-pointer focus-visible:outline-offset-[-2px]"
+        className="block w-full relative overflow-hidden rounded-xl bg-surface-sunken cursor-pointer focus-visible:outline-offset-[-2px]"
         aria-label={`Inspect ${project.title} case study`}
       >
         <div
@@ -98,7 +95,7 @@ export function ProjectCard({
       </button>
 
       {shots.length > 1 && (
-        <div className="flex flex-wrap items-stretch gap-x-2 pt-1 lg:py-2 lg:gap-2 lg:px-3 lg:border-t border-border lg:bg-surface/90">
+        <div className="flex flex-wrap items-stretch gap-x-2 pt-1 lg:pt-2 lg:gap-2">
           {shots.map((shot, i) => (
             <button
               key={i}
@@ -201,7 +198,7 @@ export function ProjectCard({
 
   if (variant === "featured") {
     const rowContent = (
-      <article className="project-row mobile-panel group @container lg:rounded-[20px] lg:border border-border-strong lg:border-l-4 border-l-primary lg:bg-surface lg:shadow-[var(--lift-1),var(--edge-light)] lg:hover:bg-surface hover:border-primary/50 hover:border-l-primary motion-safe:lg:hover:-translate-y-1 lg:hover:shadow-[var(--lift-3),var(--edge-light)] lg:p-8 transition-all duration-300 text-left">
+      <article className="project-row project-entry group @container text-left">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-12 items-center">
           <div
             className="project-feature-copy @container lg:col-span-7 min-w-0 flex flex-col"
@@ -242,8 +239,8 @@ export function ProjectCard({
     );
   }
 
-  const gridCard = (
-    <AnimatedCard className="group @container text-left flex flex-col h-full mobile-panel lg:p-5" tilt={false}>
+  const gridEntry = (
+    <article className="project-entry group @container text-left flex flex-col h-full">
       {mediaFrame}
 
       <div className="pt-4 @sm:pt-5 flex-1 flex flex-col">
@@ -270,12 +267,12 @@ export function ProjectCard({
         {stack}
         {actions}
       </div>
-    </AnimatedCard>
+    </article>
   );
 
   return (
     <SlideUp delay={revealDelay} className="h-full">
-      {gridCard}
+      {gridEntry}
     </SlideUp>
   );
 }

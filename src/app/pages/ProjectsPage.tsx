@@ -78,7 +78,7 @@ export function ProjectsPage() {
 
         <main id="main-content" className="flex-1 pt-20 lg:pt-28 pb-8 sm:pb-10">
           <section className="py-2 lg:py-6 relative">
-            <div className="mobile-container w-full mx-auto px-1.5 sm:px-4 lg:px-6 relative z-10">
+            <div className="mobile-container w-full max-w-[1320px] mx-auto lg:px-[clamp(3rem,5vw,5rem)] relative z-10">
               <div>
                 <Link
                   to="/#projects"
@@ -93,7 +93,7 @@ export function ProjectsPage() {
                 </Link>
               </div>
 
-              <div className="section-frame">
+              <div>
                 <SectionHeader
                   as="h1"
                   eyebrow="Project archive"
@@ -105,7 +105,7 @@ export function ProjectsPage() {
                   immediate
                 />
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-9 [&>div]:border-t [&>div]:border-border [&>div]:pt-6">
                   {moreProjects.map((project, index) => (
                     <ProjectCard
                       key={project.id}
