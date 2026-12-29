@@ -1,10 +1,11 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { downloadCV } from "../../utils/downloadCV";
 import { useNavigate } from "react-router";
 import { Github, Linkedin, Mail, ArrowRight, FileText, Download } from "lucide-react";
 import heroImg from "../image/yeroimage1.jpg";
 import { OptimizedPicture } from "./OptimizedPicture";
 import { ImageReveal } from "./ImageReveal";
+import { RevealWords } from "./RevealWords";
 import { FadeIn } from "./Reveal";
 import { Magnetic } from "./Magnetic";
 import { AnimatedButton } from "./AnimatedButton";
@@ -29,6 +30,16 @@ const marqueeItems = [
   "Responsive UI Systems",
   "Full-Stack Engineering",
 ];
+
+function NameLine({ name, accent = false }: { name: string; accent?: boolean }) {
+  return (
+    <span aria-hidden="true" className={`name-line block ${accent ? "text-primary" : ""}`}>
+      {Array.from(name, (letter, index) => (
+        <span key={index} style={{ "--letter": index } as CSSProperties}>{letter}</span>
+      ))}
+    </span>
+  );
+}
 
 export function Hero() {
   const navigate = useNavigate();
@@ -67,7 +78,7 @@ export function Hero() {
         <div aria-hidden="true" className="hero__spot" />
 
         <div className="mobile-container hero-shell w-full mx-auto lg:px-10 xl:px-14 relative z-10">
-          <div className="hero-layout grid min-w-0 grid-cols-[minmax(0,1fr)_32%] items-center gap-x-3 sm:gap-x-6 lg:grid-cols-12 lg:gap-12">
+          <div className="hero-layout grid min-w-0 grid-cols-[minmax(0,1fr)_23%] items-center gap-x-3 sm:gap-x-6 lg:grid-cols-12 lg:gap-12">
             <div className="contents lg:flex lg:col-span-7 min-w-0 lg:flex-col lg:items-start text-left">
               <div className="hero-greeting col-span-2 flex flex-wrap items-center gap-2.5 mb-5 lg:gap-2">
                 <span className="font-mono text-sm lg:text-xs font-bold tracking-[0.12em] lg:tracking-[0.16em] uppercase text-foreground">
@@ -85,8 +96,8 @@ export function Hero() {
 
               <div className="hero-identity min-w-0">
                 <h1 aria-label="Yerosan Girma" className="type-display text-foreground lg:mb-5">
-                  <span className="name-line block lg:pb-0.5">Yerosan</span>
-                  <span className="name-line text-primary block lg:pb-1.5">Girma</span>
+                  <NameLine name="Yerosan" />
+                  <NameLine name="Girma" accent />
                 </h1>
                 <p className="lg:hidden mt-3 text-[clamp(1.125rem,5.35vw,1.625rem)] text-primary font-bold tracking-[-0.015em] leading-tight">
                   Full-Stack Developer{" "}
@@ -98,9 +109,11 @@ export function Hero() {
 
               <div className="hero-summary col-span-2 mt-7 sm:mt-9 lg:mt-0 min-w-0 w-full">
                 <div className="hero-copy">
-                  <p className="hero-lead text-[clamp(1.125rem,5.35vw,1.5rem)] lg:text-[26px] font-display font-bold text-foreground tracking-tight leading-[1.36] lg:leading-[1.28] mb-3 max-w-[36ch]">
-                    I build web apps for{" "}
-                    <span className="text-primary">housing, teamwork, and live events.</span>
+                  <p className="hero-lead text-foreground mb-3">
+                    <RevealWords text="I build web apps for" />{" "}
+                    <span className="text-primary">
+                      <RevealWords text="housing, teamwork, and live events." offset={5} />
+                    </span>
                   </p>
                   <p className="hero-intro type-body text-ink-secondary mb-6 lg:mb-7 max-w-[58ch]">
                     I’m a fourth-year Software Engineering student at{" "}
@@ -209,7 +222,7 @@ export function Hero() {
             </div>
 
             {/* Keep the portrait alongside the name without narrowing the introduction. */}
-            <div className="col-start-2 row-start-2 lg:row-auto lg:col-span-5 min-w-0 relative">
+            <div className="hero-photo col-start-2 row-start-2 lg:row-auto lg:col-span-5 min-w-0 relative">
               <div className="hero-portrait-stage w-full max-w-56 lg:max-w-[390px] mx-auto flex items-stretch justify-center">
                 <div
                   data-tilt

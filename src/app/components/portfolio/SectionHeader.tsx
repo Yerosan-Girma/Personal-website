@@ -1,4 +1,5 @@
-import type { CSSProperties, ReactNode } from "react";
+import { RevealWords } from "./RevealWords";
+import type { ReactNode } from "react";
 import { useOnceVisible } from "./Reveal";
 
 interface SectionHeaderProps {
@@ -28,20 +29,6 @@ const toneClassMap = {
     line: "bg-accent-emerald",
   },
 } as const;
-
-function headingWords(text: string, offset = 0) {
-  return text.split(" ").map((word, index) => (
-    <span key={index}>
-      {index > 0 && " "}
-      <span
-        className="heading-word"
-        style={{ "--word-index": index + offset } as CSSProperties}
-      >
-        {word}
-      </span>
-    </span>
-  ));
-}
 
 export function SectionHeader({
   index,
@@ -93,8 +80,12 @@ export function SectionHeader({
         <Heading
           className={`section-intro-heading ${as === "h1" ? "archive-heading" : "type-section"} text-foreground ${lead || action ? "lg:col-span-7" : "lg:col-span-12"}`}
         >
-          {headingWords(title)}
-          {titleAccent && <span className={`font-extrabold ${tone.text}`}> {headingWords(titleAccent, title.split(" ").length)}</span>}
+          <RevealWords text={title} />
+          {titleAccent && (
+            <span className={`font-extrabold ${tone.text}`}>
+              {" "}<RevealWords text={titleAccent} offset={title.split(" ").length} />
+            </span>
+          )}
         </Heading>
         {(lead || action) && (
           <div className={`section-intro-lead ${centered ? "mt-3.5 max-w-2xl mx-auto" : "lg:col-span-5 flex flex-col items-start lg:items-end lg:text-right gap-3"}`}>

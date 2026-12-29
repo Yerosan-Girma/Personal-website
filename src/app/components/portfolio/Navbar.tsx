@@ -187,14 +187,14 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-[var(--safe-top)] lg:pt-3 left-[env(safe-area-inset-left)] right-[env(safe-area-inset-right)] lg:inset-x-6 z-50 pointer-events-none">
+      <header className="portfolio-nav fixed top-[var(--safe-top)] lg:pt-3 left-[env(safe-area-inset-left)] right-[env(safe-area-inset-right)] lg:inset-x-6 z-50 pointer-events-none">
         <div
           aria-hidden="true"
           className="hidden lg:block fixed top-0 inset-x-0 h-14 bg-gradient-to-b from-background/95 via-background/70 to-transparent -z-10 pointer-events-none"
         />
-        <div className={`w-full mx-auto pointer-events-auto max-lg:border-b transition-colors duration-200 ${scrolled || menuOpen ? "max-lg:bg-background max-lg:border-border" : "max-lg:border-transparent"}`}>
+        <div className="w-full mx-auto pointer-events-auto">
           <div
-            className={`mobile-container h-[67px] lg:h-[60px] lg:px-6 lg:rounded-[18px] lg:border transition-shadow duration-200 flex items-center justify-between gap-1 sm:gap-3 lg:backdrop-blur-xl ${
+            className={`nav-surface mobile-container h-[67px] lg:h-[60px] lg:px-6 lg:rounded-[18px] lg:border transition-shadow duration-200 flex items-center justify-between gap-1 sm:gap-3 lg:backdrop-blur-xl ${
               scrolled || menuOpen
                 ? "lg:bg-surface lg:border-border-strong lg:shadow-[var(--lift-3),var(--edge-light)]"
                 : "lg:bg-surface/96 lg:border-border lg:shadow-[var(--lift-2),var(--edge-light)]"
@@ -303,7 +303,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
                   <ArrowUp size={18} strokeWidth={2.5} aria-hidden="true" />
                 </button>
               )}
-              <ThemeToggle className="!border-0 !bg-transparent !rounded-full !w-11 !h-11 [&>svg]:size-5" />
+              <ThemeToggle className="!border-border !bg-surface !rounded-full !w-11 !h-11 [&>svg]:size-5" />
               <button
                 ref={toggleBtnRef}
                 type="button"
