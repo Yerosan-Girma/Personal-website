@@ -206,7 +206,7 @@ export function Skills() {
 
                   <StaggerContainer
                     as="ul"
-                    className="grid grid-cols-2 gap-2 min-[360px]:gap-2.5 sm:grid-cols-3 lg:grid-cols-4 sm:gap-3"
+                    className="grid grid-cols-1 gap-2 min-[360px]:gap-2.5 sm:grid-cols-3 lg:grid-cols-4 sm:gap-3"
                   >
                     {category.items.map((skill) => (
                       <StaggerItem

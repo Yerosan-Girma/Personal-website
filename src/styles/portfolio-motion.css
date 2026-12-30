@@ -172,10 +172,7 @@
     .reveal-group > :nth-child(4n + 2) { --motion-order: 1; }
     .reveal-group > :nth-child(4n + 3) { --motion-order: 2; }
     .reveal-group > :nth-child(4n) { --motion-order: 3; }
-    @media (width < 40rem) {
-      #skills .reveal-group > :nth-child(odd) { --motion-order: 0; }
-      #skills .reveal-group > :nth-child(even) { --motion-order: 1; }
-    }
+
 
     .project-reveal.reveal-in { animation: none; }
     .project-reveal.reveal-in .project-feature-copy {
