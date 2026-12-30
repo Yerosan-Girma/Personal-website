@@ -366,7 +366,7 @@ export function Contact() {
                 noValidate
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-4">
-                  <SlideUp delay={35}>
+                  <SlideUp delay={220}>
                     <label htmlFor="contact-name" className={labelClass}>
                       Name *
                     </label>
@@ -399,7 +399,7 @@ export function Contact() {
                     )}
                   </SlideUp>
 
-                  <SlideUp delay={95}>
+                  <SlideUp delay={330}>
                     <label htmlFor="contact-email" className={labelClass}>
                       Email *
                     </label>
@@ -435,7 +435,7 @@ export function Contact() {
                   </SlideUp>
                 </div>
 
-                <SlideUp delay={140}>
+                <SlideUp delay={440}>
                   <label htmlFor="form-subject" className={labelClass}>
                     Subject *
                   </label>
@@ -466,7 +466,7 @@ export function Contact() {
                   )}
                 </SlideUp>
 
-                <SlideUp delay={180}>
+                <SlideUp delay={440}>
                   <label htmlFor="contact-message" className={labelClass}>
                     Message *
                   </label>
@@ -497,7 +497,7 @@ export function Contact() {
                   )}
                 </SlideUp>
 
-                <SlideUp delay={210} className="pt-2 scroll-mb-24">
+                <SlideUp delay={440} className="pt-2 scroll-mb-24">
                   {!online && (
                     <p
                       id="contact-offline"
@@ -582,7 +582,7 @@ export function Contact() {
             {/* Right: Contact Details Aside */}
             <div className="min-w-0 lg:col-span-5">
               <aside className="@container lg:py-7 space-y-5 sm:space-y-6">
-                <SlideUp delay={45}>
+                <SlideUp delay={120}>
                   <div className="flex items-center justify-between gap-2 mb-1.5">
                     <h3 className="font-display text-lg font-bold text-foreground">
                       Email
@@ -614,7 +614,7 @@ export function Contact() {
                   </a>
                 </SlideUp>
 
-                <SlideUp delay={100} className="pt-5 border-t border-border-subtle">
+                <SlideUp delay={230} className="pt-5 border-t border-border-subtle">
                   <h3 className="font-display text-lg font-bold text-foreground mb-1.5">
                     Based In
                   </h3>
@@ -623,7 +623,7 @@ export function Contact() {
                   </p>
                 </SlideUp>
 
-                <SlideUp delay={150} className="pt-5 border-t border-border-subtle">
+                <SlideUp delay={340} className="pt-5 border-t border-border-subtle">
                   <h3 className="font-display text-lg font-bold text-foreground mb-1.5 flex items-center gap-1.5">
                     <Clock size={14} className="text-primary" aria-hidden="true" />
                     <span>Local Time (GMT+3)</span>
@@ -631,7 +631,7 @@ export function Contact() {
                   <LocalTimeClock />
                 </SlideUp>
 
-                <SlideUp delay={200} className="pt-5 border-t border-border-subtle">
+                <SlideUp delay={440} className="pt-5 border-t border-border-subtle">
                   <h3 className="font-display text-lg font-bold text-foreground mb-3">
                     Social &amp; Direct Links
                   </h3>

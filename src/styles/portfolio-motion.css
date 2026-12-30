@@ -71,26 +71,26 @@
 
   @media (prefers-reduced-motion: no-preference) {
     :root {
-      --enter-time: 740ms;
+      --enter-time: 800ms;
       --media-time: 860ms;
-      --enter-step: 85ms;
-      --enter-limit: 230ms;
-      --enter-distance: 22px;
-      --enter-side: 12px;
+      --enter-step: 110ms;
+      --enter-limit: 460ms;
+      --enter-distance: 32px;
+      --enter-side: 30px;
     }
     @media (width < 64rem), (pointer: coarse), (hover: none) {
       :root {
         --enter-time: 480ms;
         --media-time: 560ms;
-        --enter-step: 48ms;
-        --enter-limit: 130ms;
-        --enter-distance: 12px;
+        --enter-step: 100ms;
+        --enter-limit: 420ms;
+        --enter-distance: 16px;
         --enter-side: 0px;
       }
     }
 
     @keyframes portfolio-rise {
-      from { translate: var(--enter-x, 0px) var(--enter-y, var(--enter-distance)); opacity: .24; }
+      from { translate: var(--enter-x, 0px) var(--enter-y, var(--enter-distance)); opacity: .48; }
     }
     @keyframes portfolio-media-in {
       from { translate: var(--enter-x, 0px) var(--enter-distance); scale: .975; opacity: .38; }
@@ -102,29 +102,30 @@
       from { transform: scale(1.045); opacity: .64; }
     }
     @keyframes route-in {
-      from { opacity: .72; translate: 0 8px; }
+      from { opacity: .8; }
     }
 
     /* Animate the first content block only, leaving fixed and sticky UI alone. */
-    main.route-enter > :first-child { animation: route-in var(--enter-time) var(--ease-smooth); }
+    main.route-enter:not(.portfolio-entry) > :first-child { animation: route-in var(--enter-time) var(--ease-smooth); }
     .portfolio-entry #home :is(.hero-greeting, .hero-identity > p,
       .hero-intro, .hero-actions, .hero-details, .hero-socials, .hero-portrait-stage),
     .resume-intro :is(h1, h1 + p, .resume-links, .resume-actions),
     .section-intro-in :is(.section-intro-eyebrow, .section-intro-lead),
-    .heading-in, .reveal-in, .project-reveal.reveal-in :is(.project-feature-copy, .project-media) {
+    .heading-in, .reveal-in, .project-reveal.reveal-in :is(.project-feature-copy, .project-grid-copy, .project-media) {
       animation: portfolio-rise var(--enter-time) var(--ease-smooth) backwards;
       animation-delay: calc(var(--stage, 0) * var(--enter-step));
     }
-    .hero-greeting { --enter-y: 8px; }
-    /* Match the reference's masked split text, keeping paragraphs intact. */
+    .hero-greeting, .slide-left { --enter-x: calc(-1 * var(--enter-side)); }
+    .slide-right { --enter-x: var(--enter-side); }
+    #home .hero-actions:focus-within, #home .hero-socials:focus-within { animation: none; }
     @keyframes lift-type {
-      from { transform: translateY(105%); opacity: 0; }
+      from { transform: translateY(var(--enter-distance)); opacity: .4; }
       to { transform: translateY(0); opacity: 1; }
     }
     .portfolio-entry .name-line > span,
     .portfolio-entry .hero-lead .heading-word,
     .section-intro-in .heading-word {
-      animation: lift-type min(var(--media-time), 850ms) cubic-bezier(.16, 1, .3, 1) backwards;
+      animation: lift-type var(--enter-time) cubic-bezier(.16, 1, .3, 1) backwards;
     }
     .portfolio-entry .name-line > span {
       animation-delay: calc(var(--enter-step) + var(--letter) * min(30ms, var(--enter-step) * .4));
@@ -134,18 +135,18 @@
     }
     .hero-identity > p { --stage: 3; }
     .portfolio-entry .hero-lead .heading-word {
-      animation-delay: calc((3.4 + var(--word-index) * .36) * var(--enter-step));
+      animation-delay: calc((4 + var(--word-index) * .08) * var(--enter-step));
     }
-    .hero-intro { --stage: 7; }
+    .hero-intro { --stage: 5; }
     .portfolio-entry #home .hero-portrait-stage {
-      --stage: 4.5;
+      --stage: 3;
       --enter-x: var(--enter-side);
       animation-name: portfolio-media-in;
       animation-duration: var(--media-time);
     }
-    .hero-actions { --stage: 8; }
-    .hero-details { --stage: 9; }
-    .hero-socials { --stage: 10; }
+    .hero-actions { --stage: 6; }
+    .hero-details { --stage: 7; }
+    .hero-socials { --stage: 7; }
     .resume-intro h1 + p { --stage: 1; }
     .resume-links { --stage: 2; }
     .resume-actions { --stage: 3; }
@@ -158,7 +159,7 @@
     .section-intro-in .heading-word {
       animation-delay: calc(var(--word-index) * min(60ms, var(--enter-step) * .75));
     }
-    .section-intro-in .section-intro-lead { --stage: 3.6; }
+    .section-intro-in .section-intro-lead { --stage: 1; }
     .image-in { animation: image-settle var(--media-time) var(--ease-smooth); }
     .reveal-in {
       animation-delay: min(var(--enter-limit), var(--reveal-delay, 0ms));
@@ -171,6 +172,10 @@
     .reveal-group > :nth-child(4n + 2) { --motion-order: 1; }
     .reveal-group > :nth-child(4n + 3) { --motion-order: 2; }
     .reveal-group > :nth-child(4n) { --motion-order: 3; }
+    @media (width < 40rem) {
+      #skills .reveal-group > :nth-child(odd) { --motion-order: 0; }
+      #skills .reveal-group > :nth-child(even) { --motion-order: 1; }
+    }
 
     .project-reveal.reveal-in { animation: none; }
     .project-reveal.reveal-in .project-feature-copy {
@@ -183,17 +188,24 @@
       animation-duration: var(--media-time);
       animation-delay: calc(var(--reveal-delay, 0ms) + var(--enter-step));
     }
+    .project-reveal.reveal-in .project-grid-copy {
+      animation-delay: calc(var(--reveal-delay, 0ms) + var(--enter-step));
+    }
+    .project-reveal.reveal-in .project-entry .project-media {
+      animation-delay: var(--reveal-delay, 0ms);
+    }
+    #contact :is(label, a, button) { transition-duration: 200ms; }
     #mobile-menu .menu-link {
       --enter-y: 8px;
       animation: portfolio-rise 380ms var(--ease-smooth) backwards;
     }
-    .reveal-in:focus-within, .project-reveal:focus-within :is(.project-feature-copy, .project-media) {
+    .reveal-in:focus-within, .project-reveal:focus-within :is(.project-feature-copy, .project-grid-copy, .project-media) {
       animation: none;
     }
 
     @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
       .project-row .project-media {
-        transition: translate 320ms var(--ease-smooth);
+        transition: translate 220ms var(--ease-smooth);
       }
       .project-row:is(:hover, :focus-within) .project-media {
         translate: 0 -3px;
@@ -253,11 +265,12 @@
   .missing-number {
     animation: portfolio-media-in var(--media-time) var(--ease-smooth) backwards;
   }
-  #skills .reveal-in .card-base > span:first-child {
-    animation: icon-settle 480ms var(--ease-smooth) backwards;
+  #skills .reveal-in.card-base > span:first-child {
+    animation: icon-settle var(--enter-time) var(--ease-smooth) backwards;
+    animation-delay: inherit;
   }
   @keyframes icon-settle {
-    from { rotate: -8deg; scale: .82; }
+    from { scale: .94; }
   }
 
   /* Native timelines reverse with the reader. Keep the full content visible
@@ -283,15 +296,6 @@
       animation-timeline: --milestones;
       animation-range: cover 0% cover 100%;
       pointer-events: none;
-    }
-    @keyframes frame-settle {
-      from { scale: .95; translate: 0 3%; }
-      to { scale: 1; translate: 0 0; }
-    }
-    .project-screen {
-      animation: frame-settle linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 95%;
     }
     @keyframes chapter-number {
       from { translate: 0 .22em; opacity: .35; }

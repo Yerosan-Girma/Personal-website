@@ -372,7 +372,7 @@ export function ResumePage() {
           <div id="resume-skills" className={resumeSection}>
             <ResponsiveContainer>
               <ResumeHeading>Technical Skills</ResumeHeading>
-              <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-4" staggerChildren={0.045}>
+              <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-4">
                 {skills.map((skillCategory) => (
                   <StaggerItem key={skillCategory.category} className="h-full">
                     <AnimatedCard as="div" className={resumeEntry}>
@@ -432,7 +432,7 @@ export function ResumePage() {
           <div id="resume-projects" className={resumeSection}>
             <ResponsiveContainer>
               <ResumeHeading>Featured Projects</ResumeHeading>
-              <StaggerContainer className="grid sm:grid-cols-2 gap-7 lg:gap-8" staggerChildren={0.05}>
+              <StaggerContainer className="grid sm:grid-cols-2 gap-7 lg:gap-8">
                 {projects.map((project) => (
                   <StaggerItem key={project.title} className="h-full">
                     <article className="h-full flex flex-col border-t border-border pt-4">
@@ -519,7 +519,7 @@ export function ResumePage() {
           <div id="resume-certifications" className={resumeSection}>
             <ResponsiveContainer>
               <ResumeHeading>Certifications</ResumeHeading>
-              <StaggerContainer className="grid sm:grid-cols-2 gap-6 lg:gap-4" staggerChildren={0.05}>
+              <StaggerContainer className="grid sm:grid-cols-2 gap-6 lg:gap-4">
                 {certifications.map((cert) => (
                   <StaggerItem key={cert.title} className="h-full">
                     <AnimatedCard as="div" className={resumeEntry}>

@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 import { ResponsiveContainer } from "./ResponsiveContainer";
-import { SlideUp, StaggerContainer, StaggerItem } from "./Reveal";
+import { SlideReveal, StaggerContainer, StaggerItem } from "./Reveal";
 import { CountUp } from "./CountUp";
 import { Magnetic } from "./Magnetic";
 import { scrollToSection } from "../../utils/springPhysics";
@@ -123,7 +123,7 @@ export function About() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 pb-8 sm:pb-12 border-b border-border">
             <StaggerContainer
               className="lg:col-span-8 max-w-[64ch] lg:border-l-2 border-primary/40 lg:pl-7 text-left space-y-5"
-              delayChildren={0.04}
+              delayChildren={0.22}
             >
               {bioParagraphs.map((paragraph, idx) => (
                 <StaggerItem key={idx}>
@@ -138,7 +138,7 @@ export function About() {
               {/* The three statistics share a single row on mobile. */}
               <StaggerContainer
                 className="grid grid-cols-3 lg:flex lg:flex-col gap-1 lg:gap-2.5"
-                delayChildren={0.04}
+                delayChildren={0.22}
               >
                 {summaryItems.map((stat) => {
                   const StatIcon = stat.icon;
@@ -173,7 +173,7 @@ export function About() {
               </StaggerContainer>
 
               {/* Action buttons */}
-              <SlideUp delay={80} className="flex flex-wrap lg:flex-col gap-2.5">
+              <SlideReveal direction="right" delay={220} className="flex flex-wrap lg:flex-col gap-2.5">
                 <Magnetic strength={0.22} className="grow lg:grow-0">
                   <button
                     type="button"
@@ -191,13 +191,13 @@ export function About() {
                 >
                   Get in touch
                 </button>
-              </SlideUp>
+              </SlideReveal>
             </div>
           </div>
 
           {/* What I focus on — Clean Architectural Working Approach Grid */}
           <div id="about-focus" className="pt-8 sm:pt-12 text-left">
-            <SlideUp className="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <SlideReveal className="flex flex-wrap items-center justify-between gap-3 mb-6">
               <div className="flex items-center gap-2.5">
                 <span aria-hidden="true" className="block w-5 h-[1.5px] bg-primary" />
                 <h3 className="font-mono text-sm sm:text-xs font-bold tracking-[0.14em] sm:tracking-[0.16em] uppercase text-primary">
@@ -207,7 +207,7 @@ export function About() {
               <span className="font-mono text-sm sm:text-xs text-ink-muted tabular-nums">
                 0{pillars.length} Engineering Pillars
               </span>
-            </SlideUp>
+            </SlideReveal>
 
             <StaggerContainer
               className="grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-6 lg:gap-5"

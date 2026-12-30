@@ -118,7 +118,7 @@ export function Skills() {
 
           {/* Clean Category Filter Strip */}
           <SlideUp
-            delay={40}
+            delay={180}
             className="mb-6 sm:mb-8"
           >
             <div
@@ -175,7 +175,7 @@ export function Skills() {
                     catIdx > 0 ? "pt-7 sm:pt-9 border-t border-border-subtle" : ""
                   }
                 >
-                  <SlideUp delay={catIdx === 0 ? 40 : 0}>
+                  <SlideUp delay={catIdx === 0 ? 120 : 0}>
                     <div className="flex flex-wrap sm:flex-nowrap items-start sm:items-center justify-between gap-x-3 gap-y-1.5 mb-4 pb-3 border-b-2 border-primary/60 text-left">
                       <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                         <span
@@ -206,8 +206,6 @@ export function Skills() {
 
                   <StaggerContainer
                     as="ul"
-                    delayChildren={0.02}
-                    staggerChildren={0.04}
                     className="grid grid-cols-2 gap-2 min-[360px]:gap-2.5 sm:grid-cols-3 lg:grid-cols-4 sm:gap-3"
                   >
                     {category.items.map((skill) => (

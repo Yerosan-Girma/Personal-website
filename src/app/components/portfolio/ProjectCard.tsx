@@ -32,7 +32,7 @@ export function ProjectCard({
   const displayIndex = num < 10 ? `0${num}` : `${num}`;
   const CardHeading = headingAs;
   const isContain = project.imageFit === "contain";
-  const revealDelay = (index % (variant === "featured" ? 3 : 2)) * 50;
+  const revealDelay = 120 + (variant === "featured" ? 0 : index % 2) * 110;
   const tech = variant === "featured" ? project.tech : project.tech.slice(0, 6);
 
   const mediaFrame = (
@@ -72,7 +72,7 @@ export function ProjectCard({
             key={activeShot}
             initial={reducedMotion ? false : { opacity: 0.82, y: 4, scale: 1.018 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: reducedMotion ? 0 : 0.32, ease: EASE_SMOOTH }}
+            transition={{ duration: reducedMotion ? 0 : 0.22, ease: EASE_SMOOTH }}
             className="w-full h-full"
           >
             <OptimizedPicture
@@ -84,10 +84,10 @@ export function ProjectCard({
                   : "(max-width: 767px) 100vw, 44vw"
               }
               loading={eager ? "eager" : "lazy"}
-              className={`w-full h-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`w-full h-full object-contain transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isContain
                   ? "p-2 motion-safe:lg:group-hover/frame:scale-[1.035]"
-                  : "lg:object-cover lg:object-top motion-safe:lg:group-hover/frame:scale-[1.07]"
+                  : "lg:object-cover lg:object-top motion-safe:lg:group-hover/frame:scale-[1.03]"
               }`}
             />
           </m.div>
@@ -213,7 +213,7 @@ export function ProjectCard({
               </span>
             </div>
 
-            <CardHeading className="text-[clamp(1.5rem,6.5vw,2rem)] lg:text-[clamp(2rem,3.3vw,2.5rem)] font-display font-bold tracking-[-0.025em] text-foreground leading-tight transition-all duration-300 lg:group-hover:text-primary">
+            <CardHeading className="text-[clamp(1.5rem,6.5vw,2rem)] lg:text-[clamp(2rem,3.3vw,2.5rem)] font-display font-bold tracking-[-0.025em] text-foreground leading-tight transition-all duration-200 lg:group-hover:text-primary">
               {project.title}
             </CardHeading>
             <p className="font-mono text-[15px] lg:text-sm font-medium text-ink-secondary mt-1.5 mb-3.5 sm:mb-4">
@@ -243,7 +243,7 @@ export function ProjectCard({
     <article className="project-entry group @container text-left flex flex-col h-full">
       {mediaFrame}
 
-      <div className="pt-4 @sm:pt-5 flex-1 flex flex-col">
+      <div className="project-grid-copy pt-4 @sm:pt-5 flex-1 flex flex-col">
         <div className="flex items-center justify-between gap-2 mb-2">
           <span className="inline-flex items-center gap-2 min-w-0">
             <span className="font-mono text-sm lg:text-xs font-bold text-primary tabular-nums shrink-0">
@@ -271,7 +271,7 @@ export function ProjectCard({
   );
 
   return (
-    <SlideUp delay={revealDelay} className="h-full">
+    <SlideUp delay={revealDelay} className="project-reveal h-full">
       {gridEntry}
     </SlideUp>
   );

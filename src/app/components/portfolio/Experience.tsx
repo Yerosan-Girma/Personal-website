@@ -133,7 +133,7 @@ function TimelineRow({
   const Icon = kindMeta[item.kind].icon;
 
   return (
-    <SlideUp delay={Math.min(index, 3) * 50}>
+    <SlideUp delay={120 + Math.min(index, 2) * 110}>
       <article className="timeline-entry group relative pt-2 pb-9 lg:py-8 lg:px-4 lg:rounded-2xl lg:hover:bg-gradient-to-r lg:hover:from-primary/[0.05] lg:hover:to-transparent transition-colors duration-200 text-left">
         {/* Timeline milestone dot aligned to left rail */}
         <span
@@ -166,7 +166,7 @@ function TimelineRow({
               </span>
             </h3>
 
-            <SlideUp as="p" delay={90} className="mobile-prose lg:text-[15.5px] text-ink-secondary lg:leading-[1.68] mt-3 lg:mt-2.5 max-w-[65ch]">
+            <SlideUp as="p" delay={120} className="mobile-prose lg:text-[15.5px] text-ink-secondary lg:leading-[1.68] mt-3 lg:mt-2.5 max-w-[65ch]">
               {item.desc}
             </SlideUp>
 
@@ -422,7 +422,7 @@ export function Experience() {
                           alt={`${cert.title} certificate preview`}
                           sizes="(max-width: 767px) 100vw, 45vw"
                           loading="lazy"
-                          className="block w-full h-auto transition-transform duration-300 motion-safe:lg:group-hover/preview:scale-[1.02]"
+                          className="block w-full h-auto transition-transform duration-200 motion-safe:lg:group-hover/preview:scale-[1.02]"
                         />
                       </ImageReveal>
                     </button>

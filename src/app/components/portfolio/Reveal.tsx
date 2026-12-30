@@ -74,7 +74,7 @@ interface RevealProps {
   as?: "div" | "li" | "p";
 }
 
-export function SlideUp({ children, className = "", as: Tag = "div", immediate, delay }: RevealProps) {
+export function ScrollReveal({ children, className = "", as: Tag = "div", immediate, delay }: RevealProps) {
   const [ref, seen] = useOnceVisible<HTMLDivElement & HTMLLIElement & HTMLParagraphElement>({ immediate });
   return (
     <Tag
@@ -87,8 +87,14 @@ export function SlideUp({ children, className = "", as: Tag = "div", immediate, 
   );
 }
 
+export function SlideReveal({ direction = "up", className = "", ...props }: RevealProps & {
+  direction?: "left" | "right" | "up";
+}) {
+  return <ScrollReveal {...props} className={`slide-${direction} ${className}`} />;
+}
+
 export function FadeIn({ className = "", ...props }: RevealProps) {
-  return <SlideUp {...props} className={`reveal-fade ${className}`} />;
+  return <ScrollReveal {...props} className={`reveal-fade ${className}`} />;
 }
 
 interface StaggerProps {
@@ -101,7 +107,7 @@ interface StaggerProps {
 
 // Each card observes its own position, including those far below the grid's first row.
 export function StaggerContainer({
-  children, className = "", as: Tag = "div", staggerChildren = 0.05, delayChildren = 0,
+  children, className = "", as: Tag = "div", staggerChildren = 0.11, delayChildren = 0.12,
 }: StaggerProps) {
   const timing = {
     "--stagger": `${staggerChildren}s`,
@@ -110,4 +116,5 @@ export function StaggerContainer({
   return <Tag className={`reveal-group ${className}`} style={timing}>{children}</Tag>;
 }
 
-export const StaggerItem = SlideUp;
+export const SlideUp = ScrollReveal;
+export const StaggerItem = ScrollReveal;
