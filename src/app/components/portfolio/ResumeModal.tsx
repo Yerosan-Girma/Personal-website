@@ -141,7 +141,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                     <Mail size={13} aria-hidden="true" /> yerosang463@gmail.com
                   </span>
                   <span className="flex items-center gap-1">
-                    <Globe size={13} aria-hidden="true" /> yerosan-girma-3599.vercel.app
+                    <Globe size={13} aria-hidden="true" /> yerosan-girma.vercel.app
                   </span>
                 </div>
               </div>

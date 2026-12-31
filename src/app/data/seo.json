@@ -1,0 +1,17 @@
+{
+  "origin": "https://yerosan-girma.vercel.app",
+  "pages": {
+    "/": {
+      "title": "Yerosan Girma — Full-Stack Developer",
+      "description": "Portfolio of Yerosan Girma, a 4th-year Software Engineering student at Haramaya University building full-stack web projects with React, TypeScript, Node.js, and databases."
+    },
+    "/projects": {
+      "title": "More Projects — Yerosan Girma",
+      "description": "Explore Yerosan Girma's full-stack projects, including multi-vendor commerce, real-time seminars, digital savings groups, and team collaboration."
+    },
+    "/resume": {
+      "title": "Resume / CV — Yerosan Girma",
+      "description": "View Yerosan Girma's resume, full-stack development skills, experience, projects, education and certifications."
+    }
+  }
+}
