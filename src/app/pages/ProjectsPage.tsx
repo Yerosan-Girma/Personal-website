@@ -41,14 +41,6 @@ export function ProjectsPage() {
   }, []);
 
   useEffect(() => {
-    const prevTitle = document.title;
-    document.title = "More Projects — Yerosan Girma";
-    return () => {
-      document.title = prevTitle;
-    };
-  }, []);
-
-  useEffect(() => {
     const onScroll = () => {
       setShowTop(window.scrollY > 520);
     };

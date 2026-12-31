@@ -1,6 +1,6 @@
 # Yerosan Girma — Personal Developer Portfolio
 
-[![Live Portfolio — yerosan-girma-3599.vercel.app](https://img.shields.io/badge/Live%20Portfolio-yerosan--girma--3599.vercel.app-E66A30?style=for-the-badge&logo=vercel&logoColor=white&labelColor=20232A)](https://yerosan-girma-3599.vercel.app/)
+[![Live Portfolio — yerosan-girma.vercel.app](https://img.shields.io/badge/Live%20Portfolio-yerosan--girma.vercel.app-E66A30?style=for-the-badge&logo=vercel&logoColor=white&labelColor=20232A)](https://yerosan-girma.vercel.app/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)

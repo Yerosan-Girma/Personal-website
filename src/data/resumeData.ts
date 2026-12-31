@@ -12,7 +12,7 @@ export const resumeData: ResumeData = {
     email: "yerosang463@gmail.com",
     github: "https://github.com/Yerosan-Girma",
     linkedin: "https://www.linkedin.com/in/yerosan-girma-30005b37a",
-    portfolio: "https://yerosan-girma-3599.vercel.app",
+    portfolio: "https://yerosan-girma.vercel.app",
   },
 
   summary:

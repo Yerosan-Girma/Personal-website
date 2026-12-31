@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router";
 import { LazyMotion, domAnimation, MotionConfig } from "motion/react";
+import { RouteSeo } from "./components/RouteSeo";
 import { RootLayout } from "./layouts/RootLayout";
 import { PortfolioPage } from "./pages/PortfolioPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -24,6 +25,7 @@ export function AppRoutes() {
     <LazyMotion features={domAnimation}>
       <MotionConfig reducedMotion="user">
         <BrowserRouter>
+          <RouteSeo />
           <Suspense fallback={<PageFallback />}>
             <PageTransition />
             <Routes>

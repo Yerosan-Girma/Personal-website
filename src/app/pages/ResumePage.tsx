@@ -129,14 +129,6 @@ export function ResumePage() {
   }, []);
 
   useEffect(() => {
-    const prevTitle = document.title;
-    document.title = "Resume / CV — Yerosan Girma";
-    return () => {
-      document.title = prevTitle;
-    };
-  }, []);
-
-  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();

@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node ./node_modules/vite/bin/vite.js build --configLoader runner",
+    "build": "node ./node_modules/vite/bin/vite.js build --configLoader runner && node scripts/generate-route-html.mjs",
     "preview": "vite preview",
+    "test:seo": "node --test scripts/route-seo.test.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "optimize:images": "node scripts/optimize-images.mjs",
